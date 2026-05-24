@@ -107,4 +107,4 @@ Phase 4 assigned role labels ("Narrator", "Father") to entity nodes for readabil
 
 ---
 
-> For the full technical journey — design decisions, failure analysis, story-by-story run observations, and research notes — see [DEVLOG_Week1.md](./DEVLOG_Week1.md).
+> For the full technical journey — design decisions, failure analysis, story-by-story run observations, and research notes — see [DEVLOG_Week(18-05).md](./DEVLOG_Week(18-05).md).
