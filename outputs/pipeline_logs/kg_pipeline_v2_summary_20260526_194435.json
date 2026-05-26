@@ -1,0 +1,62 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "elapsed_seconds": 498.7
+    },
+    "3v5q80fxixr0io4dwuggacw4kvo32n": {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "elapsed_seconds": 2.7
+    },
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "elapsed_seconds": 277.8
+    },
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "story_id": "37trt2x24qr5rf6yi81ercgxb2ybjt",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "elapsed_seconds": 173.7
+    },
+    "3mmn5bl1wz4qps866cz0pla2r51m34": {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "elapsed_seconds": 337.5
+    }
+}

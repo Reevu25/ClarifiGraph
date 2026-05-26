@@ -1,0 +1,37 @@
+root: 3atthhxxwaog97pt5m8w48sphziix0
+└── INCLUDE
+    └── ❓ Initial Q: "Which record labels were actually part of that main group?"
+        └── ❓ Clarification: "Just to clarify, are you looking for the specific labels included in the 2002 settlement, or the broader group of music companies?"
+            ├── 🗣️ Reply: "Yeah, I’m focusing on that 2002 settlement."
+            │   └── ✅ FINAL: "That agreement covered five major labels: Sony Music, Warner Music Group, EMI Music, Bertelsmann Music Group, and Universal Music Group."
+            └── 🗣️ Reply: "Actually, I meant the music companies themselves."
+                ├── 📜 Prior 1 Q: "What did music companies artificially inflate between 1995 and 2000?"
+                ├── 📜 Prior 1 A: "Music companies artificially inflated compact disc prices."
+                ├── 📜 Prior 2 Q: "How did music companies artificially inflate compact disc prices between 1995 and 2000?"
+                ├── 📜 Prior 2 A: "Music companies used illegal marketing practices such as minimum advertised pricing to artificially inflate compact disc prices."
+                └── ✅ FINAL: "Among those, the specific pricing tactics they relied on included minimum advertised pricing."
+
+└── MERGED_WITH
+    └── ❓ Initial Q: "Who did Universal Music Group merge with?"
+        └── ❓ Clarification: "Are you asking whether it was MCA Inc. or Seagram that merged with Universal Music Group?"
+            ├── 🗣️ Reply: "I was thinking of MCA Inc."
+            │   └── ✅ FINAL: "MCA Inc. merged with American Decca in 1962."
+            └── 🗣️ Reply: "I'm referring to Seagram."
+                ├── 📜 Prior 1 Q: "Which company did Seagram acquire?"
+                ├── 📜 Prior 1 A: "Seagram bought PolyGram."
+                ├── 📜 Prior 2 Q: "Which major record label is owned by the parent company Seagram?"
+                ├── 📜 Prior 2 A: "Universal Music Group is the record label that was formed under Seagram."
+                └── ✅ FINAL: "Seagram merged PolyGram with Universal Music Group in early 1999."
+
+└── TRACES_ANCESTRY_TO
+    └── ❓ Initial Q: "I'm trying to figure out which record label traces its roots back to an older predecessor company."
+        └── ❓ Clarification: "Just to clear things up, are you looking at the historical lineage tied to Seagram, or are you focused on the origins of UMG's Canadian unit?"
+            ├── 🗣️ Reply: "Yeah, let's go with the Seagram connection."
+            │   ├── 📜 Prior 1 Q: "What did Seagram buy in May 1998?"
+            │   ├── 📜 Prior 1 A: "Seagram bought PolyGram in May 1998."
+            │   ├── 📜 Prior 2 Q: "Which music corporation had Seagram as its parent company?"
+            │   ├── 📜 Prior 2 A: "Seagram was the parent company of Universal Music Group."
+            │   └── ✅ FINAL: "If you trace Seagram's acquisition of PolyGram, you'll see that Deutsche Grammophon actually traces its roots all the way back to Berliner Gramophone."
+            └── 🗣️ Reply: "No, it's the Canadian unit I'm asking about."
+                └── ✅ FINAL: "You're actually looking at UMG's Canadian division, which traces its lineage directly back to the Compo Company."
+

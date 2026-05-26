@@ -1,0 +1,2170 @@
+{
+    "5323": {
+        "Cellulose-Digesting Protozoans": [
+            [
+                "Cellulose",
+                "AIDS_DIGESTION_OF"
+            ],
+            [
+                "Intestines",
+                "RESIDES_IN_ANATOMY"
+            ]
+        ],
+        "Cellulose-Digesting Bacteria": [
+            [
+                "Cellulose",
+                "AIDS_DIGESTION_OF"
+            ],
+            [
+                "Intestines",
+                "RESIDES_IN_ANATOMY"
+            ]
+        ],
+        "Protists": [
+            [
+                "Living Plants",
+                "PARASITIZES"
+            ],
+            [
+                "Plant Pathogens",
+                "CLASSIFIED_AS"
+            ]
+        ],
+        "Fungi": [
+            [
+                "Living Plants",
+                "PARASITIZES"
+            ],
+            [
+                "Plant Pathogens",
+                "CLASSIFIED_AS"
+            ]
+        ],
+        "Bacteria": [
+            [
+                "Living Plants",
+                "PARASITIZES"
+            ],
+            [
+                "Plant Pathogens",
+                "CLASSIFIED_AS"
+            ]
+        ],
+        "Flowering Plants": [
+            [
+                "Living Plants",
+                "PARASITIZES"
+            ],
+            [
+                "Parasitic Plants",
+                "CLASSIFIED_AS"
+            ]
+        ],
+        "Wide Flat Teeth": [
+            [
+                "Grinding",
+                "ADAPTED_FOR_PROCESSING"
+            ],
+            [
+                "Grass",
+                "ADAPTED_FOR_PROCESSING"
+            ],
+            [
+                "Tree Bark",
+                "ADAPTED_FOR_PROCESSING"
+            ],
+            [
+                "Tough Plant Material",
+                "ADAPTED_FOR_PROCESSING"
+            ]
+        ],
+        "Mouthparts": [
+            [
+                "Grinding",
+                "ADAPTED_FOR_PROCESSING"
+            ],
+            [
+                "Rasping",
+                "ADAPTED_FOR_PROCESSING"
+            ]
+        ],
+        "Horses": [
+            [
+                "Wide Flat Teeth",
+                "POSSESSES_ANATOMY"
+            ]
+        ],
+        "Herbivore": [
+            [
+                "Gut Flora",
+                "HOSTS_MUTUALISTIC_SYMBIONT"
+            ],
+            [
+                "Autotrophs",
+                "CONSUMES_PRINCIPALLY"
+            ],
+            [
+                "Plants",
+                "CONSUMES_PRINCIPALLY"
+            ],
+            [
+                "Algae",
+                "CONSUMES_PRINCIPALLY"
+            ],
+            [
+                "Photosynthesizing Bacteria",
+                "CONSUMES_PRINCIPALLY"
+            ],
+            [
+                "Primary Consumers",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "Mouthparts",
+                "POSSESSES_ANATOMY"
+            ],
+            [
+                "Plant Material",
+                "CONSUMES_PRINCIPALLY"
+            ],
+            [
+                "Foliage",
+                "CONSUMES_PRINCIPALLY"
+            ]
+        ],
+        "Richard Owen": [
+            [
+                "Work on Fossil Teeth and Skeletons",
+                "AUTHORED"
+            ]
+        ],
+        "Herbivore (Anglicized Term)": [
+            [
+                "Work on Fossil Teeth and Skeletons",
+                "APPEARS_IN_PUBLICATION"
+            ],
+            [
+                "Richard Owen",
+                "CITED_BY"
+            ],
+            [
+                "Herbivora (Latin Term)",
+                "ETYMOLOGICALLY_DERIVED_FROM"
+            ]
+        ],
+        "Herbivora (Latin Term)": [
+            [
+                "Herba (Latin Root)",
+                "ETYMOLOGICALLY_DERIVED_FROM"
+            ],
+            [
+                "Vora (Latin Root)",
+                "ETYMOLOGICALLY_DERIVED_FROM"
+            ],
+            [
+                "Principles of Geology",
+                "APPEARS_IN_PUBLICATION"
+            ],
+            [
+                "Charles Lyell",
+                "CITED_BY"
+            ]
+        ],
+        "Vora (Latin Root)": [
+            [
+                "Vorare (Latin Root)",
+                "ETYMOLOGICALLY_DERIVED_FROM"
+            ]
+        ],
+        "Charles Lyell": [
+            [
+                "Principles of Geology",
+                "AUTHORED"
+            ]
+        ],
+        "Gut Flora": [
+            [
+                "Plant Matter",
+                "AIDS_DIGESTION_OF"
+            ]
+        ],
+        "Microbes": [
+            [
+                "Dead Plants",
+                "FEEDS_ON_DEAD"
+            ],
+            [
+                "Saprotrophs",
+                "CLASSIFIED_AS"
+            ]
+        ]
+    },
+    "3679": {
+        "Bare PCB": [
+            [
+                "Term: Printed Wiring Board",
+                "ALTERNATIVELY_CALLED"
+            ],
+            [
+                "Term: PWB",
+                "ALTERNATIVELY_CALLED"
+            ],
+            [
+                "Term: Etched Wiring Board",
+                "ALTERNATIVELY_CALLED"
+            ]
+        ],
+        "Populated PCB": [
+            [
+                "Electronic Components",
+                "POPULATED_WITH"
+            ],
+            [
+                "Term: Printed Circuit Assembly",
+                "ALTERNATIVELY_CALLED"
+            ],
+            [
+                "Term: PCA",
+                "ALTERNATIVELY_CALLED"
+            ],
+            [
+                "Term: Printed Circuit Board Assembly",
+                "ALTERNATIVELY_CALLED"
+            ],
+            [
+                "Term: PCB Assembly",
+                "ALTERNATIVELY_CALLED"
+            ],
+            [
+                "Term: PCBA",
+                "ALTERNATIVELY_CALLED"
+            ]
+        ],
+        "Term: Circuit Card Assembly": [
+            [
+                "IPC",
+                "PREFERRED_BY"
+            ]
+        ],
+        "Term: CCA": [
+            [
+                "IPC",
+                "PREFERRED_BY"
+            ]
+        ],
+        "Term: Backplane Assemblies": [
+            [
+                "IPC",
+                "PREFERRED_BY"
+            ]
+        ],
+        "Generic PCB": [
+            [
+                "Term: PCB",
+                "ALTERNATIVELY_CALLED"
+            ],
+            [
+                "Manual Design Process",
+                "DESIGNED_VIA"
+            ]
+        ],
+        "Non-reproducing Grids": [
+            [
+                "Photomask",
+                "ASSISTS_IN_LAYOUT_OF"
+            ],
+            [
+                "Clear Mylar Sheet",
+                "LAID_OUT_ON"
+            ]
+        ],
+        "Photomask": [
+            [
+                "Clear Mylar Sheet",
+                "LAID_OUT_ON"
+            ],
+            [
+                "Schematic Diagram",
+                "DERIVED_FROM"
+            ],
+            [
+                "Photoresist Coating",
+                "PHOTOLITHOGRAPHICALLY_REPRODUCED_ONTO"
+            ]
+        ],
+        "Component Pin Pads": [
+            [
+                "Clear Mylar Sheet",
+                "LAID_OUT_ON"
+            ]
+        ],
+        "Traces": [
+            [
+                "Component Pin Pads",
+                "ROUTED_TO_CONNECT"
+            ],
+            [
+                "Self-adhesive Tape",
+                "CONSTRUCTED_USING"
+            ]
+        ],
+        "Component Footprints": [
+            [
+                "Rub-on Dry Transfers",
+                "REPRESENTED_BY"
+            ]
+        ],
+        "Photoresist Coating": [
+            [
+                "Blank Copper-clad Boards",
+                "COATS"
+            ]
+        ]
+    },
+    "5238": {
+        "Eunice Kennedy Shriver": [
+            [
+                "Brookline",
+                "BORN_IN"
+            ],
+            [
+                "Joseph P. Kennedy",
+                "CHILD_OF"
+            ],
+            [
+                "Rose Fitzgerald Kennedy",
+                "CHILD_OF"
+            ],
+            [
+                "Robert Kennedy",
+                "SIBLING_OF"
+            ],
+            [
+                "Edward Kennedy",
+                "SIBLING_OF"
+            ],
+            [
+                "John F. Kennedy",
+                "SIBLING_OF"
+            ],
+            [
+                "Special Olympics",
+                "FOUNDED"
+            ]
+        ],
+        "Edward Kennedy": [
+            [
+                "Jean",
+                "SIBLING_OF"
+            ],
+            [
+                "Brain Cancer",
+                "BATTLING_CONDITION"
+            ]
+        ],
+        "Maria Shriver": [
+            [
+                "Eunice Kennedy Shriver",
+                "CHILD_OF"
+            ],
+            [
+                "Wake and Prayer Service",
+                "ATTENDED"
+            ]
+        ],
+        "Loretta Claiborne": [
+            [
+                "Special Olympics",
+                "IS_ATHLETE_FOR"
+            ],
+            [
+                "Wake and Prayer Service",
+                "ATTENDED"
+            ]
+        ],
+        "Private Funeral Service": [
+            [
+                "Wake and Prayer Service",
+                "FOLLOWS"
+            ],
+            [
+                "Saint Francis Xavier Roman Catholic Church",
+                "HELD_AT"
+            ]
+        ],
+        "Saint Francis Xavier Roman Catholic Church": [
+            [
+                "Hyannis",
+                "LOCATED_IN"
+            ]
+        ],
+        "Brookline": [
+            [
+                "Massachusetts",
+                "LOCATED_IN"
+            ]
+        ],
+        "Hyannis": [
+            [
+                "Massachusetts",
+                "LOCATED_IN"
+            ]
+        ],
+        "Centerville": [
+            [
+                "Massachusetts",
+                "LOCATED_IN"
+            ]
+        ],
+        "Wake and Prayer Service": [
+            [
+                "Our Lady of Victory Roman Catholic Church",
+                "HELD_AT"
+            ]
+        ],
+        "Our Lady of Victory Roman Catholic Church": [
+            [
+                "Centerville",
+                "LOCATED_IN"
+            ]
+        ]
+    },
+    "2253": {
+        "Wang Jiaming": [
+            [
+                "Beijing Chenjinglun High School",
+                "ATTENDS"
+            ],
+            [
+                "English Score Reduction Policy",
+                "COMPREHENDS_RATIONALE_OF"
+            ],
+            [
+                "Senior High School Entrance Exam",
+                "TAKES_EXAM"
+            ],
+            [
+                "Senior High School Entrance Exam",
+                "EXPRESSES_RELIEF_ABOUT"
+            ],
+            [
+                "English",
+                "IDENTIFIES_AS_STRENGTH"
+            ],
+            [
+                "Chinese Score Increase Policy",
+                "COMPREHENDS_RATIONALE_OF"
+            ]
+        ],
+        "Li Yi": [
+            [
+                "Beijing Municipal Commission of Education",
+                "REPRESENTS"
+            ],
+            [
+                "Chinese",
+                "EMPHASIZES_IMPORTANCE_OF"
+            ]
+        ],
+        "Beijing Municipal Commission of Education": [
+            [
+                "English Score Reduction Policy",
+                "ANNOUNCES"
+            ],
+            [
+                "Beijing",
+                "LOCATED_IN"
+            ],
+            [
+                "Chinese Score Increase Policy",
+                "ANNOUNCES"
+            ]
+        ],
+        "Beijing Chenjinglun High School": [
+            [
+                "Beijing",
+                "LOCATED_IN"
+            ]
+        ],
+        "Bai Ping": [
+            [
+                "China Daily",
+                "PUBLISHES_COMMENTARY_IN"
+            ]
+        ],
+        "English Score Reduction Policy": [
+            [
+                "English",
+                "MODIFIES_SCORING_OF"
+            ]
+        ],
+        "Senior High School Entrance Exam": [
+            [
+                "English",
+                "TESTS_SUBJECT"
+            ],
+            [
+                "Chinese",
+                "TESTS_SUBJECT"
+            ]
+        ],
+        "College Entrance Exams": [
+            [
+                "English",
+                "TESTS_SUBJECT"
+            ]
+        ],
+        "Zhu Rongji": [
+            [
+                "English",
+                "EMPHASIZES_IMPORTANCE_OF"
+            ]
+        ],
+        "Chinese Score Increase Policy": [
+            [
+                "Chinese",
+                "MODIFIES_SCORING_OF"
+            ]
+        ],
+        "Shandong": [
+            [
+                "College Entrance Exams",
+                "CONSIDERS_MODIFICATION_TO"
+            ]
+        ]
+    },
+    "839": {
+        "Korean War": [
+            [
+                "Cold War",
+                "INFLUENCED_BY_TENSIONS_OF"
+            ]
+        ],
+        "Japan": [
+            [
+                "Korea",
+                "EXERCISES_COLONIAL_RULE_OVER"
+            ]
+        ],
+        "Soviet Union": [
+            [
+                "Korea",
+                "OCCUPIES_TERRITORY_OF"
+            ],
+            [
+                "Japan",
+                "DECLARES_WAR_ON"
+            ],
+            [
+                "United States",
+                "COORDINATES_OCCUPATION_WITH"
+            ],
+            [
+                "North Korea",
+                "PROVIDES_MILITARY_SUPPORT_TO"
+            ]
+        ],
+        "United States": [
+            [
+                "Korea",
+                "OCCUPIES_TERRITORY_OF"
+            ],
+            [
+                "United Nations",
+                "CONTRIBUTES_PERSONNEL_TO"
+            ],
+            [
+                "South Korea",
+                "PROVIDES_MILITARY_SUPPORT_TO"
+            ]
+        ],
+        "North Korea": [
+            [
+                "Korea",
+                "CLAIMS_SOLE_LEGITIMACY_OVER"
+            ],
+            [
+                "Korea",
+                "REFUSES_TO_ACCEPT_BORDER"
+            ],
+            [
+                "South Korea",
+                "INVADES"
+            ]
+        ],
+        "South Korea": [
+            [
+                "Korea",
+                "CLAIMS_SOLE_LEGITIMACY_OVER"
+            ],
+            [
+                "Korea",
+                "REFUSES_TO_ACCEPT_BORDER"
+            ]
+        ],
+        "United Nations Security Council": [
+            [
+                "Resolution S/RES/83",
+                "ADOPTS"
+            ],
+            [
+                "North Korea",
+                "CLASSIFIES_ACT_AS_INVASION"
+            ]
+        ],
+        "Korea": [
+            [
+                "Korean War",
+                "ESCALATES_INTO"
+            ]
+        ],
+        "China": [
+            [
+                "North Korea",
+                "PROVIDES_MILITARY_SUPPORT_TO"
+            ]
+        ],
+        "United Nations": [
+            [
+                "South Korea",
+                "PROVIDES_MILITARY_SUPPORT_TO"
+            ]
+        ],
+        "Resolution S/RES/83": [
+            [
+                "South Korea",
+                "AUTHORIZES_DEPLOYMENT_TO"
+            ]
+        ]
+    },
+    "712": {
+        "Iliad": [
+            [
+                "Agamemnon",
+                "FOCUSES_ON_CONFLICT_BETWEEN"
+            ],
+            [
+                "Achilles",
+                "FOCUSES_ON_CONFLICT_BETWEEN"
+            ],
+            [
+                "Homeric Greek",
+                "COMPOSED_IN_LANGUAGE"
+            ],
+            [
+                "Trojan War",
+                "SET_DURING"
+            ],
+            [
+                "Late 8th or Early 7th Century BC",
+                "COMPOSED_DURING"
+            ]
+        ],
+        "Odyssey": [
+            [
+                "Odysseus",
+                "FOCUSES_ON_JOURNEY_OF"
+            ],
+            [
+                "Homeric Greek",
+                "COMPOSED_IN_LANGUAGE"
+            ],
+            [
+                "Late 8th or Early 7th Century BC",
+                "COMPOSED_DURING"
+            ]
+        ],
+        "Odysseus": [
+            [
+                "Ithaca",
+                "RULES_OVER"
+            ]
+        ],
+        "Homer": [
+            [
+                "Ionia",
+                "BELIEVED_RESIDENCE_IN"
+            ],
+            [
+                "Iliad",
+                "ATTRIBUTED_AUTHOR_OF"
+            ],
+            [
+                "Odyssey",
+                "ATTRIBUTED_AUTHOR_OF"
+            ]
+        ],
+        "Homeric Greek": [
+            [
+                "Ionic Dialect",
+                "AMALGAMATES_FEATURES_OF"
+            ],
+            [
+                "Aeolic Dialect",
+                "AMALGAMATES_FEATURES_OF"
+            ]
+        ],
+        "The Homeric Question": [
+            [
+                "Iliad",
+                "CONCERNS_AUTHORSHIP_OF"
+            ],
+            [
+                "Odyssey",
+                "CONCERNS_AUTHORSHIP_OF"
+            ]
+        ],
+        "Coalition of Greek States": [
+            [
+                "Trojan War",
+                "PARTICIPATED_IN_SIEGE"
+            ]
+        ],
+        "Troy": [
+            [
+                "Coalition of Greek States",
+                "BESIEGED_BY"
+            ]
+        ],
+        "Ionia": [
+            [
+                "Central Coastal Anatolia",
+                "LOCATED_WITHIN"
+            ]
+        ],
+        "Central Coastal Anatolia": [
+            [
+                "Turkey",
+                "LOCATED_WITHIN"
+            ]
+        ]
+    },
+    "260": {
+        "Algeria": [
+            [
+                "Algerian Rioting",
+                "EXPERIENCED_UNREST"
+            ]
+        ],
+        "Algerian Government": [
+            [
+                "Milk",
+                "SLASHED_SUPPORT_FOR"
+            ],
+            [
+                "Oil",
+                "SLASHED_SUPPORT_FOR"
+            ],
+            [
+                "Sugar",
+                "SLASHED_SUPPORT_FOR"
+            ]
+        ],
+        "Tunisian Protests": [
+            [
+                "Zine El Abidine Ben Ali",
+                "FORCED_INTO_EXILE"
+            ]
+        ],
+        "Zine El Abidine Ben Ali": [
+            [
+                "Tunisia",
+                "RULED_OVER"
+            ],
+            [
+                "Saudi Arabia",
+                "SOUGHT_ASYLUM_IN"
+            ]
+        ],
+        "Moammar Gadhafi": [
+            [
+                "Tunisia",
+                "WARNED_OF_CHAOS_IN"
+            ],
+            [
+                "Libya",
+                "RULED_OVER"
+            ],
+            [
+                "Ouster of Ben Ali",
+                "EXPRESSED_GRIEF_FOR"
+            ]
+        ],
+        "Nathan Brown": [
+            [
+                "George Washington University",
+                "WORKS_FOR"
+            ]
+        ],
+        "George Washington University": [
+            [
+                "Washington, D.C.",
+                "LOCATED_IN"
+            ]
+        ],
+        "Algerian Rioting": [
+            [
+                "Rising Food Costs",
+                "TRIGGERED_BY"
+            ]
+        ],
+        "Egypt": [
+            [
+                "Egyptian Self-Immolations",
+                "EXPERIENCED_UNREST"
+            ]
+        ],
+        "Egyptian Self-Immolations": [
+            [
+                "Tunisian Demonstrations",
+                "IMITATED_TACTIC_OF"
+            ]
+        ]
+    },
+    "767": {
+        "Phyllis": [
+            [
+                "Nursery",
+                "LOCATED_IN"
+            ],
+            [
+                "First Dancing Lesson",
+                "DREADS"
+            ],
+            [
+                "First Dancing Lesson",
+                "PERFORMS_AWKWARDLY_IN"
+            ],
+            [
+                "Mr. Mohun's Horse",
+                "FEEDS"
+            ],
+            [
+                "Mr. Mohun's Horse",
+                "PATS"
+            ]
+        ],
+        "Alethea Weston": [
+            [
+                "First Dancing Lesson",
+                "REGRETS_ARRANGEMENT_OF"
+            ],
+            [
+                "Marianne Weston",
+                "SISTER_OF"
+            ]
+        ],
+        "Adeline": [
+            [
+                "First Dancing Lesson",
+                "ANTICIPATES_WITH_PLEASURE"
+            ],
+            [
+                "First Dancing Lesson",
+                "PERFORMS_GRACEFULLY_IN"
+            ]
+        ],
+        "Marianne Weston": [
+            [
+                "First Dancing Lesson",
+                "PERFORMS_GRACEFULLY_IN"
+            ],
+            [
+                "Monsieur le Roi",
+                "STUDENT_OF"
+            ]
+        ],
+        "Jane": [
+            [
+                "Marianne Weston",
+                "INFLUENCES_BEHAVIOR_OF"
+            ],
+            [
+                "Monsieur le Roi",
+                "DERIDES"
+            ],
+            [
+                "Monsieur le Roi",
+                "STUDENT_OF"
+            ]
+        ],
+        "Lily": [
+            [
+                "Dancing-room",
+                "ABSENTS_SELF_FROM"
+            ]
+        ],
+        "Mr. Mohun": [
+            [
+                "Phyllis",
+                "FATHER_OF"
+            ],
+            [
+                "Hall",
+                "LOCATED_IN"
+            ],
+            [
+                "Mr. Mohun's Horse",
+                "RIDES"
+            ]
+        ],
+        "Monsieur le Roi": [
+            [
+                "Phyllis",
+                "INSTRUCTS"
+            ]
+        ],
+        "Cousin Rotherwood": [
+            [
+                "Phyllis",
+                "COUSIN_OF"
+            ]
+        ]
+    },
+    "2278": {
+        "Paul Ryan": [
+            [
+                "House Speaker",
+                "HELD_OFFICE"
+            ],
+            [
+                "Wisconsin",
+                "REPRESENTS_LOCATION"
+            ],
+            [
+                "Mitt Romney",
+                "RUNNING_MATE_OF"
+            ],
+            [
+                "2012 US Presidential Election",
+                "PARTICIPATED_IN"
+            ],
+            [
+                "Representative",
+                "HELD_OFFICE"
+            ]
+        ],
+        "Mitt Romney": [
+            [
+                "Massachusetts",
+                "REPRESENTS_LOCATION"
+            ],
+            [
+                "2012 Presidential Campaign",
+                "ASSOCIATED_WITH_CAMPAIGN"
+            ],
+            [
+                "Republican Party",
+                "NOMINEE_OF"
+            ],
+            [
+                "Republican Party",
+                "SECURED_NOMINATION_OF"
+            ],
+            [
+                "Governor",
+                "HELD_OFFICE"
+            ],
+            [
+                "2012 US Presidential Election",
+                "PARTICIPATED_IN"
+            ]
+        ],
+        "Barack Obama": [
+            [
+                "2012 Presidential Campaign",
+                "ASSOCIATED_WITH_CAMPAIGN"
+            ],
+            [
+                "Mitt Romney",
+                "DEFEATED"
+            ],
+            [
+                "Democratic Party",
+                "NOMINEE_OF"
+            ],
+            [
+                "Democratic Party",
+                "SECURED_NOMINATION_OF"
+            ],
+            [
+                "2012 US Presidential Election",
+                "PARTICIPATED_IN"
+            ],
+            [
+                "President",
+                "HELD_OFFICE"
+            ],
+            [
+                "President",
+                "ELECTED_TO"
+            ]
+        ],
+        "Economic Recovery": [
+            [
+                "Great Recession",
+                "RESPONSE_TO"
+            ]
+        ],
+        "Job Creation": [
+            [
+                "Great Recession",
+                "RESPONSE_TO"
+            ]
+        ],
+        "Joe Biden": [
+            [
+                "Barack Obama",
+                "RUNNING_MATE_OF"
+            ],
+            [
+                "Vice President",
+                "HELD_OFFICE"
+            ],
+            [
+                "Vice President",
+                "ELECTED_TO"
+            ],
+            [
+                "2012 US Presidential Election",
+                "PARTICIPATED_IN"
+            ]
+        ],
+        "2012 Presidential Campaign": [
+            [
+                "Iraq War",
+                "DISCUSSED"
+            ],
+            [
+                "Military Spending",
+                "FOCUSED_ON"
+            ],
+            [
+                "Nuclear Weapons Proliferation",
+                "FOCUSED_ON"
+            ],
+            [
+                "Terrorism",
+                "FOCUSED_ON"
+            ],
+            [
+                "Domestic Issues",
+                "FOCUSED_ON"
+            ],
+            [
+                "Economic Recovery",
+                "FOCUSED_ON"
+            ],
+            [
+                "Job Creation",
+                "FOCUSED_ON"
+            ],
+            [
+                "Federal Budget Issues",
+                "FOCUSED_ON"
+            ],
+            [
+                "Social Insurance Programs",
+                "FOCUSED_ON"
+            ],
+            [
+                "Foreign Policy",
+                "FOCUSED_ON"
+            ],
+            [
+                "Super PACs",
+                "RAISED_FUNDS_FROM"
+            ],
+            [
+                "Affordable Care Act",
+                "DISCUSSED"
+            ]
+        ],
+        "Nuclear Weapons Proliferation": [
+            [
+                "Iran",
+                "INVOLVES_COUNTRY"
+            ]
+        ]
+    },
+    "5719": {
+        "Juan Antonio Samaranch": [
+            [
+                "IOC",
+                "LED"
+            ],
+            [
+                "Spain",
+                "HAS_NATIONALITY"
+            ],
+            [
+                "Jacques Rogge",
+                "WANTED_SUCCESSOR"
+            ],
+            [
+                "IOC President",
+                "HELD_POSITION"
+            ],
+            [
+                "London",
+                "INFLUENCED_VOTE_FOR"
+            ],
+            [
+                "Juan Antonio Samaranch Junior",
+                "PARENT_OF"
+            ],
+            [
+                "Moscow",
+                "ELECTED_IN"
+            ],
+            [
+                "Moscow",
+                "HAS_AFFECTION_FOR"
+            ],
+            [
+                "Seoul",
+                "SECURED_HOSTING_FOR"
+            ]
+        ],
+        "Juan Antonio Samaranch Junior": [
+            [
+                "IOC",
+                "BECAME_MEMBER_OF"
+            ]
+        ],
+        "China": [
+            [
+                "Juan Antonio Samaranch",
+                "CONSIDERS_FRIEND"
+            ]
+        ],
+        "Jacques Rogge": [
+            [
+                "Belgium",
+                "HAS_NATIONALITY"
+            ],
+            [
+                "Olympic Movement",
+                "NEWCOMER_TO"
+            ]
+        ],
+        "North Korea": [
+            [
+                "South Korea",
+                "AT_WAR_WITH"
+            ]
+        ],
+        "London": [
+            [
+                "2012 Olympic Games",
+                "WON_BID_FOR"
+            ]
+        ],
+        "Beijing": [
+            [
+                "2008 Olympic Games",
+                "HOSTS"
+            ],
+            [
+                "2008 Olympic Games",
+                "WON_BID_FOR"
+            ]
+        ],
+        "Seoul": [
+            [
+                "1988 Olympic Games",
+                "WON_BID_FOR"
+            ]
+        ]
+    },
+    "2787": {
+        "African Children": [
+            [
+                "Getting Firewood",
+                "PERFORMS_DAILY"
+            ],
+            [
+                "Cleaning",
+                "PERFORMS_DAILY"
+            ],
+            [
+                "Washing",
+                "PERFORMS_DAILY"
+            ],
+            [
+                "Mum",
+                "ASSISTS"
+            ],
+            [
+                "Sports",
+                "PLAYS"
+            ],
+            [
+                "Twig Goals",
+                "CRAFTS"
+            ],
+            [
+                "The Country",
+                "PLAYS_IN"
+            ],
+            [
+                "Streets of Old Towns",
+                "PLAYS_IN"
+            ],
+            [
+                "English",
+                "LEARNS"
+            ],
+            [
+                "French",
+                "LEARNS"
+            ],
+            [
+                "Math",
+                "LEARNS"
+            ],
+            [
+                "Science",
+                "LEARNS"
+            ],
+            [
+                "History",
+                "LEARNS"
+            ],
+            [
+                "Social Studies",
+                "LEARNS"
+            ],
+            [
+                "Geography",
+                "LEARNS"
+            ],
+            [
+                "Getting Water",
+                "PERFORMS_DAILY"
+            ],
+            [
+                "Africa",
+                "LIVES_ON"
+            ],
+            [
+                "School",
+                "ATTENDS"
+            ],
+            [
+                "Homemade Footballs",
+                "CRAFTS"
+            ]
+        ],
+        "Homemade Footballs": [
+            [
+                "Bits of String",
+                "CONSTRUCTED_FROM"
+            ],
+            [
+                "Plastic",
+                "CONSTRUCTED_FROM"
+            ]
+        ],
+        "Teenagers": [
+            [
+                "Football Teams",
+                "PLAYS_FOR"
+            ]
+        ],
+        "School": [
+            [
+                "Computer Lessons",
+                "OFFERS"
+            ]
+        ],
+        "Football Teams": [
+            [
+                "Africa",
+                "LOCATED_IN"
+            ]
+        ],
+        "Egypt": [
+            [
+                "Africa",
+                "LOCATED_IN"
+            ]
+        ],
+        "South Africa": [
+            [
+                "Africa",
+                "LOCATED_IN"
+            ]
+        ],
+        "Twig Goals": [
+            [
+                "Twigs",
+                "CONSTRUCTED_FROM"
+            ]
+        ]
+    },
+    "1763": {
+        "Letter to President Obama": [
+            [
+                "Barack Obama",
+                "ADDRESSED_TO"
+            ]
+        ],
+        "Jaheem Herrera": [
+            [
+                "Dunaire Elementary School",
+                "ATTENDS"
+            ],
+            [
+                "Sleeper Hold Incident",
+                "SUBJECTED_TO"
+            ],
+            [
+                "Jaheem's Suicide",
+                "DIED_BY"
+            ],
+            [
+                "School Bullying Incident",
+                "SUBJECTED_TO"
+            ],
+            [
+                "School Bullying Incident",
+                "COMPLAINED_ABOUT"
+            ]
+        ],
+        "The Bully's Mother": [
+            [
+                "Middle School",
+                "WITHDREW_FROM"
+            ],
+            [
+                "Masika Bermudez-Carrasquillo",
+                "AVOIDS_CONTACT_WITH"
+            ],
+            [
+                "The Bully",
+                "PARENT_OF"
+            ]
+        ],
+        "The Bully": [
+            [
+                "Middle School",
+                "DISCIPLINED_BY"
+            ],
+            [
+                "Taunting of Masika's Daughter",
+                "PERPETRATED"
+            ],
+            [
+                "Jaheem Herrera",
+                "HARASSED_WITH_MEMORY_OF"
+            ]
+        ],
+        "Masika's Daughter": [
+            [
+                "Taunting of Masika's Daughter",
+                "SUBJECTED_TO"
+            ],
+            [
+                "Emotional Hurt",
+                "EXPERIENCES"
+            ]
+        ],
+        "Masika Bermudez-Carrasquillo": [
+            [
+                "Anti-Bullying Campaign",
+                "ADVOCATES_FOR"
+            ],
+            [
+                "Memory of Finding Son",
+                "EXPERIENCES"
+            ],
+            [
+                "Feeling of Failure",
+                "EXPERIENCES"
+            ],
+            [
+                "Jaheem Herrera",
+                "PARENT_OF"
+            ],
+            [
+                "Jaheem Herrera",
+                "FEELS_GUILT_TOWARD"
+            ],
+            [
+                "Masika's Daughter",
+                "PARENT_OF"
+            ],
+            [
+                "White House",
+                "APPEALS_TO"
+            ],
+            [
+                "Letter to President Obama",
+                "AUTHORED"
+            ]
+        ],
+        "Boys at School": [
+            [
+                "Sleeper Hold Incident",
+                "PERPETRATED"
+            ]
+        ],
+        "School Administrators": [
+            [
+                "School Bullying Incident",
+                "REFUSES_RESPONSIBILITY_FOR"
+            ]
+        ]
+    },
+    "2757": {
+        "Ken Griffey Jr.": [
+            [
+                "2010 Season (Seattle)",
+                "PERFORMED_POORLY_IN"
+            ],
+            [
+                "Seattle",
+                "PLAYED_FOR"
+            ]
+        ],
+        "Bjorn Borg": [
+            [
+                "Tennis",
+                "ATTEMPTED_COMEBACK_IN"
+            ],
+            [
+                "1991 Season",
+                "PERFORMED_POORLY_IN"
+            ]
+        ],
+        "Rowdy Gaines": [
+            [
+                "NBC",
+                "WORKS_AS_COMMENTATOR_FOR"
+            ],
+            [
+                "Michael Phelps",
+                "PREDICTS_RETURN_OF"
+            ]
+        ],
+        "Jim Palmer": [
+            [
+                "1991 Spring Training",
+                "PERFORMED_POORLY_IN"
+            ],
+            [
+                "Baltimore",
+                "PLAYED_FOR"
+            ]
+        ],
+        "Mark Spitz": [
+            [
+                "1992 Barcelona Olympics",
+                "FAILED_QUALIFICATION_FOR"
+            ],
+            [
+                "Michael Phelps",
+                "PRECEDED_AS_CHAMPION"
+            ]
+        ],
+        "Athletics Enthusiasts": [
+            [
+                "Legend",
+                "REGARDS_AS_GIFT"
+            ],
+            [
+                "Michael Phelps",
+                "BEGS_CONTINUATION_OF"
+            ]
+        ],
+        "Michael Phelps": [
+            [
+                "Being Mobbed",
+                "MISSES_SENSATION_OF"
+            ],
+            [
+                "Swimming",
+                "COMPETES_IN"
+            ]
+        ],
+        "Sugar Ray Leonard": [
+            [
+                "Hector Camacho",
+                "SUFFERED_DEFEAT_AGAINST"
+            ]
+        ]
+    },
+    "837": {
+        "Duke University": [
+            [
+                "Methodists",
+                "FOUNDED_BY"
+            ],
+            [
+                "Washington Duke",
+                "RENAMED_TO_HONOR"
+            ],
+            [
+                "Duke Main Campus",
+                "HAS_CAMPUS"
+            ],
+            [
+                "East Campus",
+                "HAS_CAMPUS"
+            ],
+            [
+                "West Campus",
+                "HAS_CAMPUS"
+            ],
+            [
+                "Durham",
+                "LOCATED_IN"
+            ],
+            [
+                "Durham",
+                "MOVED_TO"
+            ],
+            [
+                "Quakers",
+                "FOUNDED_BY"
+            ],
+            [
+                "Trinity",
+                "LOCATED_IN"
+            ]
+        ],
+        "James Buchanan Duke": [
+            [
+                "The Duke Endowment",
+                "ESTABLISHED"
+            ]
+        ],
+        "Duke Main Campus": [
+            [
+                "Julian Abele",
+                "DESIGNED_BY"
+            ],
+            [
+                "Gothic Architecture",
+                "INCORPORATES_STYLE"
+            ],
+            [
+                "Duke Chapel",
+                "CONTAINS_BUILDING"
+            ]
+        ],
+        "West Campus": [
+            [
+                "Gothic Architecture",
+                "INCORPORATES_STYLE"
+            ],
+            [
+                "Duke Medical Center",
+                "ADJACENT_TO"
+            ]
+        ],
+        "East Campus": [
+            [
+                "Georgian-style Architecture",
+                "INCORPORATES_STYLE"
+            ]
+        ],
+        "Duke Basketball Team": [
+            [
+                "Atlantic Coast Conference",
+                "COMPETES_IN"
+            ],
+            [
+                "NCAA Men's Division I Basketball Championship",
+                "WON_CHAMPIONSHIP"
+            ],
+            [
+                "Duke University",
+                "REPRESENTS"
+            ]
+        ],
+        "Durham": [
+            [
+                "North Carolina",
+                "LOCATED_IN"
+            ]
+        ],
+        "Washington Duke": [
+            [
+                "James Buchanan Duke",
+                "FATHER_OF"
+            ]
+        ]
+    },
+    "4597": {
+        "Denise Lunsford": [
+            [
+                "The Grahams",
+                "CONSIDERED_IMPACT_ON"
+            ],
+            [
+                "The Grahams",
+                "CONFERRED_WITH"
+            ],
+            [
+                "Community",
+                "CONSIDERED_IMPACT_ON"
+            ],
+            [
+                "Albemarle County",
+                "SERVES_AS_ATTORNEY_FOR"
+            ],
+            [
+                "Capital Murder",
+                "DECIDED_AGAINST_PURSUING"
+            ],
+            [
+                "Jesse Matthew Jr.",
+                "PROSECUTES_CASE_AGAINST"
+            ],
+            [
+                "Jesse Matthew Jr.",
+                "PRIORITIZED_FAIR_TRIAL_FOR"
+            ]
+        ],
+        "Jesse Matthew Jr.": [
+            [
+                "Hannah Graham",
+                "SUSPECTED_IN_KILLING_OF"
+            ],
+            [
+                "Hannah Graham",
+                "COMMITTED_OFFENSE_AFTER_DISAPPEARANCE_OF"
+            ],
+            [
+                "First-Degree Murder",
+                "CHARGED_WITH"
+            ],
+            [
+                "Abduction with Intent to Defile",
+                "PREVIOUSLY_CHARGED_WITH"
+            ],
+            [
+                "Reckless Driving",
+                "CHARGED_WITH"
+            ],
+            [
+                "First Court Appearance",
+                "SCHEDULED_FOR"
+            ]
+        ],
+        "Hannah Graham": [
+            [
+                "University of Virginia",
+                "STUDIES_AT"
+            ]
+        ],
+        "The Grahams": [
+            [
+                "First-Degree Murder",
+                "AWARE_OF"
+            ]
+        ],
+        "Jim Camblos": [
+            [
+                "First-Degree Murder",
+                "RECEIVED_NEWS_OF"
+            ],
+            [
+                "Jesse Matthew Jr.",
+                "LEGAL_COUNSEL_FOR"
+            ]
+        ],
+        "Capital Murder": [
+            [
+                "Death Sentence",
+                "COULD_RESULT_IN"
+            ]
+        ],
+        "First Court Appearance": [
+            [
+                "February 18",
+                "SCHEDULED_FOR"
+            ]
+        ]
+    },
+    "5865": {
+        "Jews": [
+            [
+                "Second Millennium BCE",
+                "ORIGINATED_DURING"
+            ],
+            [
+                "Land of Israel",
+                "ORIGINATED_IN"
+            ],
+            [
+                "Middle East",
+                "ORIGINATED_IN"
+            ]
+        ],
+        "Land of Israel": [
+            [
+                "Levant",
+                "LOCATED_IN"
+            ]
+        ],
+        "Israelites": [
+            [
+                "Land of Israel",
+                "MAINTAINS_CONNECTION_TO"
+            ],
+            [
+                "Kingdom of Judah",
+                "ESTABLISHED_POLITY"
+            ],
+            [
+                "Babylonian Captivity and Exile",
+                "ENDURED_EVENT"
+            ],
+            [
+                "Canaanite Population",
+                "EVOLVED_FROM"
+            ],
+            [
+                "Ancient Egyptian Rule",
+                "ENDURED_EVENT"
+            ],
+            [
+                "Assyrian Captivity and Exile",
+                "ENDURED_EVENT"
+            ],
+            [
+                "Hebrews",
+                "AMALGAMATED_WITH"
+            ],
+            [
+                "Seleucid Imperial Rule",
+                "ENDURED_EVENT"
+            ],
+            [
+                "Roman Occupation",
+                "ENDURED_EVENT"
+            ],
+            [
+                "Kingdom of Israel",
+                "ESTABLISHED_POLITY"
+            ]
+        ],
+        "Bible": [
+            [
+                "Babylonian Captivity and Exile",
+                "RECORDS_EVENT"
+            ],
+            [
+                "Assyrian Captivity and Exile",
+                "RECORDS_EVENT"
+            ]
+        ],
+        "Levant": [
+            [
+                "Middle East",
+                "LOCATED_IN"
+            ]
+        ],
+        "Merneptah Stele": [
+            [
+                "People of Israel",
+                "ATTESTS_EXISTENCE_OF"
+            ]
+        ],
+        "People of Israel": [
+            [
+                "El",
+                "ASSOCIATED_WITH_DEITY"
+            ],
+            [
+                "Canaan",
+                "ORIGINATED_IN"
+            ],
+            [
+                "13th Century BCE",
+                "ORIGINATED_DURING"
+            ]
+        ]
+    },
+    "1628": {
+        "Martin": [
+            [
+                "Telepathic Ability",
+                "ACQUIRES"
+            ],
+            [
+                "London Office",
+                "WORKS_AT"
+            ],
+            [
+                "Martin's Brother",
+                "KIN_OF"
+            ],
+            [
+                "New York",
+                "VISITED"
+            ],
+            [
+                "Jet Lag",
+                "SUFFERS_FROM"
+            ],
+            [
+                "Monday Morning Team Meeting",
+                "ATTENDS"
+            ],
+            [
+                "Monday Morning Team Meeting",
+                "DREADS"
+            ],
+            [
+                "Monday Morning Team Meeting",
+                "TRANSFORMS_ATMOSPHERE_OF"
+            ],
+            [
+                "Tom",
+                "PROBES"
+            ],
+            [
+                "Pride",
+                "FEELS"
+            ],
+            [
+                "Thought: Best Meeting Ever",
+                "TELEPATHICALLY_PERCEIVES"
+            ],
+            [
+                "Thought: Ideal Meeting Standard",
+                "TELEPATHICALLY_PERCEIVES"
+            ],
+            [
+                "Thought: Future Honesty",
+                "TELEPATHICALLY_PERCEIVES"
+            ],
+            [
+                "Colleagues' Hidden Thoughts",
+                "TELEPATHICALLY_PERCEIVES"
+            ],
+            [
+                "John",
+                "PROBES"
+            ],
+            [
+                "Susan",
+                "PROBES"
+            ]
+        ],
+        "Tom": [
+            [
+                "Monday Morning Team Meeting",
+                "ATTENDS"
+            ]
+        ],
+        "Martin's Colleagues": [
+            [
+                "Monday Morning Team Meeting",
+                "ATTENDS"
+            ],
+            [
+                "Hidden Agendas",
+                "HARBORS_AGENDA"
+            ]
+        ],
+        "John": [
+            [
+                "Monday Morning Team Meeting",
+                "ATTENDS"
+            ]
+        ],
+        "Susan": [
+            [
+                "Monday Morning Team Meeting",
+                "ATTENDS"
+            ]
+        ],
+        "Spoken Words": [
+            [
+                "Colleagues' Hidden Thoughts",
+                "CONTRADICTS"
+            ]
+        ]
+    },
+    "1143": {
+        "Narayanan Krishnan": [
+            [
+                "Chef Profession",
+                "FORMERLY_HELD_POSITION"
+            ],
+            [
+                "Five-Star Hotel Group",
+                "FORMERLY_EMPLOYED_BY"
+            ],
+            [
+                "Old Man Under Bridge",
+                "WITNESSED_PLIGHT_OF"
+            ],
+            [
+                "Madurai",
+                "VISITED"
+            ],
+            [
+                "Madurai",
+                "OPERATES_IN_ENVIRONMENT"
+            ],
+            [
+                "Krishnan's Cause",
+                "DRIVEN_BY"
+            ],
+            [
+                "Krishnan's Cause",
+                "ABANDONED_CAREER_FOR"
+            ],
+            [
+                "Akshaya Trust",
+                "FOUNDED"
+            ],
+            [
+                "Served Meals",
+                "PREPARES"
+            ],
+            [
+                "Homeless and Poor",
+                "RESTORES_DIGNITY_TO"
+            ],
+            [
+                "Homeless and Poor",
+                "PERSONALLY_FEEDS"
+            ],
+            [
+                "Vegetarian Food",
+                "PREPARES"
+            ],
+            [
+                "Barber's Tools",
+                "USES_TOOL"
+            ],
+            [
+                "Haircut Styles",
+                "POSSESSES_SKILL"
+            ]
+        ],
+        "Old Man Under Bridge": [
+            [
+                "Eating Human Waste",
+                "SUFFERS_FROM"
+            ]
+        ],
+        "Akshaya Bowl": [
+            [
+                "Goddess Annapoorani",
+                "ASSOCIATED_WITH"
+            ]
+        ],
+        "Akshaya Trust": [
+            [
+                "Akshaya Bowl",
+                "DERIVES_NAME_FROM"
+            ]
+        ],
+        "Homeless and Poor": [
+            [
+                "Birthplaces",
+                "LACKS_KNOWLEDGE_OF"
+            ],
+            [
+                "Unfriendly Behavior",
+                "EXHIBITS_BEHAVIOR"
+            ]
+        ]
+    },
+    "7121": {
+        "Red Bull Ring": [
+            [
+                "Spielberg",
+                "LOCATED_IN"
+            ],
+            [
+                "Austrian Grand Prix",
+                "HOSTS_EVENT"
+            ]
+        ],
+        "Spielberg": [
+            [
+                "Austria",
+                "LOCATED_IN"
+            ]
+        ],
+        "Turn Eight": [
+            [
+                "Red Bull Ring",
+                "PART_OF_CIRCUIT"
+            ]
+        ],
+        "Nico Rosberg": [
+            [
+                "Austrian Grand Prix",
+                "PARTICIPATED_IN"
+            ],
+            [
+                "Austrian Grand Prix",
+                "WON_EVENT"
+            ],
+            [
+                "Mercedes",
+                "DRIVES_FOR"
+            ],
+            [
+                "2014 Formula One Drivers' Championship",
+                "LEADS_CHAMPIONSHIP"
+            ],
+            [
+                "Keke",
+                "CHILD_OF"
+            ],
+            [
+                "Keke",
+                "DETERMINED_TO_EMULATE"
+            ]
+        ],
+        "Lewis Hamilton": [
+            [
+                "Austrian Grand Prix",
+                "PARTICIPATED_IN"
+            ],
+            [
+                "Austrian Grand Prix",
+                "COMMITTED_ERROR_DURING"
+            ],
+            [
+                "Mercedes",
+                "DRIVES_FOR"
+            ],
+            [
+                "Nico Rosberg",
+                "TEAMMATE_OF"
+            ],
+            [
+                "Nico Rosberg",
+                "RIVALS_WITH"
+            ],
+            [
+                "Turn Eight",
+                "INFRINGED_RULES_AT"
+            ]
+        ]
+    },
+    "4931": {
+        "Anna Kournikova": [
+            [
+                "Russia",
+                "REPRESENTED_NATION"
+            ],
+            [
+                "Steffi Graf",
+                "DEFEATED_BY"
+            ],
+            [
+                "Rookie of the Year Award",
+                "WON_AWARD"
+            ],
+            [
+                "Wimbledon",
+                "COMPETED_IN"
+            ],
+            [
+                "Martina Hingis",
+                "DEFEATED_BY"
+            ],
+            [
+                "Martina Hingis",
+                "DOUBLES_PARTNER_WITH"
+            ],
+            [
+                "Australia Open",
+                "COMPETED_IN"
+            ],
+            [
+                "Monica Seles",
+                "DOUBLES_PARTNER_WITH"
+            ],
+            [
+                "Tokyo",
+                "COMPETED_IN"
+            ],
+            [
+                "Michael Jordan",
+                "HAS_POPULARITY_RIVALRY_WITH"
+            ],
+            [
+                "Moscow",
+                "BORN_IN"
+            ],
+            [
+                "Allah",
+                "HAS_PARENT"
+            ],
+            [
+                "Sergel",
+                "HAS_PARENT"
+            ],
+            [
+                "Doubles Grand Slam Title",
+                "WON_TITLE"
+            ],
+            [
+                "Key Biscayne Tournament",
+                "COMPETED_IN"
+            ],
+            [
+                "1999 WTA Final Match",
+                "PLAYED_MATCH"
+            ],
+            [
+                "Nick Bollitierri",
+                "TRAINED_UNDER"
+            ],
+            [
+                "Fed Cup",
+                "COMPETED_IN"
+            ],
+            [
+                "US Open",
+                "COMPETED_IN"
+            ],
+            [
+                "Bradenton, Florida",
+                "MOVED_TO"
+            ],
+            [
+                "French Open",
+                "COMPETED_IN"
+            ],
+            [
+                "Midland Tournament",
+                "COMPETED_IN"
+            ],
+            [
+                "Tokyo Doubles Title",
+                "WON_TITLE"
+            ],
+            [
+                "First Professional Title",
+                "WON_TITLE"
+            ]
+        ],
+        "Allah": [
+            [
+                "First Tennis Bat",
+                "PURCHASED_FOR"
+            ]
+        ],
+        "Sergel": [
+            [
+                "First Tennis Bat",
+                "PURCHASED_FOR"
+            ]
+        ]
+    }
+}

@@ -1,0 +1,135 @@
+{
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "GET_ON_WELL_WITH": {
+            "ambiguous": true,
+            "initial_question": "When you spend all day working side-by-side, how does that shared routine actually build a bond between you and your animal companion?",
+            "clarification_options": [
+                [
+                    "Rudy Saldia",
+                    "NEVER_HURTS"
+                ],
+                [
+                    "MJ",
+                    "GET_ON_WELL_WITH"
+                ]
+            ],
+            "clarification_question": "Are you asking about how well MJ bonds with her owner, or were you mixing it up with who stays calm around the other?",
+            "user": {
+                "Rudy Saldia": {
+                    "user_reply": "I was actually asking about Rudy Saldia's side of it.",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "MJ",
+                            "TRAINED"
+                        ],
+                        [
+                            "Rudy Saldia",
+                            "GET_ON_WELL_WITH"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking who actually sets the tone for their comfortable routine, or are you just wondering how well they interact on a daily basis?",
+                    "user": {
+                        "MJ": {
+                            "user_reply": "I'm leaning toward MJ.",
+                            "ambiguous": true,
+                            "clarification_options": [
+                                [
+                                    "MJ",
+                                    "GET_ON_WELL_WITH"
+                                ],
+                                [
+                                    "Rudy Saldia",
+                                    "GET_ON_WELL_WITH"
+                                ]
+                            ],
+                            "clarification_question": "So you want to know if they both mesh well, or are you trying to pinpoint who actually drives that positive dynamic?",
+                            "user": {
+                                "MJ": {
+                                    "user_reply": "Definitely MJ, without a doubt.",
+                                    "ambiguous": false,
+                                    "final_answer_text": "They definitely get along great, especially since Rudy trains her to sit right on his shoulder without ever using her claws.",
+                                    "FinalAnswer": [
+                                        [
+                                            "Rudy Saldia",
+                                            "GET_ON_WELL_WITH"
+                                        ]
+                                    ]
+                                },
+                                "Rudy Saldia": {
+                                    "user_reply": "It's definitely Rudy Saldia who makes it happen.",
+                                    "ambiguous": false,
+                                    "final_answer_text": "Rudy Saldia and MJ have a strong, mutually comfortable bond that works perfectly during his daily delivery routes.",
+                                    "FinalAnswer": [
+                                        [
+                                            "MJ",
+                                            "GET_ON_WELL_WITH"
+                                        ]
+                                    ]
+                                }
+                            }
+                        },
+                        "Rudy Saldia": {
+                            "user_reply": "I meant Rudy Saldia.",
+                            "ambiguous": false,
+                            "final_answer_text": "Rudy Saldia and MJ have a great mutual comfort, mostly thanks to him training her to ride on his shoulder safely.",
+                            "FinalAnswer": [
+                                [
+                                    "MJ",
+                                    "GET_ON_WELL_WITH"
+                                ]
+                            ]
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does Rudy Saldia do for a living?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Rudy Saldia is a postman who delivers parcels in Philadelphia."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What country is Rudy Saldia from?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Rudy Saldia is from America."
+                        }
+                    ]
+                },
+                "MJ": {
+                    "user_reply": "I'm actually asking about MJ.",
+                    "ambiguous": false,
+                    "final_answer_text": "MJ gets on really well with Rudy Saldia, as she's completely comfortable riding on his shoulder while he makes his rounds.",
+                    "FinalAnswer": [
+                        [
+                            "Rudy Saldia",
+                            "GET_ON_WELL_WITH"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who does the cat MJ never hurt with her claws?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She never hurts Rudy Saldia with her claws."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Where is MJ normally positioned during her owner's daily parcel deliveries?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MJ enjoys sitting on Rudy Saldia's shoulder while he rides his delivery route."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

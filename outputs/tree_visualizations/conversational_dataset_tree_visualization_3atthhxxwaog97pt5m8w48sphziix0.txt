@@ -1,0 +1,37 @@
+root: 3atthhxxwaog97pt5m8w48sphziix0
+└── INCLUDE
+    └── ❓ Initial Q: "What entities belong to the primary music organization?"
+        └── ❓ Clarification: "Are you asking whether the primary music organization includes the 2002 Settlement or the Music companies?"
+            ├── 🗣️ Reply: "2002 Settlement"
+            │   └── ✅ FINAL: "The companies include Sony Music, Warner Music Group, EMI Music, Bertelsmann Music Group, and Universal Music Group"
+            └── 🗣️ Reply: "It was Music companies"
+                ├── 📜 Prior 1 Q: "What did music companies artificially inflate between 1995 and 2000?"
+                ├── 📜 Prior 1 A: "Music companies artificially inflated compact disc prices."
+                ├── 📜 Prior 2 Q: "How did music companies artificially inflate compact disc prices between 1995 and 2000?"
+                ├── 📜 Prior 2 A: "Music companies used illegal marketing practices such as minimum advertised pricing to artificially inflate compact disc prices."
+                └── ✅ FINAL: "The pricing strategy included minimum advertised pricing"
+
+└── MERGED_WITH
+    └── ❓ Initial Q: "Why do large businesses commonly choose to unite their operations?"
+        └── ❓ Clarification: "Are you asking which of the two, MCA Inc. or Seagram, merged with Universal Music Group?"
+            ├── 🗣️ Reply: "MCA Inc., definitely"
+            │   └── ✅ FINAL: "MCA Inc merged with American Decca"
+            └── 🗣️ Reply: "It was Seagram"
+                ├── 📜 Prior 1 Q: "Which company did Seagram acquire?"
+                ├── 📜 Prior 1 A: "Seagram bought PolyGram."
+                ├── 📜 Prior 2 Q: "Which major record label is owned by the parent company Seagram?"
+                ├── 📜 Prior 2 A: "Universal Music Group is the record label that was formed under Seagram."
+                └── ✅ FINAL: "The predecessor company was merged with Universal Music Group"
+
+└── TRACES_ANCESTRY_TO
+    └── ❓ Initial Q: "How does a contemporary music label typically demonstrate its historical lineage from earlier predecessor firms?"
+        └── ❓ Clarification: "Which one, Seagram or the UMG Canadian unit, traces its ancestry to the other?"
+            ├── 🗣️ Reply: "Seagram is correct"
+            │   ├── 📜 Prior 1 Q: "What did Seagram buy in May 1998?"
+            │   ├── 📜 Prior 1 A: "Seagram bought PolyGram in May 1998."
+            │   ├── 📜 Prior 2 Q: "Which music corporation had Seagram as its parent company?"
+            │   ├── 📜 Prior 2 A: "Seagram was the parent company of Universal Music Group."
+            │   └── ✅ FINAL: "Deutsche Grammophon traces its ancestry to Berliner Gramophone"
+            └── 🗣️ Reply: "UMG Canadian unit"
+                └── ✅ FINAL: "UMG's Canadian unit traces its ancestry to Compo Company"
+

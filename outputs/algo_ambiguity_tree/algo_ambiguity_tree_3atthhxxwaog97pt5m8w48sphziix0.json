@@ -1,0 +1,225 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "MEMBER_OF": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "2002 Settlement",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Big Three record labels",
+                    "MEMBER_OF"
+                ]
+            ]
+        },
+        "AGREED_TO_DISTRIBUTE": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "2002 Settlement",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "75.7 million CDs",
+                    "AGREED_TO_DISTRIBUTE"
+                ]
+            ]
+        },
+        "ADMITTED_NO_WRONGDOING": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "2002 Settlement",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "No wrongdoing",
+                    "ADMITTED_NO_WRONGDOING"
+                ]
+            ]
+        },
+        "AGREED_TO_PAY": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "2002 Settlement",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "67.4 million fine",
+                    "AGREED_TO_PAY"
+                ]
+            ]
+        },
+        "INCLUDE": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "2002 Settlement",
+                    "@@start"
+                ],
+                [
+                    "Music companies",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "2002 Settlement": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "2002 Settlement",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Sony Music",
+                            "INCLUDE"
+                        ],
+                        [
+                            "Warner Music Group",
+                            "INCLUDE"
+                        ],
+                        [
+                            "EMI Music",
+                            "INCLUDE"
+                        ],
+                        [
+                            "Bertelsmann Music Group",
+                            "INCLUDE"
+                        ],
+                        [
+                            "Universal Music Group",
+                            "INCLUDE"
+                        ]
+                    ]
+                },
+                "Music companies": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Illegal marketing practices",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Minimum advertised pricing",
+                            "INCLUDE"
+                        ]
+                    ]
+                }
+            }
+        },
+        "MERGED_WITH": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Seagram",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "MCA Inc.": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "MCA Inc.",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "American Decca",
+                            "MERGED_WITH"
+                        ]
+                    ]
+                },
+                "Seagram": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "PolyGram",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Universal Music Group",
+                            "MERGED_WITH"
+                        ]
+                    ]
+                }
+            }
+        },
+        "TRACES_ANCESTRY_TO": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Seagram",
+                    "@@start"
+                ],
+                [
+                    "UMG Canadian unit",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Seagram": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Deutsche Grammophon",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Berliner Gramophone",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ]
+                },
+                "UMG Canadian unit": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "UMG Canadian unit",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Compo Company",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ]
+                }
+            }
+        },
+        "INITIATED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Price wars",
+                    "INITIATED"
+                ]
+            ]
+        }
+    }
+}

@@ -1,0 +1,745 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "MERGED_WITH": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Seagram",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "MCA Inc.": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "MCA Inc.",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "American Decca",
+                            "MERGED_WITH"
+                        ]
+                    ]
+                },
+                "Seagram": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Seagram",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Universal Music Group",
+                            "MERGED_WITH"
+                        ],
+                        [
+                            "PolyGram",
+                            "MERGED_WITH"
+                        ]
+                    ]
+                }
+            }
+        },
+        "INCLUDED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "2002 settlement",
+                    "@@start"
+                ],
+                [
+                    "PolyGram acquisition",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "2002 settlement": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "2002 settlement",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Universal Music Group",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Sony Music",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Warner Music Group",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Bertelsmann Music Group",
+                            "INCLUDED"
+                        ],
+                        [
+                            "EMI Music",
+                            "INCLUDED"
+                        ]
+                    ]
+                },
+                "PolyGram acquisition": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "PolyGram acquisition",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Deutsche Grammophon",
+                            "INCLUDED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "TRACES_ANCESTRY_TO": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "PolyGram acquisition",
+                    "@@start"
+                ],
+                [
+                    "Universal Music Group Canadian unit",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "PolyGram acquisition": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Deutsche Grammophon",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Berliner Gramophone",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ]
+                },
+                "Universal Music Group Canadian unit": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Universal Music Group Canadian unit",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Compo Company",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ]
+                }
+            }
+        },
+        "IS_ONE_OF": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "2002 settlement",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Big Three record labels",
+                    "IS_ONE_OF"
+                ]
+            ]
+        },
+        "AGREED_TO_PAY_FINE": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "2002 settlement",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "$67.4 million",
+                    "AGREED_TO_PAY_FINE"
+                ]
+            ]
+        },
+        "AGREED_TO_DISTRIBUTE_CDS": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "2002 settlement",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "$75.7\u202fmillion",
+                    "AGREED_TO_DISTRIBUTE_CDS"
+                ]
+            ]
+        },
+        "ADMITTED_NO_WRONGDOING": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "2002 settlement",
+                    "@@start"
+                ],
+                [
+                    "ine",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "2002 settlement": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "2002 settlement",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "true",
+                            "ADMITTED_NO_WRONGDOING"
+                        ]
+                    ]
+                },
+                "ine": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "ine",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "No wrongdoing",
+                            "ADMITTED_NO_WRONGDOING"
+                        ]
+                    ]
+                }
+            }
+        },
+        "STARTED_PRICE_WARS": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "1990s",
+                    "STARTED_PRICE_WARS"
+                ]
+            ]
+        }
+    },
+    "3v5q80fxixr0io4dwuggacw4kvo32n": {
+        "SURROUND": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Sam Rover",
+                    "SURROUND"
+                ],
+                [
+                    "Tom Rover",
+                    "SURROUND"
+                ]
+            ]
+        },
+        "MADE_WRONG_TURN": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "turn",
+                    "MADE_WRONG_TURN"
+                ]
+            ]
+        },
+        "SLID_DOWN": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "cliff",
+                    "SLID_DOWN"
+                ]
+            ]
+        },
+        "GO_BACK_FOR": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Dick",
+                    "GO_BACK_FOR"
+                ]
+            ]
+        },
+        "NEEDS_RETURN_FOR": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Dick",
+                    "NEEDS_RETURN_FOR"
+                ]
+            ]
+        },
+        "LOCATED_ON": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "mountainside",
+                    "LOCATED_ON"
+                ]
+            ]
+        },
+        "BECOMES_SOAKED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Storm",
+                    "BECOMES_SOAKED"
+                ]
+            ]
+        },
+        "GET_DOWN_FROM": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Mountain",
+                    "GET_DOWN_FROM"
+                ]
+            ]
+        },
+        "REACHES": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Home",
+                    "REACHES"
+                ]
+            ]
+        },
+        "RETRACES_STEPS": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "steps",
+                    "RETRACES_STEPS"
+                ]
+            ]
+        }
+    },
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "CROSSED_BLOCKS": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "MJ",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "one block",
+                    "CROSSED_BLOCKS"
+                ]
+            ]
+        },
+        "TRIED_BLOCKS": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "MJ",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "two blocks",
+                    "TRIED_BLOCKS"
+                ]
+            ]
+        },
+        "RIDES_DISTANCE": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "MJ",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "25 miles",
+                    "RIDES_DISTANCE"
+                ]
+            ]
+        }
+    },
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "WENT_TO": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Minh",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Minh",
+                    "WENT_TO"
+                ],
+                [
+                    "Vietnamese friend",
+                    "WALKED_WITH"
+                ],
+                [
+                    "Elderly Couple",
+                    "TOLD"
+                ]
+            ],
+            "user": {
+                "Minh": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Minh",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Movie",
+                            "WENT_TO"
+                        ]
+                    ]
+                },
+                "Vietnamese friend": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Minh",
+                            "##&first"
+                        ],
+                        [
+                            "Vietnamese friend",
+                            "WALKED_WITH"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Movie",
+                            "WENT_TO"
+                        ]
+                    ]
+                },
+                "Elderly Couple": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Minh",
+                            "##&first"
+                        ],
+                        [
+                            "Elderly Couple",
+                            "TOLD"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "Mirth Pham",
+                            "INVITED"
+                        ],
+                        [
+                            "Minh",
+                            "THANKED"
+                        ]
+                    ],
+                    "user": {
+                        "Mirth Pham": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Minh",
+                                    "##&first"
+                                ],
+                                [
+                                    "Elderly Couple",
+                                    "TOLD"
+                                ],
+                                [
+                                    "Mirth Pham",
+                                    "INVITED"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "America",
+                                    "WENT_TO"
+                                ]
+                            ]
+                        },
+                        "Minh": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Minh",
+                                    "##&first"
+                                ],
+                                [
+                                    "Elderly Couple",
+                                    "TOLD"
+                                ],
+                                [
+                                    "Minh",
+                                    "THANKED"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Movie",
+                                    "WENT_TO"
+                                ]
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "COULD_NOT_REACH": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Minh",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Box of Cereal",
+                    "COULD_NOT_REACH"
+                ]
+            ]
+        }
+    },
+    "3mmn5bl1wz4qps866cz0pla2r51m34": {
+        "PROHIBITS_TEXTING": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Gary Carstens",
+                    "@@start"
+                ],
+                [
+                    "Linda Roper",
+                    "@@start"
+                ],
+                [
+                    "Mary Carstens",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Gary Carstens": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Gary Carstens",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Gary Carstens' children",
+                            "PROHIBITS_TEXTING"
+                        ]
+                    ]
+                },
+                "Linda Roper": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Linda Roper",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Linda Roper's children",
+                            "PROHIBITS_TEXTING"
+                        ]
+                    ]
+                },
+                "Mary Carstens": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Mary Carstens",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Mary Carstens' children",
+                            "PROHIBITS_TEXTING"
+                        ]
+                    ]
+                }
+            }
+        },
+        "GOT_MOBILE_PHONE_FOR": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Kayla",
+                    "GOT_MOBILE_PHONE_FOR"
+                ]
+            ]
+        },
+        "ATTENDS": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Kingsley Junior High",
+                    "ATTENDS"
+                ]
+            ]
+        },
+        "STORE": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Sara Roper",
+                    "@@start"
+                ],
+                [
+                    "Staci Roper",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Sara Roper": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sara Roper",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Sara Roper mobile phone",
+                            "STORE"
+                        ]
+                    ]
+                },
+                "Staci Roper": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Staci Roper",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Staci Roper mobile phone",
+                            "STORE"
+                        ]
+                    ]
+                }
+            }
+        },
+        "IS_DISTRACTION": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "school",
+                    "IS_DISTRACTION"
+                ]
+            ]
+        }
+    }
+}

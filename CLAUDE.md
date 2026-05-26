@@ -1,0 +1,460 @@
+# CLAUDE.md
+
+Guide for working with the **ambiguity_clarification_pipeline_test** package. This is a knowledge-graph (KG) based pipeline that detects ambiguous relations in story graphs (CoQA), generates multi-turn clarification dialogues, post-processes them for naturalness, and collapses false positives. It also ships two **LLM-only baselines** for comparison.
+
+Entry points:
+- [run_kg_pipeline_v2.py](run_kg_pipeline_v2.py) — main KG pipeline (Steps 1–4), Gemini → GROQ → OpenRouter
+- [run_llm_pipeline.py](run_llm_pipeline.py) — LLM baselines (Option A + Option B), GROQ-only
+- [run_evaluation.py](run_evaluation.py) — batch evaluator comparing pipeline algo trees vs LLM baselines
+
+---
+
+## Quick start
+
+Run from the **parent** directory (so the package import path resolves):
+
+```powershell
+python -m ambiguity_clarification_pipeline_test.run_kg_pipeline_v2 `
+  --graph ambiguity_clarification_pipeline_test/AdjList_20.json `
+  --story-ids 3679 `
+  --openrouter-api-key sk-or-... `
+  --openrouter-model openrouter/nvidia/nemotron-3-super-120b-a12b:free
+```
+
+Common flags:
+- `--graph PATH` — adjacency-list JSON of story graphs (default: [AdjList_20.json](AdjList_20.json))
+- `--story-ids 3679,5238` — comma-separated subset; omit to process every story in the graph
+- `--coqa-path PATH` — CoQA dataset for story text (default: [coqa-train-v1.0.json](coqa-train-v1.0.json))
+- `--skip-step1`..`--skip-step4` — bypass individual steps
+- `--dotenv-path PATH` — override `.env` location
+
+---
+
+## Pipeline architecture
+
+Five sequential stages, each idempotent (re-runs skip work already on disk via `_stepN_done` checks in [run_kg_pipeline_v2.py:307-417](run_kg_pipeline_v2.py#L307-L417)).
+
+### Step 0 — Story extraction
+[run_kg_pipeline_v2.py:420-440](run_kg_pipeline_v2.py#L420-L440)
+Pulls raw story text from CoQA → writes `outputs/stories/story_<id>.{txt,json}`.
+
+### Step 1 — Ambiguity detection (algorithmic, no LLM)
+[kg_pipeline/step1_ambiguity_detection/algo.py](kg_pipeline/step1_ambiguity_detection/algo.py)
+- Finds relations appearing under multiple source nodes
+- Splits graph into components ([component_extractor.py](kg_pipeline/step1_ambiguity_detection/component_extractor.py))
+- Builds disambiguation trees with cyclic-graph handling ([cyclic_kg_disambiguation.py](kg_pipeline/step1_ambiguity_detection/cyclic_kg_disambiguation.py), [clarify_all_ambiguity.py](kg_pipeline/step1_ambiguity_detection/clarify_all_ambiguity.py))
+- Collapses structurally convergent paths ([tree_collapse.py](kg_pipeline/step1_ambiguity_detection/tree_collapse.py))
+- Output: `outputs/algo_ambiguity_tree/algo_ambiguity_tree_<id>.json`
+
+### Step 2 — Dialogue generation (LLM, Flash model)
+[kg_pipeline/step2_dialogue_generation/gemini_story_helper_v2.py](kg_pipeline/step2_dialogue_generation/gemini_story_helper_v2.py)
+- DFS-traverses the algo tree, prompting the LLM with 4 templates (initial Q, clarification Q, user reply, final answer)
+- Produces conversational tree + flat dialogue dataset + ASCII viz
+- Outputs: `outputs/conversational_ambiguity_trees/`, `outputs/conversational_datasets/`, `outputs/tree_visualizations/`
+
+### Step 3 — Post-processing (LLM, Pro model)
+[kg_pipeline/step3_postprocessing/postprocess_v2.py](kg_pipeline/step3_postprocessing/postprocess_v2.py)
+- Rewrites mechanical LLM turns into natural language while preserving tree structure
+- Per-relation processing with per-node fallbacks (keeps original on LLM failure)
+- Outputs: `outputs/postprocessed_ambiguity_trees/`, `outputs/postprocessed_datasets/`, `outputs/postprocessed_tree_visualizations/`
+
+### Step 4 — False-positive collapse (LLM, Pro model)
+[kg_pipeline/step4_false_positive_collapse/collapse_false_positives_v2.py](kg_pipeline/step4_false_positive_collapse/collapse_false_positives_v2.py)
+- LLM judges which ambiguous splits are spurious given the story; collapses those nodes
+- Outputs: `outputs/collapsed_ambiguity_trees/`, `outputs/collapsed_datasets/`, `outputs/collapsed_tree_visualizations/`
+
+---
+
+## LLM-only baselines ([run_llm_pipeline.py](run_llm_pipeline.py))
+
+Comparison baselines that bypass the KG pipeline. Both use **GROQ exclusively** (via OpenAI-compatible API) — no Gemini/OpenRouter fallback here.
+
+### Option A — relations given
+[llm_pipeline/option_a/generate_model_response.py](llm_pipeline/option_a/generate_model_response.py)
+The LLM is **handed the relation names** discovered by Step 1 of the KG pipeline (loaded from `outputs/algo_ambiguity_tree/`) and must build clarification trees for each. Tests whether the pipeline's *tree structure* adds value beyond knowing *which* relations to disambiguate.
+- Requires Step 1 algo tree to exist first
+- Output: `outputs/ambiguity_trees_llm/conversational_dataset_ambiguity_tree_<id>_llm.json`
+- Viz: `outputs/tree_visualizations_llm/conversational_dataset_tree_visualization_<id>_llm.txt`
+
+### Option B — fully independent discovery
+[llm_pipeline/option_b/generate_direct_llm_response.py](llm_pipeline/option_b/generate_direct_llm_response.py)
+The LLM gets **only the story text** and must discover ambiguous aspects, generate questions, and build the tree from scratch. No KG, no ground truth.
+- No Step 1 dependency
+- Output: `outputs/ambiguity_trees_llm_direct/conversational_dataset_ambiguity_tree_<id>_llm_direct.json`
+- Viz: `outputs/tree_visualizations_llm_direct/conversational_dataset_tree_visualization_<id>_llm_direct.txt`
+
+### Invocation
+
+```powershell
+python -m ambiguity_clarification_pipeline_test.run_llm_pipeline `
+  --story-ids 5238,2006 `
+  --groq-api-key gsk_... `
+  --model openai/gpt-oss-120b
+```
+
+Flags:
+- `--story-ids` — **required**, comma-separated
+- `--skip-option-a` / `--skip-option-b` — run only one baseline (both set ⇒ error)
+- `--quiet-children` — suppress detailed per-call logs from `option_a_mod` / `option_b_mod`
+- `--temp-output` — write to `outputs/llm_only_temp_runs/run_<timestamp>/{option_a,option_b}/` instead of standard dirs (useful for A/B experiments without overwriting canonical outputs)
+- `--temp-output-root PATH` — explicit temp root (only honored with `--temp-output`)
+
+Logs land in `outputs/llm_only_logs/llm_pipeline_<timestamp>.{txt,json}`.
+
+### Shared module conventions
+
+Both option modules follow the same pattern:
+- Module-level `_client: Optional[GroqLLMClient]` initialized once via `init_client(api_keys, models)`
+- `set_verbose(bool)` toggles per-call logging (driven by `--quiet-children`)
+- `set_trimmed_chat(bool)` + `MAX_HISTORY_PROMPT_CHARS=7000` / `MAX_HISTORY_PROMPT_TURNS=18` control chat-history truncation
+- `RETRY_LOOPS = 3` for malformed-JSON retries
+- `normalize_decision_payload()` accepts **both** `clarificationOptions` (camelCase) and `clarification_options` (snake_case) from LLM output, since prompts may produce either
+
+### Idempotency
+
+`_option_a_done` / `_option_b_done` ([run_llm_pipeline.py:143-161](run_llm_pipeline.py#L143-L161)) validate:
+- Output JSON parses and has the expected story-id root
+- Every node satisfies `_is_valid_conv_like_node` (recursive ambiguous/clarification_options/user/FinalAnswer schema)
+- Viz file contains every relation name as substring
+- **Option A additionally**: relation set must exactly match the algo tree's relation set
+
+Note: temp-output runs use `_option_output_done` directly against the temp paths rather than `_option_a_done` / `_option_b_done`, since the canonical-path predicates would always miss.
+
+---
+
+## Evaluation ([run_evaluation.py](run_evaluation.py) + [evaluation/evaluate.py](evaluation/evaluate.py))
+
+`run_evaluation.py` is a thin **subprocess driver** — it shells out to `python -m ambiguity_clarification_pipeline.evaluation.evaluate` per (story_id × mode) pair with a 300s timeout, parses for the literal string `"SKIPPING Story"` in stdout to distinguish skipped from completed runs, and tallies completed/skipped/failed.
+
+```powershell
+python -m ambiguity_clarification_pipeline_test.run_evaluation `
+  --story-ids 2278,5238,2006 --mode both --quiet --stop-on-error
+```
+
+The real work lives in [evaluation/evaluate.py](evaluation/evaluate.py), which compares an algo tree (treated as ground truth) against an Option A or Option B LLM tree and emits a human-readable report into `outputs/evaluation/evaluation_<story>[_option_b].txt`.
+
+### Metrics implemented
+
+| # | Metric | Mode | Computation |
+|---|--------|------|------|
+| 1 | **Structural stats** | both | recursive `tree_stats`: depth, total_nodes, leaves, ambiguous_nodes, avg branching |
+| 2 | **Entity coverage** | both | union of all entities across tree; fuzzy Jaccard match @ threshold 0.5; reports recall, precision, mean overlap |
+| 3 | **Ambiguity detection P/R/F1** | both | per-node TP/FP/FN/TN on the `ambiguous` boolean during recursive `check()` |
+| 4 | **Clarification options P/R/F1** | both | greedy best-match Jaccard @ 0.4 between option-string sets at each ambiguous node |
+| 5 | **Final answer P/R/F1** | both | same Jaccard-greedy matching applied to `FinalAnswer` lists at leaves |
+| 6 | **Relation discovery recall** | option_b | two-pass fuzzy matching (5-char prefix name similarity → name+entity combined `0.4·name + 0.6·entity`) |
+
+### Critical assessment
+
+These metrics are a reasonable v1 but have known weaknesses (worth fixing before publishing):
+
+**Soundness issues**
+- **Greedy bipartite matching for options/answers**: `check()` walks LLM options in input order and grabs the first algo option with Jaccard ≥ 0.4. This is not optimal — switching to **Hungarian assignment** on the Jaccard cost matrix would remove order-dependence and give reproducible scores.
+- **Entity coverage `overlap = (recall + precision) / 2`**: the code itself comments *"harmonic would be better but this is simpler"* — replacing with F1 is a one-line fix that makes the metric directly comparable to standard IR literature.
+- **Stop-word list is ad-hoc** (13 words, English-only, hand-coded in [evaluate.py:62](evaluation/evaluate.py#L62)). Tokenization strips all non-`[a-z0-9]` characters — so hyphenated entities like "New York-based" lose information. Tying to a standard tokenizer (spaCy / HuggingFace) would be defensible in a paper.
+- **No stemming/lemmatization** (deliberate per docstring) means "represents" vs "represented" miss as an exact word match and only catch via the 5-char prefix heuristic in `relation_name_similarity`. The prefix trick is brittle: `REPRESENTED_STATE` ↔ `REPRESENTS_LOCATION` matches (good) but `DEFEATED` ↔ `DEFENDED` also matches (false positive) — the comment claims it rejects this but `defe` is a 4-char shared prefix and `_prefix` uses 5, so behavior depends on exact word length.
+- **Recursion only follows *matched* branches** (`check()` line 304). FP/FN counts therefore omit entire subtrees the LLM hallucinated or missed below the first divergence — meaning the reported P/R/F1 systematically **understates** disagreement on deep trees. Two-tree edit distance (TED) or **tree-aware F1** (counting all (path, label) pairs) would fix this.
+- **No statistical significance / no aggregation across stories**: the batch runner prints counts but produces no aggregated JSON. There's no way to compute mean ± std across the corpus or run paired tests against baselines.
+- **Single ground truth assumption**: the algo tree is taken as gold, but the algo itself is a heuristic. Without human-annotated reference trees on a held-out set, every number here is *agreement with the pipeline*, not *correctness*.
+
+**Coverage gaps**
+- **Dialogue quality** (the Step-2/3 output, which is the actual user-facing artifact) is **not evaluated at all** — only tree structure is scored. No fluency, no faithfulness-to-story, no turn-coherence metric.
+- **No calibration**: when an LLM marks a node ambiguous, there's no measure of *how confident* it should have been. Brier score / ECE over LLM logprobs (where available) would be a publishable addition.
+- **No semantic similarity baseline**: Jaccard on bag-of-words is the only matcher. Adding **BERTScore** or **SBERT cosine** as an alternative threshold would let the paper claim robustness across matching regimes.
+
+### Publishable improvement directions
+
+These are the threads with the most "open-source contribution" potential:
+
+1. **Tree-aware evaluation suite** — package `evaluate.py` as a standalone library that takes any two ambiguity trees (JSON schema documented) and emits: greedy F1 (current), Hungarian-matched F1, Zhang–Shasha tree edit distance, path-set F1, and APTED-based normalized similarity. Frame it as the *first reusable benchmark harness for clarification-tree generation*.
+2. **Multi-reference evaluation** — collect 2–3 human annotators per story on ~50 stories, release as a benchmark dataset, score systems against the union/intersection/majority of references. Reports Cohen's κ on the annotation itself.
+3. **Semantic matchers as a plug-in interface** — refactor `jaccard_match` into a `Matcher` protocol with implementations: `JaccardMatcher`, `SBERTMatcher`, `BERTScoreMatcher`, `LLMJudgeMatcher`. Run the same evaluation under all four and report sensitivity.
+4. **Dialogue-level metrics** — bring in the Step 3 post-processed dialogues and score: (a) faithfulness to story (NLI entailment %), (b) clarification efficiency (avg turns to disambiguate), (c) coverage of branches in the tree, (d) Q-quality via reference-free LLM judges (G-Eval-style). This is currently a complete blind spot.
+5. **Calibration + cost frontier** — for each model, plot ambiguity-detection F1 vs API cost / latency / token count. This is what a practitioner actually wants and is rarely reported cleanly in this area.
+6. **Adversarial / robustness eval** — generate counterfactual stories (entity swaps, coreference perturbations) and measure metric stability. Easy win: shows whether the LLM baselines are pattern-matching surface forms vs. doing real reasoning.
+7. **Replace ad-hoc stop-words + prefix matching** — adopt scispaCy / standard NLTK tokenization and report a delta table showing how scores shift, plus an ablation on the 5-char prefix threshold. Makes the methodology defensible.
+
+A practical first PR: introduce `evaluation/matchers.py` (protocol + 2 implementations), `evaluation/aggregator.py` (corpus-level mean/std + paired bootstrap CI), and switch `entity_coverage` from `(r+p)/2` to F1. That alone is enough material for a workshop paper if paired with a release of the annotated reference subset.
+
+---
+
+## LLM backend chain
+
+Priority chain is built by `_build_client` in [run_kg_pipeline_v2.py:91-176](run_kg_pipeline_v2.py#L91-L176):
+
+| Mode | Order |
+|---|---|
+| Default | Gemini → GROQ → OpenRouter |
+| `--openrouter-api-key` passed | Gemini → OpenRouter (GROQ skipped) |
+
+The `openrouter_explicit` branch exists specifically so placeholder GROQ keys in `.env` don't intercept calls when OpenRouter is the intended backend.
+
+Two clients are built: a **Flash** client for Step 2, a **Pro** client for Steps 3–4. Models default to:
+- `DEFAULT_GEMINI_FLASH_MODEL = "gemini-3-flash-preview"`
+- `DEFAULT_GEMINI_PRO_MODEL = "gemini-3.1-pro-preview"`
+- `DEFAULT_GROQ_MODELS = ["openai/gpt-oss-120b"]`
+- `DEFAULT_OPENROUTER_MODELS = ["nvidia/nemotron-3-super-120b-a12b:free"]`
+
+`OpenRouterLLMClient` ([shared/openrouter_client.py](shared/openrouter_client.py)) is wrapped in `_OpenRouterShim` to match the `generate_text` / `generate_content` interface that `GeminiGroqFallbackClient` exposes.
+
+---
+
+## Credential resolution
+
+Implemented in [shared/env_utils_v2.py](shared/env_utils_v2.py). For each backend, keys/models are gathered in this order (first non-empty wins, deduped):
+
+1. Explicit CLI arg (e.g. `--openrouter-api-key`)
+2. Indexed env vars: `<PROVIDER>_API_KEY_1`, `_2`, ...
+3. Multiline `.env` block: `<PROVIDER>_API_KEYS={ key1, key2, ... }`
+4. Single env var: `<PROVIDER>_API_KEY`
+
+Supported variables:
+- Gemini: `GEMINI_API_KEY` / `GEMINI_API_KEY_N` / `GEMINI_API_KEYS`
+- GROQ: `GROQ_API_KEY` / `GROQ_API_KEY_N` / `GROQ_API_KEYS`, models via `GROQ_MODEL(S)`
+- OpenRouter: `OPENROUTER_API_KEY` / `OPENROUTER_API_KEY_N` / `OPENROUTER_API_KEYS`, models via `OPENROUTER_MODEL(S)`
+
+`.env` is searched in CWD first, then in [config.py](config.py) `ENV_SEARCH_PATHS` (package root).
+
+---
+
+## Output layout
+
+All paths derive from [config.py](config.py); `ensure_output_dirs()` creates them at startup.
+
+```
+outputs/
+  stories/                                  Step 0
+  algo_ambiguity_tree/                      Step 1
+  conversational_ambiguity_trees/           Step 2 trees
+  conversational_datasets/                  Step 2 dialogues
+  tree_visualizations/                      Step 2 ASCII viz
+  postprocessed_ambiguity_trees/            Step 3 trees
+  postprocessed_datasets/                   Step 3 dialogues
+  postprocessed_tree_visualizations/        Step 3 ASCII viz
+  collapsed_ambiguity_trees/                Step 4 trees
+  collapsed_datasets/                       Step 4 dialogues
+  collapsed_tree_visualizations/            Step 4 ASCII viz
+  pipeline_logs/                            kg_pipeline_v2_<timestamp>.txt + summary JSON
+```
+
+---
+
+## Idempotency & skip logic
+
+Each `_stepN_done` predicate validates **structural integrity** — not just file existence:
+- Trees: every node has correct `ambiguous` flag, properly typed clarification options, recursive validity of children
+- Datasets: every `target_relation` present in tree appears in dialogue list with non-empty turns
+- Viz files: contain each relation name as a substring
+
+This means corrupting an output file forces a clean re-run of that step. Validators live at [run_kg_pipeline_v2.py:236-417](run_kg_pipeline_v2.py#L236-L417).
+
+---
+
+## Shared utilities
+
+- [shared/gemini_client.py](shared/gemini_client.py) — `GeminiGroqFallbackClient`, key/model rotation, retry logic
+- [shared/groq_client.py](shared/groq_client.py) — GROQ HTTP client
+- [shared/openrouter_client.py](shared/openrouter_client.py) — OpenRouter HTTP client
+- [shared/data_loader.py](shared/data_loader.py) — CoQA loading, story-id ↔ index mapping
+- [shared/json_utils.py](shared/json_utils.py) — `load_json`, `save_json`, `extract_json_from_response`
+- [shared/tree_visualization.py](shared/tree_visualization.py) — ASCII tree renderer (`write_visualization`)
+
+---
+
+## Conventions
+
+- **v2 files coexist with v1**: `*_v2.py` adds OpenRouter; original files remain for backwards compatibility. New work goes in v2.
+- **stdout/stderr are reconfigured to UTF-8** at the top of every entry-point module — preserve this when adding new scripts on Windows.
+- **Logs are tee'd**: every `log()` call writes to both console and `pipeline_logs/kg_pipeline_v2_<timestamp>.txt`.
+- **Story IDs are strings** throughout, even when numeric. Conversion happens at CoQA-index boundaries only.
+- **Tree node schema** differs by stage: Step 1 uses `clarificationOptions` (camelCase), Steps 2–4 use `clarification_options` (snake_case). The validators in `run_kg_pipeline_v2.py` enforce this.
+
+---
+
+## Research & evaluation roadmap (2-month plan)
+
+Context for any work in `evaluation/` going forward.
+
+### Problem framing
+The pipeline generates multi-turn clarification dialogues at scale — same format as the human-annotated **Abg-CoQA** dataset ([github.com/MeiqiGuo/AKBC2021-Abg-CoQA](https://github.com/MeiqiGuo/AKBC2021-Abg-CoQA)), but programmatic and scalable to 10⁴–10⁶ examples. Two evaluation directions are on the table.
+
+### Direction #1 — Intrinsic eval (similarity to human gold)
+Score the pipeline's output trees against Abg-CoQA's human-annotated dialogues on the same CoQA stories.
+- **Strength**: workshop-paper-grade, no compute required, produces PR-able code.
+- **Key trap**: "we capture more ambiguity than humans" needs paired precision evidence, otherwise reads as "we generate noise."
+
+### Direction #2 — Extrinsic eval (downstream utility)
+Fine-tune a small LM on the pipeline's synthetic data, evaluate on Abg-CoQA test split, compare to baselines, plot a learning curve over training-set size.
+- **Strength**: main-conference-grade (EMNLP/ACL Findings, NAACL); the killer "scale matters" plot.
+- **Cost**: GPU required, ~5-8 weeks, dependent on Direction #1's metrics existing first.
+
+### Why Direction #1 comes first
+Direction #2 *uses* the metrics built in Direction #1 to score downstream models on Abg-CoQA. Direction #1 is therefore a prerequisite, not a competing choice. It is also the only one that yields a PR-able OSS artifact.
+
+### Phase 1 — Weeks 1–3 — `abg-coqa-eval` library + first PR
+Build a standalone Abg-CoQA evaluation harness (no compute). Deliverables:
+- [ ] `evaluation/abg_coqa_loader.py` — load Abg-CoQA JSON, expose ambiguous-turn iterator
+- [ ] `evaluation/schema_bridge.py` — convert pipeline trees ↔ Abg-CoQA flat-dialogue format
+- [ ] `evaluation/matchers.py` — `Matcher` protocol + `JaccardMatcher`, `SBERTMatcher`, `BERTScoreMatcher`
+- [ ] `evaluation/metrics.py` — Hungarian-assigned option F1, ambiguity-detection P/R/F1, CoQA token-F1 on final answers
+- [ ] `evaluation/aggregator.py` — corpus mean/std + paired bootstrap CI
+- [ ] `evaluation/run_abg_coqa.py` — CLI that scores any system (KG pipeline, Option B, zero-shot SoTA) against Abg-CoQA dev
+- [ ] README with first numbers table covering: KG pipeline, Option B (LLM-only), zero-shot GPT-4 / Claude
+- [ ] Open PR upstream to [AKBC2021-Abg-CoQA](https://github.com/MeiqiGuo/AKBC2021-Abg-CoQA) adding an `eval/` directory; parallel release on PyPI + HuggingFace `evaluate`
+- [ ] Tag `v0.1.0`
+
+**Phase 1 decision gate**: GPU access available? → branch to Phase 2A. No GPU? → branch to Phase 2B (annotation can run in parallel either way).
+
+### Phase 2 — Weeks 4–6 — pick by resources
+
+#### Phase 2A — GPU available — minimal-viable learning curve (Direction #2)
+- [ ] Pick SLM: Qwen-2.5-0.5B or Phi-3-mini (LoRA, single-GPU)
+- [ ] Generate training pools: 100 / 1k / 10k / 50k examples from the KG pipeline (CoQA stories disjoint from Abg-CoQA test split — leakage guard)
+- [ ] Baselines (same model, same recipe): Abg-CoQA-train only, Option B synthesis only, zero-shot
+- [ ] Eval via Phase 1 library — `run_abg_coqa.py --system <ckpt>`
+- [ ] Plot learning curve: Abg-CoQA test F1 vs training-set size
+- [ ] Publish checkpoints + training recipe on HF Hub
+
+#### Phase 2B — no GPU — 50-story long-context human annotation
+- [ ] Write annotation guidelines (mirror Abg-CoQA's protocol for comparability)
+- [ ] Recruit 3 annotators (CS grad students / Upwork, ~$500–1000 budget)
+- [ ] Annotate 50 of the synthetic 2500-3000-word stories, 2 annotators each
+- [ ] Compute Cohen's κ for inter-annotator agreement
+- [ ] Release as `<yourname>/long-context-clarification-eval` on HuggingFace Datasets
+- [ ] Run KG pipeline + baselines against this set using the Phase 1 harness
+
+If both possible (GPU available AND annotators ready), run in parallel — annotation is async-blocked on humans, training is async-blocked on GPU.
+
+### Phase 3 — Weeks 7–8 — synthesis + writeup
+- [ ] Backfill the Phase 2 branch you didn't run
+- [ ] Cost-frontier numbers: log token counts during pipeline runs, plot F1 vs $ per 1k generated examples (§8 of paper)
+- [ ] Paper draft + arxiv preprint
+- [ ] Repo polish: typed code, tests, CI, contribution guide
+- [ ] Submit to Papers-With-Code Abg-CoQA leaderboard if none exists
+
+### Things explicitly deferred (>2 months)
+- Robustness / adversarial eval (counterfactual story perturbations)
+- LLM calibration (Brier / ECE on ambiguity-flag confidence)
+- Standalone tree-aware metrics (Zhang–Shasha TED, APTED) — not needed for the Abg-CoQA story
+
+### Headline framing
+**Not** "our pipeline captures more ambiguity than humans" (count claim, easy to attack).
+**Yes** "our scalable synthesis matches human-annotated quality on Abg-CoQA AND improves a downstream SLM beyond what Abg-CoQA's training set can." (utility claim, falsifiable, supported by the learning-curve plot).
+
+---
+
+## Refinements — schema bridge, ancestor-path turns, and ambiguity-type scope
+
+These refinements were added after the initial roadmap was sketched. They formalize the comparison protocol against Abg-CoQA and the planned `K`-parameterized extension to the pipeline.
+
+### Direction #1 comparison is turn-agnostic and semantic
+Abg-CoQA's ambiguous turns occur mid-dialogue (turn n); our pipeline currently produces turn-0 ambiguity. The fair comparison is **not** "match turn position" but "match the ambiguity tuple":
+
+```
+(story_id, ambiguous_question_text, clarification_options, final_answer)
+```
+
+For each Abg-CoQA dialogue → extract one tuple. For each CoQA story → our pipeline yields N tuples. Match by SBERT cosine on `ambiguous_question_text` above threshold τ, then score `clarification_options` (Hungarian-assigned Jaccard / BERTScore) and `final_answer` (CoQA token-F1).
+
+Report:
+- **Recall**: % of Abg-CoQA ambiguities semantically matched by our pipeline
+- **Precision**: % of our pipeline's ambiguities that align with an Abg-CoQA ambiguity (surplus precision arm requires LLM-judge or human spot-check)
+- **Breakdown by ambiguity type** (see scope table below)
+
+### The K-parameterized pipeline extension (Path β)
+
+`K` = number of unambiguous prior turns prepended to the ambiguous turn.
+- `K=0` → current pipeline (ambiguity at turn 0) = Path α
+- `K≥1` → new Path β
+
+**Construction rule** (replaces the earlier generic "K random non-critical edges" sketch):
+
+> Find the ancestor path `source_node → ... → ambiguity_node` in the KG. Walk that ancestor path forward, generating one unambiguous Q/A per edge using existing Step 2 prompt templates. Append the existing `ambiguity_node → ... → target_node` ambiguity-and-clarification phase.
+
+Full dialogue traces **source → ambiguity_node → target**. Ambiguity-and-clarification phase is structurally unchanged from the current pipeline; only prior turns are new.
+
+**Ambiguity preservation is automatic by construction** — ancestor-path turns are upstream of the ambiguous fork in the KG and cannot mention the disambiguating downstream descendants. The preservation check becomes a sanity-check assertion, not a load-bearing filter.
+
+**Edge cases**:
+- Ambiguous node is a root (no ancestors) → degenerates to `K=0`
+- Multiple ancestor paths exist → sample one, or emit multiple dialogue variants per ambiguity
+- Ancestor path very long → cap effective `K` by config parameter
+
+### Engineering — new module `kg_pipeline/step1_5_prior_turn_generation/`
+
+Phase 1.5 deliverable (~1 week):
+- `generate_ancestor_path(graph, ambiguity_node) -> List[Edge]` — extract ancestor path edges in order
+- `prior_turns_from_path(path, story_text, llm_client) -> List[Tuple[str, str]]` — one Q/A per edge using existing Step 2 templates
+- `assert_ambiguity_preserved(prior_turns, ambiguous_question, ambiguity_targets)` — sanity assertion (should pass by construction)
+- Step 2 small edit: accept `prior_turns` arg, prepend to generated dialogue
+- Idempotency check + skip-logic in `_step1_5_done(story_id, K)`
+
+### Ambiguity-type scope vs Abg-CoQA
+
+Abg-CoQA's manual taxonomy (Table 2 of the paper):
+
+| Abg-CoQA type | Share | Captured by KG pipeline? | Reason |
+|---|---|---|---|
+| **Coreference resolution** | 49% | ✅ Yes | KG has both candidate entities as distinct nodes sharing a relation — exact match to our detection pattern |
+| **Time-dependency** | 23% | ❌ No | Static KG lacks temporal scope on edges; "before/after event E" not modeled |
+| **Answer types** | 16% | ⚠️ Partial | Captured when KG has parallel edges of different granularities (type-of vs instance-of) from one source; not captured for pure lexical scope ambiguity |
+| **Event references** | 12% | ✅ Yes | Agent ambiguity on an event = multiple sources for one relation — our exact pattern |
+
+**Estimated coverage**: ~65–70% of Abg-CoQA's ambiguity distribution (49% + 12% + ~8% partial).
+
+**Paper framing of this scope**: "Our KG-grounded synthesis structurally targets the referential / agent-disambiguation subclass of clarification-needing dialogues (~70% of Abg-CoQA's distribution). Time-dependency and pure-lexical scope ambiguities require temporal or sentential semantics not modeled by a static KG, and are left to future work."
+
+This is a **clear contribution boundary** — own it up-front rather than have a reviewer flag it.
+
+### Refined experimental matrix (post-refinement)
+
+| Pipeline config | Direction #1 (intrinsic vs Abg-CoQA) | Direction #2 (downstream training) |
+|---|---|---|
+| `K=0` (α, current) | Baseline numbers | Baseline training data |
+| `K=2` (β) | Same intrinsic numbers (ambig turn semantics unchanged) | Mid-multi-turn training |
+| `K=4` (β) | Same intrinsic numbers | Full multi-turn training |
+| `K=4` + Step 4 collapse | Same intrinsic numbers | **Strongest training data** |
+
+Note: intrinsic numbers (Direction #1) are *invariant to K* because comparison is on ambiguous-turn semantics, not prior context. K matters only for Direction #2 downstream training.
+
+### Cost optimization — free-tier strategy for the 741-story Abg-CoQA train run
+
+Pipeline LLM-call cost per story: ~15–60 calls (Step 2 ~10–50, Step 3 ~3–10, Step 4 ~1–5). 741 stories ≈ 10k–45k calls.
+
+| Backend | Free quota | Use for |
+|---|---|---|
+| OpenRouter `:free` models | rate-limited, unlimited total | Primary — Steps 2/3/4 |
+| Gemini Flash | 1500 req/day per key | Step 2 (Flash tier) |
+| GROQ | ~30 req/min, 14.4k/day per key | Step 2 fallback |
+
+**Operational moves**:
+- 5–10 OpenRouter keys + 3–5 Gemini keys in `.env` as multi-key blocks (`env_utils_v2` already parses these)
+- `GeminiGroqFallbackClient` rotates on rate-limit errors
+- Idempotent skip-checks let the batch resume freely on interruption
+- Target: 741-story full run at **$0** cost over 1–2 days wall-clock
+
+**Staged scale-up**: 5 (smoke) → 50 (pilot, first numbers table) → 200 (stable CI) → 741 (headline number).
+
+### Updated Phase timeline (replaces earlier Phase 1 / 2 / 3)
+
+#### Phase 0.5 — week 0–1 — schema analysis
+- [ ] `evaluation/abg_coqa_analyzer.py` — turn-position histogram + 50-sample ambiguity-type coding of Abg-CoQA train
+- [ ] `evaluation/unified_schema.py` — common tuple extractor for both datasets
+- [ ] Decision: confirm structural-ambiguity overlap size before committing to Phase 1
+
+#### Phase 1 — weeks 2–4 — eval library + first numbers
+- [ ] Build semantic-comparison eval (loader, schema_bridge, matchers, metrics, aggregator, CLI)
+- [ ] Run pipeline at `K=0` on 50 stories → first numbers table
+- [ ] Background: free-tier batch on full 741 Abg-CoQA train stories
+- [ ] Open PR upstream + HF `evaluate` release + tag `v0.1.0`
+
+#### Phase 1.5 — weeks 5–6 — K-parameterized prior turns (β)
+- [ ] Build `step1_5_prior_turn_generation/`
+- [ ] Regenerate dataset at `K=2`, `K=4` on stories where `K=0` already ran
+- [ ] Sanity check: intrinsic numbers unchanged across K
+
+#### Phase 2 — weeks 7–8 — Direction #2 (if GPU) OR annotation (if not)
+- [ ] **GPU branch**: SLM fine-tune at each K, learning curve, complementarity table on Abg-CoQA test
+- [ ] **No-GPU branch**: 50-story long-context human annotation
+- [ ] Cost-frontier numbers (token logs from existing runs)
+- [ ] Paper draft + repo polish

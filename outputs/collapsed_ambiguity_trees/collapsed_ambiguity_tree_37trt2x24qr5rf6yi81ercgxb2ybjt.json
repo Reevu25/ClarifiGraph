@@ -1,0 +1,79 @@
+{
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "ASKED": {
+            "ambiguous": true,
+            "initial_question": "In that supermarket interaction, whose question about the children is the story focusing on?",
+            "clarification_options": [
+                [
+                    "Elderly couple",
+                    "ASKED"
+                ],
+                [
+                    "Mirth Pham",
+                    "ASKED"
+                ]
+            ],
+            "clarification_question": "To be clear, are you asking who the elderly couple asked, or who Mirth Pham asked?",
+            "user": {
+                "Elderly couple": {
+                    "user_reply": "I meant the elderly couple.",
+                    "ambiguous": false,
+                    "final_answer_text": "Actually, the elderly couple didn't ask anyone a question during that exchange; they were the ones being asked by Mirth.",
+                    "FinalAnswer": [
+                        [
+                            "Mirth Pham",
+                            "ASKED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What do the elderly couple say they like about their children having their own lives?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The elderly couple value Independence and prefer to do things on their own."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What did the elderly couple do after Mirth Pham retrieved the cereal box for them?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The elderly couple expressed gratitude to Mirth Pham for getting the cereal."
+                        }
+                    ]
+                },
+                "Mirth Pham": {
+                    "user_reply": "Yeah, it was Mirth Pham.",
+                    "ambiguous": false,
+                    "final_answer_text": "Mirth Pham was the one who asked the elderly couple about their children.",
+                    "FinalAnswer": [
+                        [
+                            "Elderly couple",
+                            "ASKED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Where has Mirth Pham been living for almost two years?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Mirth Pham has been living in America for almost two years."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What does Mirth Pham still not fully understand?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Mirth Pham has much to learn about America."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

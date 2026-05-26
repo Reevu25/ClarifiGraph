@@ -1,0 +1,191 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "INCLUDE": {
+            "ambiguous": true,
+            "initial_question": "Which record labels were actually part of that main group?",
+            "clarification_options": [
+                [
+                    "2002 Settlement",
+                    "@@start"
+                ],
+                [
+                    "Music companies",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Just to clarify, are you looking for the specific labels included in the 2002 settlement, or the broader group of music companies?",
+            "user": {
+                "2002 Settlement": {
+                    "user_reply": "Yeah, I’m focusing on that 2002 settlement.",
+                    "ambiguous": false,
+                    "final_answer_text": "That agreement covered five major labels: Sony Music, Warner Music Group, EMI Music, Bertelsmann Music Group, and Universal Music Group.",
+                    "FinalAnswer": [
+                        [
+                            "Sony Music",
+                            "INCLUDE"
+                        ],
+                        [
+                            "Warner Music Group",
+                            "INCLUDE"
+                        ],
+                        [
+                            "EMI Music",
+                            "INCLUDE"
+                        ],
+                        [
+                            "Bertelsmann Music Group",
+                            "INCLUDE"
+                        ],
+                        [
+                            "Universal Music Group",
+                            "INCLUDE"
+                        ]
+                    ]
+                },
+                "Music companies": {
+                    "user_reply": "Actually, I meant the music companies themselves.",
+                    "ambiguous": false,
+                    "final_answer_text": "Among those, the specific pricing tactics they relied on included minimum advertised pricing.",
+                    "FinalAnswer": [
+                        [
+                            "Minimum advertised pricing",
+                            "INCLUDE"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did music companies artificially inflate between 1995 and 2000?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Music companies artificially inflated compact disc prices."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "How did music companies artificially inflate compact disc prices between 1995 and 2000?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Music companies used illegal marketing practices such as minimum advertised pricing to artificially inflate compact disc prices."
+                        }
+                    ]
+                }
+            }
+        },
+        "MERGED_WITH": {
+            "ambiguous": true,
+            "initial_question": "Who did Universal Music Group merge with?",
+            "clarification_options": [
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Seagram",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking whether it was MCA Inc. or Seagram that merged with Universal Music Group?",
+            "user": {
+                "MCA Inc.": {
+                    "user_reply": "I was thinking of MCA Inc.",
+                    "ambiguous": false,
+                    "final_answer_text": "MCA Inc. merged with American Decca in 1962.",
+                    "FinalAnswer": [
+                        [
+                            "American Decca",
+                            "MERGED_WITH"
+                        ]
+                    ]
+                },
+                "Seagram": {
+                    "user_reply": "I'm referring to Seagram.",
+                    "ambiguous": false,
+                    "final_answer_text": "Seagram merged PolyGram with Universal Music Group in early 1999.",
+                    "FinalAnswer": [
+                        [
+                            "Universal Music Group",
+                            "MERGED_WITH"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Which company did Seagram acquire?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Seagram bought PolyGram."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Which major record label is owned by the parent company Seagram?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Universal Music Group is the record label that was formed under Seagram."
+                        }
+                    ]
+                }
+            }
+        },
+        "TRACES_ANCESTRY_TO": {
+            "ambiguous": true,
+            "initial_question": "I'm trying to figure out which record label traces its roots back to an older predecessor company.",
+            "clarification_options": [
+                [
+                    "Seagram",
+                    "@@start"
+                ],
+                [
+                    "UMG Canadian unit",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Just to clear things up, are you looking at the historical lineage tied to Seagram, or are you focused on the origins of UMG's Canadian unit?",
+            "user": {
+                "Seagram": {
+                    "user_reply": "Yeah, let's go with the Seagram connection.",
+                    "ambiguous": false,
+                    "final_answer_text": "If you trace Seagram's acquisition of PolyGram, you'll see that Deutsche Grammophon actually traces its roots all the way back to Berliner Gramophone.",
+                    "FinalAnswer": [
+                        [
+                            "Berliner Gramophone",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did Seagram buy in May 1998?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Seagram bought PolyGram in May 1998."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Which music corporation had Seagram as its parent company?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Seagram was the parent company of Universal Music Group."
+                        }
+                    ]
+                },
+                "UMG Canadian unit": {
+                    "user_reply": "No, it's the Canadian unit I'm asking about.",
+                    "ambiguous": false,
+                    "final_answer_text": "You're actually looking at UMG's Canadian division, which traces its lineage directly back to the Compo Company.",
+                    "FinalAnswer": [
+                        [
+                            "Compo Company",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

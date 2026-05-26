@@ -1,0 +1,119 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS_TEXTING",
+        "ambiguous": true,
+        "ambiguous_user_question": "Which of these parents actually step in to set boundaries around their teens' texting habits?",
+        "clarification_question": "Just to narrow it down, which one of these three parents enforces a rule against texting?",
+        "branches": [
+            {
+                "reply": "Gary Carstens, definitely.",
+                "ambiguous": false,
+                "final_answer": "Gary Carstens prohibits texting for his children during supper and family get-togethers.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who did Gary Carstens get a mobile phone for?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Gary Carstens got a mobile phone for Kayla."
+                    }
+                ]
+            },
+            {
+                "reply": "Actually, I'm looking for Linda Roper.",
+                "ambiguous": false,
+                "final_answer": "Linda Roper prohibits texting for her children specifically during meals.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Does Linda Roper usually need any intervention?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Linda Roper usually does not need any INTERVENTION."
+                    }
+                ]
+            },
+            {
+                "reply": "Mary Carstens is who I meant.",
+                "ambiguous": false,
+                "final_answer": "Mary Carstens is the parent identified here as prohibiting texting for her children.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who did Mary Carstens get a mobile phone for?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Mary Carstens got a mobile phone for Kayla."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What does Mary Carstens believe is good for her children?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "She believes all the communication allowed by modern technology is good for Mary Carstens' children."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "STORE",
+        "ambiguous": true,
+        "ambiguous_user_question": "Where does the article recommend students keep their phones during the school day so they don't get distracted?",
+        "clarification_question": "Just to clarify, are you asking which of the sisters—Sara or Staci—is the one mentioned as having to store her phone during school?",
+        "branches": [
+            {
+                "reply": "Yeah, I'm focusing on Sara Roper.",
+                "ambiguous": false,
+                "final_answer": "The story notes that like other teens, she has to store her phone during school hours to keep it from being a distraction.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What school does Sara Roper attend?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Sara Roper attends Kingsley Junior High."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What does Sara Roper send a lot of?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Sara Roper sends text messages frequently."
+                    }
+                ]
+            },
+            {
+                "reply": "Actually, I meant Staci Roper.",
+                "ambiguous": false,
+                "final_answer": "According to the text, she is supposed to keep her mobile phone stored away during school so it doesn't interfere with class.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What school does Staci Roper attend?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "She goes to Kingsley Junior High."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What does Staci Roper start sending?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Staci Roper starts sending text messages."
+                    }
+                ]
+            }
+        ]
+    }
+]

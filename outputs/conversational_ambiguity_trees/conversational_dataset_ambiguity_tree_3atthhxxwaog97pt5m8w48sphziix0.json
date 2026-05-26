@@ -1,0 +1,191 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "INCLUDE": {
+            "ambiguous": true,
+            "initial_question": "What entities belong to the primary music organization?",
+            "clarification_options": [
+                [
+                    "2002 Settlement",
+                    "@@start"
+                ],
+                [
+                    "Music companies",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking whether the primary music organization includes the 2002 Settlement or the Music companies?",
+            "user": {
+                "2002 Settlement": {
+                    "user_reply": "2002 Settlement",
+                    "ambiguous": false,
+                    "final_answer_text": "The companies include Sony Music, Warner Music Group, EMI Music, Bertelsmann Music Group, and Universal Music Group",
+                    "FinalAnswer": [
+                        [
+                            "Sony Music",
+                            "INCLUDE"
+                        ],
+                        [
+                            "Warner Music Group",
+                            "INCLUDE"
+                        ],
+                        [
+                            "EMI Music",
+                            "INCLUDE"
+                        ],
+                        [
+                            "Bertelsmann Music Group",
+                            "INCLUDE"
+                        ],
+                        [
+                            "Universal Music Group",
+                            "INCLUDE"
+                        ]
+                    ]
+                },
+                "Music companies": {
+                    "user_reply": "It was Music companies",
+                    "ambiguous": false,
+                    "final_answer_text": "The pricing strategy included minimum advertised pricing",
+                    "FinalAnswer": [
+                        [
+                            "Minimum advertised pricing",
+                            "INCLUDE"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did music companies artificially inflate between 1995 and 2000?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Music companies artificially inflated compact disc prices."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "How did music companies artificially inflate compact disc prices between 1995 and 2000?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Music companies used illegal marketing practices such as minimum advertised pricing to artificially inflate compact disc prices."
+                        }
+                    ]
+                }
+            }
+        },
+        "MERGED_WITH": {
+            "ambiguous": true,
+            "initial_question": "Why do large businesses commonly choose to unite their operations?",
+            "clarification_options": [
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Seagram",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking which of the two, MCA Inc. or Seagram, merged with Universal Music Group?",
+            "user": {
+                "MCA Inc.": {
+                    "user_reply": "MCA Inc., definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "MCA Inc merged with American Decca",
+                    "FinalAnswer": [
+                        [
+                            "American Decca",
+                            "MERGED_WITH"
+                        ]
+                    ]
+                },
+                "Seagram": {
+                    "user_reply": "It was Seagram",
+                    "ambiguous": false,
+                    "final_answer_text": "The predecessor company was merged with Universal Music Group",
+                    "FinalAnswer": [
+                        [
+                            "Universal Music Group",
+                            "MERGED_WITH"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Which company did Seagram acquire?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Seagram bought PolyGram."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Which major record label is owned by the parent company Seagram?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Universal Music Group is the record label that was formed under Seagram."
+                        }
+                    ]
+                }
+            }
+        },
+        "TRACES_ANCESTRY_TO": {
+            "ambiguous": true,
+            "initial_question": "How does a contemporary music label typically demonstrate its historical lineage from earlier predecessor firms?",
+            "clarification_options": [
+                [
+                    "Seagram",
+                    "@@start"
+                ],
+                [
+                    "UMG Canadian unit",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Which one, Seagram or the UMG Canadian unit, traces its ancestry to the other?",
+            "user": {
+                "Seagram": {
+                    "user_reply": "Seagram is correct",
+                    "ambiguous": false,
+                    "final_answer_text": "Deutsche Grammophon traces its ancestry to Berliner Gramophone",
+                    "FinalAnswer": [
+                        [
+                            "Berliner Gramophone",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did Seagram buy in May 1998?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Seagram bought PolyGram in May 1998."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Which music corporation had Seagram as its parent company?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Seagram was the parent company of Universal Music Group."
+                        }
+                    ]
+                },
+                "UMG Canadian unit": {
+                    "user_reply": "UMG Canadian unit",
+                    "ambiguous": false,
+                    "final_answer_text": "UMG's Canadian unit traces its ancestry to Compo Company",
+                    "FinalAnswer": [
+                        [
+                            "Compo Company",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

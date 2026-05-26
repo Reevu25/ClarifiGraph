@@ -1,0 +1,181 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS_TEXTING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Gary Carstens get a mobile phone for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Gary Carstens got a mobile phone for Kayla."
+            },
+            {
+                "speaker": "user",
+                "text": "Which of these parents actually step in to set boundaries around their teens' texting habits?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Just to narrow it down, which one of these three parents enforces a rule against texting?"
+            },
+            {
+                "speaker": "user",
+                "text": "Gary Carstens, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Gary Carstens prohibits texting for his children during supper and family get-togethers."
+            }
+        ],
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS_TEXTING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Does Linda Roper usually need any intervention?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Linda Roper usually does not need any INTERVENTION."
+            },
+            {
+                "speaker": "user",
+                "text": "Which of these parents actually step in to set boundaries around their teens' texting habits?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Just to narrow it down, which one of these three parents enforces a rule against texting?"
+            },
+            {
+                "speaker": "user",
+                "text": "Actually, I'm looking for Linda Roper."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Linda Roper prohibits texting for her children specifically during meals."
+            }
+        ],
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS_TEXTING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Mary Carstens get a mobile phone for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Mary Carstens got a mobile phone for Kayla."
+            },
+            {
+                "speaker": "user",
+                "text": "What does Mary Carstens believe is good for her children?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She believes all the communication allowed by modern technology is good for Mary Carstens' children."
+            },
+            {
+                "speaker": "user",
+                "text": "Which of these parents actually step in to set boundaries around their teens' texting habits?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Just to narrow it down, which one of these three parents enforces a rule against texting?"
+            },
+            {
+                "speaker": "user",
+                "text": "Mary Carstens is who I meant."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Mary Carstens is the parent identified here as prohibiting texting for her children."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "STORE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What school does Sara Roper attend?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sara Roper attends Kingsley Junior High."
+            },
+            {
+                "speaker": "user",
+                "text": "What does Sara Roper send a lot of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sara Roper sends text messages frequently."
+            },
+            {
+                "speaker": "user",
+                "text": "Where does the article recommend students keep their phones during the school day so they don't get distracted?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Just to clarify, are you asking which of the sisters—Sara or Staci—is the one mentioned as having to store her phone during school?"
+            },
+            {
+                "speaker": "user",
+                "text": "Yeah, I'm focusing on Sara Roper."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The story notes that like other teens, she has to store her phone during school hours to keep it from being a distraction."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "STORE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What school does Staci Roper attend?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She goes to Kingsley Junior High."
+            },
+            {
+                "speaker": "user",
+                "text": "What does Staci Roper start sending?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Staci Roper starts sending text messages."
+            },
+            {
+                "speaker": "user",
+                "text": "Where does the article recommend students keep their phones during the school day so they don't get distracted?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Just to clarify, are you asking which of the sisters—Sara or Staci—is the one mentioned as having to store her phone during school?"
+            },
+            {
+                "speaker": "user",
+                "text": "Actually, I meant Staci Roper."
+            },
+            {
+                "speaker": "assistant",
+                "text": "According to the text, she is supposed to keep her mobile phone stored away during school so it doesn't interfere with class."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

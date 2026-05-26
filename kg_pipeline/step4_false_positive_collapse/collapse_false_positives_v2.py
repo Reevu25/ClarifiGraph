@@ -1,0 +1,757 @@
+"""
+Step 4: False-positive ambiguity detection and collapse — v2.
+
+v2 changes: adds OpenRouter as a third LLM backend (Gemini → GROQ → OpenRouter).
+
+Usage (as module):
+  python -m ambiguity_clarification_pipeline.kg_pipeline.step4_false_positive_collapse.collapse_false_positives_v2 --story-id 5238
+"""
+
+import argparse
+import json
+import re
+import sys
+from copy import deepcopy
+from pathlib import Path
+from time import perf_counter
+from typing import Any, Dict, List, Optional
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+from ...config import (
+    DEFAULT_COQA_PATH,
+    DEFAULT_GEMINI_PRO_MODEL,
+    POSTPROCESSED_TREES_DIR,
+    COLLAPSED_TREES_DIR,
+    COLLAPSED_DATASETS_DIR,
+    COLLAPSED_VIZ_DIR,
+)
+from ...shared.env_utils_v2 import (
+    resolve_gemini_api_key,
+    resolve_groq_api_keys,
+    resolve_groq_model_candidates,
+    resolve_openrouter_api_keys,
+    resolve_openrouter_model_candidates,
+)
+from ...shared.gemini_client import (
+    GeminiGroqFallbackClient,
+    configure_gemini_model,
+    gemini_llm_call,
+    _TextResponse,
+)
+from ...shared.openrouter_client import OpenRouterLLMClient
+from ...shared.json_utils import load_json, save_json
+
+
+_LLM_CALL_COUNT = 0
+
+
+def build_llm_client(
+    gemini_api_key: Optional[str],
+    gemini_model_name: str,
+    groq_api_keys: Optional[List[str]],
+    groq_models: Optional[List[str]],
+    openrouter_api_keys: Optional[List[str]],
+    openrouter_models: Optional[List[str]],
+    verbose: bool = True,
+) -> Any:
+    """Build Gemini → GROQ → OpenRouter client."""
+    has_gemini = bool((gemini_api_key or "").strip())
+    has_groq = bool(groq_api_keys)
+
+    gemini_model = None
+    gemini_init_error: Optional[Exception] = None
+    if has_gemini:
+        try:
+            gemini_model = configure_gemini_model(gemini_api_key, gemini_model_name)
+        except Exception as exc:
+            gemini_init_error = exc
+
+    if gemini_model is not None or has_groq:
+        return GeminiGroqFallbackClient(
+            gemini_model=gemini_model,
+            gemini_model_name=gemini_model_name,
+            groq_api_keys=groq_api_keys,
+            groq_models=groq_models,
+            verbose=verbose,
+            gemini_init_error=gemini_init_error,
+        )
+
+    if openrouter_api_keys and openrouter_models:
+        return _OpenRouterShim(
+            OpenRouterLLMClient(
+                api_keys=openrouter_api_keys,
+                models=openrouter_models,
+                verbose=verbose,
+            )
+        )
+
+    raise ValueError(
+        "No LLM backend configured. Provide Gemini, GROQ, or OpenRouter credentials."
+    )
+
+
+class _OpenRouterShim:
+    def __init__(self, client: OpenRouterLLMClient) -> None:
+        self._client = client
+
+    def generate_text(self, prompt: str, label: str = "", verbose: Optional[bool] = None) -> str:
+        if label and (verbose is None or verbose):
+            print(f"  [LLM] {label} [OpenRouter]", flush=True)
+        return self._client.call(prompt)
+
+    def generate_content(self, prompt: str) -> Any:
+        return _TextResponse(self.generate_text(prompt, verbose=False))
+
+
+def parse_story_ids(story_id: Optional[str], story_ids: Optional[str]) -> List[str]:
+    parsed: List[str] = []
+    if story_id:
+        parsed.append(str(story_id).strip())
+    if story_ids:
+        parsed.extend([sid.strip() for sid in str(story_ids).split(",") if sid.strip()])
+    deduped: List[str] = []
+    seen: set = set()
+    for sid in parsed:
+        if sid not in seen:
+            seen.add(sid)
+            deduped.append(sid)
+    return deduped
+
+
+def load_story_text(story_id: str, coqa_path: Path) -> str:
+    data = load_json(coqa_path)
+    entries = data["data"]
+    target = str(story_id)
+    for entry in entries:
+        if isinstance(entry, dict) and str(entry.get("id")) == target:
+            return entry.get("story", "")
+    try:
+        index = int(target)
+    except ValueError as exc:
+        raise KeyError(f"Story ID {story_id} not found by CoQA `id` and is not numeric") from exc
+    if index < 0 or index >= len(entries):
+        raise IndexError(f"Story ID {story_id} out of CoQA bounds (0-{len(entries)-1})")
+    return entries[index]["story"]
+
+
+def llm_call(model: Any, prompt: str, label: str = "") -> str:
+    global _LLM_CALL_COUNT
+    _LLM_CALL_COUNT += 1
+    return gemini_llm_call(model, prompt, label=f"[{_LLM_CALL_COUNT}] {label}", verbose=True)
+
+
+# ── False-positive detection prompt ──────────────────────────────────────────
+
+FALSE_POSITIVE_PROMPT = """You are an expert at detecting FALSE POSITIVE ambiguity in conversational clarification trees.
+
+## STORY CONTEXT
+{story}
+
+## TASK
+I have a clarification node in a conversation tree. The system asks the user to choose between these options:
+
+CLARIFICATION QUESTION: "{clarification_question}"
+
+OPTIONS:
+{options_text}
+
+ANSWERS FOR EACH OPTION:
+{answers_text}
+
+## YOUR JUDGMENT — BE VERY STRICT
+
+Determine if this clarification is a TRUE ambiguity or a FALSE POSITIVE.
+
+A FALSE POSITIVE is ONLY when the options refer to the EXACT SAME entity/fact/event at different levels of SPATIAL or PHYSICAL granularity:
+- A TOWN vs a BUILDING located in that town
+- A COUNTRY vs a CITY in that country
+- A GENERAL LOCATION vs a SPECIFIC ADDRESS within it
+- AN EVENT which is PART OF A LARGER EVENT
+- The key test: one option PHYSICALLY CONTAINS the other
+
+EVERYTHING ELSE IS TRUE AMBIGUITY:
+- Two DIFFERENT PEOPLE, even family members
+- Two DIFFERENT EVENTS, even if related
+- Two different ROLES or FACTS about related entities
+- Options where the ANSWERS are meaningfully different
+
+IMPORTANT: When in doubt, ALWAYS choose TRUE_AMBIGUITY.
+
+Return ONLY this JSON:
+```json
+{{
+    "verdict": "TRUE_AMBIGUITY" or "FALSE_POSITIVE",
+    "reason": "one sentence explanation",
+    "merged_answer": "if FALSE_POSITIVE, write a single comprehensive answer combining info from all options. If TRUE_AMBIGUITY, leave empty string."
+}}
+```
+"""
+
+
+def check_false_positive(
+    model: Any,
+    story_text: str,
+    node: Dict[str, Any],
+    relation_name: str,
+) -> Dict[str, Any]:
+    cq = node.get("clarification_question", "")
+    raw_options = node.get("clarification_options", [])
+    options = raw_options if isinstance(raw_options, list) else []
+    raw_user = node.get("user", {})
+    user_branches = raw_user if isinstance(raw_user, dict) else {}
+
+    options_text = ""
+    for i, opt in enumerate(options):
+        if isinstance(opt, list) and len(opt) > 0:
+            entity = str(opt[0])
+        elif isinstance(opt, str):
+            entity = opt
+        else:
+            entity = str(opt)
+        options_text += f"  {i+1}. {entity}\n"
+    if not options_text:
+        options_text = "  (no options listed)\n"
+
+    answers_text = ""
+    for key, branch in user_branches.items():
+        if not isinstance(branch, dict):
+            answers_text += f"  Option '{key}': (malformed branch)\n"
+            continue
+        fa_text = branch.get("final_answer_text", "")
+        answers_text += f"  Option '{key}': {fa_text}\n"
+    if not answers_text:
+        answers_text = "  (no resolved answers available)\n"
+
+    prompt = FALSE_POSITIVE_PROMPT.format(
+        story=story_text,
+        clarification_question=cq,
+        options_text=options_text,
+        answers_text=answers_text,
+    )
+
+    response_text = llm_call(
+        model,
+        prompt,
+        label=f"Check false-positive for '{relation_name}' — '{cq[:60]}...'",
+    )
+
+    try:
+        fenced = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.IGNORECASE | re.DOTALL)
+        blocks = fenced.findall(response_text)
+        if blocks:
+            result = json.loads(blocks[0])
+        else:
+            start = response_text.find("{")
+            end = response_text.rfind("}")
+            if start != -1 and end != -1:
+                result = json.loads(response_text[start:end+1])
+            else:
+                raise ValueError("No JSON found")
+        return result
+    except (json.JSONDecodeError, ValueError):
+        print(f"      ⚠ Could not parse LLM response, treating as TRUE_AMBIGUITY", flush=True)
+        return {"verdict": "TRUE_AMBIGUITY", "reason": "Parse failure", "merged_answer": ""}
+
+
+def _collect_all_final_answers(node: Dict[str, Any]) -> List[list]:
+    answers = []
+    if "FinalAnswer" in node:
+        for fa in node["FinalAnswer"]:
+            if fa not in answers:
+                answers.append(fa)
+    for child in node.get("user", {}).values():
+        for fa in _collect_all_final_answers(child):
+            if fa not in answers:
+                answers.append(fa)
+    return answers
+
+
+_STRUCTURAL_KEYS_DROPPED_ON_COLLAPSE = {
+    "ambiguous",
+    "clarification_question",
+    "clarification_options",
+    "user",
+    "final_answer_text",
+    "FinalAnswer",
+}
+
+
+def collapse_node(node: Dict[str, Any], merged_answer: str) -> Dict[str, Any]:
+    collapsed: Dict[str, Any] = {}
+    # Preserve any non-structural keys (e.g. metadata added upstream) so we don't
+    # silently drop fields the rest of the pipeline may rely on.
+    for key, value in node.items():
+        if key in _STRUCTURAL_KEYS_DROPPED_ON_COLLAPSE:
+            continue
+        collapsed[key] = value
+    collapsed["ambiguous"] = False
+    collapsed["final_answer_text"] = merged_answer
+    collapsed["FinalAnswer"] = _collect_all_final_answers(node)
+    return collapsed
+
+
+def walk_and_collapse(
+    node: Dict[str, Any],
+    model: Any,
+    story_text: str,
+    relation_name: str,
+    path: str = "root",
+) -> Dict[str, Any]:
+    if not node.get("ambiguous"):
+        return node
+
+    user_branches = node.get("user", {})
+    if not isinstance(user_branches, dict):
+        user_branches = {}
+
+    if user_branches:
+        new_user = {}
+        for key, child in user_branches.items():
+            if isinstance(child, dict):
+                new_user[key] = walk_and_collapse(child, model, story_text, relation_name, f"{path} → {key}")
+            else:
+                new_user[key] = child
+        node = {**node, "user": new_user}
+        user_branches = new_user
+
+    # An ambiguous node with no usable children can't be reasoned about — leave it alone.
+    if not user_branches:
+        print(f"\n    Skipping node at '{path}': ambiguous but has no children", flush=True)
+        return node
+
+    all_children_resolved = all(
+        isinstance(child, dict) and not child.get("ambiguous", False)
+        for child in user_branches.values()
+    )
+
+    if not all_children_resolved:
+        return node
+
+    options = node.get("clarification_options", [])
+    if not isinstance(options, list) or len(options) < 2:
+        # A "clarification" with fewer than 2 options is structurally degenerate.
+        # Don't bother the LLM — just keep the node as-is.
+        print(f"\n    Skipping node at '{path}': fewer than 2 clarification options", flush=True)
+        return node
+
+    print(f"\n    Checking node at '{path}':", flush=True)
+    print(f"      Clarification: \"{node.get('clarification_question', '')[:80]}\"", flush=True)
+    print(f"      Options: {[opt[0] if isinstance(opt, list) else opt for opt in options]}", flush=True)
+
+    result = check_false_positive(model, story_text, node, relation_name)
+    verdict = result.get("verdict", "TRUE_AMBIGUITY")
+    reason = result.get("reason", "")
+    merged_answer = result.get("merged_answer", "")
+    if not isinstance(merged_answer, str):
+        merged_answer = ""
+    merged_answer = merged_answer.strip()
+
+    # Sanity bounds on the merged answer — guard against the LLM returning an essay
+    # or a stub that wouldn't make sense as a final_answer_text leaf.
+    MAX_MERGED_ANSWER_CHARS = 1000
+    MIN_MERGED_ANSWER_CHARS = 3
+    merged_answer_ok = MIN_MERGED_ANSWER_CHARS <= len(merged_answer) <= MAX_MERGED_ANSWER_CHARS
+
+    if verdict == "FALSE_POSITIVE" and merged_answer_ok:
+        print(f"      ♻️  FALSE POSITIVE detected!", flush=True)
+        print(f"      Reason: {reason}", flush=True)
+        print(f"      Merged answer: \"{merged_answer[:100]}{'...' if len(merged_answer) > 100 else ''}\"", flush=True)
+        return collapse_node(node, merged_answer)
+    elif verdict == "FALSE_POSITIVE":
+        # The LLM said FP but gave us nothing usable to merge with. Don't collapse blindly.
+        print(f"      ⚠ FALSE_POSITIVE verdict but merged_answer is empty/invalid "
+              f"(len={len(merged_answer)}) — keeping as TRUE_AMBIGUITY", flush=True)
+        print(f"      Reason: {reason}", flush=True)
+        return node
+    else:
+        print(f"      ✔ TRUE AMBIGUITY — keeping as-is", flush=True)
+        print(f"      Reason: {reason}", flush=True)
+        return node
+
+
+def generate_relation_viz(relation_name: str, node: Dict[str, Any]) -> str:
+    lines: List[str] = []
+
+    def _render(n: Dict, prefix: str, is_last: bool, is_root: bool) -> None:
+        connector = "└── " if is_last else "├── "
+        child_prefix = "    " if is_last else "│   "
+
+        if is_root:
+            iq = n.get("initial_question", "N/A")
+            lines.append(f'{prefix}└── ❓ Initial Q: "{iq}"')
+            cq = n.get("clarification_question", "")
+            if cq:
+                lines.append(f'{prefix}    └── 🔎 Clarification: "{cq}"')
+            if "user" in n:
+                keys = list(n["user"].keys())
+                for i, key in enumerate(keys):
+                    _render(n["user"][key], prefix + "        ", i == len(keys) - 1, False)
+            elif n.get("ambiguous") is False:
+                fa_text = n.get("final_answer_text", "N/A")
+                lines.append(f'{prefix}    └── ✅ FINAL: "{fa_text}"')
+            return
+
+        user_reply = n.get("user_reply", "UNKNOWN")
+        lines.append(f'{prefix}{connector}🗣️ Reply: "{user_reply}"')
+        content_prefix = prefix + child_prefix
+
+        # Render prior context turns (Step 2a output) if this branch has them.
+        prior_turns = n.get("prior_turns")
+        if isinstance(prior_turns, list) and prior_turns:
+            i = 0
+            pair_idx = 0
+            while i + 1 < len(prior_turns):
+                pair_idx += 1
+                q = prior_turns[i].get("text", "") if isinstance(prior_turns[i], dict) else ""
+                a = prior_turns[i + 1].get("text", "") if isinstance(prior_turns[i + 1], dict) else ""
+                lines.append(f'{content_prefix}├── 📜 Prior {pair_idx} Q: "{q}"')
+                lines.append(f'{content_prefix}├── 📜 Prior {pair_idx} A: "{a}"')
+                i += 2
+
+        if n.get("ambiguous"):
+            cq = n.get("clarification_question", "N/A")
+            lines.append(f'{content_prefix}└── 🔎 Clarification: "{cq}"')
+            if "user" in n:
+                keys = list(n["user"].keys())
+                for i, key in enumerate(keys):
+                    _render(n["user"][key], content_prefix + "    ", i == len(keys) - 1, False)
+        else:
+            fa_text = n.get("final_answer_text", "N/A")
+            lines.append(f'{content_prefix}└── ✅ FINAL: "{fa_text}"')
+
+    lines.append(f"├── {relation_name}")
+    _render(node, "    ", True, True)
+    return "\n".join(lines)
+
+
+def generate_full_visualization(story_id: str, tree_data: Dict[str, Any]) -> str:
+    story_tree = tree_data.get(story_id, tree_data)
+    lines = [f"root: {story_id}"]
+    for relation_name, relation_node in story_tree.items():
+        lines.append(generate_relation_viz(relation_name, relation_node))
+        lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def tree_to_dialogues(
+    story_id: str,
+    relation_name: str,
+    node: Dict[str, Any],
+    history: Optional[List[Dict]] = None,
+) -> List[List[Dict]]:
+    if history is None:
+        history = []
+
+    dialogues = []
+    iq = node.get("initial_question", "")
+    if iq and not history:
+        history = [{"speaker": "user", "text": iq}]
+
+    cq = node.get("clarification_question", "")
+    if cq:
+        current = history + [{"speaker": "assistant", "text": cq}]
+    else:
+        current = history[:]
+
+    if node.get("ambiguous") is False:
+        # Always emit the assistant turn so the dataset matches the viz and the
+        # turn count is stable. Use "N/A" as a sentinel when the leaf lost its
+        # final_answer_text (Step 3's guard should normally prevent this).
+        fa_text = node.get("final_answer_text") or "N/A"
+        current = current + [{"speaker": "assistant", "text": fa_text}]
+        dialogues.append(current)
+        return dialogues
+
+    for key, child in node.get("user", {}).items():
+        reply = child.get("user_reply", key)
+        prior_turns = child.get("prior_turns") or []
+        # Prior turns belong BEFORE the ambiguous segment (initial Q,
+        # clarification, user reply, final answer). Splice them in front of
+        # the current dialogue so the dataset matches the viz layout.
+        child_history = list(prior_turns) + list(current) + [{"speaker": "user", "text": reply}]
+        dialogues.extend(tree_to_dialogues(story_id, relation_name, child, child_history))
+
+    return dialogues
+
+
+def build_nested_record(
+    story_id: str,
+    relation_name: str,
+    node: Dict[str, Any],
+) -> Optional[Dict[str, Any]]:
+    """Build one nested training record for a relation root.
+
+    Schema:
+        {
+          "story_id": str,
+          "target_relation": str,
+          "ambiguous": true,
+          "ambiguous_user_question": str,        # the user turn flagged ambiguous
+          "clarification_question": str,         # assistant's clarification
+          "branches": [ <branch>, ... ]
+        }
+
+    Branch schema (leaf):
+        {
+          "reply": str,
+          "ambiguous": false,
+          "final_answer": str,
+          "prior_turns": [{"speaker": ..., "text": ...}, ...]
+        }
+
+    Branch schema (nested ambiguity):
+        {
+          "reply": str,
+          "ambiguous": true,
+          "clarification_question": str,
+          "prior_turns": [...],
+          "branches": [ ... ]                    # recursive
+        }
+
+    Returns ``None`` for non-ambiguous roots (a single-answer "relation" isn't
+    a training target).
+    """
+    if not isinstance(node, dict) or not node.get("ambiguous"):
+        return None
+
+    return {
+        "story_id": story_id,
+        "target_relation": relation_name,
+        "ambiguous": True,
+        "ambiguous_user_question": str(node.get("initial_question", "") or "").strip(),
+        "clarification_question": str(node.get("clarification_question", "") or "").strip(),
+        "branches": [
+            _build_branch(option_key, child_node)
+            for option_key, child_node in (node.get("user") or {}).items()
+        ],
+    }
+
+
+def _build_branch(option_key: str, child_node: Dict[str, Any]) -> Dict[str, Any]:
+    if not isinstance(child_node, dict):
+        return {
+            "reply": option_key,
+            "ambiguous": False,
+            "final_answer": "",
+            "prior_turns": [],
+        }
+    reply = str(child_node.get("user_reply", option_key) or option_key).strip()
+    prior_turns = child_node.get("prior_turns") or []
+    if not isinstance(prior_turns, list):
+        prior_turns = []
+    if child_node.get("ambiguous"):
+        return {
+            "reply": reply,
+            "ambiguous": True,
+            "clarification_question": str(child_node.get("clarification_question", "") or "").strip(),
+            "prior_turns": prior_turns,
+            "branches": [
+                _build_branch(k, c)
+                for k, c in (child_node.get("user") or {}).items()
+            ],
+        }
+    return {
+        "reply": reply,
+        "ambiguous": False,
+        "final_answer": str(child_node.get("final_answer_text", "") or "").strip(),
+        "prior_turns": prior_turns,
+    }
+
+
+def process_story(
+    story_id: str,
+    model: Any,
+    coqa_path: Path,
+) -> Dict[str, Any]:
+    print(f"\n{'='*60}", flush=True)
+    print(f"Processing story: {story_id}", flush=True)
+    print(f"{'='*60}", flush=True)
+
+    input_path = POSTPROCESSED_TREES_DIR / f"postprocessed_ambiguity_tree_{story_id}.json"
+    if not input_path.exists():
+        raise FileNotFoundError(f"Postprocessed tree not found: {input_path}")
+
+    output_tree_path = COLLAPSED_TREES_DIR / f"collapsed_ambiguity_tree_{story_id}.json"
+    output_viz_path = COLLAPSED_VIZ_DIR / f"collapsed_tree_visualization_{story_id}.txt"
+    output_dataset_path = COLLAPSED_DATASETS_DIR / f"collapsed_dataset_{story_id}.json"
+
+    print(f"Loading story and postprocessed tree", flush=True)
+    story_text = load_story_text(story_id, coqa_path)
+    tree_data = load_json(input_path)
+    print(f"Story length: {len(story_text)} chars", flush=True)
+
+    story_tree = tree_data.get(story_id, tree_data)
+    relations = list(story_tree.keys())
+    print(f"Relations: {relations}", flush=True)
+
+    print(f"\nScanning for false-positive ambiguity nodes", flush=True)
+    collapsed_tree = {}
+    total_collapses = 0
+
+    for rel_name in relations:
+        print(f"\n  ── Relation: {rel_name} ──", flush=True)
+        original_node = deepcopy(story_tree[rel_name])
+        collapsed_node = walk_and_collapse(original_node, model, story_text, rel_name)
+        collapsed_tree[rel_name] = collapsed_node
+
+        def count_ambiguous(n):
+            c = 1 if n.get("ambiguous") else 0
+            for child in n.get("user", {}).values():
+                c += count_ambiguous(child)
+            return c
+
+        orig_amb = count_ambiguous(story_tree[rel_name])
+        new_amb = count_ambiguous(collapsed_node)
+        collapses_here = orig_amb - new_amb
+        if collapses_here > 0:
+            total_collapses += collapses_here
+            print(f"  ✔ {collapses_here} node(s) collapsed in {rel_name}", flush=True)
+        else:
+            print(f"  ✔ No false positives in {rel_name}", flush=True)
+
+    print(f"\nSaving results ({total_collapses} total collapses)", flush=True)
+
+    output_data = {story_id: collapsed_tree}
+    save_json(output_data, output_tree_path)
+    print(f"  Tree saved: {output_tree_path}", flush=True)
+
+    viz_text = generate_full_visualization(story_id, output_data)
+    output_viz_path.parent.mkdir(parents=True, exist_ok=True)
+    output_viz_path.write_text(viz_text, encoding="utf-8")
+    print(f"  Visualization saved: {output_viz_path}", flush=True)
+
+    # Build one nested training record per ambiguous relation. Non-ambiguous
+    # roots (single-answer relations that survived earlier filters) are skipped
+    # because they're not a meaningful training target.
+    all_dataset_records: List[Dict[str, Any]] = []
+    for rel_name, rel_node in collapsed_tree.items():
+        record = build_nested_record(story_id, rel_name, rel_node)
+        if record is not None:
+            all_dataset_records.append(record)
+    save_json(all_dataset_records, output_dataset_path)
+    print(
+        f"  Dataset saved (nested format, {len(all_dataset_records)} record(s)): "
+        f"{output_dataset_path}",
+        flush=True,
+    )
+
+    return {
+        "story_id": story_id,
+        "relations": len(relations),
+        "collapses": total_collapses,
+        "tree": str(output_tree_path),
+        "dataset": str(output_dataset_path),
+        "visualization": str(output_viz_path),
+    }
+
+
+# ── Main ──────────────────────────────────────────────────────────────────────
+
+def main():
+    global _LLM_CALL_COUNT
+    _LLM_CALL_COUNT = 0
+
+    parser = argparse.ArgumentParser(description="Collapse false-positive ambiguity nodes — v2 (adds OpenRouter)")
+    parser.add_argument("--story-id", default=None)
+    parser.add_argument("--story-ids", default=None)
+    parser.add_argument("--dotenv-path", default=None)
+    parser.add_argument("--gemini-api-key", default=None)
+    parser.add_argument("--groq-api-key", default=None)
+    parser.add_argument("--groq-model", default=None)
+    parser.add_argument("--openrouter-api-key", default=None, help="OpenRouter API key")
+    parser.add_argument("--openrouter-model", default=None, help="OpenRouter model override")
+    parser.add_argument("--model", default=DEFAULT_GEMINI_PRO_MODEL)
+    parser.add_argument("--coqa-path", type=Path, default=DEFAULT_COQA_PATH)
+    args = parser.parse_args()
+
+    story_ids = parse_story_ids(args.story_id, args.story_ids)
+    if not story_ids:
+        raise ValueError("Provide --story-id or --story-ids.")
+
+    print(f"Starting collapse_false_positives_v2", flush=True)
+    print(f"Story IDs : {story_ids}", flush=True)
+    print(f"Model     : {args.model}", flush=True)
+
+    print(f"[1/3] Resolving LLM configuration", flush=True)
+
+    gemini_api_key: Optional[str] = None
+    try:
+        gemini_api_key = resolve_gemini_api_key(args.gemini_api_key, args.dotenv_path)
+        print("Gemini API key configured", flush=True)
+    except ValueError as exc:
+        print(f"Gemini unavailable: {exc}", flush=True)
+
+    groq_api_keys: List[str] = []
+    groq_models: List[str] = []
+    try:
+        groq_api_keys = resolve_groq_api_keys(args.groq_api_key, args.dotenv_path)
+        groq_models = resolve_groq_model_candidates(args.groq_model, args.dotenv_path)
+        print(f"GROQ fallback ready with {len(groq_api_keys)} key(s)", flush=True)
+    except ValueError as exc:
+        print(f"GROQ fallback disabled: {exc}", flush=True)
+
+    openrouter_api_keys: List[str] = []
+    openrouter_models: List[str] = []
+    try:
+        openrouter_api_keys = resolve_openrouter_api_keys(args.openrouter_api_key, args.dotenv_path)
+        openrouter_models = resolve_openrouter_model_candidates(args.openrouter_model, args.dotenv_path)
+        print(f"OpenRouter fallback ready with {len(openrouter_api_keys)} key(s) → {openrouter_models}", flush=True)
+    except ValueError as exc:
+        print(f"OpenRouter fallback disabled: {exc}", flush=True)
+
+    model = build_llm_client(
+        gemini_api_key=gemini_api_key,
+        gemini_model_name=args.model,
+        groq_api_keys=groq_api_keys,
+        groq_models=groq_models,
+        openrouter_api_keys=openrouter_api_keys,
+        openrouter_models=openrouter_models,
+        verbose=True,
+    )
+
+    print(f"\n[2/3] Processing stories", flush=True)
+    overall_start = perf_counter()
+    results: List[Dict[str, Any]] = []
+    failed: List[str] = []
+    total = len(story_ids)
+
+    for index, story_id in enumerate(story_ids, start=1):
+        print(f"\n[Progress] Starting story {index}/{total} (ID: {story_id})", flush=True)
+        try:
+            result = process_story(story_id=story_id, model=model, coqa_path=args.coqa_path)
+            results.append(result)
+            print(
+                f"[Progress] Done {index}/{total} | Success: {len(results)} | Failed: {len(failed)}",
+                flush=True,
+            )
+        except Exception as exc:
+            failed.append(story_id)
+            print(f"\n[ERROR] Story {story_id} failed: {exc}", flush=True)
+            print(
+                f"[Progress] Done {index}/{total} | Success: {len(results)} | Failed: {len(failed)}",
+                flush=True,
+            )
+
+    elapsed = perf_counter() - overall_start
+
+    print(f"\n[3/3] Summary", flush=True)
+    print(f"{'='*60}", flush=True)
+    print(f"  Total stories requested : {len(story_ids)}", flush=True)
+    print(f"  Successful             : {len(results)}", flush=True)
+    print(f"  Failed                 : {len(failed)}", flush=True)
+    if failed:
+        print(f"  Failed IDs             : {failed}", flush=True)
+    print(f"  Total collapses        : {sum(r['collapses'] for r in results)}", flush=True)
+    print(f"  Time elapsed           : {elapsed:.1f}s ({elapsed/60:.1f} min)", flush=True)
+    print(f"{'='*60}", flush=True)
+
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

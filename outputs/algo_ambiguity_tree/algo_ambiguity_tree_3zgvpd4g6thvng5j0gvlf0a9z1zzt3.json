@@ -1,0 +1,188 @@
+{
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "GET_ON_WELL_WITH": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "MJ",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Rudy Saldia",
+                    "NEVER_HURTS"
+                ],
+                [
+                    "MJ",
+                    "GET_ON_WELL_WITH"
+                ]
+            ],
+            "user": {
+                "Rudy Saldia": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "MJ",
+                            "##&first"
+                        ],
+                        [
+                            "Rudy Saldia",
+                            "NEVER_HURTS"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "MJ",
+                            "TRAINED"
+                        ],
+                        [
+                            "Rudy Saldia",
+                            "GET_ON_WELL_WITH"
+                        ]
+                    ],
+                    "user": {
+                        "MJ": {
+                            "ambiguous": true,
+                            "currentPath": [
+                                [
+                                    "MJ",
+                                    "##&first"
+                                ],
+                                [
+                                    "Rudy Saldia",
+                                    "NEVER_HURTS"
+                                ],
+                                [
+                                    "MJ",
+                                    "TRAINED"
+                                ]
+                            ],
+                            "clarificationOptions": [
+                                [
+                                    "MJ",
+                                    "GET_ON_WELL_WITH"
+                                ],
+                                [
+                                    "Rudy Saldia",
+                                    "GET_ON_WELL_WITH"
+                                ]
+                            ],
+                            "user": {
+                                "MJ": {
+                                    "ambiguous": false,
+                                    "currentPath": [
+                                        [
+                                            "MJ",
+                                            "##&first"
+                                        ],
+                                        [
+                                            "Rudy Saldia",
+                                            "NEVER_HURTS"
+                                        ],
+                                        [
+                                            "MJ",
+                                            "TRAINED"
+                                        ]
+                                    ],
+                                    "FinalAnswer": [
+                                        [
+                                            "Rudy Saldia",
+                                            "GET_ON_WELL_WITH"
+                                        ]
+                                    ]
+                                },
+                                "Rudy Saldia": {
+                                    "ambiguous": false,
+                                    "currentPath": [
+                                        [
+                                            "MJ",
+                                            "##&first"
+                                        ],
+                                        [
+                                            "Rudy Saldia",
+                                            "NEVER_HURTS"
+                                        ],
+                                        [
+                                            "MJ",
+                                            "TRAINED"
+                                        ],
+                                        [
+                                            "Rudy Saldia",
+                                            "GET_ON_WELL_WITH"
+                                        ]
+                                    ],
+                                    "FinalAnswer": [
+                                        [
+                                            "MJ",
+                                            "GET_ON_WELL_WITH"
+                                        ]
+                                    ]
+                                }
+                            }
+                        },
+                        "Rudy Saldia": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "MJ",
+                                    "##&first"
+                                ],
+                                [
+                                    "Rudy Saldia",
+                                    "NEVER_HURTS"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "MJ",
+                                    "GET_ON_WELL_WITH"
+                                ]
+                            ]
+                        }
+                    }
+                },
+                "MJ": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "MJ",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Rudy Saldia",
+                            "GET_ON_WELL_WITH"
+                        ]
+                    ]
+                }
+            }
+        },
+        "HAVE_GREAT_TIME": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "work",
+                    "HAVE_GREAT_TIME"
+                ]
+            ]
+        },
+        "LOCATED_IN": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "MJ",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Philadelphia",
+                    "LOCATED_IN"
+                ]
+            ]
+        }
+    }
+}

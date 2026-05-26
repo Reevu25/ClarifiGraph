@@ -1,0 +1,17 @@
+root: 37trt2x24qr5rf6yi81ercgxb2ybjt
+├── ASKED
+    └── ❓ Initial Q: "In that supermarket interaction, whose question about the children is the story focusing on?"
+        └── 🔎 Clarification: "To be clear, are you asking who the elderly couple asked, or who Mirth Pham asked?"
+            ├── 🗣️ Reply: "I meant the elderly couple."
+            │   ├── 📜 Prior 1 Q: "What do the elderly couple say they like about their children having their own lives?"
+            │   ├── 📜 Prior 1 A: "The elderly couple value Independence and prefer to do things on their own."
+            │   ├── 📜 Prior 2 Q: "What did the elderly couple do after Mirth Pham retrieved the cereal box for them?"
+            │   ├── 📜 Prior 2 A: "The elderly couple expressed gratitude to Mirth Pham for getting the cereal."
+            │   └── ✅ FINAL: "Actually, the elderly couple didn't ask anyone a question during that exchange; they were the ones being asked by Mirth."
+            └── 🗣️ Reply: "Yeah, it was Mirth Pham."
+                ├── 📜 Prior 1 Q: "Where has Mirth Pham been living for almost two years?"
+                ├── 📜 Prior 1 A: "Mirth Pham has been living in America for almost two years."
+                ├── 📜 Prior 2 Q: "What does Mirth Pham still not fully understand?"
+                ├── 📜 Prior 2 A: "Mirth Pham has much to learn about America."
+                └── ✅ FINAL: "Mirth Pham was the one who asked the elderly couple about their children."
+

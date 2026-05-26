@@ -1,0 +1,154 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS_TEXTING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Gary Carstens get a mobile phone for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Gary Carstens got a mobile phone for Kayla."
+            },
+            {
+                "speaker": "user",
+                "text": "What general settings typically enforce restrictions on texting for younger users?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which prohibits texting: Gary Carstens, Linda Roper, or Mary Carstens?"
+            },
+            {
+                "speaker": "user",
+                "text": "Gary Carstens"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Gary Carstens' children are prohibited from texting"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS_TEXTING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Does Linda Roper usually need any intervention?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Linda Roper usually does not need any INTERVENTION."
+            },
+            {
+                "speaker": "user",
+                "text": "What general settings typically enforce restrictions on texting for younger users?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which prohibits texting: Gary Carstens, Linda Roper, or Mary Carstens?"
+            },
+            {
+                "speaker": "user",
+                "text": "Linda Roper"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Linda Roper's children are prohibited from texting"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS_TEXTING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Mary Carstens get a mobile phone for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Mary Carstens got a mobile phone for Kayla."
+            },
+            {
+                "speaker": "user",
+                "text": "What does Mary Carstens believe is good for her children?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She believes all the communication allowed by modern technology is good for Mary Carstens' children."
+            },
+            {
+                "speaker": "user",
+                "text": "What general settings typically enforce restrictions on texting for younger users?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which prohibits texting: Gary Carstens, Linda Roper, or Mary Carstens?"
+            },
+            {
+                "speaker": "user",
+                "text": "Mary Carstens"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Mary Carstens' children are prohibited from texting"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "STORE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is it generally recommended to keep personal belongings to prevent distractions during focused hours?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Sara Roper or Staci Roper is recommended to store their personal belongings to prevent distractions during focused hours?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Sara Roper"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sara Roper stores her mobile phone during school"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "STORE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is it generally recommended to keep personal belongings to prevent distractions during focused hours?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Sara Roper or Staci Roper is recommended to store their personal belongings to prevent distractions during focused hours?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Staci Roper"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Staci Roper stores a mobile phone"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]
