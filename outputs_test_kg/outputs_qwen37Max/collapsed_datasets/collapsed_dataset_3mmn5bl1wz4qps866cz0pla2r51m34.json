@@ -1,0 +1,104 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "WORKS_AS",
+        "ambiguous": true,
+        "ambiguous_user_question": "What kind of jobs do the adults in the story have?",
+        "clarification_question": "Which adult are you curious about—Richard Sullivan or Tim Shannon?",
+        "branches": [
+            {
+                "reply": "Richard Sullivan",
+                "ambiguous": false,
+                "final_answer": "He's a teacher at Illinois State University.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What does Richard Sullivan think about text messaging?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Richard Sullivan considers text messaging an important communication tool for youth."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "At which university does Richard Sullivan teach?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He teaches at Illinois State University."
+                    }
+                ]
+            },
+            {
+                "reply": "Tim Shannon, the psychologist.",
+                "ambiguous": false,
+                "final_answer": "He's a child psychologist at Carle Clinic.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What does Tim Shannon say parents should do?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Tim Shannon advises parents to monitor their children's mobile phone use."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Where does Tim Shannon work?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He works at Carle Clinic."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "ambiguous": true,
+        "ambiguous_user_question": "When do you think it's appropriate to ban certain types of communication?",
+        "clarification_question": "Are you asking about Linda Roper's rule against texting at meals, or about the restrictions Sara Roper faces?",
+        "branches": [
+            {
+                "reply": "Linda Roper, definitely.",
+                "ambiguous": false,
+                "final_answer": "Linda Roper doesn't allow her children to text during meals.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "How often does Linda Roper intervene with her children?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "She rarely intervenes with Linda Roper's children."
+                    }
+                ]
+            },
+            {
+                "reply": "Sara Roper.",
+                "ambiguous": false,
+                "final_answer": "Sara Roper can't text during meals at home, and the Carstens family also prohibits it at family get-togethers.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who is Sara Roper's sister?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Staci Roper is Sara Roper's sister."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What does Sara Roper send?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Sara Roper sends text messages."
+                    }
+                ]
+            }
+        ]
+    }
+]

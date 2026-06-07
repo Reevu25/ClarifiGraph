@@ -1,0 +1,722 @@
+[
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "HAS_GREAT_TIME_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How does companionship enhance daily work?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean who ensures no one gets hurt, Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how companionship enhances daily work for Rudy Saldia or for MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, of course"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia has a great time"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "HAS_GREAT_TIME_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How does companionship enhance daily work?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean who ensures no one gets hurt, Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how companionship enhances daily work for Rudy Saldia or for MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He has a great time with MJ"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "HAS_GREAT_TIME_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How does companionship enhance daily work?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean who ensures no one gets hurt, Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia trained the cat"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He has a great time with MJ"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "HAS_GREAT_TIME_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How does companionship enhance daily work?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean who ensures no one gets hurt, Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia has a great time with someone"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "GETS_ON_WELL_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How does a shared daily routine build such a strong bond between a person and an animal?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts MJ or whether MJ never hurts Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MJ"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the companionship of Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about spotting MJ or Rudy Saldia riding along with someone?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia gets on well"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "GETS_ON_WELL_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How does a shared daily routine build such a strong bond between a person and an animal?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts MJ or whether MJ never hurts Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MJ"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the companionship of Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about spotting MJ or Rudy Saldia riding along with someone?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ gets on well with him"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "GETS_ON_WELL_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How does a shared daily routine build such a strong bond between a person and an animal?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts MJ or whether MJ never hurts Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MJ"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the companionship of Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about spotting MJ or Rudy Saldia riding along with someone?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ is easy to get on well with"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "GETS_ON_WELL_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How does a shared daily routine build such a strong bond between a person and an animal?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts MJ or whether MJ never hurts Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MJ"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the companionship of Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia gets on well"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "GETS_ON_WELL_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How does a shared daily routine build such a strong bond between a person and an animal?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts MJ or whether MJ never hurts Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia is the one who trained her"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He gets on well with MJ"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "GETS_ON_WELL_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How does a shared daily routine build such a strong bond between a person and an animal?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts MJ or whether MJ never hurts Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MJ"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia gets on well"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What type of job might involve having a pet accompany you on your daily route?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how Rudy Saldia trained MJ, or about how MJ became at ease on his shoulders?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ was trained"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about spotting MJ the cat or Rudy Saldia the postman?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is a cat"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What type of job might involve having a pet accompany you on your daily route?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how Rudy Saldia trained MJ, or about how MJ became at ease on his shoulders?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ was trained"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about spotting MJ the cat or Rudy Saldia the postman?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MJ or Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia is a postman"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What type of job might involve having a pet accompany you on your daily route?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how Rudy Saldia trained MJ, or about how MJ became at ease on his shoulders?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ was trained"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about spotting MJ the cat or Rudy Saldia the postman?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ gets on well with Rudy"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ is a cat"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What type of job might involve having a pet accompany you on your daily route?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how Rudy Saldia trained MJ, or about how MJ became at ease on his shoulders?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ was trained"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about spotting MJ the cat or Rudy Saldia the postman?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia is the one who rides with the cat"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia is a Postman"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What type of job might involve having a pet accompany you on your daily route?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how Rudy Saldia trained MJ, or about how MJ became at ease on his shoulders?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ was trained"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ is a cat"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What type of job might involve having a pet accompany you on your daily route?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how Rudy Saldia trained MJ, or about how MJ became at ease on his shoulders?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He is a postman"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What type of job might involve having a pet accompany you on your daily route?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MJ"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ is a Cat"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

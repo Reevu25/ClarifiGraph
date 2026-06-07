@@ -1,0 +1,250 @@
+[
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "CLASSIFIED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What type of program is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the program Doctor Who or the character The Doctor?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Doctor Who"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Doctor Who is classified as a British science-fiction television programme"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "CLASSIFIED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What type of program is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the program Doctor Who or the character The Doctor?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Doctor, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Doctor or the TARDIS?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Doctor"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Doctor is classified as a Time Lord and a humanoid alien"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "CLASSIFIED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What type of program is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the program Doctor Who or the character The Doctor?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Doctor, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Doctor or the TARDIS?"
+            },
+            {
+                "speaker": "user",
+                "text": "TARDIS without a doubt"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is classified as a sentient spaceship"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "PRODUCED_BY",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who is behind Doctor Who?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Doctor Who or the Doctor Who revival?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Doctor Who"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Doctor Who was produced by BBC"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "PRODUCED_BY",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where was the Doctor Who revival produced?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The revival was produced in Cardiff."
+            },
+            {
+                "speaker": "user",
+                "text": "What was Russell T Davies's role in the Doctor Who revival?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Russell T Davies was the showrunner for the Doctor Who revival."
+            },
+            {
+                "speaker": "user",
+                "text": "Who is behind Doctor Who?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Doctor Who or the Doctor Who revival?"
+            },
+            {
+                "speaker": "user",
+                "text": "Doctor Who revival"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Doctor Who is produced by BBC Wales"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "TRAVELS_THROUGH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is traveled through when moving through time and space?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Doctor or the TARDIS?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Doctor, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Doctor travels through space and time"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "TRAVELS_THROUGH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is traveled through when moving through time and space?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Doctor or the TARDIS?"
+            },
+            {
+                "speaker": "user",
+                "text": "TARDIS, obviously"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Doctor travels through time"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "PRODUCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How is a television programme brought to life?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the BBC or the Doctor Who revival?"
+            },
+            {
+                "speaker": "user",
+                "text": "BBC produced it"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The First Series of the 21st Century was produced"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "PRODUCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How is a television programme brought to life?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the BBC or the Doctor Who revival?"
+            },
+            {
+                "speaker": "user",
+                "text": "Doctor Who revival, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Doctor Who revival was produced"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

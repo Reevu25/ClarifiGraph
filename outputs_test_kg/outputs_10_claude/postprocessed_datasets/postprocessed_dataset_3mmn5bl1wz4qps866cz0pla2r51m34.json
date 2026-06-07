@@ -1,0 +1,134 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Does Linda Roper usually need to intervene with her children?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She usually does not need to intervene with her children."
+            },
+            {
+                "speaker": "user",
+                "text": "What exactly is off-limits?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Linda Roper's rule, or what students aren't allowed to do?"
+            },
+            {
+                "speaker": "user",
+                "text": "The one about Linda Roper."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Linda Roper doesn't allow her children to text during meals."
+            }
+        ],
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What do students do with their mobile phones during school?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They have to store their mobile phones during school because they can be a distraction."
+            },
+            {
+                "speaker": "user",
+                "text": "What exactly is off-limits?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Linda Roper's rule, or what students aren't allowed to do?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant the students."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Students are prohibited from texting at family get-togethers and during meals."
+            }
+        ],
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "DESCRIBED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Are Linda Roper's kids good about doing their homework?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Yes, they are very disciplined and good about doing their homework."
+            },
+            {
+                "speaker": "user",
+                "text": "What description does the article give?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the description for Linda Roper's kids, or for Richard Sullivan?"
+            },
+            {
+                "speaker": "user",
+                "text": "The one about Linda Roper's kids."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Linda Roper's kids are described as very disciplined."
+            }
+        ],
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "DESCRIBED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Richard Sullivan call text messaging?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Richard Sullivan called text messaging the new way of passing notes."
+            },
+            {
+                "speaker": "user",
+                "text": "Where does Richard Sullivan teach?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He teaches at Illinois State University."
+            },
+            {
+                "speaker": "user",
+                "text": "What description does the article give?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the description for Linda Roper's kids, or for Richard Sullivan?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was asking about Richard Sullivan."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Richard Sullivan is described as a teacher at Illinois State University."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

@@ -1,0 +1,23 @@
+root: 3v5q80fxixr0io4dwuggacw4kvo32n
+└── DISPLAYED
+    └── ❓ Initial Q: "What became clear?"
+        └── ❓ Clarification: "Whose failure to reply are you asking about: Tom Rover's, Dick Rover's, or Sam Rover's?"
+            ├── 🗣️ Reply: "Tom Rover"
+            │   ├── 📜 Prior 1 Q: "What did Tom Rover miss?"
+            │   ├── 📜 Prior 1 A: "He missed his way."
+            │   ├── 📜 Prior 2 Q: "What kind of face does Tom Rover usually have?"
+            │   ├── 📜 Prior 2 A: "He usually has a sunny face."
+            │   └── ✅ FINAL: "Tom displayed a Serious Look"
+            ├── 🗣️ Reply: "Dick Rover"
+            │   ├── 📜 Prior 1 Q: "Did Dick Rover answer when Tom Rover called for him?"
+            │   ├── 📜 Prior 1 A: "Dick Rover did not answer Tom Rover's call."
+            │   ├── 📜 Prior 2 Q: "Did Dick Rover answer Sam Rover?"
+            │   ├── 📜 Prior 2 A: "No, Dick Rover did not answer Sam Rover."
+            │   └── ✅ FINAL: "A serious look was displayed"
+            └── 🗣️ Reply: "Sam Rover, definitely"
+                ├── 📜 Prior 1 Q: "Who did Sam Rover reply to when he acknowledged Tom's observation about the path?"
+                ├── 📜 Prior 1 A: "Tom Rover."
+                ├── 📜 Prior 2 Q: "Who is Sam Rover's older brother?"
+                ├── 📜 Prior 2 A: "Tom Rover is Sam's older brother."
+                └── ✅ FINAL: "An anxious look was displayed"
+

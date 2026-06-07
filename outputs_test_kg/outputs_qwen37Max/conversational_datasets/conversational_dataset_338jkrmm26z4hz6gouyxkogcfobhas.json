@@ -1,0 +1,218 @@
+[
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "DESCRIBED_SITUATION",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What makes a situation seem fair or unfair when it is described?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the situation as described by Elizabeth or as described by Helen?"
+            },
+            {
+                "speaker": "user",
+                "text": "Elizabeth, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The described situation is one of failure"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "DESCRIBED_SITUATION",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What makes a situation seem fair or unfair when it is described?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the situation as described by Elizabeth or as described by Helen?"
+            },
+            {
+                "speaker": "user",
+                "text": "Helen it was"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The situation is a puzzle"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How can you tell when someone's motives are being questioned?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Elizabeth's, Anne's, or Helen's motives being questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Elizabeth"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Helen questioned Harriet's endurance"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How can you tell when someone's motives are being questioned?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Elizabeth's, Anne's, or Helen's motives being questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "Anne, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Elizabeth's certainty was questioned"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How can you tell when someone's motives are being questioned?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Elizabeth's, Anne's, or Helen's motives being questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Helen"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Harriet's behavior was questioned"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "MAINTAINED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is required to keep up a pretense?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the conversation as it involved Elizabeth or Anne?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Elizabeth"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Contentment was maintained"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "MAINTAINED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is required to keep up a pretense?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the conversation as it involved Elizabeth or Anne?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Anne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Anne maintained her reputation for wisdom"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the nature of the conversation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the conversation that involved Anne or the one with Elizabeth?"
+            },
+            {
+                "speaker": "user",
+                "text": "That was Anne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Elizabeth spoke to them"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the nature of the conversation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the conversation that involved Anne or the one with Elizabeth?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Elizabeth"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Mrs. Hazleby was spoken to"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

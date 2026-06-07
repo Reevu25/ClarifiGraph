@@ -46,6 +46,17 @@ Pulls raw story text from CoQA → writes `outputs/stories/story_<id>.{txt,json}
 - Collapses structurally convergent paths ([tree_collapse.py](kg_pipeline/step1_ambiguity_detection/tree_collapse.py))
 - Output: `outputs/algo_ambiguity_tree/algo_ambiguity_tree_<id>.json`
 
+#### Cyclic-graph robustness (two guards in `clarify_all_ambiguity.py`)
+
+Multi-hop clarification is the research contribution: a relation is disambiguated by walking the KG from a centroid and asking "which way?" at each fork, so intermediate hop-relations become meaningful clarification turns. On **cyclic** KGs the original recursion exploded — it burned only the *traversed path edge*, never the *resolved target edges*, so short cycles let it re-reach and re-clarify the same target edges through irrelevant relations (e.g. `3v5q80fx` `BROTHER_OF`: 33 nodes / depth 8; `SPOKE_TO`: 134 nodes / depth 10, full of `SPOKE_TO`/`WORRIED_ABOUT`/`PUZZLED_BY` navigation turns). Two additive guards fix this:
+
+1. **Node-level no-revisit** — a continue-candidate is dropped if its node is already on the current root→here path, and path nodes are passed to `can_reach` as `blocked_nodes` so reachability can't loop back through them. This is the core fix.
+2. **Cycle-gated clarification-turn cap** (`max_clarify_turns=3`, param on `clarifyAmbiguity2`) — only armed when `_component_has_cycle()` is true. When a fork would exceed the budget it resolves instead of asking again, emitting all still-reachable target edges (`_reachable_target_answers`) as one `FinalAnswer`.
+
+**Acyclic graphs are provably unaffected**: the cap is disabled on acyclic components, and node-no-revisit is a no-op on a DAG (a descendant can never reach an ancestor, so nothing is ever blocked). Verified: every acyclic relation in `coqa_abg_kg_claude.json` is byte-identical before/after; cyclic-but-already-small relations are unchanged too. Post-fix `3v5q80fx` `BROTHER_OF`/`SPOKE_TO` resolve in one turn (depth 2, 4 nodes each); the on-disk artifact shrank 545 KB → 7 KB.
+
+Known residual (pre-existing, not introduced here): `FinalAnswer` records only the destination node + relation, not the source, so two distinct routes to the same target node render with identical labels.
+
 ### Step 2 — Dialogue generation (LLM, Flash model)
 [kg_pipeline/step2_dialogue_generation/gemini_story_helper_v2.py](kg_pipeline/step2_dialogue_generation/gemini_story_helper_v2.py)
 - DFS-traverses the algo tree, prompting the LLM with 4 templates (initial Q, clarification Q, user reply, final answer)
@@ -405,6 +416,72 @@ Abg-CoQA's manual taxonomy (Table 2 of the paper):
 **Paper framing of this scope**: "Our KG-grounded synthesis structurally targets the referential / agent-disambiguation subclass of clarification-needing dialogues (~70% of Abg-CoQA's distribution). Time-dependency and pure-lexical scope ambiguities require temporal or sentential semantics not modeled by a static KG, and are left to future work."
 
 This is a **clear contribution boundary** — own it up-front rather than have a reviewer flag it.
+
+### Three-level metric design (Direction #1)
+
+Intrinsic evaluation against Abg-CoQA decomposes into three levels. Always report all three — Level 2 in isolation is misleading because it conditions on Level-1 TPs.
+
+| Level | Name | Unit | What it catches |
+|---|---|---|---|
+| 1 | **Detection F1** | story-level binary (did pipeline fire where humans did) | gross coverage gaps |
+| 2 | **Alignment F1** | tuple-level semantic (given both fired, do they agree) | wrong-relation flagging |
+| 3 | **Surplus precision** | per pipeline-only tuple (no human match) | the "captures more" claim |
+
+Decomposition of overall recall: `overall_recall = Level-1 recall × Level-2 conditional recall`.
+
+Stratify Levels 1 and 2 by the Abg-CoQA 4-class taxonomy (coref / event-ref / answer-types / time-dependency). The time-dependency row is structurally out of scope (static KG) — exclude from in-scope reporting, surface as scope-boundary callout only.
+
+### Surplus precision (Level 3) — LLM-judge with human calibration
+
+Level 3 has no ground truth by definition (these are ambiguities Abg-CoQA annotators did *not* flag). Use a calibrated LLM-judge — the standard playbook from G-Eval / AlpacaEval / MT-Bench.
+
+#### Step 1 — rubric prompt (lock once, version-control, include in paper appendix)
+
+```
+You are evaluating whether a question is genuinely ambiguous given the story.
+
+A question is GENUINELY AMBIGUOUS if:
+1. Reading the story, multiple distinct entities/relations could be the referent
+2. A reasonable reader could not pick the intended referent without asking back
+3. The proposed clarification options ARE the actual competing referents in the story
+
+A question is NOT AMBIGUOUS if:
+1. The story makes the referent unambiguous via context
+2. The clarification options are spurious (entities not actually competing for the referent)
+3. The question is vague / underspecified but not multi-referent
+
+Story: {story}
+Question: {question}
+Clarification options: {options}
+
+Output JSON: { "verdict": "ambiguous" | "not_ambiguous", "reason": "..." }
+```
+
+The rubric must: be **story-grounded** (judge sees the CoQA story), explicitly **reject vague-but-not-ambiguous**, and explicitly **reject spurious clarifications**.
+
+#### Step 2 — human-label 100 samples
+- Sample 100 surplus tuples uniformly from Level-3 candidates
+- Recruit 2 annotators (CS background, ~$50–100 budget total)
+- Each annotator labels all 100 with the same rubric used by the LLM
+- Compute inter-annotator Cohen's κ — task is well-defined iff κ ≥ 0.6
+
+#### Step 3 — calibrate the LLM judge on the same 100 samples
+- Run the LLM judge (Claude / GPT-4 / Gemini Pro) on the human-labeled 100
+- Compute LLM-vs-human Cohen's κ
+- Iterate the rubric on this small sample if κ < 0.6 — do not scale until calibration passes
+
+#### Step 4 — scale the calibrated LLM judge
+- Once κ ≥ 0.6, run the judge over the **full** Level-3 surplus population
+- Optional upgrade: ensemble 2–3 LLM judges (different vendors) and report majority-vote precision to address the "self-evaluation" critique
+
+#### Step 5 — report three numbers
+1. **LLM-judged surplus precision** — over the full Level-3 population
+2. **Human-judged surplus precision** — over the 100-sample subset, with 95% CI
+3. **LLM-vs-human Cohen's κ** — the trust score that validates #1
+
+This is the defensible structure: scalable LLM judgment, validated by humans on a held-out slice.
+
+**Calibrate before scaling**: do not run the judge over thousands of surplus tuples until the 100-sample human calibration passes. A broken rubric wastes API budget.
 
 ### Refined experimental matrix (post-refinement)
 

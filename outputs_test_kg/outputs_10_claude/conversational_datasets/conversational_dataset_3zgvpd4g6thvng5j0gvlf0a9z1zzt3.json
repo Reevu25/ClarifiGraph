@@ -1,0 +1,122 @@
+[
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does Rudy Saldia take to people across Philadelphia every day?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia takes parcels to people across Philadelphia every day."
+            },
+            {
+                "speaker": "user",
+                "text": "How many miles does Rudy Saldia ride each day?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He rides 25 miles each day."
+            },
+            {
+                "speaker": "user",
+                "text": "What age defines being old enough?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts, or whether MJ never hurts?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia's age or MJ's age?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia is aged 25 years"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does Rudy Saldia take to people across Philadelphia every day?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia takes parcels to people across Philadelphia every day."
+            },
+            {
+                "speaker": "user",
+                "text": "How many miles does Rudy Saldia ride each day?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He rides 25 miles each day."
+            },
+            {
+                "speaker": "user",
+                "text": "What age defines being old enough?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts, or whether MJ never hurts?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia's age or MJ's age?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ is six months old"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What age defines being old enough?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts, or whether MJ never hurts?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ is aged Six months"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

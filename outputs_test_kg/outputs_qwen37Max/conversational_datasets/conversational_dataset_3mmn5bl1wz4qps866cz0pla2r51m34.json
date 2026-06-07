@@ -1,0 +1,114 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "WORKS_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What roles do the adults play?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the role of Richard Sullivan or Tim Shannon?"
+            },
+            {
+                "speaker": "user",
+                "text": "Richard Sullivan, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Richard Sullivan works as a teacher"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "WORKS_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What roles do the adults play?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the role of Richard Sullivan or Tim Shannon?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tim Shannon, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He works as a child psychologist"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When is it appropriate to ban certain forms of communication?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Linda Roper's rule against texting at meals or Sara Roper's texting habits?"
+            },
+            {
+                "speaker": "user",
+                "text": "Linda Roper, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Texting during meals is prohibited"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who is Sara Roper's sister?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Staci Roper is Sara Roper's sister."
+            },
+            {
+                "speaker": "user",
+                "text": "What does Sara Roper send?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sara Roper sends text messages."
+            },
+            {
+                "speaker": "user",
+                "text": "When is it appropriate to ban certain forms of communication?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Linda Roper's rule against texting at meals or Sara Roper's texting habits?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sara Roper"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Texting during meals and texting at family get-togethers are prohibited"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

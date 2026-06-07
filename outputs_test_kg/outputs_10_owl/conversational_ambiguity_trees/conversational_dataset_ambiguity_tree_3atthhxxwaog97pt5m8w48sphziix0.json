@@ -1,0 +1,519 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "IS_A": {
+            "ambiguous": true,
+            "initial_question": "What is a record label?",
+            "clarification_options": [
+                [
+                    "Best Buy",
+                    "@@start"
+                ],
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Sony Music",
+                    "@@start"
+                ],
+                [
+                    "Target",
+                    "@@start"
+                ],
+                [
+                    "Universal Music Group's Canadian unit",
+                    "@@start"
+                ],
+                [
+                    "Warner Music Group",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about Best Buy, MCA Inc., Sony Music, Target, Universal Music Group's Canadian unit, or Warner Music Group?",
+            "user": {
+                "Best Buy": {
+                    "user_reply": "Best Buy, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "They are discounters",
+                    "FinalAnswer": [
+                        [
+                            "Discounter",
+                            "IS_A"
+                        ]
+                    ]
+                },
+                "MCA Inc.": {
+                    "user_reply": "It was MCA Inc.",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "Universal Music Group",
+                            "IS_A"
+                        ],
+                        [
+                            "Universal Pictures",
+                            "ATTACHED_TO"
+                        ],
+                        [
+                            "PolyGram",
+                            "ACQUIRED"
+                        ],
+                        [
+                            "Vivendi",
+                            "SUBSIDIARY_OF"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking whether Universal Music Group, Universal Pictures, PolyGram, or Vivendi is a record label?",
+                    "user": {
+                        "Universal Music Group": {
+                            "user_reply": "It was Universal Music Group",
+                            "ambiguous": false,
+                            "final_answer_text": "Universal Music Group is one of the Big Three record labels",
+                            "FinalAnswer": [
+                                [
+                                    "\"Big Three\" record labels",
+                                    "IS_A"
+                                ]
+                            ]
+                        },
+                        "Universal Pictures": {
+                            "user_reply": "It was Universal Pictures",
+                            "ambiguous": false,
+                            "final_answer_text": "It is a film studio",
+                            "FinalAnswer": [
+                                [
+                                    "film studio",
+                                    "IS_A"
+                                ]
+                            ]
+                        },
+                        "PolyGram": {
+                            "user_reply": "It was PolyGram",
+                            "ambiguous": false,
+                            "final_answer_text": "Universal Music Group's oldest unit is Deutsche Grammophon",
+                            "FinalAnswer": [
+                                [
+                                    "Universal Music Group's oldest unit",
+                                    "IS_A"
+                                ]
+                            ]
+                        },
+                        "Vivendi": {
+                            "user_reply": "Vivendi it is",
+                            "ambiguous": false,
+                            "final_answer_text": "Universal Music Group is a French media conglomerate",
+                            "FinalAnswer": [
+                                [
+                                    "French media conglomerate",
+                                    "IS_A"
+                                ]
+                            ]
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What company did MCA Inc. merge with in 1962?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MCA Inc. merged with American Decca."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "In 1996, what did MCA Inc. rename its music entertainment group to?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "It was renamed Universal Music Group."
+                        }
+                    ]
+                },
+                "Sony Music": {
+                    "user_reply": "It was Sony Music",
+                    "ambiguous": false,
+                    "final_answer_text": "Universal Music Group is one of the Big Three record labels",
+                    "FinalAnswer": [
+                        [
+                            "\"Big Three\" record labels",
+                            "IS_A"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What price-fixing settlement included Sony Music in 2002?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sony Music was part of the 2002 price-fixing settlement."
+                        }
+                    ]
+                },
+                "Target": {
+                    "user_reply": "Target for sure",
+                    "ambiguous": false,
+                    "final_answer_text": "It is a discounter",
+                    "FinalAnswer": [
+                        [
+                            "Discounter",
+                            "IS_A"
+                        ]
+                    ]
+                },
+                "Universal Music Group's Canadian unit": {
+                    "user_reply": "It was Universal Music Group's Canadian unit",
+                    "ambiguous": false,
+                    "final_answer_text": "It is a Berliner Gramophone breakaway firm",
+                    "FinalAnswer": [
+                        [
+                            "Berliner Gramophone breakaway firm",
+                            "IS_A"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What company does Universal Music Group's Canadian unit trace its ancestry to?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "UMG's Canadian unit traces its ancestry to the Compo Company."
+                        }
+                    ]
+                },
+                "Warner Music Group": {
+                    "user_reply": "Warner Music Group is the right one",
+                    "ambiguous": false,
+                    "final_answer_text": "It is one of the Big Three record labels",
+                    "FinalAnswer": [
+                        [
+                            "\"Big Three\" record labels",
+                            "IS_A"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Was Warner Music Group included in a settlement over CD price fixing?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Warner Music Group was part of a 2002 settlement with other music companies over artificially inflated CD prices."
+                        }
+                    ]
+                }
+            }
+        },
+        "ACQUIRED": {
+            "ambiguous": true,
+            "initial_question": "What causes music corporations to acquire each other?",
+            "clarification_options": [
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Seagram",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the acquisition involving MCA Inc. or Seagram?",
+            "user": {
+                "MCA Inc.": {
+                    "user_reply": "MCA Inc.",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "MCA Inc.",
+                            "ACQUIRED"
+                        ],
+                        [
+                            "Universal Music Group",
+                            "RENAMED_TO"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking about MCA Inc. or Universal Music Group?",
+                    "user": {
+                        "MCA Inc.": {
+                            "user_reply": "MCA Inc. is the one",
+                            "ambiguous": false,
+                            "final_answer_text": "American Decca was acquired",
+                            "FinalAnswer": [
+                                [
+                                    "American Decca",
+                                    "ACQUIRED"
+                                ]
+                            ]
+                        },
+                        "Universal Music Group": {
+                            "user_reply": "It was Universal Music Group",
+                            "ambiguous": false,
+                            "final_answer_text": "PolyGram was acquired",
+                            "FinalAnswer": [
+                                [
+                                    "PolyGram",
+                                    "ACQUIRED"
+                                ]
+                            ]
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What was the new name for MCA Inc.'s music division when it was renamed in 1996?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "It was renamed Universal Music Group."
+                        }
+                    ]
+                },
+                "Seagram": {
+                    "user_reply": "It was Seagram",
+                    "ambiguous": false,
+                    "final_answer_text": "Universal Music Group acquired PolyGram",
+                    "FinalAnswer": [
+                        [
+                            "Universal Music Group",
+                            "ACQUIRED"
+                        ],
+                        [
+                            "PolyGram",
+                            "ACQUIRED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Which company owned Universal Music Group when it was formed in 1999?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Seagram owned Universal Music Group."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "When did Seagram purchase PolyGram?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Seagram purchased PolyGram in May 1998."
+                        }
+                    ]
+                }
+            }
+        },
+        "BEGAN_IN": {
+            "ambiguous": true,
+            "initial_question": "When did the company actually begin?",
+            "clarification_options": [
+                [
+                    "Decca Record Co. Ltd. of England",
+                    "@@start"
+                ],
+                [
+                    "Discounters",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking when the company began in connection with Decca Record Co. Ltd. of England or with discounters?",
+            "user": {
+                "Decca Record Co. Ltd. of England": {
+                    "user_reply": "It was Decca Record Co. Ltd. of England",
+                    "ambiguous": false,
+                    "final_answer_text": "It began in September 1934",
+                    "FinalAnswer": [
+                        [
+                            "September 1934",
+                            "BEGAN_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Which company became independent from the Decca Record Co. Ltd. of England in 1939?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "American Decca became independent from the Decca Record Co. Ltd. of England in 1939."
+                        }
+                    ]
+                },
+                "Discounters": {
+                    "user_reply": "It was Discounters",
+                    "ambiguous": false,
+                    "final_answer_text": "The price wars began in the early 1990s",
+                    "FinalAnswer": [
+                        [
+                            "Early 1990s",
+                            "BEGAN_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did discounters such as Best Buy and Target cause in the early 1990s?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Price wars."
+                        }
+                    ]
+                }
+            }
+        },
+        "INCLUDED": {
+            "ambiguous": true,
+            "initial_question": "What is encompassed by this conglomerate?",
+            "clarification_options": [
+                [
+                    "Bertelsmann Music Group",
+                    "@@start"
+                ],
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking whether the conglomerate encompasses Bertelsmann Music Group or MCA Inc.?",
+            "user": {
+                "Bertelsmann Music Group": {
+                    "user_reply": "Bertelsmann Music Group, definitely",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "Settlement",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Music publishers and distributors",
+                            "INCLUDED"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking about the settlement or about the music publishers and distributors encompassed by this conglomerate?",
+                    "user": {
+                        "Settlement": {
+                            "user_reply": "Settlement, definitely",
+                            "ambiguous": false,
+                            "final_answer_text": "The settlement included music publishers and distributors",
+                            "FinalAnswer": [
+                                [
+                                    "Music publishers and distributors",
+                                    "INCLUDED"
+                                ]
+                            ]
+                        },
+                        "Music publishers and distributors": {
+                            "user_reply": "It was Music publishers and distributors",
+                            "ambiguous": false,
+                            "final_answer_text": "The illegal marketing practices included minimum advertised pricing",
+                            "FinalAnswer": [
+                                [
+                                    "Minimum advertised pricing",
+                                    "INCLUDED"
+                                ]
+                            ]
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Was Bertelsmann Music Group involved in the 2002 CD price-fixing settlement?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Yes, Bertelsmann Music Group was part of the settlement."
+                        }
+                    ]
+                },
+                "MCA Inc.": {
+                    "user_reply": "It was MCA Inc.",
+                    "ambiguous": false,
+                    "final_answer_text": "Universal Music Group includes Deutsche Grammophon",
+                    "FinalAnswer": [
+                        [
+                            "Deutsche Grammophon",
+                            "INCLUDED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "With which company did MCA Inc. merge in 1962?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MCA Inc. merged with American Decca in 1962."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What was MCA Inc. renamed to in 1996?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "It was renamed to Universal Music Group."
+                        }
+                    ]
+                }
+            }
+        },
+        "TRACES_ANCESTRY_TO": {
+            "ambiguous": true,
+            "initial_question": "Do they all trace their ancestry to the same place?",
+            "clarification_options": [
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Universal Music Group's Canadian unit",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about MCA Inc. or Universal Music Group's Canadian unit?",
+            "user": {
+                "MCA Inc.": {
+                    "user_reply": "MCA Inc. definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Deutsche Grammophon traces its ancestry to Berliner Gramophone",
+                    "FinalAnswer": [
+                        [
+                            "Berliner Gramophone",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "With which company did MCA Inc. merge in 1962?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "It merged with American Decca."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What was MCA Inc. renamed to?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "It was renamed Universal Music Group."
+                        }
+                    ]
+                },
+                "Universal Music Group's Canadian unit": {
+                    "user_reply": "Universal Music Group's Canadian unit, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "It traces its ancestry to Compo Company",
+                    "FinalAnswer": [
+                        [
+                            "Compo Company",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

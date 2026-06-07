@@ -1,0 +1,83 @@
+{
+    "338jkrmm26z4hz6gouyxkogcfobhas": {
+        "FRIEND_OF": {
+            "ambiguous": true,
+            "initial_question": "What makes someone a friend of another?",
+            "clarification_options": [
+                [
+                    "Elizabeth",
+                    "FRIEND_OF"
+                ],
+                [
+                    "Anne",
+                    "FRIEND_OF"
+                ]
+            ],
+            "clarification_question": "Are you asking about Elizabeth or Anne?",
+            "user": {
+                "Elizabeth": {
+                    "user_reply": "Elizabeth definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Anne and Helen are friends",
+                    "FinalAnswer": [
+                        [
+                            "Anne",
+                            "FRIEND_OF"
+                        ],
+                        [
+                            "Helen",
+                            "FRIEND_OF"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Did Elizabeth admit she was at fault regarding Anne?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Yes, Elizabeth said she led Anne into the scrape."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "How is Elizabeth connected to Kitty's misbehavior?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Elizabeth caused Kitty to be a delinquent."
+                        }
+                    ]
+                },
+                "Anne": {
+                    "user_reply": "Anne, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Helen is a friend",
+                    "FinalAnswer": [
+                        [
+                            "Helen",
+                            "FRIEND_OF"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who is Anne's father?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Papa is Anne's father."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who is Elizabeth's friend in the story?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Anne is Elizabeth's friend."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

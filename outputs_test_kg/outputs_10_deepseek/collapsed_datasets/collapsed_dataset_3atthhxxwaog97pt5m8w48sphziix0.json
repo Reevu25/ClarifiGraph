@@ -1,0 +1,325 @@
+[
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "INCLUDED",
+        "ambiguous": true,
+        "ambiguous_user_question": "What else was covered in similar settlements?",
+        "clarification_question": "Are you curious about the music companies' practices, the PolyGram acquisition, or the settlement details?",
+        "branches": [
+            {
+                "reply": "I was asking about the music companies.",
+                "ambiguous": false,
+                "final_answer": "The illegal marketing practices used by the music companies included minimum advertised pricing and artificially inflating CD prices.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did music companies artificially inflate the prices of?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Music companies artificially inflated compact disc prices."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did music companies use to inflate CD prices in the 1990s?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Music companies used illegal marketing practices such as minimum advertised pricing."
+                    }
+                ]
+            },
+            {
+                "reply": "The PolyGram acquisition, for sure.",
+                "ambiguous": false,
+                "final_answer": "Universal Music Group includes Deutsche Grammophon.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "When did the PolyGram acquisition take place?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The PolyGram acquisition occurred in May 1998."
+                    }
+                ]
+            },
+            {
+                "reply": "The settlement, yeah.",
+                "ambiguous": false,
+                "final_answer": "The settlement included Universal Music Group, Sony Music, Warner Music Group, Bertelsmann Music Group, and EMI Music.",
+                "prior_turns": []
+            }
+        ]
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "HAS_ANCESTRY_TO",
+        "ambiguous": true,
+        "ambiguous_user_question": "How far back can we trace the origins of the major record labels?",
+        "clarification_question": "Do you mean through the PolyGram acquisition, or through Universal Music Group's Canadian unit?",
+        "branches": [
+            {
+                "reply": "I was referring to the PolyGram acquisition.",
+                "ambiguous": false,
+                "final_answer": "Deutsche Grammophon traces its ancestry back to Berliner Gramophone.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "When did Seagram purchase PolyGram?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Seagram purchased PolyGram in May 1998."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What record label did the PolyGram acquisition include?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The PolyGram acquisition included Deutsche Grammophon."
+                    }
+                ]
+            },
+            {
+                "reply": "I was thinking about the Canadian unit.",
+                "ambiguous": false,
+                "final_answer": "Universal Music Group's Canadian unit traces its ancestry to the Compo Company.",
+                "prior_turns": []
+            }
+        ]
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "HAS_NATIONALITY",
+        "ambiguous": true,
+        "ambiguous_user_question": "So is it actually an American company?",
+        "clarification_question": "Are you asking about the Decca Record Co. Ltd. connection, or the PolyGram deal?",
+        "branches": [
+            {
+                "reply": "I was referring to Decca Record Co. Ltd.",
+                "ambiguous": false,
+                "final_answer": "Universal Music Group is without a doubt American, headquartered in Santa Monica.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What company did Decca Record Co. Ltd. separate from its operations in 1939?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It separated American Decca."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Where was Decca Record Co. Ltd. based?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It was based in England."
+                    }
+                ]
+            },
+            {
+                "reply": "The PolyGram acquisition, for sure.",
+                "ambiguous": true,
+                "clarification_question": "Do you mean if Universal Music Group is American, or its parent company Vivendi?",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "When did the PolyGram acquisition take place?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It took place in May 1998."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which label became Universal Music Group's oldest unit after the PolyGram acquisition?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Deutsche Grammophon became UMG's oldest unit as a result of the PolyGram acquisition."
+                    }
+                ],
+                "branches": [
+                    {
+                        "reply": "I'm talking about UMG specifically.",
+                        "ambiguous": false,
+                        "final_answer": "UMG is indeed an American corporation.",
+                        "prior_turns": []
+                    },
+                    {
+                        "reply": "Vivendi, that's the one.",
+                        "ambiguous": false,
+                        "final_answer": "Since Vivendi is French, Universal Music Group ultimately has French nationality.",
+                        "prior_turns": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_CATEGORIZED_AS",
+        "ambiguous": true,
+        "ambiguous_user_question": "So what kind of company is that?",
+        "clarification_question": "Could you clarify—are we talking about Universal Music Group, Vivendi, or Universal Pictures?",
+        "branches": [
+            {
+                "reply": "Universal Music Group, for sure.",
+                "ambiguous": false,
+                "final_answer": "Universal Music Group is a music corporation. It's one of the Big Three record labels, along with Sony Music and Warner Music Group.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What is Universal Music Group known as in the United States?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Universal Music Group is also known as UMG Recordings, Inc. in the United States."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What is the abbreviation for Universal Music Group?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Universal Music Group is abbreviated as UMG."
+                    }
+                ]
+            },
+            {
+                "reply": "I was referring to Vivendi.",
+                "ambiguous": false,
+                "final_answer": "Vivendi is a French media conglomerate, the parent company of Universal Music Group.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What nationality is the media conglomerate Vivendi?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Vivendi is French."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which company is the parent of Universal Music Group?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The parent company of Universal Music Group is Vivendi."
+                    }
+                ]
+            },
+            {
+                "reply": "Universal Pictures, the film studio.",
+                "ambiguous": false,
+                "final_answer": "Universal Pictures is a film studio—the one that originally had Universal Music Group as its record company arm.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which film studio was Universal Music Group originally attached to?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Universal Music Group was once the record company attached to film studio Universal Pictures."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which music company was part of the 2002 settlement over CD price fixing?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Universal Music Group was among the settling distributors."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "FORMED_IN",
+        "ambiguous": true,
+        "ambiguous_user_question": "So when was the music company actually formed?",
+        "clarification_question": "Do you mean when it was founded as Decca Record Co. Ltd., or when Universal Music Group was formed through the PolyGram acquisition?",
+        "branches": [
+            {
+                "reply": "I was asking about Decca Record Co. Ltd.",
+                "ambiguous": false,
+                "final_answer": "The music company's origins go back to the American branch of Decca Records, which started in September 1934.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What company did Decca Record Co. Ltd. spin off in 1939?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It spun off American Decca."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "In which country was Decca Record Co. Ltd. located?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It was located in England."
+                    }
+                ]
+            },
+            {
+                "reply": "The PolyGram acquisition route.",
+                "ambiguous": false,
+                "final_answer": "Universal Music Group as we know it today was formed in early 1999.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "When did the acquisition of PolyGram occur?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It occurred in May 1998."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which label did Universal Music Group acquire as part of the PolyGram purchase?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Deutsche Grammophon."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "OCCURRED_IN",
+        "ambiguous": true,
+        "ambiguous_user_question": "When did the important events in the music industry take place?",
+        "clarification_question": "Which event are you asking about – the PolyGram acquisition, or Seagram's merger of PolyGram and Universal Music Group?",
+        "branches": [
+            {
+                "reply": "I'm referring to the PolyGram acquisition.",
+                "ambiguous": false,
+                "final_answer": "The PolyGram acquisition happened in May 1998.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which record label became part of Universal Music Group as a result of the PolyGram acquisition?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Deutsche Grammophon was part of the PolyGram acquisition."
+                    }
+                ]
+            },
+            {
+                "reply": "The Seagram merger.",
+                "ambiguous": false,
+                "final_answer": "That merger was completed in early 1999.",
+                "prior_turns": []
+            }
+        ]
+    }
+]

@@ -1,0 +1,188 @@
+{
+    "3v5q80fxixr0io4dwuggacw4kvo32n": {
+        "SIBLING_OF": {
+            "ambiguous": true,
+            "initial_question": "What does it mean to be someone's sibling?",
+            "clarification_options": [
+                [
+                    "Dick Rover",
+                    "SIBLING_OF"
+                ],
+                [
+                    "Tom Rover",
+                    "SIBLING_OF"
+                ],
+                [
+                    "Sam Rover",
+                    "SIBLING_OF"
+                ]
+            ],
+            "clarification_question": "Are you referring to Dick Rover, Tom Rover, or Sam Rover?",
+            "user": {
+                "Dick Rover": {
+                    "user_reply": "I was asking about Dick Rover.",
+                    "ambiguous": false,
+                    "final_answer_text": "Tom Rover and Sam Rover are brothers, which makes them siblings.",
+                    "FinalAnswer": [
+                        [
+                            "Tom Rover",
+                            "SIBLING_OF"
+                        ],
+                        [
+                            "Sam Rover",
+                            "SIBLING_OF"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who is Sam Rover's brother?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "His brother is Dick Rover."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who is Tom Rover's brother?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sam Rover is his brother."
+                        }
+                    ]
+                },
+                "Tom Rover": {
+                    "user_reply": "Tom Rover, that's the one.",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "Tom Rover",
+                            "SIBLING_OF"
+                        ],
+                        [
+                            "Sam Rover",
+                            "SIBLING_OF"
+                        ]
+                    ],
+                    "clarification_question": "Do you want to know if Tom Rover is Sam Rover's sibling, or if Sam Rover is Tom Rover's sibling?",
+                    "user": {
+                        "Tom Rover": {
+                            "user_reply": "Tom Rover",
+                            "ambiguous": false,
+                            "final_answer_text": "Sam Rover is Dick Rover's brother, so they are siblings.",
+                            "FinalAnswer": [
+                                [
+                                    "Sam Rover",
+                                    "SIBLING_OF"
+                                ],
+                                [
+                                    "Dick Rover",
+                                    "SIBLING_OF"
+                                ]
+                            ]
+                        },
+                        "Sam Rover": {
+                            "user_reply": "Sam Rover",
+                            "ambiguous": false,
+                            "final_answer_text": "Tom Rover is Dick Rover's brother, making them siblings.",
+                            "FinalAnswer": [
+                                [
+                                    "Tom Rover",
+                                    "SIBLING_OF"
+                                ],
+                                [
+                                    "Dick Rover",
+                                    "SIBLING_OF"
+                                ]
+                            ]
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who is Sam Rover's brother?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Tom Rover."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who is Dick Rover's brother?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sam Rover."
+                        }
+                    ]
+                },
+                "Sam Rover": {
+                    "user_reply": "I meant Sam Rover.",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "Sam Rover",
+                            "SIBLING_OF"
+                        ],
+                        [
+                            "Tom Rover",
+                            "SIBLING_OF"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking whether Sam Rover is Tom Rover's sibling, or whether Tom Rover is Sam Rover's sibling?",
+                    "user": {
+                        "Sam Rover": {
+                            "user_reply": "Sam Rover",
+                            "ambiguous": false,
+                            "final_answer_text": "Tom Rover is Dick Rover's brother, so they are siblings.",
+                            "FinalAnswer": [
+                                [
+                                    "Tom Rover",
+                                    "SIBLING_OF"
+                                ],
+                                [
+                                    "Dick Rover",
+                                    "SIBLING_OF"
+                                ]
+                            ]
+                        },
+                        "Tom Rover": {
+                            "user_reply": "Tom Rover",
+                            "ambiguous": false,
+                            "final_answer_text": "Sam Rover is Dick Rover's brother, making them siblings.",
+                            "FinalAnswer": [
+                                [
+                                    "Sam Rover",
+                                    "SIBLING_OF"
+                                ],
+                                [
+                                    "Dick Rover",
+                                    "SIBLING_OF"
+                                ]
+                            ]
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who is the brother of Dick Rover who is younger than Tom Rover?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sam Rover is Dick Rover's younger brother."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who is Tom Rover's brother?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Tom Rover's brother is Dick Rover."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

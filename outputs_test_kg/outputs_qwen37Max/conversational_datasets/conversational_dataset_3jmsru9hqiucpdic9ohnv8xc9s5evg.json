@@ -1,0 +1,210 @@
+[
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "WORKED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did they do for a living?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the occupation of Lillo Brancato Jr., Steven Armento, or the jury?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Lillo Brancato Jr."
+            },
+            {
+                "speaker": "assistant",
+                "text": "He worked as an actor"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "WORKED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did they do for a living?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the occupation of Lillo Brancato Jr., Steven Armento, or the jury?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Steven Armento"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Daniel Enchautegui worked as a police officer"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "WORKED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did they do for a living?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the occupation of Lillo Brancato Jr., Steven Armento, or the jury?"
+            },
+            {
+                "speaker": "user",
+                "text": "Jury definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Daniel Enchautegui worked as a police officer"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "ACTED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What other acting credits are there?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about other acting credits for Lillo Brancato Jr. or Robert De Niro?"
+            },
+            {
+                "speaker": "user",
+                "text": "Lillo Brancato Jr. definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The actor acted in The Sopranos and A Bronx Tale"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "ACTED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Lillo Brancato Jr. appear alongside in 'A Bronx Tale'?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He appeared alongside Robert De Niro."
+            },
+            {
+                "speaker": "user",
+                "text": "Who does Joseph Tacopina represent?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He represents Lillo Brancato Jr."
+            },
+            {
+                "speaker": "user",
+                "text": "What other acting credits are there?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about other acting credits for Lillo Brancato Jr. or Robert De Niro?"
+            },
+            {
+                "speaker": "user",
+                "text": "Robert De Niro"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He acted in A Bronx Tale"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "DENIED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What didn't hold up in the end?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whose claim didn't hold up: Lillo Brancato Jr., Steven Armento, or the jury?"
+            },
+            {
+                "speaker": "user",
+                "text": "Lillo Brancato Jr"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He denied a break-in"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "DENIED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What didn't hold up in the end?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whose claim didn't hold up: Lillo Brancato Jr., Steven Armento, or the jury?"
+            },
+            {
+                "speaker": "user",
+                "text": "Steven Armento, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He was denied parole"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "DENIED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What didn't hold up in the end?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whose claim didn't hold up: Lillo Brancato Jr., Steven Armento, or the jury?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Jury"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Parole was denied"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

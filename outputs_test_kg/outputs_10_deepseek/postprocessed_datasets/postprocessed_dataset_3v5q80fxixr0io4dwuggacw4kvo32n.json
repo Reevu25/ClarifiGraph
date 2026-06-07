@@ -1,0 +1,135 @@
+[
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "HAS_BROTHER",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What doesn't Tom Rover understand about Dick?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He does not understand Dick's lack of response."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of face does Tom Rover usually have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He usually has a sunny face."
+            },
+            {
+                "speaker": "user",
+                "text": "What does it mean to be a brother?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking if Tom is a younger brother, or if Sam has a brother?"
+            },
+            {
+                "speaker": "user",
+                "text": "I'm asking about Tom Rover."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know if Tom Rover has a brother, or if Sam Rover does?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tom Rover."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam and Dick are brothers."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "HAS_BROTHER",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What doesn't Tom Rover understand about Dick?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He does not understand Dick's lack of response."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of face does Tom Rover usually have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He usually has a sunny face."
+            },
+            {
+                "speaker": "user",
+                "text": "What does it mean to be a brother?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking if Tom is a younger brother, or if Sam has a brother?"
+            },
+            {
+                "speaker": "user",
+                "text": "I'm asking about Tom Rover."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know if Tom Rover has a brother, or if Sam Rover does?"
+            },
+            {
+                "speaker": "user",
+                "text": "That's Sam Rover."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dick has a brother."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "HAS_BROTHER",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Sam Rover dislike?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He disliked the situation."
+            },
+            {
+                "speaker": "user",
+                "text": "Who is older, Sam Rover or Tom Rover?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom Rover is older than Sam Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "What does it mean to be a brother?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking if Tom is a younger brother, or if Sam has a brother?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sam Rover."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dick has brothers."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

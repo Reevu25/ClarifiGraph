@@ -1,0 +1,64 @@
+[
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "AIRED_DURING",
+        "ambiguous": true,
+        "ambiguous_user_question": "I'm trying to remember: what decades was the show originally broadcast in?",
+        "clarification_question": "Which show are you asking about — Torchwood, The Sarah Jane Adventures, or K-9?",
+        "branches": [
+            {
+                "reply": "Torchwood! Sorry, I should have been clearer.",
+                "ambiguous": false,
+                "final_answer": "Torchwood originally aired from 2006 to 2011.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Doctor Who spin-off that aired from 2006 to 2011 was created by Russell T Davies?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Russell T Davies created Torchwood."
+                    }
+                ]
+            },
+            {
+                "reply": "The Sarah Jane Adventures — that's the one.",
+                "ambiguous": false,
+                "final_answer": "The Sarah Jane Adventures ran from 2007 to 2011.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Doctor Who spin-off series featuring Sarah Jane Smith was developed by Russell T Davies?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The Sarah Jane Adventures."
+                    }
+                ]
+            },
+            {
+                "reply": "K-9, for sure.",
+                "ambiguous": false,
+                "final_answer": "K-9 was broadcast between 2009 and 2010.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Doctor Who spin-off series ran from 2009 to 2010?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "K-9."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which television show is a significant part of British popular culture?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Doctor Who is a significant part of British popular culture."
+                    }
+                ]
+            }
+        ]
+    }
+]

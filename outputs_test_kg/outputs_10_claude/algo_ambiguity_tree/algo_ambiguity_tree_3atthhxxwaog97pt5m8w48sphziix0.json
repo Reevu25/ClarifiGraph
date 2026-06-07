@@ -1,0 +1,364 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "INCLUDED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "PolyGram Acquisition",
+                    "@@start"
+                ],
+                [
+                    "Settlement",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "PolyGram Acquisition": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "PolyGram Acquisition",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Deutsche Grammophon",
+                            "INCLUDED"
+                        ]
+                    ]
+                },
+                "Settlement": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Settlement",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Bertelsmann Music Group",
+                            "INCLUDED"
+                        ],
+                        [
+                            "EMI Music",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Sony Music",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Warner Music Group",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Universal Music Group",
+                            "INCLUDED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "HEADQUARTERED_IN": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Decca Record Co. Ltd.",
+                    "@@start"
+                ],
+                [
+                    "PolyGram Acquisition",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Decca Record Co. Ltd.": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Decca Record Co. Ltd.",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "England",
+                            "HEADQUARTERED_IN"
+                        ]
+                    ]
+                },
+                "PolyGram Acquisition": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Universal Music Group",
+                            "##&first"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "Universal Music Group",
+                            "HEADQUARTERED_IN"
+                        ],
+                        [
+                            "Vivendi",
+                            "SUBSIDIARY_OF"
+                        ]
+                    ],
+                    "user": {
+                        "Universal Music Group": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Universal Music Group",
+                                    "##&first"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Santa Monica, California",
+                                    "HEADQUARTERED_IN"
+                                ]
+                            ]
+                        },
+                        "Vivendi": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Universal Music Group",
+                                    "##&first"
+                                ],
+                                [
+                                    "Vivendi",
+                                    "SUBSIDIARY_OF"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "France",
+                                    "HEADQUARTERED_IN"
+                                ]
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "CLASSIFIED_AS": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Best Buy",
+                    "@@start"
+                ],
+                [
+                    "Music Companies",
+                    "@@start"
+                ],
+                [
+                    "Target",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Best Buy": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Best Buy",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Discounter",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                },
+                "Music Companies": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Minimum Advertised Pricing",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Illegal Marketing Practice",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                },
+                "Target": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Target",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Discounter",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "STARTED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Price Wars",
+                    "STARTED"
+                ]
+            ]
+        },
+        "MERGED_WITH": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Seagram",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "MCA Inc.": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "MCA Inc.",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "American Decca Records",
+                            "MERGED_WITH"
+                        ]
+                    ]
+                },
+                "Seagram": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "PolyGram",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Universal Music Group",
+                            "MERGED_WITH"
+                        ]
+                    ]
+                }
+            }
+        },
+        "MEMBER_OF": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Big Three Record Labels",
+                    "MEMBER_OF"
+                ]
+            ]
+        },
+        "ORIGINATED_FROM": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "PolyGram Acquisition",
+                    "@@start"
+                ],
+                [
+                    "UMG Canadian Unit",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "PolyGram Acquisition": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Deutsche Grammophon",
+                            "##&first"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "Deutsche Grammophon",
+                            "ORIGINATED_FROM"
+                        ],
+                        [
+                            "Universal Music Group",
+                            "OLDEST_UNIT_OF"
+                        ]
+                    ],
+                    "user": {
+                        "Deutsche Grammophon": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Deutsche Grammophon",
+                                    "##&first"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Berliner Gramophone",
+                                    "ORIGINATED_FROM"
+                                ]
+                            ]
+                        },
+                        "Universal Music Group": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Deutsche Grammophon",
+                                    "##&first"
+                                ],
+                                [
+                                    "Universal Music Group",
+                                    "OLDEST_UNIT_OF"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "American Decca Records",
+                                    "ORIGINATED_FROM"
+                                ]
+                            ]
+                        }
+                    }
+                },
+                "UMG Canadian Unit": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "UMG Canadian Unit",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Compo Company",
+                            "ORIGINATED_FROM"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,90 @@
+[
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How old does a cat need to be to ride on a mail carrier's shoulder?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia never hurting MJ, or MJ never hurting Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the age of Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia was the one"
+            },
+            {
+                "speaker": "assistant",
+                "text": "His age is 25 years"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How old does a cat need to be to ride on a mail carrier's shoulder?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia never hurting MJ, or MJ never hurting Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the age of Rudy Saldia or MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MJ"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She is six months old"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How old does a cat need to be to ride on a mail carrier's shoulder?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia never hurting MJ, or MJ never hurting Rudy Saldia?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ never hurts"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She is six months old"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

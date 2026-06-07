@@ -1,0 +1,167 @@
+{
+    "3r5f3lqfv2kfao0b4z9mlq4m150ozd": {
+        "KILLED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Muzaffar Jung",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Muzaffar Jung",
+                    "KILLED"
+                ],
+                [
+                    "Third Conspirator",
+                    "PURSUED"
+                ]
+            ],
+            "user": {
+                "Muzaffar Jung": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Muzaffar Jung",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Two Conspirators",
+                            "KILLED"
+                        ]
+                    ]
+                },
+                "Third Conspirator": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Muzaffar Jung",
+                            "##&first"
+                        ],
+                        [
+                            "Third Conspirator",
+                            "PURSUED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Muzaffar Jung",
+                            "KILLED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "RESISTED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Tanjore",
+                    "@@start"
+                ],
+                [
+                    "Trichinopoli",
+                    "@@start"
+                ],
+                [
+                    "Mr. Saunders",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Tanjore": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Tanjore",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "French Authority",
+                            "RESISTED"
+                        ]
+                    ]
+                },
+                "Trichinopoli": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Trichinopoli",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "French Authority",
+                            "RESISTED"
+                        ]
+                    ]
+                },
+                "Mr. Saunders": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "The English",
+                            "##&first"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "The English",
+                            "RESISTED"
+                        ],
+                        [
+                            "Three Towns",
+                            "HELD"
+                        ]
+                    ],
+                    "user": {
+                        "The English": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "The English",
+                                    "##&first"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "French allies",
+                                    "RESISTED"
+                                ],
+                                [
+                                    "The French",
+                                    "RESISTED"
+                                ]
+                            ]
+                        },
+                        "Three Towns": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "The English",
+                                    "##&first"
+                                ],
+                                [
+                                    "Three Towns",
+                                    "HELD"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "French Authority",
+                                    "RESISTED"
+                                ]
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,49 @@
+{
+    "3jmsru9hqiucpdic9ohnv8xc9s5evg": {
+        "ENTERED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Neighbor's House in the Bronx",
+                    "ENTERED"
+                ]
+            ]
+        },
+        "HUNTING_FOR": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Valium",
+                    "HUNTING_FOR"
+                ]
+            ]
+        },
+        "DRINKING_AT": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Strip Club",
+                    "DRINKING_AT"
+                ]
+            ]
+        },
+        "OCCURRED_IN": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Lillo Brancato Jr.",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "The Bronx",
+                    "OCCURRED_IN"
+                ]
+            ]
+        }
+    }
+}

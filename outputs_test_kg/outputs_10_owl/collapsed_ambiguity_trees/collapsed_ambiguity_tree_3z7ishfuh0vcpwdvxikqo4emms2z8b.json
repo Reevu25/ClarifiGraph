@@ -1,0 +1,279 @@
+{
+    "3z7ishfuh0vcpwdvxikqo4emms2z8b": {
+        "IS_A": {
+            "ambiguous": true,
+            "initial_question": "What actually makes something a television programme?",
+            "clarification_options": [
+                [
+                    "Doctor Who",
+                    "IS_A"
+                ],
+                [
+                    "generations of British television professionals",
+                    "INFLUENCED"
+                ],
+                [
+                    "the Doctor",
+                    "DEPICTS_ADVENTURES_OF"
+                ]
+            ],
+            "clarification_question": "Are you asking what makes the show Doctor Who a TV programme, or about those generations of British TV professionals, or the Doctor as a character?",
+            "user": {
+                "Doctor Who": {
+                    "user_reply": "Doctor Who, that's what I meant.",
+                    "ambiguous": false,
+                    "final_answer_text": "Doctor Who is a British science-fiction television programme.",
+                    "FinalAnswer": [
+                        [
+                            "British science-fiction television programme",
+                            "IS_A"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What group of people has the television series Doctor Who influenced over the years?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The show has influenced generations of British television professionals."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What culture is Doctor Who a significant part of?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "It is a significant part of British popular culture."
+                        }
+                    ]
+                },
+                "generations of British television professionals": {
+                    "user_reply": "The generations of British television professionals, definitely.",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "Doctor Who",
+                            "IS_A"
+                        ],
+                        [
+                            "the Doctor",
+                            "DEPICTS_ADVENTURES_OF"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking about the TV programme Doctor Who, or the Doctor as a character?",
+                    "user": {
+                        "Doctor Who": {
+                            "user_reply": "The programme Doctor Who, yes.",
+                            "ambiguous": false,
+                            "final_answer_text": "Doctor Who is a British science-fiction television programme.",
+                            "FinalAnswer": [
+                                [
+                                    "British science-fiction television programme",
+                                    "IS_A"
+                                ]
+                            ]
+                        },
+                        "the Doctor": {
+                            "user_reply": "The Doctor, definitely.",
+                            "ambiguous": true,
+                            "clarification_options": [
+                                [
+                                    "the Doctor",
+                                    "IS_A"
+                                ],
+                                [
+                                    "TARDIS",
+                                    "TRAVELS_IN"
+                                ]
+                            ],
+                            "clarification_question": "Are you asking what would make the Doctor a television programme, or the TARDIS?",
+                            "user": {
+                                "the Doctor": {
+                                    "user_reply": "The Doctor, that's what I'm asking about.",
+                                    "ambiguous": false,
+                                    "final_answer_text": "The Doctor is a Time Lord and a humanoid alien.",
+                                    "FinalAnswer": [
+                                        [
+                                            "Time Lord",
+                                            "IS_A"
+                                        ],
+                                        [
+                                            "humanoid alien",
+                                            "IS_A"
+                                        ]
+                                    ]
+                                },
+                                "TARDIS": {
+                                    "user_reply": "The TARDIS, I meant the TARDIS.",
+                                    "ambiguous": false,
+                                    "final_answer_text": "The TARDIS is a sentient time-travelling space ship.",
+                                    "FinalAnswer": [
+                                        [
+                                            "sentient time-travelling space ship",
+                                            "IS_A"
+                                        ]
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What television programme did generations of British television professionals grow up watching?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "They grew up watching Doctor Who."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What effect did Doctor Who have on British television professionals?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Doctor Who influenced generations of British television professionals."
+                        }
+                    ]
+                },
+                "the Doctor": {
+                    "user_reply": "Definitely the Doctor.",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "the Doctor",
+                            "IS_A"
+                        ],
+                        [
+                            "TARDIS",
+                            "TRAVELS_IN"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking about the Doctor, or the TARDIS?",
+                    "user": {
+                        "the Doctor": {
+                            "user_reply": "The Doctor.",
+                            "ambiguous": false,
+                            "final_answer_text": "The Doctor is a Time Lord and a humanoid alien.",
+                            "FinalAnswer": [
+                                [
+                                    "Time Lord",
+                                    "IS_A"
+                                ],
+                                [
+                                    "humanoid alien",
+                                    "IS_A"
+                                ]
+                            ]
+                        },
+                        "TARDIS": {
+                            "user_reply": "The TARDIS, definitely.",
+                            "ambiguous": false,
+                            "final_answer_text": "The TARDIS is a sentient time-travelling space ship.",
+                            "FinalAnswer": [
+                                [
+                                    "sentient time-travelling space ship",
+                                    "IS_A"
+                                ]
+                            ]
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does the Doctor explore?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He explores the universe."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who travels with the Doctor on his adventures?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The Doctor is accompanied by companions."
+                        }
+                    ]
+                }
+            }
+        },
+        "PRODUCED_BY": {
+            "ambiguous": true,
+            "initial_question": "Who's the producer of that long-running sci-fi TV show?",
+            "clarification_options": [
+                [
+                    "Doctor Who",
+                    "RELAUNCHED"
+                ],
+                [
+                    "Doctor Who revival",
+                    "WAS_SHOWRUNNER_FOR"
+                ]
+            ],
+            "clarification_question": "Do you mean the original Doctor Who series, or the revival that started in 2005?",
+            "user": {
+                "Doctor Who": {
+                    "user_reply": "The original Doctor Who, yes.",
+                    "ambiguous": false,
+                    "final_answer_text": "The original Doctor Who was produced by the BBC.",
+                    "FinalAnswer": [
+                        [
+                            "BBC",
+                            "PRODUCED_BY"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What kind of programme is Doctor Who?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Doctor Who is a British science-fiction television programme."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Which group of people in the television industry has Doctor Who influenced?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The show has influenced generations of British television professionals."
+                        }
+                    ]
+                },
+                "Doctor Who revival": {
+                    "user_reply": "The revival, right.",
+                    "ambiguous": false,
+                    "final_answer_text": "The revived series was produced by BBC Wales.",
+                    "FinalAnswer": [
+                        [
+                            "BBC Wales",
+                            "PRODUCED_BY"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "In which city was the Doctor Who revival made?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The revival was made in Cardiff."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What was Russell T Davies' role in the Doctor Who revival?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He was the showrunner for the Doctor Who revival."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

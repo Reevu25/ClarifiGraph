@@ -1,6 +1,9 @@
 # Dataset — use Git LFS for this file
 coqa-train-v1.0.json
 
+# Explicitly excluded directory
+do_not_commit/
+
 # Secrets
 .env
 .envrc

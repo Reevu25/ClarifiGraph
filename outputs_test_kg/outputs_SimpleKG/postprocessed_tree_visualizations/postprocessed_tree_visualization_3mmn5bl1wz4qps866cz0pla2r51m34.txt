@@ -1,0 +1,25 @@
+root: 3mmn5bl1wz4qps866cz0pla2r51m34
+└── SIBLING_OF
+    └── ❓ Initial Q: "Could you clarify what you mean by how siblings relate to each other?"
+        └── ❓ Clarification: "Are you asking about Sara Roper being Staci's sibling, or Staci being Sara's sibling?"
+            ├── 🗣️ Reply: "Sara Roper, yes."
+            │   ├── 📜 Prior 1 Q: "What is the name of Linda Roper's older daughter?"
+            │   ├── 📜 Prior 1 A: "Sara Roper is Linda Roper's older daughter."
+            │   └── ✅ FINAL: "Staci Roper, 14, is the younger sister of Sara Roper, 18."
+            └── 🗣️ Reply: "Staci Roper, please."
+                ├── 📜 Prior 1 Q: "Which school does Staci Roper go to?"
+                ├── 📜 Prior 1 A: "She goes to Kingsley Junior High."
+                ├── 📜 Prior 2 Q: "Who is Sara Roper's sister?"
+                ├── 📜 Prior 2 A: "Staci Roper."
+                └── ✅ FINAL: "Sara Roper, 18, is the older sister of Staci Roper, 14."
+
+└── HAS_CHILD
+    └── ❓ Initial Q: "What do you mean by 'has a child'?"
+        └── ❓ Clarification: "Are you asking whether Gary Carstens, Linda Roper, or Mary Carstens is a parent?"
+            ├── 🗣️ Reply: "I was asking about Gary Carstens."
+            │   └── ✅ FINAL: "Gary Carstens is the father of Kayla Carstens."
+            ├── 🗣️ Reply: "I meant Linda Roper."
+            │   └── ✅ FINAL: "Linda Roper is the mother of Staci Roper and Sara Roper."
+            └── 🗣️ Reply: "I had Mary Carstens in mind."
+                └── ✅ FINAL: "Mary Carstens is the mother of Kayla Carstens."
+

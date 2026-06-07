@@ -1,0 +1,266 @@
+[
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What exactly makes something a television programme?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what makes Doctor Who, generations of British television professionals, or the Doctor a television programme?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Doctor Who"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Doctor Who is a British science-fiction television programme"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What exactly makes something a television programme?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what makes Doctor Who, generations of British television professionals, or the Doctor a television programme?"
+            },
+            {
+                "speaker": "user",
+                "text": "generations of British television professionals for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the television programme Doctor Who or the character the Doctor?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Doctor Who"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Doctor Who is a British science-fiction television programme"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What exactly makes something a television programme?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what makes Doctor Who, generations of British television professionals, or the Doctor a television programme?"
+            },
+            {
+                "speaker": "user",
+                "text": "generations of British television professionals for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the television programme Doctor Who or the character the Doctor?"
+            },
+            {
+                "speaker": "user",
+                "text": "the Doctor definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what makes the Doctor a television programme or what makes TARDIS a television programme?"
+            },
+            {
+                "speaker": "user",
+                "text": "the Doctor, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Doctor is a Time Lord and a humanoid alien"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What exactly makes something a television programme?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what makes Doctor Who, generations of British television professionals, or the Doctor a television programme?"
+            },
+            {
+                "speaker": "user",
+                "text": "generations of British television professionals for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the television programme Doctor Who or the character the Doctor?"
+            },
+            {
+                "speaker": "user",
+                "text": "the Doctor definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what makes the Doctor a television programme or what makes TARDIS a television programme?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was TARDIS"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is a sentient time-travelling space ship"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What exactly makes something a television programme?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what makes Doctor Who, generations of British television professionals, or the Doctor a television programme?"
+            },
+            {
+                "speaker": "user",
+                "text": "the Doctor, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Doctor or the TARDIS?"
+            },
+            {
+                "speaker": "user",
+                "text": "the Doctor"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Doctor is a Time Lord and a humanoid alien"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What exactly makes something a television programme?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what makes Doctor Who, generations of British television professionals, or the Doctor a television programme?"
+            },
+            {
+                "speaker": "user",
+                "text": "the Doctor, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Doctor or the TARDIS?"
+            },
+            {
+                "speaker": "user",
+                "text": "TARDIS definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The TARDIS is a sentient time-travelling space ship"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "PRODUCED_BY",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who produces a long-running science fiction television series?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Doctor Who or the Doctor Who revival?"
+            },
+            {
+                "speaker": "user",
+                "text": "Doctor Who was relaunched"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The series was produced by the BBC"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "PRODUCED_BY",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which city was the Doctor Who revival made?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The revival was made in Cardiff."
+            },
+            {
+                "speaker": "user",
+                "text": "What was Russell T Davies' role in the Doctor Who revival?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He was the showrunner for the Doctor Who revival."
+            },
+            {
+                "speaker": "user",
+                "text": "Who produces a long-running science fiction television series?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Doctor Who or the Doctor Who revival?"
+            },
+            {
+                "speaker": "user",
+                "text": "Doctor Who revival"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The programme was produced by BBC Wales"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

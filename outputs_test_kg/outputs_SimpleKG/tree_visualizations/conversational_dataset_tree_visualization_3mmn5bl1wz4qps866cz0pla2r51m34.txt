@@ -1,0 +1,25 @@
+root: 3mmn5bl1wz4qps866cz0pla2r51m34
+└── SIBLING_OF
+    └── ❓ Initial Q: "How do siblings usually relate to each other?"
+        └── ❓ Clarification: "Are you asking how Sara Roper is a sibling of Staci Roper, or how Staci Roper is a sibling of Sara Roper?"
+            ├── 🗣️ Reply: "Sara Roper"
+            │   ├── 📜 Prior 1 Q: "What is the name of Linda Roper's older daughter?"
+            │   ├── 📜 Prior 1 A: "Sara Roper is Linda Roper's older daughter."
+            │   └── ✅ FINAL: "Staci Roper is a sibling"
+            └── 🗣️ Reply: "Staci Roper"
+                ├── 📜 Prior 1 Q: "Which school does Staci Roper go to?"
+                ├── 📜 Prior 1 A: "She goes to Kingsley Junior High."
+                ├── 📜 Prior 2 Q: "Who is Sara Roper's sister?"
+                ├── 📜 Prior 2 A: "Staci Roper."
+                └── ✅ FINAL: "Sara Roper is a sibling"
+
+└── HAS_CHILD
+    └── ❓ Initial Q: "What does it mean to have a child?"
+        └── ❓ Clarification: "Are you asking whether Gary Carstens, Linda Roper, or Mary Carstens has a child?"
+            ├── 🗣️ Reply: "Gary Carstens"
+            │   └── ✅ FINAL: "Kayla Carstens"
+            ├── 🗣️ Reply: "Linda Roper"
+            │   └── ✅ FINAL: "Staci Roper and Sara Roper are children"
+            └── 🗣️ Reply: "Mary Carstens"
+                └── ✅ FINAL: "They have Kayla Carstens as a child"
+

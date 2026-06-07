@@ -1,0 +1,150 @@
+[
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "KILLED_IN",
+        "ambiguous": true,
+        "ambiguous_user_question": "Where were the warriors killed?",
+        "clarification_question": "Do you mean the two chief conspirators, or the other chiefs?",
+        "branches": [
+            {
+                "reply": "The two chief conspirators",
+                "ambiguous": false,
+                "final_answer": "The two chief conspirators were killed in Muzaffar's cavalry charge.",
+                "prior_turns": []
+            },
+            {
+                "reply": "I was asking about the chiefs",
+                "ambiguous": false,
+                "final_answer": "Muzaffar was killed while pursuing the third chief.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Whom did the chiefs plot against?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They plotted against Nazir Jung."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Against whom did the chiefs mutiny?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They mutinied against Muzaffar Jung."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "ACCOMPANIED_BY",
+        "ambiguous": true,
+        "ambiguous_user_question": "Who was accompanied on the journey?",
+        "clarification_question": "Are you referring to Bussy or the chiefs?",
+        "branches": [
+            {
+                "reply": "I meant Bussy.",
+                "ambiguous": false,
+                "final_answer": "The son of Nazir Jung was accompanied by Count Bussy on the journey.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which French troops did Count Bussy lead?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Count Bussy led the flower of the French force."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What title did Bussy bestow on the son of Nazir Jung?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He proclaimed him Subadar of the Deccan."
+                    }
+                ]
+            },
+            {
+                "reply": "The chiefs, actually.",
+                "ambiguous": false,
+                "final_answer": "Muzaffar Jung was accompanied by the French contingent on his journey.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Against whom did the chiefs conspire?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They conspired against Nazir Jung."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Who did the chiefs conspire against?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The chiefs conspired against Muzaffar Jung."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "COMMANDED",
+        "ambiguous": true,
+        "ambiguous_user_question": "Who was in command?",
+        "clarification_question": "Are we talking about Bussy or the chiefs?",
+        "branches": [
+            {
+                "reply": "Bussy was in charge.",
+                "ambiguous": false,
+                "final_answer": "The flower of the French force was the unit under Bussy's command.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who accompanied Bussy to Hyderabad?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The son of Nazir Jung accompanied Bussy to Hyderabad."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What title did Bussy bestow upon the son of Nazir Jung?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Bussy proclaimed him Subadar of the Deccan."
+                    }
+                ]
+            },
+            {
+                "reply": "I meant the chiefs.",
+                "ambiguous": false,
+                "final_answer": "Actually, Bussy was the one commanding, not the chiefs.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who did the chiefs conspire against?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The chiefs conspired against Nazir Jung."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Against whom did the chiefs conspire?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The chiefs conspired against Muzaffar Jung."
+                    }
+                ]
+            }
+        ]
+    }
+]

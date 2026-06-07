@@ -1,0 +1,17 @@
+root: 3jmsru9hqiucpdic9ohnv8xc9s5evg
+└── WORKED_AS
+    └── ❓ Initial Q: "What kind of work was done?"
+        └── ❓ Clarification: "Are you asking about the work of Daniel Enchautegui or the Home Owner?"
+            ├── 🗣️ Reply: "Daniel Enchautegui"
+            │   ├── 📜 Prior 1 Q: "What was Daniel Enchautegui the victim of?"
+            │   ├── 📜 Prior 1 A: "He was the victim of a killing."
+            │   ├── 📜 Prior 2 Q: "What did Daniel Enchautegui interrupt?"
+            │   ├── 📜 Prior 2 A: "He interrupted an attempted burglary."
+            │   └── ✅ FINAL: "He worked as a police officer"
+            └── 🗣️ Reply: "Home Owner, definitely"
+                ├── 📜 Prior 1 Q: "Who did the home owner give permission to enter his house for painkillers?"
+                ├── 📜 Prior 1 A: "The home owner gave permission to Lillo Brancato Jr."
+                ├── 📜 Prior 2 Q: "What did the home owner own?"
+                ├── 📜 Prior 2 A: "The home owner owned the neighbor's house."
+                └── ✅ FINAL: "Lillo Brancato Jr. worked as an actor"
+

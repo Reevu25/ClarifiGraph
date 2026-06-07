@@ -1,0 +1,14 @@
+{
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "steps": {
+            "extract_story": "skipped-existing",
+            "step1": "skipped-existing",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "elapsed_seconds": 622.4
+    }
+}

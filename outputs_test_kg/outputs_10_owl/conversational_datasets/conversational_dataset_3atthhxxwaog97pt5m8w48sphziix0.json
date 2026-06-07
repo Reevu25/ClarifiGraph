@@ -1,0 +1,538 @@
+[
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a record label?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy, MCA Inc., Sony Music, Target, Universal Music Group's Canadian unit, or Warner Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "Best Buy, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They are discounters"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a record label?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy, MCA Inc., Sony Music, Target, Universal Music Group's Canadian unit, or Warner Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MCA Inc."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Universal Music Group, Universal Pictures, PolyGram, or Vivendi is a record label?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Universal Music Group"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group is one of the Big Three record labels"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a record label?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy, MCA Inc., Sony Music, Target, Universal Music Group's Canadian unit, or Warner Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MCA Inc."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Universal Music Group, Universal Pictures, PolyGram, or Vivendi is a record label?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Universal Pictures"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is a film studio"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a record label?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy, MCA Inc., Sony Music, Target, Universal Music Group's Canadian unit, or Warner Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MCA Inc."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Universal Music Group, Universal Pictures, PolyGram, or Vivendi is a record label?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was PolyGram"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group's oldest unit is Deutsche Grammophon"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a record label?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy, MCA Inc., Sony Music, Target, Universal Music Group's Canadian unit, or Warner Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MCA Inc."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Universal Music Group, Universal Pictures, PolyGram, or Vivendi is a record label?"
+            },
+            {
+                "speaker": "user",
+                "text": "Vivendi it is"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group is a French media conglomerate"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a record label?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy, MCA Inc., Sony Music, Target, Universal Music Group's Canadian unit, or Warner Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Sony Music"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group is one of the Big Three record labels"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a record label?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy, MCA Inc., Sony Music, Target, Universal Music Group's Canadian unit, or Warner Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "Target for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is a discounter"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a record label?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy, MCA Inc., Sony Music, Target, Universal Music Group's Canadian unit, or Warner Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Universal Music Group's Canadian unit"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is a Berliner Gramophone breakaway firm"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_A",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a record label?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy, MCA Inc., Sony Music, Target, Universal Music Group's Canadian unit, or Warner Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "Warner Music Group is the right one"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is one of the Big Three record labels"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "ACQUIRED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the new name for MCA Inc.'s music division when it was renamed in 1996?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was renamed Universal Music Group."
+            },
+            {
+                "speaker": "user",
+                "text": "What causes music corporations to acquire each other?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the acquisition involving MCA Inc. or Seagram?"
+            },
+            {
+                "speaker": "user",
+                "text": "MCA Inc."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MCA Inc. or Universal Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "MCA Inc. is the one"
+            },
+            {
+                "speaker": "assistant",
+                "text": "American Decca was acquired"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "ACQUIRED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the new name for MCA Inc.'s music division when it was renamed in 1996?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was renamed Universal Music Group."
+            },
+            {
+                "speaker": "user",
+                "text": "What causes music corporations to acquire each other?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the acquisition involving MCA Inc. or Seagram?"
+            },
+            {
+                "speaker": "user",
+                "text": "MCA Inc."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MCA Inc. or Universal Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Universal Music Group"
+            },
+            {
+                "speaker": "assistant",
+                "text": "PolyGram was acquired"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "ACQUIRED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What causes music corporations to acquire each other?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the acquisition involving MCA Inc. or Seagram?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Seagram"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group acquired PolyGram"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BEGAN_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did the company actually begin?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking when the company began in connection with Decca Record Co. Ltd. of England or with discounters?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Decca Record Co. Ltd. of England"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It began in September 1934"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BEGAN_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did the company actually begin?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking when the company began in connection with Decca Record Co. Ltd. of England or with discounters?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Discounters"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The price wars began in the early 1990s"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "INCLUDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is encompassed by this conglomerate?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether the conglomerate encompasses Bertelsmann Music Group or MCA Inc.?"
+            },
+            {
+                "speaker": "user",
+                "text": "Bertelsmann Music Group, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the settlement or about the music publishers and distributors encompassed by this conglomerate?"
+            },
+            {
+                "speaker": "user",
+                "text": "Settlement, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The settlement included music publishers and distributors"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "INCLUDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is encompassed by this conglomerate?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether the conglomerate encompasses Bertelsmann Music Group or MCA Inc.?"
+            },
+            {
+                "speaker": "user",
+                "text": "Bertelsmann Music Group, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the settlement or about the music publishers and distributors encompassed by this conglomerate?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Music publishers and distributors"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The illegal marketing practices included minimum advertised pricing"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "INCLUDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is encompassed by this conglomerate?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether the conglomerate encompasses Bertelsmann Music Group or MCA Inc.?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was MCA Inc."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group includes Deutsche Grammophon"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "TRACES_ANCESTRY_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Do they all trace their ancestry to the same place?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MCA Inc. or Universal Music Group's Canadian unit?"
+            },
+            {
+                "speaker": "user",
+                "text": "MCA Inc. definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Deutsche Grammophon traces its ancestry to Berliner Gramophone"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "TRACES_ANCESTRY_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Do they all trace their ancestry to the same place?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about MCA Inc. or Universal Music Group's Canadian unit?"
+            },
+            {
+                "speaker": "user",
+                "text": "Universal Music Group's Canadian unit, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It traces its ancestry to Compo Company"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

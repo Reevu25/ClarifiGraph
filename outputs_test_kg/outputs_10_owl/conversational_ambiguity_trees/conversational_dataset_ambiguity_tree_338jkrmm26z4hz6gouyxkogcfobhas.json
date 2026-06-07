@@ -1,0 +1,277 @@
+{
+    "338jkrmm26z4hz6gouyxkogcfobhas": {
+        "LOOKED": {
+            "ambiguous": true,
+            "initial_question": "What does it mean when someone looks at you like that?",
+            "clarification_options": [
+                [
+                    "Papa",
+                    "SAT_BY"
+                ],
+                [
+                    "Harriet",
+                    "LOOKED"
+                ]
+            ],
+            "clarification_question": "Are you asking about Harriet or Papa sitting by and listening without reacting?",
+            "user": {
+                "Papa": {
+                    "user_reply": "Papa, definitely",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "Papa",
+                            "LOOKED"
+                        ],
+                        [
+                            "Elizabeth",
+                            "MADE_SICK"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking about the look from Papa or Elizabeth?",
+                    "user": {
+                        "Papa": {
+                            "user_reply": "Papa definitely",
+                            "ambiguous": false,
+                            "final_answer_text": "It looked stern",
+                            "FinalAnswer": [
+                                [
+                                    "stern",
+                                    "LOOKED"
+                                ]
+                            ]
+                        },
+                        "Elizabeth": {
+                            "user_reply": "Elizabeth, definitely",
+                            "ambiguous": true,
+                            "clarification_options": [
+                                [
+                                    "Harriet",
+                                    "QUESTIONED"
+                                ],
+                                [
+                                    "Papa",
+                                    "WATCHED"
+                                ]
+                            ],
+                            "clarification_question": "Are you asking about Harriet or Papa being questioned?",
+                            "user": {
+                                "Harriet": {
+                                    "user_reply": "Harriet, definitely",
+                                    "ambiguous": true,
+                                    "clarification_options": [
+                                        [
+                                            "Papa",
+                                            "LISTENED_TO"
+                                        ],
+                                        [
+                                            "Harriet",
+                                            "LOOKED"
+                                        ]
+                                    ],
+                                    "clarification_question": "Are you asking what it means for Papa to truly listen or for Harriet to truly listen?",
+                                    "user": {
+                                        "Papa": {
+                                            "user_reply": "Papa, definitely",
+                                            "ambiguous": false,
+                                            "final_answer_text": "The glance looked stern",
+                                            "FinalAnswer": [
+                                                [
+                                                    "stern",
+                                                    "LOOKED"
+                                                ]
+                                            ]
+                                        },
+                                        "Harriet": {
+                                            "user_reply": "It was Harriet",
+                                            "ambiguous": false,
+                                            "final_answer_text": "She looked contented",
+                                            "FinalAnswer": [
+                                                [
+                                                    "contented",
+                                                    "LOOKED"
+                                                ]
+                                            ]
+                                        }
+                                    }
+                                },
+                                "Papa": {
+                                    "user_reply": "Papa, definitely",
+                                    "ambiguous": false,
+                                    "final_answer_text": "It looked stern",
+                                    "FinalAnswer": [
+                                        [
+                                            "stern",
+                                            "LOOKED"
+                                        ]
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "How did Papa's stern glance make Elizabeth feel?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "It made Elizabeth feel sick."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who did Harriet sit next to?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Harriet sat next to Papa."
+                        }
+                    ]
+                },
+                "Harriet": {
+                    "user_reply": "Harriet, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "She looked contented",
+                    "FinalAnswer": [
+                        [
+                            "contented",
+                            "LOOKED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What was Harriet's role in the matter?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She had a share in the matter."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What does Elizabeth say Harriet has that is worse than reproof?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Harriet has impunity."
+                        }
+                    ]
+                }
+            }
+        },
+        "QUESTIONED": {
+            "ambiguous": true,
+            "initial_question": "What does it truly mean to be questioned?",
+            "clarification_options": [
+                [
+                    "Anne",
+                    "@@start"
+                ],
+                [
+                    "Helen",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about what it means for Anne to be questioned or for Helen to be questioned?",
+            "user": {
+                "Anne": {
+                    "user_reply": "Anne",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "Anne",
+                            "QUESTIONED"
+                        ],
+                        [
+                            "Harriet",
+                            "QUESTIONED"
+                        ],
+                        [
+                            "uncle",
+                            "QUESTIONED"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking what it means for Anne, Harriet, or the uncle to be questioned?",
+                    "user": {
+                        "Anne": {
+                            "user_reply": "Anne",
+                            "ambiguous": false,
+                            "final_answer_text": "Harriet was questioned by her uncle",
+                            "FinalAnswer": [
+                                [
+                                    "Harriet",
+                                    "QUESTIONED"
+                                ],
+                                [
+                                    "uncle",
+                                    "QUESTIONED"
+                                ]
+                            ]
+                        },
+                        "Harriet": {
+                            "user_reply": "Harriet, without a doubt",
+                            "ambiguous": false,
+                            "final_answer_text": "Harriet was questioned",
+                            "FinalAnswer": [
+                                [
+                                    "Harriet",
+                                    "QUESTIONED"
+                                ]
+                            ]
+                        },
+                        "uncle": {
+                            "user_reply": "It was uncle",
+                            "ambiguous": false,
+                            "final_answer_text": "Harriet was questioned.",
+                            "FinalAnswer": [
+                                [
+                                    "Harriet",
+                                    "QUESTIONED"
+                                ]
+                            ]
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did Anne act like in Elizabeth's opinion?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She acted like a goose."
+                        }
+                    ]
+                },
+                "Helen": {
+                    "user_reply": "It was Helen",
+                    "ambiguous": false,
+                    "final_answer_text": "Harriet was questioned",
+                    "FinalAnswer": [
+                        [
+                            "Harriet",
+                            "QUESTIONED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What word did Helen use to describe the situation with Harriet and Lucy?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She called it a puzzle."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who does Helen find puzzling?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She finds Harriet and Lucy puzzling."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

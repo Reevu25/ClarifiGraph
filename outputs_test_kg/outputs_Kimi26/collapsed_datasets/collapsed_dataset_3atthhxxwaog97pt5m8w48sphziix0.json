@@ -1,0 +1,171 @@
+[
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "INCLUDED",
+        "ambiguous": true,
+        "ambiguous_user_question": "So, what exactly was part of that deal?",
+        "clarification_question": "Do you mean the 2002 settlement, the discounters, or the music companies?",
+        "branches": [
+            {
+                "reply": "I'm asking about the 2002 settlement.",
+                "ambiguous": false,
+                "final_answer": "The 2002 settlement included Universal Music Group, Sony Music, Warner Music Group, Bertelsmann Music Group, and EMI Music.",
+                "prior_turns": []
+            },
+            {
+                "reply": "The discounters, right.",
+                "ambiguous": false,
+                "final_answer": "The discounters involved were Best Buy and Target.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did discounters start in the early 1990s?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Price wars."
+                    }
+                ]
+            },
+            {
+                "reply": "I meant the music companies.",
+                "ambiguous": false,
+                "final_answer": "The illegal marketing practices included minimum advertised pricing, a tactic used to fix CD prices.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did music companies artificially inflate in the 1990s?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They artificially inflated compact disc prices."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Music companies artificially inflated CD prices through what kind of practices?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They employed illegal marketing practices such as minimum advertised pricing."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "TRACES_ANCHESTRY_TO",
+        "ambiguous": true,
+        "ambiguous_user_question": "Just how far back can a company's ancestry actually go?",
+        "clarification_question": "Hold on, are you asking about the 2002 CD price-fixing settlement, or the Universal Music Group's Canadian unit specifically?",
+        "branches": [
+            {
+                "reply": "The 2002 settlement, that's the one I meant.",
+                "ambiguous": false,
+                "final_answer": "Universal Music Group's oldest unit, Deutsche Grammophon, can be traced all the way back to Berliner Gramophone.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which music corporation was part of the 2002 settlement over CD price fixing?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Universal Music Group was part of the 2002 settlement."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which major record label was part of the 2002 settlement for CD price fixing?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Sony Music was included in that settlement."
+                    }
+                ]
+            },
+            {
+                "reply": "The Canadian branch, definitely.",
+                "ambiguous": false,
+                "final_answer": "The Canadian unit traces its ancestry to the Compo Company, which broke away from Berliner Gramophone.",
+                "prior_turns": []
+            }
+        ]
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "CLASSIFIED_AS",
+        "ambiguous": true,
+        "ambiguous_user_question": "What would this be classified as?",
+        "clarification_question": "Are you wondering whether this should be classified as Universal Music Group itself, its parent company Vivendi, or the film studio Universal Pictures?",
+        "branches": [
+            {
+                "reply": "Universal Music Group, for sure.",
+                "ambiguous": false,
+                "final_answer": "Universal Music Group is a global music corporation.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What is Universal Music Group called in the United States?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "In the United States, it is known as UMG Recordings, Inc."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What is Universal Music Group abbreviated as in the United States?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It is abbreviated as UMG Recordings, Inc."
+                    }
+                ]
+            },
+            {
+                "reply": "I was asking about Vivendi, actually.",
+                "ambiguous": false,
+                "final_answer": "Vivendi is a French media conglomerate.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which French media conglomerate owns Universal Music Group?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Universal Music Group is owned by Vivendi."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What company formed Universal Music Group?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Seagram formed Universal Music Group."
+                    }
+                ]
+            },
+            {
+                "reply": "I meant Universal Pictures, the studio.",
+                "ambiguous": false,
+                "final_answer": "Universal Pictures is a film studio.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What film studio was Universal Music Group originally attached to?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Universal Music Group was once attached to film studio Universal Pictures."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What major music group was formed by Seagram?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Seagram formed Universal Music Group."
+                    }
+                ]
+            }
+        ]
+    }
+]

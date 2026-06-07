@@ -1,0 +1,71 @@
+[
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGE",
+        "ambiguous": true,
+        "ambiguous_user_question": "How old does a cat have to be to ride on a mail carrier's shoulder?",
+        "clarification_question": "Are you asking about Rudy Saldia or the cat, MJ?",
+        "branches": [
+            {
+                "reply": "Rudy Saldia.",
+                "ambiguous": true,
+                "clarification_question": "Are you asking about Rudy's age or MJ's age?",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What is Rudy Saldia's job?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He is a postman."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Where is Rudy Saldia from?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He is from America."
+                    }
+                ],
+                "branches": [
+                    {
+                        "reply": "His age.",
+                        "ambiguous": false,
+                        "final_answer": "Rudy is 25 years old.",
+                        "prior_turns": []
+                    },
+                    {
+                        "reply": "MJ's age.",
+                        "ambiguous": false,
+                        "final_answer": "MJ is six months old.",
+                        "prior_turns": []
+                    }
+                ]
+            },
+            {
+                "reply": "I meant MJ.",
+                "ambiguous": false,
+                "final_answer": "MJ is six months old.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Has MJ ever injured Rudy Saldia?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "MJ has never injured Rudy Saldia."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Where does MJ live?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "MJ lives in Philadelphia."
+                    }
+                ]
+            }
+        ]
+    }
+]

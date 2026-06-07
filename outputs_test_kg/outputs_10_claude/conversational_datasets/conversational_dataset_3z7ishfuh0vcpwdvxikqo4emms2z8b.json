@@ -1,0 +1,218 @@
+[
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "TYPE_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind of production was the 1996 attempt to revive Doctor Who?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a television film."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of programme is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the 1996 Revival Attempt or Christopher Eccleston?"
+            },
+            {
+                "speaker": "user",
+                "text": "1996 Revival Attempt"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Backdoor Pilot TYPE_OF"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "TYPE_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What show did Christopher Eccleston play the Doctor in?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He played the Doctor in Doctor Who."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of programme is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the 1996 Revival Attempt or Christopher Eccleston?"
+            },
+            {
+                "speaker": "user",
+                "text": "Christopher Eccleston"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know about the impact on stories featuring the Time Lord or on stories featuring the TARDIS?"
+            },
+            {
+                "speaker": "user",
+                "text": "Time Lord definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Doctor is a Humanoid Alien"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "TYPE_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What show did Christopher Eccleston play the Doctor in?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He played the Doctor in Doctor Who."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of programme is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the 1996 Revival Attempt or Christopher Eccleston?"
+            },
+            {
+                "speaker": "user",
+                "text": "Christopher Eccleston"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know about the impact on stories featuring the Time Lord or on stories featuring the TARDIS?"
+            },
+            {
+                "speaker": "user",
+                "text": "TARDIS"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The TARDIS is a Time-Travelling Space Ship"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "AIRED_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did it start airing?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Torchwood, K-9, or The Sarah Jane Adventures?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Torchwood"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Torchwood AIRED_FROM 2006-2011"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "AIRED_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What Doctor Who spin-off features K-9?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "K-9 is a spin-off series of Doctor Who."
+            },
+            {
+                "speaker": "user",
+                "text": "Which television series did Christopher Eccleston star in?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Christopher Eccleston starred in Doctor Who."
+            },
+            {
+                "speaker": "user",
+                "text": "When did it start airing?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Torchwood, K-9, or The Sarah Jane Adventures?"
+            },
+            {
+                "speaker": "user",
+                "text": "K-9"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It aired from 2009-2010"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "AIRED_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What Doctor Who spin-off features Sarah Jane?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Sarah Jane Adventures is a Doctor Who spin-off about Sarah Jane."
+            },
+            {
+                "speaker": "user",
+                "text": "Which show did Christopher Eccleston star in?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Christopher Eccleston starred in Doctor Who."
+            },
+            {
+                "speaker": "user",
+                "text": "When did it start airing?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Torchwood, K-9, or The Sarah Jane Adventures?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Sarah Jane Adventures"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It AIRED_FROM 2007-2011"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

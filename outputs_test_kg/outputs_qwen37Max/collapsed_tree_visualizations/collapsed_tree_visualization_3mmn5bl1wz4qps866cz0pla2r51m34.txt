@@ -1,0 +1,31 @@
+root: 3mmn5bl1wz4qps866cz0pla2r51m34
+├── WORKS_AS
+    └── ❓ Initial Q: "What kind of jobs do the adults in the story have?"
+        └── 🔎 Clarification: "Which adult are you curious about—Richard Sullivan or Tim Shannon?"
+            ├── 🗣️ Reply: "Richard Sullivan"
+            │   ├── 📜 Prior 1 Q: "What does Richard Sullivan think about text messaging?"
+            │   ├── 📜 Prior 1 A: "Richard Sullivan considers text messaging an important communication tool for youth."
+            │   ├── 📜 Prior 2 Q: "At which university does Richard Sullivan teach?"
+            │   ├── 📜 Prior 2 A: "He teaches at Illinois State University."
+            │   └── ✅ FINAL: "He's a teacher at Illinois State University."
+            └── 🗣️ Reply: "Tim Shannon, the psychologist."
+                ├── 📜 Prior 1 Q: "What does Tim Shannon say parents should do?"
+                ├── 📜 Prior 1 A: "Tim Shannon advises parents to monitor their children's mobile phone use."
+                ├── 📜 Prior 2 Q: "Where does Tim Shannon work?"
+                ├── 📜 Prior 2 A: "He works at Carle Clinic."
+                └── ✅ FINAL: "He's a child psychologist at Carle Clinic."
+
+├── PROHIBITS
+    └── ❓ Initial Q: "When do you think it's appropriate to ban certain types of communication?"
+        └── 🔎 Clarification: "Are you asking about Linda Roper's rule against texting at meals, or about the restrictions Sara Roper faces?"
+            ├── 🗣️ Reply: "Linda Roper, definitely."
+            │   ├── 📜 Prior 1 Q: "How often does Linda Roper intervene with her children?"
+            │   ├── 📜 Prior 1 A: "She rarely intervenes with Linda Roper's children."
+            │   └── ✅ FINAL: "Linda Roper doesn't allow her children to text during meals."
+            └── 🗣️ Reply: "Sara Roper."
+                ├── 📜 Prior 1 Q: "Who is Sara Roper's sister?"
+                ├── 📜 Prior 1 A: "Staci Roper is Sara Roper's sister."
+                ├── 📜 Prior 2 Q: "What does Sara Roper send?"
+                ├── 📜 Prior 2 A: "Sara Roper sends text messages."
+                └── ✅ FINAL: "Sara Roper can't text during meals at home, and the Carstens family also prohibits it at family get-togethers."
+

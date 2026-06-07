@@ -1,0 +1,14 @@
+{
+    "3v5q80fxixr0io4dwuggacw4kvo32n": {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "steps": {
+            "extract_story": "skipped-existing",
+            "step1": "skipped-existing",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "elapsed_seconds": 1306.9
+    }
+}

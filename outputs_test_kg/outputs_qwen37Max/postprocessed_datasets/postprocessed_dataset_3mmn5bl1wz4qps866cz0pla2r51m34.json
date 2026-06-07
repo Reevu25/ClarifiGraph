@@ -1,0 +1,150 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "WORKS_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does Richard Sullivan think about text messaging?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Richard Sullivan considers text messaging an important communication tool for youth."
+            },
+            {
+                "speaker": "user",
+                "text": "At which university does Richard Sullivan teach?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He teaches at Illinois State University."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of jobs do the adults in the story have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which adult are you curious about—Richard Sullivan or Tim Shannon?"
+            },
+            {
+                "speaker": "user",
+                "text": "Richard Sullivan"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He's a teacher at Illinois State University."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "WORKS_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does Tim Shannon say parents should do?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tim Shannon advises parents to monitor their children's mobile phone use."
+            },
+            {
+                "speaker": "user",
+                "text": "Where does Tim Shannon work?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He works at Carle Clinic."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of jobs do the adults in the story have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which adult are you curious about—Richard Sullivan or Tim Shannon?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tim Shannon, the psychologist."
+            },
+            {
+                "speaker": "assistant",
+                "text": "He's a child psychologist at Carle Clinic."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How often does Linda Roper intervene with her children?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She rarely intervenes with Linda Roper's children."
+            },
+            {
+                "speaker": "user",
+                "text": "When do you think it's appropriate to ban certain types of communication?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Linda Roper's rule against texting at meals, or about the restrictions Sara Roper faces?"
+            },
+            {
+                "speaker": "user",
+                "text": "Linda Roper, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Linda Roper doesn't allow her children to text during meals."
+            }
+        ],
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who is Sara Roper's sister?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Staci Roper is Sara Roper's sister."
+            },
+            {
+                "speaker": "user",
+                "text": "What does Sara Roper send?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sara Roper sends text messages."
+            },
+            {
+                "speaker": "user",
+                "text": "When do you think it's appropriate to ban certain types of communication?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Linda Roper's rule against texting at meals, or about the restrictions Sara Roper faces?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sara Roper."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sara Roper can't text during meals at home, and the Carstens family also prohibits it at family get-togethers."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

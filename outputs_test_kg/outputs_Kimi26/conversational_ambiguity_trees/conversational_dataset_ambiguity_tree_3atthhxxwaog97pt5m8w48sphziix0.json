@@ -1,0 +1,271 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "INCLUDED": {
+            "ambiguous": true,
+            "initial_question": "What was part of the deal?",
+            "clarification_options": [
+                [
+                    "2002 Settlement",
+                    "@@start"
+                ],
+                [
+                    "Discounters",
+                    "@@start"
+                ],
+                [
+                    "Music Companies",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Do you mean the 2002 settlement, discounters, or music companies as the part of the deal?",
+            "user": {
+                "2002 Settlement": {
+                    "user_reply": "2002 Settlement, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "The settlement included Universal Music Group, Sony Music, Warner Music Group, Bertelsmann Music Group and EMI Music",
+                    "FinalAnswer": [
+                        [
+                            "Universal Music Group",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Sony Music",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Warner Music Group",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Bertelsmann Music Group",
+                            "INCLUDED"
+                        ],
+                        [
+                            "EMI Music",
+                            "INCLUDED"
+                        ]
+                    ]
+                },
+                "Discounters": {
+                    "user_reply": "Discounters, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "The discounters included Best Buy and Target",
+                    "FinalAnswer": [
+                        [
+                            "Best Buy",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Target",
+                            "INCLUDED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did discounters start in the early 1990s?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Price wars."
+                        }
+                    ]
+                },
+                "Music Companies": {
+                    "user_reply": "It was Music Companies",
+                    "ambiguous": false,
+                    "final_answer_text": "The illegal marketing practices included minimum advertised pricing",
+                    "FinalAnswer": [
+                        [
+                            "Minimum Advertised Pricing",
+                            "INCLUDED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did music companies artificially inflate in the 1990s?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "They artificially inflated compact disc prices."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Music companies artificially inflated CD prices through what kind of practices?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "They employed illegal marketing practices such as minimum advertised pricing."
+                        }
+                    ]
+                }
+            }
+        },
+        "TRACES_ANCHESTRY_TO": {
+            "ambiguous": true,
+            "initial_question": "How far back can a company's ancestry be traced?",
+            "clarification_options": [
+                [
+                    "2002 Settlement",
+                    "@@start"
+                ],
+                [
+                    "Universal Music Group Canadian Unit",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the 2002 Settlement or the Universal Music Group Canadian Unit?",
+            "user": {
+                "2002 Settlement": {
+                    "user_reply": "2002 Settlement it is",
+                    "ambiguous": false,
+                    "final_answer_text": "Universal Music Group traces ancestry to Berliner Gramophone",
+                    "FinalAnswer": [
+                        [
+                            "Berliner Gramophone",
+                            "TRACES_ANCHESTRY_TO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Which music corporation was part of the 2002 settlement over CD price fixing?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Universal Music Group was part of the 2002 settlement."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Which major record label was part of the 2002 settlement for CD price fixing?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sony Music was included in that settlement."
+                        }
+                    ]
+                },
+                "Universal Music Group Canadian Unit": {
+                    "user_reply": "It was Universal Music Group Canadian Unit",
+                    "ambiguous": false,
+                    "final_answer_text": "It traces ancestry to Compo Company",
+                    "FinalAnswer": [
+                        [
+                            "Compo Company",
+                            "TRACES_ANCHESTRY_TO"
+                        ]
+                    ]
+                }
+            }
+        },
+        "CLASSIFIED_AS": {
+            "ambiguous": true,
+            "initial_question": "What would this be classified as?",
+            "clarification_options": [
+                [
+                    "Universal Music Group",
+                    "CLASSIFIED_AS"
+                ],
+                [
+                    "Vivendi",
+                    "IS_SUBSIDIARY_OF"
+                ],
+                [
+                    "Universal Pictures",
+                    "WAS_ATTACHED_TO"
+                ]
+            ],
+            "clarification_question": "Do you want to know if this is classified as Universal Music Group, Vivendi, or Universal Pictures?",
+            "user": {
+                "Universal Music Group": {
+                    "user_reply": "Universal Music Group, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Universal Music Group is classified as a global music corporation",
+                    "FinalAnswer": [
+                        [
+                            "global music corporation",
+                            "CLASSIFIED_AS"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What is Universal Music Group called in the United States?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "In the United States, it is known as UMG Recordings, Inc."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What is Universal Music Group abbreviated as in the United States?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "It is abbreviated as UMG Recordings, Inc."
+                        }
+                    ]
+                },
+                "Vivendi": {
+                    "user_reply": "It was Vivendi",
+                    "ambiguous": false,
+                    "final_answer_text": "It is classified as a French media conglomerate",
+                    "FinalAnswer": [
+                        [
+                            "French media conglomerate",
+                            "CLASSIFIED_AS"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Which French media conglomerate owns Universal Music Group?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Universal Music Group is owned by Vivendi."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What company formed Universal Music Group?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Seagram formed Universal Music Group."
+                        }
+                    ]
+                },
+                "Universal Pictures": {
+                    "user_reply": "It was Universal Pictures",
+                    "ambiguous": false,
+                    "final_answer_text": "It is classified as a film studio",
+                    "FinalAnswer": [
+                        [
+                            "film studio",
+                            "CLASSIFIED_AS"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What film studio was Universal Music Group originally attached to?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Universal Music Group was once attached to film studio Universal Pictures."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What major music group was formed by Seagram?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Seagram formed Universal Music Group."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

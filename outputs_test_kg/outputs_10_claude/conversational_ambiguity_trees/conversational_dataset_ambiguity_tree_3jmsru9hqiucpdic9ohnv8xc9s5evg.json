@@ -1,0 +1,181 @@
+{
+    "3jmsru9hqiucpdic9ohnv8xc9s5evg": {
+        "CONVICTED": {
+            "ambiguous": true,
+            "initial_question": "What does it mean to be found guilty?",
+            "clarification_options": [
+                [
+                    "Joseph Tacopina",
+                    "@@start"
+                ],
+                [
+                    "Jury",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you referring to Joseph Tacopina or the Jury?",
+            "user": {
+                "Joseph Tacopina": {
+                    "user_reply": "Joseph Tacopina",
+                    "ambiguous": false,
+                    "final_answer_text": "He was convicted of Attempted Burglary",
+                    "FinalAnswer": [
+                        [
+                            "Attempted Burglary",
+                            "CONVICTED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who is Joseph Tacopina?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He is the attorney for Lillo Brancato Jr."
+                        }
+                    ]
+                },
+                "Jury": {
+                    "user_reply": "It was Jury",
+                    "ambiguous": false,
+                    "final_answer_text": "Steven Armento was convicted",
+                    "FinalAnswer": [
+                        [
+                            "Steven Armento",
+                            "CONVICTED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "How long did the jury take to convict Armento?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The jury took less than six hours to convict him."
+                        }
+                    ]
+                }
+            }
+        },
+        "OCCURRED_IN": {
+            "ambiguous": true,
+            "initial_question": "Where did it occur?",
+            "clarification_options": [
+                [
+                    "Incident",
+                    "@@start"
+                ],
+                [
+                    "Joseph Tacopina",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the Incident or Joseph Tacopina?",
+            "user": {
+                "Incident": {
+                    "user_reply": "Incident",
+                    "ambiguous": false,
+                    "final_answer_text": "The killing occurred in December 2005",
+                    "FinalAnswer": [
+                        [
+                            "December 2005",
+                            "OCCURRED_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Where did the incident that led to the police officer's death take place?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The incident occurred at a house in the Bronx."
+                        }
+                    ]
+                },
+                "Joseph Tacopina": {
+                    "user_reply": "Joseph Tacopina",
+                    "ambiguous": false,
+                    "final_answer_text": "It occurred in Bronx",
+                    "FinalAnswer": [
+                        [
+                            "Bronx",
+                            "OCCURRED_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who is Joseph Tacopina?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He is the attorney for Lillo Brancato Jr."
+                        }
+                    ]
+                }
+            }
+        },
+        "OCCURRED_AT": {
+            "ambiguous": true,
+            "initial_question": "How did it come about?",
+            "clarification_options": [
+                [
+                    "Incident",
+                    "@@start"
+                ],
+                [
+                    "Joseph Tacopina",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about how the incident came about or how Joseph Tacopina came about?",
+            "user": {
+                "Incident": {
+                    "user_reply": "It was Incident",
+                    "ambiguous": false,
+                    "final_answer_text": "The incident occurred at House in the Bronx",
+                    "FinalAnswer": [
+                        [
+                            "House in the Bronx",
+                            "OCCURRED_AT"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "When did the incident involving the off-duty police officer take place?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The incident took place in December 2005."
+                        }
+                    ]
+                },
+                "Joseph Tacopina": {
+                    "user_reply": "Joseph Tacopina",
+                    "ambiguous": false,
+                    "final_answer_text": "The event occurred at Daniel Enchautegui's Neighbor's House",
+                    "FinalAnswer": [
+                        [
+                            "Daniel Enchautegui's Neighbor's House",
+                            "OCCURRED_AT"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who is Joseph Tacopina the attorney for?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Joseph Tacopina is the attorney for Lillo Brancato Jr."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

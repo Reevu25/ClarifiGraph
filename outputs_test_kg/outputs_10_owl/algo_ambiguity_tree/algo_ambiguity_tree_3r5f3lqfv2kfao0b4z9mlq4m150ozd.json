@@ -1,0 +1,149 @@
+{
+    "3r5f3lqfv2kfao0b4z9mlq4m150ozd": {
+        "KILLED_IN": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Two Chief Conspirators",
+                    "@@start"
+                ],
+                [
+                    "Chiefs",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Two Chief Conspirators": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Two Chief Conspirators",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Charge",
+                            "KILLED_IN"
+                        ]
+                    ]
+                },
+                "Chiefs": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Muzaffar Jung",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Pursuing Third Chief",
+                            "KILLED_IN"
+                        ]
+                    ]
+                }
+            }
+        },
+        "RESISTED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "French",
+                    "RESISTED"
+                ]
+            ]
+        },
+        "ACCOMPANIED_BY": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Bussy",
+                    "@@start"
+                ],
+                [
+                    "Chiefs",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Bussy": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Bussy",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Son of Nazir Jung",
+                            "ACCOMPANIED_BY"
+                        ]
+                    ]
+                },
+                "Chiefs": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Muzaffar Jung",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "French Contingent",
+                            "ACCOMPANIED_BY"
+                        ]
+                    ]
+                }
+            }
+        },
+        "COMMANDED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Bussy",
+                    "@@start"
+                ],
+                [
+                    "Chiefs",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Bussy": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Bussy",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Flower of the French Force",
+                            "COMMANDED"
+                        ]
+                    ]
+                },
+                "Chiefs": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "French Contingent",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Bussy",
+                            "COMMANDED"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

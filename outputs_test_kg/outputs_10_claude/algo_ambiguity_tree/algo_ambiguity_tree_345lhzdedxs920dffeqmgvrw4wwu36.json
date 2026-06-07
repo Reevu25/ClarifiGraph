@@ -1,0 +1,350 @@
+{
+    "345lhzdedxs920dffeqmgvrw4wwu36": {
+        "HEADQUARTERED_IN": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "News Corporation",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Dow Jones & Company",
+                    "OWNS"
+                ],
+                [
+                    "News Corporation",
+                    "HEADQUARTERED_IN"
+                ]
+            ],
+            "user": {
+                "Dow Jones & Company": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ],
+                        [
+                            "Dow Jones & Company",
+                            "OWNS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "United States",
+                            "HEADQUARTERED_IN"
+                        ]
+                    ]
+                },
+                "News Corporation": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "New York City",
+                            "HEADQUARTERED_IN"
+                        ]
+                    ]
+                }
+            }
+        },
+        "PUBLISHES": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "News Corporation",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Dow Jones & Company",
+                    "OWNS"
+                ],
+                [
+                    "News International",
+                    "OWNS"
+                ]
+            ],
+            "user": {
+                "Dow Jones & Company": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ],
+                        [
+                            "Dow Jones & Company",
+                            "OWNS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "The Wall Street Journal",
+                            "PUBLISHES"
+                        ]
+                    ]
+                },
+                "News International": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ],
+                        [
+                            "News International",
+                            "OWNS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "News of the World",
+                            "PUBLISHES"
+                        ],
+                        [
+                            "The Sun",
+                            "PUBLISHES"
+                        ],
+                        [
+                            "The Times",
+                            "PUBLISHES"
+                        ]
+                    ]
+                }
+            }
+        },
+        "CLASSIFIED_AS": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "News Corporation",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "HarperCollins",
+                    "OWNS"
+                ],
+                [
+                    "Fox Entertainment Group",
+                    "OWNS"
+                ]
+            ],
+            "user": {
+                "HarperCollins": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ],
+                        [
+                            "HarperCollins",
+                            "OWNS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Book Publisher",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                },
+                "Fox Entertainment Group": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ],
+                        [
+                            "Fox Entertainment Group",
+                            "OWNS"
+                        ],
+                        [
+                            "20th Century Fox",
+                            "OWNS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Film Studio",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "OWNS": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "News Corporation",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "News Corporation",
+                    "OWNS"
+                ],
+                [
+                    "Fox Entertainment Group",
+                    "OWNS"
+                ]
+            ],
+            "user": {
+                "News Corporation": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Dow Jones & Company",
+                            "OWNS"
+                        ],
+                        [
+                            "HarperCollins",
+                            "OWNS"
+                        ],
+                        [
+                            "Fox Entertainment Group",
+                            "OWNS"
+                        ],
+                        [
+                            "News International",
+                            "OWNS"
+                        ],
+                        [
+                            "News Limited",
+                            "OWNS"
+                        ]
+                    ]
+                },
+                "Fox Entertainment Group": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ],
+                        [
+                            "Fox Entertainment Group",
+                            "OWNS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "20th Century Fox",
+                            "OWNS"
+                        ],
+                        [
+                            "Fox Broadcasting Company",
+                            "OWNS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "OPERATES_IN": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "News Corporation",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Fox Entertainment Group",
+                    "OWNS"
+                ],
+                [
+                    "News International",
+                    "OWNS"
+                ],
+                [
+                    "News Limited",
+                    "OWNS"
+                ]
+            ],
+            "user": {
+                "Fox Entertainment Group": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ],
+                        [
+                            "Fox Entertainment Group",
+                            "OWNS"
+                        ],
+                        [
+                            "Fox Broadcasting Company",
+                            "OWNS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "United States",
+                            "OPERATES_IN"
+                        ]
+                    ]
+                },
+                "News International": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ],
+                        [
+                            "News International",
+                            "OWNS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "United Kingdom",
+                            "OPERATES_IN"
+                        ]
+                    ]
+                },
+                "News Limited": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "News Corporation",
+                            "##&first"
+                        ],
+                        [
+                            "News Limited",
+                            "OWNS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Australia",
+                            "OPERATES_IN"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

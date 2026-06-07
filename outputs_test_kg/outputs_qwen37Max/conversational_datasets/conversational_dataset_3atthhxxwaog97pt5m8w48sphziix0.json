@@ -1,0 +1,290 @@
+[
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "COUNTRY_OF_ORIGIN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where does a major music conglomerate originate from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether the major music conglomerate originates from Decca Record Co. Ltd. or Seagram?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Decca Record Co. Ltd."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Its country of origin is England"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "COUNTRY_OF_ORIGIN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where does a major music conglomerate originate from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether the major music conglomerate originates from Decca Record Co. Ltd. or Seagram?"
+            },
+            {
+                "speaker": "user",
+                "text": "Seagram, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know if the larger entity is Vivendi or Universal Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "Vivendi, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The country of origin is France"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "COUNTRY_OF_ORIGIN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where does a major music conglomerate originate from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether the major music conglomerate originates from Decca Record Co. Ltd. or Seagram?"
+            },
+            {
+                "speaker": "user",
+                "text": "Seagram, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know if the larger entity is Vivendi or Universal Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "Universal Music Group, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group originates from the United States"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BUSINESS_TYPE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How might one characterize a business that straddles art and commerce?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking which larger entity—Vivendi, Universal Music Group, or Universal Pictures—controls the record label?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Vivendi"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group is a media conglomerate"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BUSINESS_TYPE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How might one characterize a business that straddles art and commerce?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking which larger entity—Vivendi, Universal Music Group, or Universal Pictures—controls the record label?"
+            },
+            {
+                "speaker": "user",
+                "text": "Universal Music Group it is"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is a music corporation"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BUSINESS_TYPE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How might one characterize a business that straddles art and commerce?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking which larger entity—Vivendi, Universal Music Group, or Universal Pictures—controls the record label?"
+            },
+            {
+                "speaker": "user",
+                "text": "Universal Pictures, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The business type is a film studio"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BEGAN_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Best Buy initiate in the early 1990s?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Price wars."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of business was Best Buy in the story?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Best Buy was a discounter."
+            },
+            {
+                "speaker": "user",
+                "text": "When did the structure of the recording industry as we know it start to come together?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy or Decca Record Co. Ltd.?"
+            },
+            {
+                "speaker": "user",
+                "text": "Best Buy"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It began in the early 1990s"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BEGAN_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did the structure of the recording industry as we know it start to come together?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Best Buy or Decca Record Co. Ltd.?"
+            },
+            {
+                "speaker": "user",
+                "text": "Decca Record Co. Ltd. started it"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It began in September 1934"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "TRACES_ANCESTRY_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which company did Seagram purchase in May 1998?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Seagram purchased PolyGram."
+            },
+            {
+                "speaker": "user",
+                "text": "Did Seagram own Universal Music Group?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Yes, Seagram was the parent company of Universal Music Group."
+            },
+            {
+                "speaker": "user",
+                "text": "How can one trace the ancestry of a music corporation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about tracing the ancestry of Seagram or UMG's Canadian unit?"
+            },
+            {
+                "speaker": "user",
+                "text": "Seagram"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It traces its ancestry to Berliner Gramophone"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "TRACES_ANCESTRY_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How can one trace the ancestry of a music corporation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about tracing the ancestry of Seagram or UMG's Canadian unit?"
+            },
+            {
+                "speaker": "user",
+                "text": "UMG's Canadian unit, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It traces its ancestry to Compo Company"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

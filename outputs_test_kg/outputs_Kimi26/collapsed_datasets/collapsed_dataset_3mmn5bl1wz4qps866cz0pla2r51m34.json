@@ -1,0 +1,235 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "SAID",
+        "ambiguous": true,
+        "ambiguous_user_question": "What did people say about how mobile phones affect family life?",
+        "clarification_question": "Whose comments are you looking for: the teacher Richard Sullivan, the teen Sara Roper, or the psychologist Tim Shannon?",
+        "branches": [
+            {
+                "reply": "I meant Richard Sullivan",
+                "ambiguous": false,
+                "final_answer": "Richard Sullivan, an Illinois State University teacher, said that text messaging has become a new way of passing notes and is an important tool for social communication.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Where does Richard Sullivan work?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He works at Illinois State University."
+                    }
+                ]
+            },
+            {
+                "reply": "Actually, I was asking about Sara Roper.",
+                "ambiguous": false,
+                "final_answer": "Sara Roper, 18, said that texting is a lot easier than using the telephone.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What does Sara Roper send instead of using the telephone?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "She sends text messages."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What does Sara Roper have to do with her mobile phone during school?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "She must store her mobile phone during school."
+                    }
+                ]
+            },
+            {
+                "reply": "Tim Shannon's point",
+                "ambiguous": false,
+                "final_answer": "Tim Shannon, a child psychologist at Carle Clinic, said that parents must monitor their children’s mobile phone use, because although technology helps communication, kids can also use it to ignore their family at supper.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Where does Tim Shannon work?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He works at Carle Clinic."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What is Tim Shannon's profession?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He works as a child psychologist."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "RAISES",
+        "ambiguous": true,
+        "ambiguous_user_question": "What does frequent communication raise?",
+        "clarification_question": "Are you asking about the children Gary and Mary Carstens raise, or the ones Linda Roper raises?",
+        "branches": [
+            {
+                "reply": "I meant Gary and Mary Carstens.",
+                "ambiguous": false,
+                "final_answer": "Gary and Mary Carstens raise their children, who aren't allowed to text at supper.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who gave Kayla her mobile phone?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Gary and Mary Carstens provided Kayla's mobile phone."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What do Gary and Mary Carstens not allow their children to do at supper?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They do not allow texting at supper."
+                    }
+                ]
+            },
+            {
+                "reply": "Linda Roper.",
+                "ambiguous": false,
+                "final_answer": "Linda Roper raises her daughters, Staci and Sara, and she doesn't allow texting during meals.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What does Linda Roper not allow her children to do during meals?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Linda Roper does not allow texting during meals."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "ambiguous": true,
+        "ambiguous_user_question": "What are the kids in the story not allowed to do?",
+        "clarification_question": "Which family are you referring to — the Carstens or the Ropers?",
+        "branches": [
+            {
+                "reply": "Gary and Mary Carstens",
+                "ambiguous": false,
+                "final_answer": "They don't allow texting at supper or during family get-togethers",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did Gary and Mary Carstens get for their daughter Kayla?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They provided Kayla's mobile phone."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Who are Gary and Mary Carstens' children?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Kayla is one of Gary and Mary Carstens' children."
+                    }
+                ]
+            },
+            {
+                "reply": "Linda Roper's family, yes",
+                "ambiguous": false,
+                "final_answer": "Linda Roper prohibits texting during meals",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who are Linda Roper's children?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Staci Roper and Sara Roper are Linda Roper's children."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "ENABLES",
+        "ambiguous": true,
+        "ambiguous_user_question": "What helps young people communicate with each other?",
+        "clarification_question": "Are you asking about technology in general, or specifically about Gary and Mary Carstens helping their kids communicate?",
+        "branches": [
+            {
+                "reply": "Gary and Mary Carstens",
+                "ambiguous": true,
+                "clarification_question": "Do you mean it's Kayla's mobile phone that enables that communication, or Kayla herself as their daughter?",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did Gary and Mary Carstens get for Kayla?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They got Kayla's mobile phone."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Whom do Gary and Mary Carstens raise?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Gary and Mary Carstens' children."
+                    }
+                ],
+                "branches": [
+                    {
+                        "reply": "The mobile phone they got for her",
+                        "ambiguous": false,
+                        "final_answer": "Texting lets Kayla's parents stay in touch with her after school, enabling important parental contact.",
+                        "prior_turns": []
+                    },
+                    {
+                        "reply": "I meant her phone, actually",
+                        "ambiguous": false,
+                        "final_answer": "Texting enables social communication for Kayla, giving her privacy that she values because others can't overhear.",
+                        "prior_turns": []
+                    }
+                ]
+            },
+            {
+                "reply": "Technology",
+                "ambiguous": false,
+                "final_answer": "Text messaging has become the modern way for teens to start and keep social contacts, so it clearly enables communication.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "According to the story, what does technology help with?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Technology helps with communication."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "According to the story, what does technology help teens start?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Technology helps start social contacts."
+                    }
+                ]
+            }
+        ]
+    }
+]

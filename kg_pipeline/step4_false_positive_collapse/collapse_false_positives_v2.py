@@ -592,11 +592,11 @@ def process_story(
     collapsed_tree = {}
     total_collapses = 0
 
+    dropped_relations: List[str] = []
     for rel_name in relations:
         print(f"\n  ── Relation: {rel_name} ──", flush=True)
         original_node = deepcopy(story_tree[rel_name])
         collapsed_node = walk_and_collapse(original_node, model, story_text, rel_name)
-        collapsed_tree[rel_name] = collapsed_node
 
         def count_ambiguous(n):
             c = 1 if n.get("ambiguous") else 0
@@ -612,6 +612,27 @@ def process_story(
             print(f"  ✔ {collapses_here} node(s) collapsed in {rel_name}", flush=True)
         else:
             print(f"  ✔ No false positives in {rel_name}", flush=True)
+
+        # If the relation's *root* collapsed to a single non-ambiguous answer, it
+        # carries no clarification value — drop it entirely so the tree and viz
+        # match the dataset (build_nested_record already skips non-ambiguous roots).
+        if not collapsed_node.get("ambiguous"):
+            dropped_relations.append(rel_name)
+            print(
+                f"  ⊘ Dropping '{rel_name}': root collapsed to a single answer "
+                f"(no ambiguity left to clarify)",
+                flush=True,
+            )
+            continue
+
+        collapsed_tree[rel_name] = collapsed_node
+
+    if dropped_relations:
+        print(
+            f"\n  Dropped {len(dropped_relations)} non-ambiguous relation(s): "
+            f"{dropped_relations}",
+            flush=True,
+        )
 
     print(f"\nSaving results ({total_collapses} total collapses)", flush=True)
 

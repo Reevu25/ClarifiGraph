@@ -1,0 +1,279 @@
+{
+    "3r5f3lqfv2kfao0b4z9mlq4m150ozd": {
+        "KILLED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Muzaffar Jung",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Chiefs",
+                    "CHARGED"
+                ],
+                [
+                    "Muzaffar Jung",
+                    "KILLED"
+                ],
+                [
+                    "Third Conspirator",
+                    "PURSUED"
+                ]
+            ],
+            "user": {
+                "Chiefs": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Muzaffar Jung",
+                            "##&first"
+                        ],
+                        [
+                            "Chiefs",
+                            "CHARGED"
+                        ],
+                        [
+                            "Muzaffar Jung",
+                            "MUTINIED_AGAINST"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "Muzaffar Jung",
+                            "KILLED"
+                        ],
+                        [
+                            "Third Conspirator",
+                            "PURSUED"
+                        ]
+                    ],
+                    "user": {
+                        "Muzaffar Jung": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Muzaffar Jung",
+                                    "##&first"
+                                ],
+                                [
+                                    "Chiefs",
+                                    "CHARGED"
+                                ],
+                                [
+                                    "Muzaffar Jung",
+                                    "MUTINIED_AGAINST"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Two Conspirators",
+                                    "KILLED"
+                                ]
+                            ]
+                        },
+                        "Third Conspirator": {
+                            "ambiguous": true,
+                            "currentPath": [
+                                [
+                                    "Muzaffar Jung",
+                                    "##&first"
+                                ],
+                                [
+                                    "Chiefs",
+                                    "CHARGED"
+                                ],
+                                [
+                                    "Muzaffar Jung",
+                                    "MUTINIED_AGAINST"
+                                ],
+                                [
+                                    "Third Conspirator",
+                                    "PURSUED"
+                                ]
+                            ],
+                            "clarificationOptions": [
+                                [
+                                    "Third Conspirator",
+                                    "KILLED"
+                                ],
+                                [
+                                    "Muzaffar Jung",
+                                    "KILLED"
+                                ]
+                            ],
+                            "user": {
+                                "Third Conspirator": {
+                                    "ambiguous": false,
+                                    "currentPath": [
+                                        [
+                                            "Muzaffar Jung",
+                                            "##&first"
+                                        ],
+                                        [
+                                            "Chiefs",
+                                            "CHARGED"
+                                        ],
+                                        [
+                                            "Muzaffar Jung",
+                                            "MUTINIED_AGAINST"
+                                        ],
+                                        [
+                                            "Third Conspirator",
+                                            "PURSUED"
+                                        ]
+                                    ],
+                                    "FinalAnswer": [
+                                        [
+                                            "Muzaffar Jung",
+                                            "KILLED"
+                                        ]
+                                    ]
+                                },
+                                "Muzaffar Jung": {
+                                    "ambiguous": false,
+                                    "currentPath": [
+                                        [
+                                            "Muzaffar Jung",
+                                            "##&first"
+                                        ],
+                                        [
+                                            "Chiefs",
+                                            "CHARGED"
+                                        ],
+                                        [
+                                            "Muzaffar Jung",
+                                            "MUTINIED_AGAINST"
+                                        ],
+                                        [
+                                            "Third Conspirator",
+                                            "PURSUED"
+                                        ],
+                                        [
+                                            "Muzaffar Jung",
+                                            "KILLED"
+                                        ]
+                                    ],
+                                    "FinalAnswer": [
+                                        [
+                                            "Two Conspirators",
+                                            "KILLED"
+                                        ]
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "Muzaffar Jung": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Muzaffar Jung",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Two Conspirators",
+                            "KILLED"
+                        ]
+                    ]
+                },
+                "Third Conspirator": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Muzaffar Jung",
+                            "##&first"
+                        ],
+                        [
+                            "Third Conspirator",
+                            "PURSUED"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "Third Conspirator",
+                            "KILLED"
+                        ],
+                        [
+                            "Muzaffar Jung",
+                            "KILLED"
+                        ]
+                    ],
+                    "user": {
+                        "Third Conspirator": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Muzaffar Jung",
+                                    "##&first"
+                                ],
+                                [
+                                    "Third Conspirator",
+                                    "PURSUED"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Muzaffar Jung",
+                                    "KILLED"
+                                ]
+                            ]
+                        },
+                        "Muzaffar Jung": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Muzaffar Jung",
+                                    "##&first"
+                                ],
+                                [
+                                    "Third Conspirator",
+                                    "PURSUED"
+                                ],
+                                [
+                                    "Muzaffar Jung",
+                                    "KILLED"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Two Conspirators",
+                                    "KILLED"
+                                ]
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "DESPATCHED_TO": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Bussy",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Hyderabad",
+                    "DESPATCHED_TO"
+                ]
+            ]
+        },
+        "RESISTED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "French Authority",
+                    "RESISTED"
+                ]
+            ]
+        }
+    }
+}

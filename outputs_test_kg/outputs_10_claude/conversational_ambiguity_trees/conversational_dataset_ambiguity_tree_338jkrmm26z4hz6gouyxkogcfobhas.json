@@ -1,0 +1,274 @@
+{
+    "338jkrmm26z4hz6gouyxkogcfobhas": {
+        "RECEIVED": {
+            "ambiguous": true,
+            "initial_question": "What does a person receive for their actions?",
+            "clarification_options": [
+                [
+                    "Kitty",
+                    "INCLUDED"
+                ],
+                [
+                    "Elizabeth",
+                    "INCLUDED"
+                ]
+            ],
+            "clarification_question": "Are you asking about Kitty or Elizabeth?",
+            "user": {
+                "Kitty": {
+                    "user_reply": "It was Kitty",
+                    "ambiguous": false,
+                    "final_answer_text": "She received Scolding and Crying",
+                    "FinalAnswer": [
+                        [
+                            "Scolding",
+                            "RECEIVED"
+                        ],
+                        [
+                            "Crying",
+                            "RECEIVED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did Kitty lack awareness of?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She lacked awareness of her actions."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Is Kitty one of the four delinquents?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Kitty is one of the four delinquents."
+                        }
+                    ]
+                },
+                "Elizabeth": {
+                    "user_reply": "Elizabeth definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "She received pity and comfort",
+                    "FinalAnswer": [
+                        [
+                            "Pity",
+                            "RECEIVED"
+                        ],
+                        [
+                            "Comfort",
+                            "RECEIVED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did Elizabeth commit that is described as a successful deceit?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Elizabeth committed a successful deceit."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who did Elizabeth walk with?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Elizabeth walked with Anne."
+                        }
+                    ]
+                }
+            }
+        },
+        "DESCRIBED_AS": {
+            "ambiguous": true,
+            "initial_question": "How is it described?",
+            "clarification_options": [
+                [
+                    "Anne",
+                    "WALKED_WITH"
+                ],
+                [
+                    "Elizabeth",
+                    "DESCRIBED_AS"
+                ]
+            ],
+            "clarification_question": "Are you asking if Anne walked with Elizabeth, or if Elizabeth walked with Anne?",
+            "user": {
+                "Anne": {
+                    "user_reply": "It was Anne",
+                    "ambiguous": false,
+                    "final_answer_text": "Anne is described as Wise",
+                    "FinalAnswer": [
+                        [
+                            "Wise",
+                            "DESCRIBED_AS"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who does Anne refer to as her uncle?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Anne's Uncle is the man she questions about knowing Harriet's role."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What did Anne act like?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Anne acted like a very great goose."
+                        }
+                    ]
+                },
+                "Elizabeth": {
+                    "user_reply": "Elizabeth definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "She is described as a contemptible creature and a story book justice failure",
+                    "FinalAnswer": [
+                        [
+                            "Contemptible Creature",
+                            "DESCRIBED_AS"
+                        ],
+                        [
+                            "Story Book Justice Failure",
+                            "DESCRIBED_AS"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What feeling was Elizabeth given by the others?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Elizabeth was pitied."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What was Elizabeth's action labeled as in the story?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Elizabeth's action was Successful Deceit."
+                        }
+                    ]
+                }
+            }
+        },
+        "INVOLVED_IN": {
+            "ambiguous": true,
+            "initial_question": "What does it mean to be involved?",
+            "clarification_options": [
+                [
+                    "Anne",
+                    "INCLUDED"
+                ],
+                [
+                    "Four Delinquents",
+                    "INVOLVED_IN"
+                ],
+                [
+                    "Elizabeth",
+                    "INCLUDED"
+                ]
+            ],
+            "clarification_question": "Are you asking whether Anne, the Four Delinquents, or Elizabeth is included?",
+            "user": {
+                "Anne": {
+                    "user_reply": "Anne",
+                    "ambiguous": false,
+                    "final_answer_text": "The Matter is involved in",
+                    "FinalAnswer": [
+                        [
+                            "The Matter",
+                            "INVOLVED_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Is Anne's uncle mentioned in the story?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Yes, Anne's Uncle is the uncle she mentions when questioning his awareness."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What does Elizabeth say about Anne's wisdom?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Elizabeth says Anne is considered as wise as ever."
+                        }
+                    ]
+                },
+                "Four Delinquents": {
+                    "user_reply": "Four Delinquents",
+                    "ambiguous": false,
+                    "final_answer_text": "She was INVOLVED_IN the Last Friday Incident",
+                    "FinalAnswer": [
+                        [
+                            "Last Friday Incident",
+                            "INVOLVED_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who among the four delinquents was Kitty?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Kitty was one of the four delinquents."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Is Anne one of the four delinquents?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Yes, Anne is one of the four delinquents."
+                        }
+                    ]
+                },
+                "Elizabeth": {
+                    "user_reply": "Elizabeth definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "She is involved in the Matter",
+                    "FinalAnswer": [
+                        [
+                            "The Matter",
+                            "INVOLVED_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did Elizabeth get from the others?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She was shown pity."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What successful deceit did Elizabeth commit?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Elizabeth carried out a successful deceit."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

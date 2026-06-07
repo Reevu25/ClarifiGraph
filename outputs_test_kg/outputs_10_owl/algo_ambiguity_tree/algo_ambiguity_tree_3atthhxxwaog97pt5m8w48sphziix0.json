@@ -1,0 +1,513 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "IS_A": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Best Buy",
+                    "@@start"
+                ],
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Sony Music",
+                    "@@start"
+                ],
+                [
+                    "Target",
+                    "@@start"
+                ],
+                [
+                    "Universal Music Group's Canadian unit",
+                    "@@start"
+                ],
+                [
+                    "Warner Music Group",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Best Buy": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Best Buy",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Discounter",
+                            "IS_A"
+                        ]
+                    ]
+                },
+                "MCA Inc.": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Universal Music Group",
+                            "##&first"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "Universal Music Group",
+                            "IS_A"
+                        ],
+                        [
+                            "Universal Pictures",
+                            "ATTACHED_TO"
+                        ],
+                        [
+                            "PolyGram",
+                            "ACQUIRED"
+                        ],
+                        [
+                            "Vivendi",
+                            "SUBSIDIARY_OF"
+                        ]
+                    ],
+                    "user": {
+                        "Universal Music Group": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Universal Music Group",
+                                    "##&first"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "\"Big Three\" record labels",
+                                    "IS_A"
+                                ]
+                            ]
+                        },
+                        "Universal Pictures": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Universal Music Group",
+                                    "##&first"
+                                ],
+                                [
+                                    "Universal Pictures",
+                                    "ATTACHED_TO"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "film studio",
+                                    "IS_A"
+                                ]
+                            ]
+                        },
+                        "PolyGram": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Universal Music Group",
+                                    "##&first"
+                                ],
+                                [
+                                    "PolyGram",
+                                    "ACQUIRED"
+                                ],
+                                [
+                                    "Deutsche Grammophon",
+                                    "INCLUDED"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Universal Music Group's oldest unit",
+                                    "IS_A"
+                                ]
+                            ]
+                        },
+                        "Vivendi": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Universal Music Group",
+                                    "##&first"
+                                ],
+                                [
+                                    "Vivendi",
+                                    "SUBSIDIARY_OF"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "French media conglomerate",
+                                    "IS_A"
+                                ]
+                            ]
+                        }
+                    }
+                },
+                "Sony Music": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sony Music",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "\"Big Three\" record labels",
+                            "IS_A"
+                        ]
+                    ]
+                },
+                "Target": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Target",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Discounter",
+                            "IS_A"
+                        ]
+                    ]
+                },
+                "Universal Music Group's Canadian unit": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Compo Company",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Berliner Gramophone breakaway firm",
+                            "IS_A"
+                        ]
+                    ]
+                },
+                "Warner Music Group": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Warner Music Group",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "\"Big Three\" record labels",
+                            "IS_A"
+                        ]
+                    ]
+                }
+            }
+        },
+        "ACQUIRED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Seagram",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "MCA Inc.": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "MCA Inc.",
+                            "##&first"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "MCA Inc.",
+                            "ACQUIRED"
+                        ],
+                        [
+                            "Universal Music Group",
+                            "RENAMED_TO"
+                        ]
+                    ],
+                    "user": {
+                        "MCA Inc.": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "MCA Inc.",
+                                    "##&first"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "American Decca",
+                                    "ACQUIRED"
+                                ]
+                            ]
+                        },
+                        "Universal Music Group": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "MCA Inc.",
+                                    "##&first"
+                                ],
+                                [
+                                    "Universal Music Group",
+                                    "RENAMED_TO"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "PolyGram",
+                                    "ACQUIRED"
+                                ]
+                            ]
+                        }
+                    }
+                },
+                "Seagram": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Seagram",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Universal Music Group",
+                            "ACQUIRED"
+                        ],
+                        [
+                            "PolyGram",
+                            "ACQUIRED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "WAS_PART_OF": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Settlement",
+                    "WAS_PART_OF"
+                ]
+            ]
+        },
+        "BEGAN_IN": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Decca Record Co. Ltd. of England",
+                    "@@start"
+                ],
+                [
+                    "Discounters",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Decca Record Co. Ltd. of England": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "American Decca",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "September 1934",
+                            "BEGAN_IN"
+                        ]
+                    ]
+                },
+                "Discounters": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Price wars",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Early 1990s",
+                            "BEGAN_IN"
+                        ]
+                    ]
+                }
+            }
+        },
+        "INCLUDED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Bertelsmann Music Group",
+                    "@@start"
+                ],
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Bertelsmann Music Group": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Settlement",
+                            "##&first"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "Settlement",
+                            "INCLUDED"
+                        ],
+                        [
+                            "Music publishers and distributors",
+                            "INCLUDED"
+                        ]
+                    ],
+                    "user": {
+                        "Settlement": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Settlement",
+                                    "##&first"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Music publishers and distributors",
+                                    "INCLUDED"
+                                ]
+                            ]
+                        },
+                        "Music publishers and distributors": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Settlement",
+                                    "##&first"
+                                ],
+                                [
+                                    "Music publishers and distributors",
+                                    "INCLUDED"
+                                ],
+                                [
+                                    "Illegal marketing practices",
+                                    "USED"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Minimum advertised pricing",
+                                    "INCLUDED"
+                                ]
+                            ]
+                        }
+                    }
+                },
+                "MCA Inc.": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "PolyGram",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Deutsche Grammophon",
+                            "INCLUDED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "ADMITTED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "no wrongdoing",
+                    "ADMITTED"
+                ]
+            ]
+        },
+        "DISTRIBUTED_TO": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "public and non-profit groups",
+                    "DISTRIBUTED_TO"
+                ]
+            ]
+        },
+        "TRACES_ANCESTRY_TO": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "MCA Inc.",
+                    "@@start"
+                ],
+                [
+                    "Universal Music Group's Canadian unit",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "MCA Inc.": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Deutsche Grammophon",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Berliner Gramophone",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ]
+                },
+                "Universal Music Group's Canadian unit": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Universal Music Group's Canadian unit",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Compo Company",
+                            "TRACES_ANCESTRY_TO"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

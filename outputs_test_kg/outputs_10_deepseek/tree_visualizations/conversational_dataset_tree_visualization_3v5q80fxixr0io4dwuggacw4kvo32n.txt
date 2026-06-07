@@ -1,0 +1,21 @@
+root: 3v5q80fxixr0io4dwuggacw4kvo32n
+└── HAS_BROTHER
+    └── ❓ Initial Q: "What makes a person a brother?"
+        └── ❓ Clarification: "Are you asking whether Tom Rover or Sam Rover is defined as the younger brother?"
+            ├── 🗣️ Reply: "Tom Rover"
+            │   ├── 📜 Prior 1 Q: "What doesn't Tom Rover understand about Dick?"
+            │   ├── 📜 Prior 1 A: "He does not understand Dick's lack of response."
+            │   ├── 📜 Prior 2 Q: "What kind of face does Tom Rover usually have?"
+            │   ├── 📜 Prior 2 A: "He usually has a sunny face."
+            │   └── ❓ Clarification: "Are you asking about Tom Rover or Sam Rover?"
+            │       ├── 🗣️ Reply: "Tom Rover"
+            │       │   └── ✅ FINAL: "Sam Rover and Dick Rover are brothers"
+            │       └── 🗣️ Reply: "That would be Sam Rover"
+            │           └── ✅ FINAL: "Dick Rover has a brother"
+            └── 🗣️ Reply: "It was Sam Rover"
+                ├── 📜 Prior 1 Q: "What did Sam Rover dislike?"
+                ├── 📜 Prior 1 A: "He disliked the situation."
+                ├── 📜 Prior 2 Q: "Who is older, Sam Rover or Tom Rover?"
+                ├── 📜 Prior 2 A: "Tom Rover is older than Sam Rover."
+                └── ✅ FINAL: "Dick Rover has brothers"
+

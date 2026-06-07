@@ -1,0 +1,15 @@
+root: 3jmsru9hqiucpdic9ohnv8xc9s5evg
+└── IS_A
+    └── ❓ Initial Q: "What is a criminal?"
+        └── ❓ Clarification: "Are you asking about Joseph Tacopina or the Jury as a criminal?"
+            ├── 🗣️ Reply: "Joseph Tacopina"
+            │   ├── 📜 Prior 1 Q: "Whose attorney is Joseph Tacopina?"
+            │   ├── 📜 Prior 1 A: "He represents Lillo Brancato Jr."
+            │   └── ✅ FINAL: "The homeowner was a Vietnam veteran"
+            └── 🗣️ Reply: "It was Jury"
+                ├── 📜 Prior 1 Q: "Who did the jury convict?"
+                ├── 📜 Prior 1 A: "The jury convicted Steven Armento."
+                ├── 📜 Prior 2 Q: "How long did the jury deliberate before convicting Steven Armento?"
+                ├── 📜 Prior 2 A: "The jury deliberated for less than six hours."
+                └── ✅ FINAL: "The next door neighbor was an officer"
+

@@ -1,0 +1,341 @@
+{
+    "338jkrmm26z4hz6gouyxkogcfobhas": {
+        "DESCRIBED_SITUATION": {
+            "ambiguous": true,
+            "initial_question": "What makes a described situation come across as fair or unfair?",
+            "clarification_options": [
+                [
+                    "Elizabeth",
+                    "DESCRIBED_SITUATION"
+                ],
+                [
+                    "Helen",
+                    "QUESTIONED"
+                ]
+            ],
+            "clarification_question": "Do you mean how Elizabeth describes the situation, or how Helen describes it?",
+            "user": {
+                "Elizabeth": {
+                    "user_reply": "Elizabeth’s description, for sure.",
+                    "ambiguous": false,
+                    "final_answer_text": "Elizabeth describes the situation as a failure of story‑book justice — the wrong people are rewarded and the good go unrecognised.",
+                    "FinalAnswer": [
+                        [
+                            "Failure",
+                            "DESCRIBED_SITUATION"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does Elizabeth consider impunity to be?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She considers it to be a punishment."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What did Elizabeth see that she described as looking stern?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She saw Papa's eye."
+                        }
+                    ]
+                },
+                "Helen": {
+                    "user_reply": "I was asking about Helen’s view.",
+                    "ambiguous": false,
+                    "final_answer_text": "Helen finds the situation a puzzle, particularly where Harriet and Lucy are concerned.",
+                    "FinalAnswer": [
+                        [
+                            "Puzzle",
+                            "DESCRIBED_SITUATION"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did Helen question about Harriet?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She questioned Harriet's behavior."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who did Helen mention when she said the situation was a puzzle?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Helen mentioned Harriet."
+                        }
+                    ]
+                }
+            }
+        },
+        "QUESTIONED": {
+            "ambiguous": true,
+            "initial_question": "How can you tell when someone's being questioned in this chapter?",
+            "clarification_options": [
+                [
+                    "Elizabeth",
+                    "QUESTIONED"
+                ],
+                [
+                    "Anne",
+                    "WALKED_WITH"
+                ],
+                [
+                    "Helen",
+                    "QUESTIONED"
+                ]
+            ],
+            "clarification_question": "Are you asking about questioning by Elizabeth, Anne, or Helen?",
+            "user": {
+                "Elizabeth": {
+                    "user_reply": "I was asking about Elizabeth.",
+                    "ambiguous": false,
+                    "final_answer_text": "Helen questioned how Harriet could bear Papa's stern glance and the harsh talk.",
+                    "FinalAnswer": [
+                        [
+                            "Harriet's endurance",
+                            "QUESTIONED"
+                        ],
+                        [
+                            "Helen",
+                            "QUESTIONED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "According to Elizabeth, what is the nature of the justice in the outcome of the four delinquents?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She calls it a failure in storybook justice."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What did Elizabeth consider Harriet's impunity to be?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She considered it a punishment."
+                        }
+                    ]
+                },
+                "Anne": {
+                    "user_reply": "Anne, yes.",
+                    "ambiguous": false,
+                    "final_answer_text": "Anne questioned Elizabeth's certainty about whether Harriet knew her uncle was aware of her involvement.",
+                    "FinalAnswer": [
+                        [
+                            "Elizabeth's certainty",
+                            "QUESTIONED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who does Anne ask about her uncle's awareness?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Anne speaks to Elizabeth."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "According to Elizabeth, how did Anne act in the incident?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She acted like a very great goose."
+                        }
+                    ]
+                },
+                "Helen": {
+                    "user_reply": "Helen's the one.",
+                    "ambiguous": false,
+                    "final_answer_text": "Helen questioned Harriet's behavior, asking how she could sit and listen to the scolding so contentedly.",
+                    "FinalAnswer": [
+                        [
+                            "Harriet's behavior",
+                            "QUESTIONED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "How did Helen describe the situation involving Harriet and Lucy?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She described it as a puzzle."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who does Helen refer to while speaking with Elizabeth about the injustice of the situation?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Helen refers to Harriet."
+                        }
+                    ]
+                }
+            }
+        },
+        "MAINTAINED": {
+            "ambiguous": true,
+            "initial_question": "What does it take to keep up a pretense?",
+            "clarification_options": [
+                [
+                    "Elizabeth",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Anne",
+                    "MAINTAINED"
+                ]
+            ],
+            "clarification_question": "Are you wondering about Elizabeth's part in this, or Anne's?",
+            "user": {
+                "Elizabeth": {
+                    "user_reply": "I was thinking of Elizabeth.",
+                    "ambiguous": false,
+                    "final_answer_text": "Harriet managed to maintain her contentment even under her father's stern gaze.",
+                    "FinalAnswer": [
+                        [
+                            "Contentment",
+                            "MAINTAINED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does Elizabeth say about the justice shown in the situation with Lucy and Harriet?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She calls it a failure in story book justice."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "According to Elizabeth, what is impunity?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She considers it a punishment."
+                        }
+                    ]
+                },
+                "Anne": {
+                    "user_reply": "Anne, actually.",
+                    "ambiguous": false,
+                    "final_answer_text": "Despite acting foolishly, Anne's reputation for wisdom was kept intact.",
+                    "FinalAnswer": [
+                        [
+                            "Reputation for wisdom",
+                            "MAINTAINED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "To whom did Anne address her question about Harriet and her uncle?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Anne addressed her question to Elizabeth."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "According to Elizabeth, how did Anne act during last Friday's events?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Anne acted like a very great goose."
+                        }
+                    ]
+                }
+            }
+        },
+        "SPOKE_TO": {
+            "ambiguous": true,
+            "initial_question": "Who was speaking to whom in that conversation?",
+            "clarification_options": [
+                [
+                    "Anne",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Elizabeth",
+                    "SPOKE_TO"
+                ]
+            ],
+            "clarification_question": "Do you mean the conversation that involved Anne, or the one centered on Elizabeth?",
+            "user": {
+                "Anne": {
+                    "user_reply": "I was asking about Anne.",
+                    "ambiguous": false,
+                    "final_answer_text": "Elizabeth was talking to Anne and Helen while they were out walking.",
+                    "FinalAnswer": [
+                        [
+                            "Elizabeth",
+                            "SPOKE_TO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did Elizabeth say about Anne's behavior?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She said Anne behaved like a very great goose."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Did Anne still seem wise after the trouble?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Anne kept her reputation for wisdom."
+                        }
+                    ]
+                },
+                "Elizabeth": {
+                    "user_reply": "Elizabeth, that's the one I meant.",
+                    "ambiguous": false,
+                    "final_answer_text": "Mrs. Hazleby was talking with Papa, and Harriet sat there listening to every word.",
+                    "FinalAnswer": [
+                        [
+                            "Mrs. Hazleby",
+                            "SPOKE_TO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "How does Elizabeth describe the justice dealt to Harriet and Lucy?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She describes it as a failure in story book justice."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What did Elizabeth consider Harriet's impunity to be?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She considered it a greater punishment."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

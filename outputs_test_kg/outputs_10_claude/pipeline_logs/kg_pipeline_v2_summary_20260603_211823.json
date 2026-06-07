@@ -1,0 +1,14 @@
+{
+    "345lhzdedxs920dffeqmgvrw4wwu36": {
+        "story_id": "345lhzdedxs920dffeqmgvrw4wwu36",
+        "steps": {
+            "extract_story": "skipped-existing",
+            "step1": "skipped-existing",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "elapsed_seconds": 1771.2
+    }
+}

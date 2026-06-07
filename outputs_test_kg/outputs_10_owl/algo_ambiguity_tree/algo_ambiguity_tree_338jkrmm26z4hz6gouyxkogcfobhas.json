@@ -1,0 +1,363 @@
+{
+    "338jkrmm26z4hz6gouyxkogcfobhas": {
+        "LOOKED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Harriet",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Papa",
+                    "SAT_BY"
+                ],
+                [
+                    "Harriet",
+                    "LOOKED"
+                ]
+            ],
+            "user": {
+                "Papa": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Harriet",
+                            "##&first"
+                        ],
+                        [
+                            "Papa",
+                            "SAT_BY"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "Papa",
+                            "LOOKED"
+                        ],
+                        [
+                            "Elizabeth",
+                            "MADE_SICK"
+                        ]
+                    ],
+                    "user": {
+                        "Papa": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Harriet",
+                                    "##&first"
+                                ],
+                                [
+                                    "Papa",
+                                    "SAT_BY"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "stern",
+                                    "LOOKED"
+                                ]
+                            ]
+                        },
+                        "Elizabeth": {
+                            "ambiguous": true,
+                            "currentPath": [
+                                [
+                                    "Harriet",
+                                    "##&first"
+                                ],
+                                [
+                                    "Papa",
+                                    "SAT_BY"
+                                ],
+                                [
+                                    "Elizabeth",
+                                    "MADE_SICK"
+                                ]
+                            ],
+                            "clarificationOptions": [
+                                [
+                                    "Harriet",
+                                    "QUESTIONED"
+                                ],
+                                [
+                                    "Papa",
+                                    "WATCHED"
+                                ]
+                            ],
+                            "user": {
+                                "Harriet": {
+                                    "ambiguous": true,
+                                    "currentPath": [
+                                        [
+                                            "Harriet",
+                                            "##&first"
+                                        ],
+                                        [
+                                            "Papa",
+                                            "SAT_BY"
+                                        ],
+                                        [
+                                            "Elizabeth",
+                                            "MADE_SICK"
+                                        ],
+                                        [
+                                            "Harriet",
+                                            "QUESTIONED"
+                                        ]
+                                    ],
+                                    "clarificationOptions": [
+                                        [
+                                            "Papa",
+                                            "LISTENED_TO"
+                                        ],
+                                        [
+                                            "Harriet",
+                                            "LOOKED"
+                                        ]
+                                    ],
+                                    "user": {
+                                        "Papa": {
+                                            "ambiguous": false,
+                                            "currentPath": [
+                                                [
+                                                    "Harriet",
+                                                    "##&first"
+                                                ],
+                                                [
+                                                    "Papa",
+                                                    "SAT_BY"
+                                                ],
+                                                [
+                                                    "Elizabeth",
+                                                    "MADE_SICK"
+                                                ],
+                                                [
+                                                    "Harriet",
+                                                    "QUESTIONED"
+                                                ],
+                                                [
+                                                    "Papa",
+                                                    "LISTENED_TO"
+                                                ]
+                                            ],
+                                            "FinalAnswer": [
+                                                [
+                                                    "stern",
+                                                    "LOOKED"
+                                                ]
+                                            ]
+                                        },
+                                        "Harriet": {
+                                            "ambiguous": false,
+                                            "currentPath": [
+                                                [
+                                                    "Harriet",
+                                                    "##&first"
+                                                ],
+                                                [
+                                                    "Papa",
+                                                    "SAT_BY"
+                                                ],
+                                                [
+                                                    "Elizabeth",
+                                                    "MADE_SICK"
+                                                ],
+                                                [
+                                                    "Harriet",
+                                                    "QUESTIONED"
+                                                ]
+                                            ],
+                                            "FinalAnswer": [
+                                                [
+                                                    "contented",
+                                                    "LOOKED"
+                                                ]
+                                            ]
+                                        }
+                                    }
+                                },
+                                "Papa": {
+                                    "ambiguous": false,
+                                    "currentPath": [
+                                        [
+                                            "Harriet",
+                                            "##&first"
+                                        ],
+                                        [
+                                            "Papa",
+                                            "SAT_BY"
+                                        ],
+                                        [
+                                            "Elizabeth",
+                                            "MADE_SICK"
+                                        ],
+                                        [
+                                            "Papa",
+                                            "WATCHED"
+                                        ]
+                                    ],
+                                    "FinalAnswer": [
+                                        [
+                                            "stern",
+                                            "LOOKED"
+                                        ]
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "Harriet": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Harriet",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "contented",
+                            "LOOKED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "QUESTIONED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Anne",
+                    "@@start"
+                ],
+                [
+                    "Helen",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Anne": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Anne",
+                            "##&first"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "Anne",
+                            "QUESTIONED"
+                        ],
+                        [
+                            "Harriet",
+                            "QUESTIONED"
+                        ],
+                        [
+                            "uncle",
+                            "QUESTIONED"
+                        ]
+                    ],
+                    "user": {
+                        "Anne": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Anne",
+                                    "##&first"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Harriet",
+                                    "QUESTIONED"
+                                ],
+                                [
+                                    "uncle",
+                                    "QUESTIONED"
+                                ]
+                            ]
+                        },
+                        "Harriet": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Anne",
+                                    "##&first"
+                                ],
+                                [
+                                    "Harriet",
+                                    "QUESTIONED"
+                                ],
+                                [
+                                    "Papa",
+                                    "SAT_BY"
+                                ],
+                                [
+                                    "Elizabeth",
+                                    "MADE_SICK"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Harriet",
+                                    "QUESTIONED"
+                                ]
+                            ]
+                        },
+                        "uncle": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Anne",
+                                    "##&first"
+                                ],
+                                [
+                                    "uncle",
+                                    "QUESTIONED"
+                                ],
+                                [
+                                    "Harriet",
+                                    "WAS_AWARE_OF"
+                                ],
+                                [
+                                    "Papa",
+                                    "SAT_BY"
+                                ],
+                                [
+                                    "Elizabeth",
+                                    "MADE_SICK"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Harriet",
+                                    "QUESTIONED"
+                                ]
+                            ]
+                        }
+                    }
+                },
+                "Helen": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Helen",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Harriet",
+                            "QUESTIONED"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

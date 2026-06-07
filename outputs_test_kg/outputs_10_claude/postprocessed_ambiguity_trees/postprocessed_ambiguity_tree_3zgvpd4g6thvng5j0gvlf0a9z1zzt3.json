@@ -1,0 +1,107 @@
+{
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "AGED": {
+            "ambiguous": true,
+            "initial_question": "What age counts as being old enough?",
+            "clarification_options": [
+                [
+                    "Rudy Saldia",
+                    "NEVER_HURTS"
+                ],
+                [
+                    "MJ",
+                    "AGED"
+                ]
+            ],
+            "clarification_question": "Are you asking whether Rudy Saldia never hurts, or how old MJ is?",
+            "user": {
+                "Rudy Saldia": {
+                    "user_reply": "Rudy Saldia",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "Rudy Saldia",
+                            "AGED"
+                        ],
+                        [
+                            "MJ",
+                            "OWNS"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking how old Rudy Saldia is, or how old MJ is?",
+                    "user": {
+                        "Rudy Saldia": {
+                            "user_reply": "Rudy Saldia, please",
+                            "ambiguous": false,
+                            "final_answer_text": "Rudy Saldia is 25 years old.",
+                            "FinalAnswer": [
+                                [
+                                    "25 years",
+                                    "AGED"
+                                ]
+                            ]
+                        },
+                        "MJ": {
+                            "user_reply": "MJ",
+                            "ambiguous": false,
+                            "final_answer_text": "MJ is six months old.",
+                            "FinalAnswer": [
+                                [
+                                    "Six months",
+                                    "AGED"
+                                ]
+                            ]
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does Rudy Saldia take to people across Philadelphia every day?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Rudy Saldia takes parcels to people across Philadelphia every day."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "How many miles does Rudy Saldia ride each day?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He rides 25 miles each day."
+                        }
+                    ]
+                },
+                "MJ": {
+                    "user_reply": "MJ, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "MJ, Rudy’s six‑month‑old cat, enjoys the noisy streets of Philadelphia.",
+                    "FinalAnswer": [
+                        [
+                            "Six months",
+                            "AGED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What is MJ scared of?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MJ is scared of the siren."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What does MJ enjoy?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MJ enjoys noisy streets of Philadelphia."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

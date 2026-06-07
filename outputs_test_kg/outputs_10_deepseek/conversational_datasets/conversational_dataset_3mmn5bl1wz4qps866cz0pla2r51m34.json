@@ -1,0 +1,74 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "ALLOWS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Why did Kayla's parents get her a cell phone?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They wanted a way to keep in touch with Kayla during her after-school sports."
+            },
+            {
+                "speaker": "user",
+                "text": "How do parents decide what to allow?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Kayla's parents or children?"
+            },
+            {
+                "speaker": "user",
+                "text": "Kayla's parents"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Text messaging allows parent-child contact"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "ALLOWS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "According to the story, what helps children start and keep social contacts?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Technology helps children start and keep social contacts."
+            },
+            {
+                "speaker": "user",
+                "text": "What might children do to their family at supper when they use technology?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Children might ignore their family at supper."
+            },
+            {
+                "speaker": "user",
+                "text": "How do parents decide what to allow?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Kayla's parents or children?"
+            },
+            {
+                "speaker": "user",
+                "text": "children"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It allows communication"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

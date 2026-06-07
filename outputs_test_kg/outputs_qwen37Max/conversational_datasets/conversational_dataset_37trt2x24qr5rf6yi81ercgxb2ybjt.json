@@ -1,0 +1,98 @@
+[
+    {
+        "story_id": "37trt2x24qr5rf6yi81ercgxb2ybjt",
+        "target_relation": "UNDERGO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What happens when a person has to learn new ways of life?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what happens to a person, or what happens to people on the street?"
+            },
+            {
+                "speaker": "user",
+                "text": "People On Street for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Minh Pham undergoes Re-socialization and Socialization"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37trt2x24qr5rf6yi81ercgxb2ybjt",
+        "target_relation": "UNDERGO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What happens when a person has to learn new ways of life?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what happens to a person, or what happens to people on the street?"
+            },
+            {
+                "speaker": "user",
+                "text": "Person, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Minh undergoes socialization"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37trt2x24qr5rf6yi81ercgxb2ybjt",
+        "target_relation": "REQUIRES",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it require to learn a new way of life?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Re-socialization or Minh?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Re-socialization"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Resocialization requires many years"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37trt2x24qr5rf6yi81ercgxb2ybjt",
+        "target_relation": "REQUIRES",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it require to learn a new way of life?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Re-socialization or Minh?"
+            },
+            {
+                "speaker": "user",
+                "text": "Minh, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Re-socialization requires further learning"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

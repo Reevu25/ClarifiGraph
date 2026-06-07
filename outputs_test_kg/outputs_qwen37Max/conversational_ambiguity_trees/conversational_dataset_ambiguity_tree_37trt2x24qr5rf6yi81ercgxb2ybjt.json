@@ -1,0 +1,142 @@
+{
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "UNDERGO": {
+            "ambiguous": true,
+            "initial_question": "What happens when a person has to learn new ways of life?",
+            "clarification_options": [
+                [
+                    "People On Street",
+                    "@@start"
+                ],
+                [
+                    "Person",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about what happens to a person, or what happens to people on the street?",
+            "user": {
+                "People On Street": {
+                    "user_reply": "People On Street for sure",
+                    "ambiguous": false,
+                    "final_answer_text": "Minh Pham undergoes Re-socialization and Socialization",
+                    "FinalAnswer": [
+                        [
+                            "Re-socialization",
+                            "UNDERGO"
+                        ],
+                        [
+                            "Socialization",
+                            "UNDERGO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did people on the street do when Minh held his friend's hand?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "They stared at Minh."
+                        }
+                    ]
+                },
+                "Person": {
+                    "user_reply": "Person, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Minh undergoes socialization",
+                    "FinalAnswer": [
+                        [
+                            "Socialization",
+                            "UNDERGO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does Minh Pham learn to live in?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He learns to live in American society."
+                        }
+                    ]
+                }
+            }
+        },
+        "REQUIRES": {
+            "ambiguous": true,
+            "initial_question": "What does it require to learn a new way of life?",
+            "clarification_options": [
+                [
+                    "Re-socialization",
+                    "UNDERGO"
+                ],
+                [
+                    "Minh",
+                    "REQUIRES"
+                ]
+            ],
+            "clarification_question": "Are you asking about Re-socialization or Minh?",
+            "user": {
+                "Re-socialization": {
+                    "user_reply": "It was Re-socialization",
+                    "ambiguous": false,
+                    "final_answer_text": "Resocialization requires many years",
+                    "FinalAnswer": [
+                        [
+                            "Many Years",
+                            "REQUIRES"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What process is Minh going through as he learns to live in a new society?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Minh is going through re-socialization."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who did the elderly couple thank in the supermarket?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "They thanked Minh."
+                        }
+                    ]
+                },
+                "Minh": {
+                    "user_reply": "Minh, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Re-socialization requires further learning",
+                    "FinalAnswer": [
+                        [
+                            "Further Learning",
+                            "REQUIRES"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What country did Minh leave when he was 21 years old?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Minh left Vietnam."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Where was Minh born?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Minh was born in Vietnam."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

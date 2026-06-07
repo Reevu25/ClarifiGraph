@@ -1,0 +1,106 @@
+[
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Tom Rover miss?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He missed his way."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of face does Tom Rover usually have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He usually has a sunny face."
+            },
+            {
+                "speaker": "user",
+                "text": "What became clear?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Whose failure to reply are you asking about: Tom Rover's, Dick Rover's, or Sam Rover's?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tom Rover"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom displayed a Serious Look"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Did Dick Rover answer when Tom Rover called for him?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dick Rover did not answer Tom Rover's call."
+            },
+            {
+                "speaker": "user",
+                "text": "Did Dick Rover answer Sam Rover?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "No, Dick Rover did not answer Sam Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "What became clear?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Whose failure to reply are you asking about: Tom Rover's, Dick Rover's, or Sam Rover's?"
+            },
+            {
+                "speaker": "user",
+                "text": "Dick Rover"
+            },
+            {
+                "speaker": "assistant",
+                "text": "A serious look was displayed"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What became clear?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Whose failure to reply are you asking about: Tom Rover's, Dick Rover's, or Sam Rover's?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sam Rover, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "An anxious look was displayed"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

@@ -1,0 +1,135 @@
+[
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does Rudy Saldia take to people across Philadelphia every day?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia takes parcels to people across Philadelphia every day."
+            },
+            {
+                "speaker": "user",
+                "text": "How many miles does Rudy Saldia ride each day?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He rides 25 miles each day."
+            },
+            {
+                "speaker": "user",
+                "text": "What age counts as being old enough?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts, or how old MJ is?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking how old Rudy Saldia is, or how old MJ is?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia, please"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia is 25 years old."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does Rudy Saldia take to people across Philadelphia every day?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy Saldia takes parcels to people across Philadelphia every day."
+            },
+            {
+                "speaker": "user",
+                "text": "How many miles does Rudy Saldia ride each day?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He rides 25 miles each day."
+            },
+            {
+                "speaker": "user",
+                "text": "What age counts as being old enough?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts, or how old MJ is?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking how old Rudy Saldia is, or how old MJ is?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ is six months old."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is MJ scared of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ is scared of the siren."
+            },
+            {
+                "speaker": "user",
+                "text": "What does MJ enjoy?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ enjoys noisy streets of Philadelphia."
+            },
+            {
+                "speaker": "user",
+                "text": "What age counts as being old enough?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Rudy Saldia never hurts, or how old MJ is?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ, Rudy’s six‑month‑old cat, enjoys the noisy streets of Philadelphia."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

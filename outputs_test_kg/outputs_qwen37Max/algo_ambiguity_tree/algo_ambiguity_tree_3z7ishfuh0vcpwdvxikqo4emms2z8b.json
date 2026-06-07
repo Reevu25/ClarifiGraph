@@ -1,0 +1,135 @@
+{
+    "3z7ishfuh0vcpwdvxikqo4emms2z8b": {
+        "PRODUCED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "BBC",
+                    "@@start"
+                ],
+                [
+                    "BBC Wales",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "BBC": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "BBC",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "First series of the 21st century",
+                            "PRODUCED"
+                        ],
+                        [
+                            "Doctor Who",
+                            "PRODUCED"
+                        ]
+                    ]
+                },
+                "BBC Wales": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "BBC Wales",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Doctor Who revival",
+                            "PRODUCED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "AIRED_DURING": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Doctor Who",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Torchwood",
+                    "SPAWNED"
+                ],
+                [
+                    "The Sarah Jane Adventures",
+                    "SPAWNED"
+                ],
+                [
+                    "K-9",
+                    "SPAWNED"
+                ]
+            ],
+            "user": {
+                "Torchwood": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Doctor Who",
+                            "##&first"
+                        ],
+                        [
+                            "Torchwood",
+                            "SPAWNED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "2006-2011",
+                            "AIRED_DURING"
+                        ]
+                    ]
+                },
+                "The Sarah Jane Adventures": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Doctor Who",
+                            "##&first"
+                        ],
+                        [
+                            "The Sarah Jane Adventures",
+                            "SPAWNED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "2007-2011",
+                            "AIRED_DURING"
+                        ]
+                    ]
+                },
+                "K-9": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Doctor Who",
+                            "##&first"
+                        ],
+                        [
+                            "K-9",
+                            "SPAWNED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "2009-2010",
+                            "AIRED_DURING"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

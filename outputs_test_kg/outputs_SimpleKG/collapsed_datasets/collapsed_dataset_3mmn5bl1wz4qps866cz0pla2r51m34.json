@@ -1,0 +1,76 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "SIBLING_OF",
+        "ambiguous": true,
+        "ambiguous_user_question": "Could you clarify what you mean by how siblings relate to each other?",
+        "clarification_question": "Are you asking about Sara Roper being Staci's sibling, or Staci being Sara's sibling?",
+        "branches": [
+            {
+                "reply": "Sara Roper, yes.",
+                "ambiguous": false,
+                "final_answer": "Staci Roper, 14, is the younger sister of Sara Roper, 18.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What is the name of Linda Roper's older daughter?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Sara Roper is Linda Roper's older daughter."
+                    }
+                ]
+            },
+            {
+                "reply": "Staci Roper, please.",
+                "ambiguous": false,
+                "final_answer": "Sara Roper, 18, is the older sister of Staci Roper, 14.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which school does Staci Roper go to?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "She goes to Kingsley Junior High."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Who is Sara Roper's sister?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Staci Roper."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "HAS_CHILD",
+        "ambiguous": true,
+        "ambiguous_user_question": "What do you mean by 'has a child'?",
+        "clarification_question": "Are you asking whether Gary Carstens, Linda Roper, or Mary Carstens is a parent?",
+        "branches": [
+            {
+                "reply": "I was asking about Gary Carstens.",
+                "ambiguous": false,
+                "final_answer": "Gary Carstens is the father of Kayla Carstens.",
+                "prior_turns": []
+            },
+            {
+                "reply": "I meant Linda Roper.",
+                "ambiguous": false,
+                "final_answer": "Linda Roper is the mother of Staci Roper and Sara Roper.",
+                "prior_turns": []
+            },
+            {
+                "reply": "I had Mary Carstens in mind.",
+                "ambiguous": false,
+                "final_answer": "Mary Carstens is the mother of Kayla Carstens.",
+                "prior_turns": []
+            }
+        ]
+    }
+]

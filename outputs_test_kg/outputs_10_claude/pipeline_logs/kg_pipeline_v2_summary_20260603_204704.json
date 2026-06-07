@@ -1,0 +1,14 @@
+{
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "story_id": "37trt2x24qr5rf6yi81ercgxb2ybjt",
+        "steps": {
+            "extract_story": "skipped-existing",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "skipped-existing",
+            "step4": "skipped-existing"
+        },
+        "success": true,
+        "elapsed_seconds": 1.2
+    }
+}

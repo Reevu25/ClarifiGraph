@@ -1,0 +1,119 @@
+[
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "CONVICTED",
+        "ambiguous": true,
+        "ambiguous_user_question": "Who got convicted?",
+        "clarification_question": "Are you asking about Joseph Tacopina's client, or the one the jury convicted?",
+        "branches": [
+            {
+                "reply": "Tacopina's client",
+                "ambiguous": false,
+                "final_answer": "Lillo Brancato Jr. was found guilty of attempted burglary",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who is Joseph Tacopina?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He is the attorney for Lillo Brancato Jr."
+                    }
+                ]
+            },
+            {
+                "reply": "The guy the jury convicted",
+                "ambiguous": false,
+                "final_answer": "Steven Armento was convicted by the jury and sentenced to life without parole",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "How long did the jury take to convict Armento?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The jury took less than six hours to convict him."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "OCCURRED_IN",
+        "ambiguous": true,
+        "ambiguous_user_question": "Where did it occur?",
+        "clarification_question": "Are you referring to the incident itself, or to Joseph Tacopina?",
+        "branches": [
+            {
+                "reply": "I was asking about the incident.",
+                "ambiguous": false,
+                "final_answer": "The officer's killing happened in December 2005",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Where did the incident that led to the police officer's death take place?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The incident occurred at a house in the Bronx."
+                    }
+                ]
+            },
+            {
+                "reply": "I meant Joseph Tacopina.",
+                "ambiguous": false,
+                "final_answer": "His work as Brancato's attorney took place in the Bronx",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who is Joseph Tacopina?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He is the attorney for Lillo Brancato Jr."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "OCCURRED_AT",
+        "ambiguous": true,
+        "ambiguous_user_question": "How did that happen?",
+        "clarification_question": "Are you asking about the incident or about Joseph Tacopina?",
+        "branches": [
+            {
+                "reply": "I was asking about the incident.",
+                "ambiguous": false,
+                "final_answer": "The incident — Officer Daniel Enchautegui's killing — occurred at his neighbor's house in the Bronx in December 2005.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "When did the incident involving the off-duty police officer take place?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The incident took place in December 2005."
+                    }
+                ]
+            },
+            {
+                "reply": "I was asking about Joseph Tacopina.",
+                "ambiguous": false,
+                "final_answer": "Joseph Tacopina, the attorney for Lillo Brancato Jr., said the incident took place in December 2005 at his neighbor's house in the Bronx.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who is Joseph Tacopina the attorney for?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Joseph Tacopina is the attorney for Lillo Brancato Jr."
+                    }
+                ]
+            }
+        ]
+    }
+]

@@ -1,0 +1,220 @@
+[
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "KILLED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did Muzaffar Jung set out for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Muzaffar Jung set out for Hyderabad."
+            },
+            {
+                "speaker": "user",
+                "text": "What group accompanied Muzaffar Jung on his journey to Hyderabad?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He was accompanied by a French contingent."
+            },
+            {
+                "speaker": "user",
+                "text": "Who got killed there?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the killings done by Muzaffar Jung, or the one done by the third conspirator?"
+            },
+            {
+                "speaker": "user",
+                "text": "Muzaffar Jung. The ones he killed."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Muzaffar Jung killed two of the three chief conspirators who mutinied against him."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "KILLED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "According to the story, who was Muzaffar Jung chasing when he died?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The third conspirator."
+            },
+            {
+                "speaker": "user",
+                "text": "Against whom did the chiefs rebel?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The chiefs mutinied against Muzaffar Jung."
+            },
+            {
+                "speaker": "user",
+                "text": "Who got killed there?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the killings done by Muzaffar Jung, or the one done by the third conspirator?"
+            },
+            {
+                "speaker": "user",
+                "text": "The third conspirator — the one who killed Muzaffar."
+            },
+            {
+                "speaker": "assistant",
+                "text": "While pursuing the third conspirator, Muzaffar Jung himself was killed."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "RESISTED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Did anyone ever stand up to them?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Tanjore, Trichinopoli, or Mr. Saunders?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant Tanjore."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tanjore resisted French authority."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "RESISTED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Did anyone ever stand up to them?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Tanjore, Trichinopoli, or Mr. Saunders?"
+            },
+            {
+                "speaker": "user",
+                "text": "Trichinopoli, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Trichinopoli resisted French authority."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "RESISTED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Mr. Saunders take over for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He took over for Mr. Floyer."
+            },
+            {
+                "speaker": "user",
+                "text": "What quality did Mr. Saunders have, according to everyone?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He had common sense."
+            },
+            {
+                "speaker": "user",
+                "text": "Did anyone ever stand up to them?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Tanjore, Trichinopoli, or Mr. Saunders?"
+            },
+            {
+                "speaker": "user",
+                "text": "Mr. Saunders certainly did."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the English or the three towns?"
+            },
+            {
+                "speaker": "user",
+                "text": "The English."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The English resisted the French and their allies."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "RESISTED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Mr. Saunders take over for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He took over for Mr. Floyer."
+            },
+            {
+                "speaker": "user",
+                "text": "What quality did Mr. Saunders have, according to everyone?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He had common sense."
+            },
+            {
+                "speaker": "user",
+                "text": "Did anyone ever stand up to them?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Tanjore, Trichinopoli, or Mr. Saunders?"
+            },
+            {
+                "speaker": "user",
+                "text": "Mr. Saunders certainly did."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the English or the three towns?"
+            },
+            {
+                "speaker": "user",
+                "text": "Three Towns."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The three towns resisted French authority."
+            }
+        ],
+        "prior_turns_count": 0
+    }
+]

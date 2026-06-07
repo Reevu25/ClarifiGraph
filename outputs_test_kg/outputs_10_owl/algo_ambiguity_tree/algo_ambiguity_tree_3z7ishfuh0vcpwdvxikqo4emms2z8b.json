@@ -1,0 +1,321 @@
+{
+    "3z7ishfuh0vcpwdvxikqo4emms2z8b": {
+        "IS_A": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Doctor Who",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Doctor Who",
+                    "IS_A"
+                ],
+                [
+                    "generations of British television professionals",
+                    "INFLUENCED"
+                ],
+                [
+                    "the Doctor",
+                    "DEPICTS_ADVENTURES_OF"
+                ]
+            ],
+            "user": {
+                "Doctor Who": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Doctor Who",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "British science-fiction television programme",
+                            "IS_A"
+                        ]
+                    ]
+                },
+                "generations of British television professionals": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Doctor Who",
+                            "##&first"
+                        ],
+                        [
+                            "generations of British television professionals",
+                            "INFLUENCED"
+                        ],
+                        [
+                            "Doctor Who",
+                            "GREW_UP_WATCHING"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "Doctor Who",
+                            "IS_A"
+                        ],
+                        [
+                            "the Doctor",
+                            "DEPICTS_ADVENTURES_OF"
+                        ]
+                    ],
+                    "user": {
+                        "Doctor Who": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Doctor Who",
+                                    "##&first"
+                                ],
+                                [
+                                    "generations of British television professionals",
+                                    "INFLUENCED"
+                                ],
+                                [
+                                    "Doctor Who",
+                                    "GREW_UP_WATCHING"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "British science-fiction television programme",
+                                    "IS_A"
+                                ]
+                            ]
+                        },
+                        "the Doctor": {
+                            "ambiguous": true,
+                            "currentPath": [
+                                [
+                                    "Doctor Who",
+                                    "##&first"
+                                ],
+                                [
+                                    "generations of British television professionals",
+                                    "INFLUENCED"
+                                ],
+                                [
+                                    "Doctor Who",
+                                    "GREW_UP_WATCHING"
+                                ],
+                                [
+                                    "the Doctor",
+                                    "DEPICTS_ADVENTURES_OF"
+                                ]
+                            ],
+                            "clarificationOptions": [
+                                [
+                                    "the Doctor",
+                                    "IS_A"
+                                ],
+                                [
+                                    "TARDIS",
+                                    "TRAVELS_IN"
+                                ]
+                            ],
+                            "user": {
+                                "the Doctor": {
+                                    "ambiguous": false,
+                                    "currentPath": [
+                                        [
+                                            "Doctor Who",
+                                            "##&first"
+                                        ],
+                                        [
+                                            "generations of British television professionals",
+                                            "INFLUENCED"
+                                        ],
+                                        [
+                                            "Doctor Who",
+                                            "GREW_UP_WATCHING"
+                                        ],
+                                        [
+                                            "the Doctor",
+                                            "DEPICTS_ADVENTURES_OF"
+                                        ]
+                                    ],
+                                    "FinalAnswer": [
+                                        [
+                                            "Time Lord",
+                                            "IS_A"
+                                        ],
+                                        [
+                                            "humanoid alien",
+                                            "IS_A"
+                                        ]
+                                    ]
+                                },
+                                "TARDIS": {
+                                    "ambiguous": false,
+                                    "currentPath": [
+                                        [
+                                            "Doctor Who",
+                                            "##&first"
+                                        ],
+                                        [
+                                            "generations of British television professionals",
+                                            "INFLUENCED"
+                                        ],
+                                        [
+                                            "Doctor Who",
+                                            "GREW_UP_WATCHING"
+                                        ],
+                                        [
+                                            "the Doctor",
+                                            "DEPICTS_ADVENTURES_OF"
+                                        ],
+                                        [
+                                            "TARDIS",
+                                            "TRAVELS_IN"
+                                        ]
+                                    ],
+                                    "FinalAnswer": [
+                                        [
+                                            "sentient time-travelling space ship",
+                                            "IS_A"
+                                        ]
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "the Doctor": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Doctor Who",
+                            "##&first"
+                        ],
+                        [
+                            "the Doctor",
+                            "DEPICTS_ADVENTURES_OF"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "the Doctor",
+                            "IS_A"
+                        ],
+                        [
+                            "TARDIS",
+                            "TRAVELS_IN"
+                        ]
+                    ],
+                    "user": {
+                        "the Doctor": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Doctor Who",
+                                    "##&first"
+                                ],
+                                [
+                                    "the Doctor",
+                                    "DEPICTS_ADVENTURES_OF"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Time Lord",
+                                    "IS_A"
+                                ],
+                                [
+                                    "humanoid alien",
+                                    "IS_A"
+                                ]
+                            ]
+                        },
+                        "TARDIS": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Doctor Who",
+                                    "##&first"
+                                ],
+                                [
+                                    "the Doctor",
+                                    "DEPICTS_ADVENTURES_OF"
+                                ],
+                                [
+                                    "TARDIS",
+                                    "TRAVELS_IN"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "sentient time-travelling space ship",
+                                    "IS_A"
+                                ]
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "PRODUCED_BY": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Russell T Davies",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Doctor Who",
+                    "RELAUNCHED"
+                ],
+                [
+                    "Doctor Who revival",
+                    "WAS_SHOWRUNNER_FOR"
+                ]
+            ],
+            "user": {
+                "Doctor Who": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Russell T Davies",
+                            "##&first"
+                        ],
+                        [
+                            "Doctor Who",
+                            "RELAUNCHED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "BBC",
+                            "PRODUCED_BY"
+                        ]
+                    ]
+                },
+                "Doctor Who revival": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Russell T Davies",
+                            "##&first"
+                        ],
+                        [
+                            "Doctor Who revival",
+                            "WAS_SHOWRUNNER_FOR"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "BBC Wales",
+                            "PRODUCED_BY"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

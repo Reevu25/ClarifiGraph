@@ -1,0 +1,154 @@
+{
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "HAS_AGE": {
+            "ambiguous": true,
+            "initial_question": "What is the typical age of a mail carrier?",
+            "clarification_options": [
+                [
+                    "Rudy Saldia",
+                    "NEVER_HURTS"
+                ],
+                [
+                    "MJ",
+                    "HAS_AGE"
+                ]
+            ],
+            "clarification_question": "Are you asking why Rudy Saldia never hurts MJ, or why MJ never hurts Rudy Saldia?",
+            "user": {
+                "Rudy Saldia": {
+                    "user_reply": "Rudy Saldia",
+                    "ambiguous": false,
+                    "final_answer_text": "Rudy Saldia is 25 Years Old",
+                    "FinalAnswer": [
+                        [
+                            "25 Years Old",
+                            "HAS_AGE"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "How many blocks did Rudy Saldia cross on the second day of training with his cat?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He crossed two blocks."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "How far does Rudy Saldia ride each day with his cat MJ?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He rides 25 miles every day."
+                        }
+                    ]
+                },
+                "MJ": {
+                    "user_reply": "MJ",
+                    "ambiguous": false,
+                    "final_answer_text": "MJ is 6 months old",
+                    "FinalAnswer": [
+                        [
+                            "6 Months Old",
+                            "HAS_AGE"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does MJ enjoy doing?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MJ enjoys moving around."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Does MJ ever hurt Rudy Saldia?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "No, MJ never hurts Rudy Saldia."
+                        }
+                    ]
+                }
+            }
+        },
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "initial_question": "Where can such a sight be seen?",
+            "clarification_options": [
+                [
+                    "Noisy Streets of Philadelphia",
+                    "ENJOYS"
+                ],
+                [
+                    "Drawer",
+                    "BORN_IN"
+                ]
+            ],
+            "clarification_question": "Are you asking if the job is enjoyable because of the noisy streets of Philadelphia or the drawer?",
+            "user": {
+                "Noisy Streets of Philadelphia": {
+                    "user_reply": "Noisy Streets of Philadelphia",
+                    "ambiguous": false,
+                    "final_answer_text": "He is located in Philadelphia",
+                    "FinalAnswer": [
+                        [
+                            "Philadelphia",
+                            "LOCATED_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does MJ like about Philadelphia?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She likes the noisy streets of Philadelphia."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What is the name of Rudy Saldia's cat?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "His cat is named MJ."
+                        }
+                    ]
+                },
+                "Drawer": {
+                    "user_reply": "Drawer definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "It is located in Rudy Saldia's Bedroom",
+                    "FinalAnswer": [
+                        [
+                            "Rudy Saldia's Bedroom",
+                            "LOCATED_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Where was MJ born?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MJ was born in a drawer."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What is the name of Rudy Saldia's cat?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "His cat is called MJ."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

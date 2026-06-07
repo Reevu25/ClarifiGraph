@@ -1,0 +1,236 @@
+[
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Tom Rover speak to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom Rover spoke to Sam Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "Who did Tom Rover agree with when they realized they were lost?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He agreed with Sam Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of look can someone show without saying a word?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Whose silent expression are you asking about: Tom Rover's serious look, the worry over Dick not answering, or Sam Rover's anxious look?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant Tom Rover."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom Rover's face showed a serious look when they realized they'd missed the path."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Whose call did Dick not answer?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dick did not answer Tom Rover's call."
+            },
+            {
+                "speaker": "user",
+                "text": "Did Dick answer Sam Rover?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dick did not answer Sam Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of look can someone show without saying a word?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Whose silent expression are you asking about: Tom Rover's serious look, the worry over Dick not answering, or Sam Rover's anxious look?"
+            },
+            {
+                "speaker": "user",
+                "text": "The one about Dick, no doubt."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom's face took on a serious look as they grew worried about Dick not answering their calls."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Sam Rover answer when Tom Rover said they had missed the path?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover answered Tom Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "Which Rover brother is younger, Sam or Tom?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover is younger than Tom Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of look can someone show without saying a word?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Whose silent expression are you asking about: Tom Rover's serious look, the worry over Dick not answering, or Sam Rover's anxious look?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sam, naturally."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover displayed an anxious look when Dick didn't respond to their shouts."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "POSSESSED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Tom Rover speak to about the wrong path?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom Rover spoke to Sam Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "Who did Tom Rover agree with?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom Rover agreed with Sam Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "What personal trait did one of the Rover boys have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about a characteristic of Tom, Dick, or Sam?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was talking about Tom Rover."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom Rover usually had a sunny face."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "POSSESSED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Did Dick answer when Tom Rover called out?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "No, Dick did not answer Tom Rover's call."
+            },
+            {
+                "speaker": "user",
+                "text": "Did Dick answer Sam when he called?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "No, Dick did not answer Sam Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "What personal trait did one of the Rover boys have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about a characteristic of Tom, Dick, or Sam?"
+            },
+            {
+                "speaker": "user",
+                "text": "Dick, actually."
+            },
+            {
+                "speaker": "assistant",
+                "text": "A sunny face belonged to Tom Rover, not Dick."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "POSSESSED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Sam Rover answer?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover answered Tom Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "Who is Sam Rover's older brother?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom Rover is Sam Rover's older brother."
+            },
+            {
+                "speaker": "user",
+                "text": "What personal trait did one of the Rover boys have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about a characteristic of Tom, Dick, or Sam?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sam Rover, for sure."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover had clear eyes."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

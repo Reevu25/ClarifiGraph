@@ -1,0 +1,148 @@
+{
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "HAS_AGE": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "MJ",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Rudy Saldia",
+                    "NEVER_HURTS"
+                ],
+                [
+                    "MJ",
+                    "HAS_AGE"
+                ]
+            ],
+            "user": {
+                "Rudy Saldia": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "MJ",
+                            "##&first"
+                        ],
+                        [
+                            "Rudy Saldia",
+                            "NEVER_HURTS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "25 Years Old",
+                            "HAS_AGE"
+                        ]
+                    ]
+                },
+                "MJ": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "MJ",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "6 Months Old",
+                            "HAS_AGE"
+                        ]
+                    ]
+                }
+            }
+        },
+        "WORKS_AS": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "MJ",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Postman",
+                    "WORKS_AS"
+                ]
+            ]
+        },
+        "OWNS": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "MJ",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "MJ",
+                    "OWNS"
+                ]
+            ]
+        },
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "MJ",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Noisy Streets of Philadelphia",
+                    "ENJOYS"
+                ],
+                [
+                    "Drawer",
+                    "BORN_IN"
+                ]
+            ],
+            "user": {
+                "Noisy Streets of Philadelphia": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "MJ",
+                            "##&first"
+                        ],
+                        [
+                            "Noisy Streets of Philadelphia",
+                            "ENJOYS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Philadelphia",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Drawer": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "MJ",
+                            "##&first"
+                        ],
+                        [
+                            "Drawer",
+                            "BORN_IN"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Rudy Saldia's Bedroom",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

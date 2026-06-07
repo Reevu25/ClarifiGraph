@@ -1,0 +1,418 @@
+[
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "INCLUDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What else might be included in similar settlements?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about similar settlements related to music companies, the PolyGram acquisition, or the settlement itself?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Music companies"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The illegal marketing practices included minimum advertised pricing and artificially inflating compact disc prices"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "INCLUDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What else might be included in similar settlements?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about similar settlements related to music companies, the PolyGram acquisition, or the settlement itself?"
+            },
+            {
+                "speaker": "user",
+                "text": "PolyGram acquisition, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group includes Deutsche Grammophon"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "INCLUDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What else might be included in similar settlements?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about similar settlements related to music companies, the PolyGram acquisition, or the settlement itself?"
+            },
+            {
+                "speaker": "user",
+                "text": "Settlement definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The companies included were Universal Music Group, Sony Music, Warner Music Group, Bertelsmann Music Group and EMI Music"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "HAS_ANCESTRY_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did Seagram purchase PolyGram?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Seagram purchased PolyGram in May 1998."
+            },
+            {
+                "speaker": "user",
+                "text": "What record label did the PolyGram acquisition include?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The PolyGram acquisition included Deutsche Grammophon."
+            },
+            {
+                "speaker": "user",
+                "text": "How far back can the origins of major record labels be traced?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about tracing origins back to the PolyGram acquisition or to Universal Music Group's Canadian unit?"
+            },
+            {
+                "speaker": "user",
+                "text": "PolyGram acquisition"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Deutsche Grammophon has ancestry to Berliner Gramophone"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "HAS_ANCESTRY_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How far back can the origins of major record labels be traced?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about tracing origins back to the PolyGram acquisition or to Universal Music Group's Canadian unit?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Universal Music Group's Canadian unit"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group has ancestry to Compo Company"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "HAS_NATIONALITY",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Is it really American?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Decca Record Co. Ltd. or the PolyGram acquisition?"
+            },
+            {
+                "speaker": "user",
+                "text": "Decca Record Co. Ltd. is correct"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group is American"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "HAS_NATIONALITY",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Is it really American?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Decca Record Co. Ltd. or the PolyGram acquisition?"
+            },
+            {
+                "speaker": "user",
+                "text": "PolyGram acquisition, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking if Universal Music Group is American, or if Vivendi is American?"
+            },
+            {
+                "speaker": "user",
+                "text": "Universal Music Group definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group is American"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "HAS_NATIONALITY",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Is it really American?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Decca Record Co. Ltd. or the PolyGram acquisition?"
+            },
+            {
+                "speaker": "user",
+                "text": "PolyGram acquisition, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking if Universal Music Group is American, or if Vivendi is American?"
+            },
+            {
+                "speaker": "user",
+                "text": "Vivendi, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group has French nationality"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_CATEGORIZED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How is that kind of company categorized?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the categorization of Universal Music Group, Vivendi, or Universal Pictures?"
+            },
+            {
+                "speaker": "user",
+                "text": "Universal Music Group definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group is categorized as a music corporation"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_CATEGORIZED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How is that kind of company categorized?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the categorization of Universal Music Group, Vivendi, or Universal Pictures?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Vivendi"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Vivendi is categorized as a media conglomerate"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "IS_CATEGORIZED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How is that kind of company categorized?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the categorization of Universal Music Group, Vivendi, or Universal Pictures?"
+            },
+            {
+                "speaker": "user",
+                "text": "Universal Pictures, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is categorized as a film studio"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "FORMED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When was the music company formed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about when it was formed as Decca Record Co. Ltd. or through the PolyGram acquisition?"
+            },
+            {
+                "speaker": "user",
+                "text": "Decca Record Co. Ltd. definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was formed in September 1934"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "FORMED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did the acquisition of PolyGram occur?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It occurred in May 1998."
+            },
+            {
+                "speaker": "user",
+                "text": "Which label did Universal Music Group acquire as part of the PolyGram purchase?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Deutsche Grammophon."
+            },
+            {
+                "speaker": "user",
+                "text": "When was the music company formed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about when it was formed as Decca Record Co. Ltd. or through the PolyGram acquisition?"
+            },
+            {
+                "speaker": "user",
+                "text": "PolyGram acquisition"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group was formed in early 1999"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "OCCURRED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which record label became part of Universal Music Group as a result of the PolyGram acquisition?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Deutsche Grammophon was part of the PolyGram acquisition."
+            },
+            {
+                "speaker": "user",
+                "text": "Where did the important events in the music industry occur?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the PolyGram acquisition or the Seagram merger of PolyGram and Universal Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "PolyGram acquisition"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It occurred in May 1998"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "OCCURRED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did the important events in the music industry occur?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the PolyGram acquisition or the Seagram merger of PolyGram and Universal Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "Seagram merged PolyGram and Universal Music Group"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It occurred in early 1999"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

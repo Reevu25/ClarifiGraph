@@ -1,0 +1,119 @@
+[
+    {
+        "story_id": "345lhzdedxs920dffeqmgvrw4wwu36",
+        "target_relation": "OWNS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which city was News Corporation (original) based?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "News Corporation (original) was based in New York City."
+            },
+            {
+                "speaker": "user",
+                "text": "On which stock exchange was News Corporation (original) listed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "News Corporation (original) was listed on the NASDAQ."
+            },
+            {
+                "speaker": "user",
+                "text": "What does it own?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about News Corporation (original), News International, or Fox Entertainment Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant News Corporation (original)."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The original News Corporation owned News Limited, News International, Dow Jones & Company, HarperCollins, and the Fox Entertainment Group."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "345lhzdedxs920dffeqmgvrw4wwu36",
+        "target_relation": "OWNS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which company was part of the original News Corporation's holdings?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "News International was part of the original News Corporation's holdings."
+            },
+            {
+                "speaker": "user",
+                "text": "Which company did José María Aznar serve on the board of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "José María Aznar served on the board of News Corporation (original)."
+            },
+            {
+                "speaker": "user",
+                "text": "What does it own?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about News Corporation (original), News International, or Fox Entertainment Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "Let's talk about News International."
+            },
+            {
+                "speaker": "assistant",
+                "text": "News International owns The Times, The Sun, and News of the World."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "345lhzdedxs920dffeqmgvrw4wwu36",
+        "target_relation": "OWNS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What entertainment group was part of News Corporation (original)?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Fox Entertainment Group was part of News Corporation (original)."
+            },
+            {
+                "speaker": "user",
+                "text": "Which company's board did José María Aznar serve on?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "José María Aznar was a board member of News Corporation (original)."
+            },
+            {
+                "speaker": "user",
+                "text": "What does it own?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about News Corporation (original), News International, or Fox Entertainment Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "How about Fox Entertainment Group?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Fox Entertainment Group owns 20th Century Fox and the Fox Broadcasting Company."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

@@ -160,6 +160,7 @@ class OpenRouterLLMClient:
         models: List[str],
         verbose: bool = True,
         prompts_log_path: Optional[str] = None,
+        providers: Optional[List[str]] = None,
     ) -> None:
         if not api_keys:
             raise ValueError("At least one OpenRouter API key is required.")
@@ -168,6 +169,10 @@ class OpenRouterLLMClient:
 
         self.api_keys = [k.strip() for k in api_keys if k and k.strip()]
         self.models = [m.strip() for m in models if m and m.strip()]
+        # When set, OpenRouter routes every request only to these upstream
+        # providers (e.g. ["DeepSeek"]). Requests that the named provider(s)
+        # cannot serve fail rather than silently falling back to another vendor.
+        self.providers = [p.strip() for p in (providers or []) if p and p.strip()]
         self.active_key_index = 0
         self.active_model_index = 0
         self.verbose = verbose
@@ -207,16 +212,31 @@ class OpenRouterLLMClient:
                 rate_retry_count = 0
                 transient_retry_count = 0
                 while True:
+                    provider_note = (
+                        f", provider={'+'.join(self.providers)}" if self.providers else ""
+                    )
                     self._log(
                         f"[LLM {call_id}] Sending request to model '{selected_model}' via OpenRouter "
-                        f"(key {key_index + 1}/{total_keys}, model {model_index + 1}/{total_models})"
+                        f"(key {key_index + 1}/{total_keys}, model {model_index + 1}/{total_models}{provider_note})"
                     )
                     try:
-                        response = client.chat.completions.create(
-                            model=selected_model,
-                            messages=[{"role": "user", "content": prompt}],
-                            max_tokens=8192,
-                        )
+                        create_kwargs: Dict[str, Any] = {
+                            "model": selected_model,
+                            "messages": [{"role": "user", "content": prompt}],
+                            "max_tokens": 8192,
+                        }
+                        if self.providers:
+                            # OpenRouter provider routing: restrict to the named
+                            # upstream provider(s). `allow_fallbacks=False` makes the
+                            # request error out instead of falling back to another
+                            # vendor when the named provider can't serve it.
+                            create_kwargs["extra_body"] = {
+                                "provider": {
+                                    "only": self.providers,
+                                    "allow_fallbacks": False,
+                                }
+                            }
+                        response = client.chat.completions.create(**create_kwargs)
                         content = openrouter_response_to_text(response)
                         self.active_key_index = key_index
                         self.active_model_index = model_index

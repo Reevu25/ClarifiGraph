@@ -1,0 +1,31 @@
+root: 3mmn5bl1wz4qps866cz0pla2r51m34
+└── WORKS_AS
+    └── ❓ Initial Q: "What roles do the adults play?"
+        └── ❓ Clarification: "Are you asking about the role of Richard Sullivan or Tim Shannon?"
+            ├── 🗣️ Reply: "Richard Sullivan, definitely"
+            │   ├── 📜 Prior 1 Q: "What does Richard Sullivan think about text messaging?"
+            │   ├── 📜 Prior 1 A: "Richard Sullivan considers text messaging an important communication tool for youth."
+            │   ├── 📜 Prior 2 Q: "At which university does Richard Sullivan teach?"
+            │   ├── 📜 Prior 2 A: "He teaches at Illinois State University."
+            │   └── ✅ FINAL: "Richard Sullivan works as a teacher"
+            └── 🗣️ Reply: "Tim Shannon, definitely"
+                ├── 📜 Prior 1 Q: "What does Tim Shannon say parents should do?"
+                ├── 📜 Prior 1 A: "Tim Shannon advises parents to monitor their children's mobile phone use."
+                ├── 📜 Prior 2 Q: "Where does Tim Shannon work?"
+                ├── 📜 Prior 2 A: "He works at Carle Clinic."
+                └── ✅ FINAL: "He works as a child psychologist"
+
+└── PROHIBITS
+    └── ❓ Initial Q: "When is it appropriate to ban certain forms of communication?"
+        └── ❓ Clarification: "Are you asking about Linda Roper's rule against texting at meals or Sara Roper's texting habits?"
+            ├── 🗣️ Reply: "Linda Roper, definitely"
+            │   ├── 📜 Prior 1 Q: "How often does Linda Roper intervene with her children?"
+            │   ├── 📜 Prior 1 A: "She rarely intervenes with Linda Roper's children."
+            │   └── ✅ FINAL: "Texting during meals is prohibited"
+            └── 🗣️ Reply: "Sara Roper"
+                ├── 📜 Prior 1 Q: "Who is Sara Roper's sister?"
+                ├── 📜 Prior 1 A: "Staci Roper is Sara Roper's sister."
+                ├── 📜 Prior 2 Q: "What does Sara Roper send?"
+                ├── 📜 Prior 2 A: "Sara Roper sends text messages."
+                └── ✅ FINAL: "Texting during meals and texting at family get-togethers are prohibited"
+

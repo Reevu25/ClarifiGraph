@@ -1,0 +1,107 @@
+{
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "AGE": {
+            "ambiguous": true,
+            "initial_question": "How old does a cat have to be to ride on a mail carrier's shoulder?",
+            "clarification_options": [
+                [
+                    "Rudy Saldia",
+                    "NEVER_HURTS"
+                ],
+                [
+                    "MJ",
+                    "AGE"
+                ]
+            ],
+            "clarification_question": "Are you asking about Rudy Saldia or the cat, MJ?",
+            "user": {
+                "Rudy Saldia": {
+                    "user_reply": "Rudy Saldia.",
+                    "ambiguous": true,
+                    "clarification_options": [
+                        [
+                            "Rudy Saldia",
+                            "AGE"
+                        ],
+                        [
+                            "MJ",
+                            "OWNS"
+                        ]
+                    ],
+                    "clarification_question": "Are you asking about Rudy's age or MJ's age?",
+                    "user": {
+                        "Rudy Saldia": {
+                            "user_reply": "His age.",
+                            "ambiguous": false,
+                            "final_answer_text": "Rudy is 25 years old.",
+                            "FinalAnswer": [
+                                [
+                                    "25 years",
+                                    "AGE"
+                                ]
+                            ]
+                        },
+                        "MJ": {
+                            "user_reply": "MJ's age.",
+                            "ambiguous": false,
+                            "final_answer_text": "MJ is six months old.",
+                            "FinalAnswer": [
+                                [
+                                    "six months",
+                                    "AGE"
+                                ]
+                            ]
+                        }
+                    },
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What is Rudy Saldia's job?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He is a postman."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Where is Rudy Saldia from?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He is from America."
+                        }
+                    ]
+                },
+                "MJ": {
+                    "user_reply": "I meant MJ.",
+                    "ambiguous": false,
+                    "final_answer_text": "MJ is six months old.",
+                    "FinalAnswer": [
+                        [
+                            "six months",
+                            "AGE"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Has MJ ever injured Rudy Saldia?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MJ has never injured Rudy Saldia."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Where does MJ live?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MJ lives in Philadelphia."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

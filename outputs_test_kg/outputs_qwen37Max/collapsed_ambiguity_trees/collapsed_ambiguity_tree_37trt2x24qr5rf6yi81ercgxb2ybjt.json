@@ -1,0 +1,142 @@
+{
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "UNDERGO": {
+            "ambiguous": true,
+            "initial_question": "What is it called when a person has to learn entirely new ways of life, like when someone moves to a different country?",
+            "clarification_options": [
+                [
+                    "People On Street",
+                    "@@start"
+                ],
+                [
+                    "Person",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about what happens to the person themselves, or about the reaction of people on the street?",
+            "user": {
+                "People On Street": {
+                    "user_reply": "The people on the street, for sure.",
+                    "ambiguous": false,
+                    "final_answer_text": "Minh Pham, the one who experienced people staring at him, is actually going through re-socialization and socialization as he adjusts to American life.",
+                    "FinalAnswer": [
+                        [
+                            "Re-socialization",
+                            "UNDERGO"
+                        ],
+                        [
+                            "Socialization",
+                            "UNDERGO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What did people on the street do when Minh held his friend's hand?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "They stared at Minh."
+                        }
+                    ]
+                },
+                "Person": {
+                    "user_reply": "The person, definitely.",
+                    "ambiguous": false,
+                    "final_answer_text": "Minh is undergoing socialization—he's learning to live in American society.",
+                    "FinalAnswer": [
+                        [
+                            "Socialization",
+                            "UNDERGO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does Minh Pham learn to live in?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He learns to live in American society."
+                        }
+                    ]
+                }
+            }
+        },
+        "REQUIRES": {
+            "ambiguous": true,
+            "initial_question": "What does it take to learn a new way of life?",
+            "clarification_options": [
+                [
+                    "Re-socialization",
+                    "UNDERGO"
+                ],
+                [
+                    "Minh",
+                    "REQUIRES"
+                ]
+            ],
+            "clarification_question": "Are you asking what re-socialization requires, or what Minh needs?",
+            "user": {
+                "Re-socialization": {
+                    "user_reply": "I was asking about re-socialization.",
+                    "ambiguous": false,
+                    "final_answer_text": "The process of re-socialization can take many years.",
+                    "FinalAnswer": [
+                        [
+                            "Many Years",
+                            "REQUIRES"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What process is Minh going through as he learns to live in a new society?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Minh is going through re-socialization."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who did the elderly couple thank in the supermarket?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "They thanked Minh."
+                        }
+                    ]
+                },
+                "Minh": {
+                    "user_reply": "Minh, I'm asking about him.",
+                    "ambiguous": false,
+                    "final_answer_text": "Minh still has a lot to learn, so re-socialization requires further learning.",
+                    "FinalAnswer": [
+                        [
+                            "Further Learning",
+                            "REQUIRES"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What country did Minh leave when he was 21 years old?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Minh left Vietnam."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Where was Minh born?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Minh was born in Vietnam."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

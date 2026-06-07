@@ -1,0 +1,71 @@
+{
+    "3mmn5bl1wz4qps866cz0pla2r51m34": {
+        "ALLOWS": {
+            "ambiguous": true,
+            "initial_question": "How do parents decide what they'll allow their kids to do with their phones?",
+            "clarification_options": [
+                [
+                    "Kayla's parents",
+                    "@@start"
+                ],
+                [
+                    "children",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about Kayla's parents, or about kids in general?",
+            "user": {
+                "Kayla's parents": {
+                    "user_reply": "I was wondering about Kayla's parents.",
+                    "ambiguous": false,
+                    "final_answer_text": "It allowed Kayla's parents to keep in touch with her during after-school sports.",
+                    "FinalAnswer": [
+                        [
+                            "Parent-Child Contact",
+                            "ALLOWS"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Why did Kayla's parents get her a cell phone?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "They wanted a way to keep in touch with Kayla during her after-school sports."
+                        }
+                    ]
+                },
+                "children": {
+                    "user_reply": "I meant children in general.",
+                    "ambiguous": false,
+                    "final_answer_text": "Text messaging allows children to start and keep social contacts.",
+                    "FinalAnswer": [
+                        [
+                            "communication",
+                            "ALLOWS"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "According to the story, what helps children start and keep social contacts?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Technology helps children start and keep social contacts."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What might children do to their family at supper when they use technology?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Children might ignore their family at supper."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

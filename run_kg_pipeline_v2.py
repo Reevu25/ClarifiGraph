@@ -11,10 +11,10 @@ with zero changes.  Set only OPENROUTER_API_KEY / OPENROUTER_MODEL in .env
 to use OpenRouter exclusively.
 
 Usage (as module):
-  python -m ambiguity_clarification_pipeline.run_kg_pipeline_v2 --graph path/to/graph.json
+  python -m ambiguity_clarification_pipeline.run_kg_pipeline_v2 --graph path/to/graph.json --model openrouter/nvidia/nemotron-3-super-120b-a12b:free
   python -m ambiguity_clarification_pipeline.run_kg_pipeline_v2 --story-ids 5238,2006
   python -m ambiguity_clarification_pipeline.run_kg_pipeline_v2 --openrouter-api-key sk-or-... --openrouter-model openrouter/nvidia/nemotron-3-super-120b-a12b:free
-  python -m ambiguity_clarification_pipeline_test.run_kg_pipeline_v2 --graph ambiguity_clarification_pipeline_test/AdjList_20.json --story-ids 3679 --openrouter-api-key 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 --openrouter-model openrouter/nvidia/nemotron-3-super-120b-a12b:free
+  USE THIS : python -m ambiguity_clarification_pipeline_test.run_kg_pipeline_v2 --graph ambiguity_clarification_pipeline_test/coqa_kg_models/coqa_abg_kg_claude.json --story-ids 3atthhxxwaog97pt5m8w48sphziix0  --openrouter-api-key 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 --openrouter-model openrouter/deepseek/deepseek-v4-pro --openrouter-provider deepseek
 
   # Shorthand: --model openrouter/<model-id> sets the OpenRouter model and enables OpenRouter mode.
   # The OpenRouter API key is still required (via --openrouter-api-key or OPENROUTER_API_KEY in .env).
@@ -108,14 +108,40 @@ def _build_client(
     openrouter_models: List[str],
     verbose: bool = True,
     openrouter_explicit: bool = False,
+    openrouter_providers: Optional[List[str]] = None,
 ) -> Any:
     """Gemini → GROQ → OpenRouter priority chain.
 
     If ``openrouter_explicit`` is True (i.e. --openrouter-api-key was passed on the
     CLI), OpenRouter is tried first and GROQ is skipped entirely.  This prevents
     placeholder GROQ keys in .env from being tried before the intended backend.
+
+    If ``openrouter_providers`` is non-empty (i.e. --openrouter-provider was passed),
+    the caller wants requests pinned to a specific upstream provider on OpenRouter
+    (e.g. DeepSeek).  In that case OpenRouter is used exclusively — Gemini and GROQ
+    are skipped entirely — so that no request can be served by a different backend.
     """
+    openrouter_providers = openrouter_providers or []
     has_gemini = bool((gemini_api_key or "").strip())
+
+    # When a specific OpenRouter provider is pinned, route exclusively through
+    # OpenRouter — never fall back to Gemini/GROQ, which would defeat the point
+    # of selecting one provider.
+    if openrouter_providers:
+        if openrouter_api_keys and openrouter_models:
+            return _OpenRouterShim(
+                OpenRouterLLMClient(
+                    api_keys=openrouter_api_keys,
+                    models=openrouter_models,
+                    verbose=verbose,
+                    providers=openrouter_providers,
+                )
+            )
+        raise ValueError(
+            "An OpenRouter provider was pinned (--openrouter-provider) but no valid "
+            "OpenRouter keys/models were found. Provide --openrouter-api-key and "
+            "--openrouter-model (or set OPENROUTER_API_KEY / OPENROUTER_MODEL)."
+        )
 
     # When OpenRouter was explicitly requested, skip straight to it (after Gemini).
     if openrouter_explicit:
@@ -144,6 +170,7 @@ def _build_client(
                     api_keys=openrouter_api_keys,
                     models=openrouter_models,
                     verbose=verbose,
+                    providers=openrouter_providers,
                 )
             )
 
@@ -178,6 +205,7 @@ def _build_client(
                 api_keys=openrouter_api_keys,
                 models=openrouter_models,
                 verbose=verbose,
+                providers=openrouter_providers,
             )
         )
 
@@ -982,6 +1010,18 @@ def main() -> None:
     # OpenRouter (new in v2)
     parser.add_argument("--openrouter-api-key", type=str, default=None, help="OpenRouter API key")
     parser.add_argument("--openrouter-model", type=str, default=None, help="OpenRouter model override")
+    parser.add_argument(
+        "--openrouter-provider",
+        type=str,
+        default=None,
+        help=(
+            "Pin OpenRouter to a specific upstream provider, e.g. 'DeepSeek'. "
+            "Comma-separated to allow more than one (e.g. 'DeepSeek,Together'). "
+            "When set, requests route ONLY to the named provider(s) with fallbacks "
+            "disabled, and Gemini/GROQ are skipped entirely. Provider names must match "
+            "OpenRouter's (see https://openrouter.ai/docs/features/provider-routing)."
+        ),
+    )
 
     # Unified model shorthand: --model openrouter/<model> routes to OpenRouter automatically.
     # Takes precedence over --openrouter-model when both are supplied.
@@ -1099,8 +1139,20 @@ def main() -> None:
     except ValueError as exc:
         log(f"[Setup] OpenRouter disabled: {exc}")
 
-    openrouter_explicit = bool(args.openrouter_api_key) or args._openrouter_from_model_flag
+    openrouter_providers = [
+        p.strip() for p in (args.openrouter_provider or "").split(",") if p.strip()
+    ]
 
+    # Pinning a provider implies OpenRouter-only routing (no Gemini/GROQ fallback),
+    # so treat it as an explicit OpenRouter request.
+    openrouter_explicit = (
+        bool(args.openrouter_api_key)
+        or args._openrouter_from_model_flag
+        or bool(openrouter_providers)
+    )
+
+    if openrouter_providers:
+        log(f"[Setup] OpenRouter provider pinned → {openrouter_providers} (Gemini/GROQ skipped)")
     if args._openrouter_from_model_flag:
         log(f"[Setup] --model shorthand → OpenRouter model '{args.openrouter_model}' (both Step 2 and Step 3/4)")
     log(f"[Setup] Configuring Step 2 client  : {args.model_flash}")
@@ -1113,6 +1165,7 @@ def main() -> None:
         openrouter_models=openrouter_models,
         verbose=True,
         openrouter_explicit=openrouter_explicit,
+        openrouter_providers=openrouter_providers,
     )
 
     log(f"[Setup] Configuring Step 3/4 client: {args.model_pro}")
@@ -1125,6 +1178,7 @@ def main() -> None:
         openrouter_models=openrouter_models,
         verbose=True,
         openrouter_explicit=openrouter_explicit,
+        openrouter_providers=openrouter_providers,
     )
 
     summary: Dict[str, Any] = {}

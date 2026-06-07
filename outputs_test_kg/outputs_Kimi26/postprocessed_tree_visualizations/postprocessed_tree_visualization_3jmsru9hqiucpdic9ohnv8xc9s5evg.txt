@@ -1,0 +1,17 @@
+root: 3jmsru9hqiucpdic9ohnv8xc9s5evg
+└── WORKED_AS
+    └── ❓ Initial Q: "What kind of work did they do?"
+        └── ❓ Clarification: "Could you clarify—are you asking about Daniel Enchautegui's occupation, or the home owner's?"
+            ├── 🗣️ Reply: "Daniel Enchautegui, the officer."
+            │   ├── 📜 Prior 1 Q: "What was Daniel Enchautegui the victim of?"
+            │   ├── 📜 Prior 1 A: "He was the victim of a killing."
+            │   ├── 📜 Prior 2 Q: "What did Daniel Enchautegui interrupt?"
+            │   ├── 📜 Prior 2 A: "He interrupted an attempted burglary."
+            │   └── ✅ FINAL: "Daniel Enchautegui worked as an off-duty New York City police officer."
+            └── 🗣️ Reply: "The home owner, for sure."
+                ├── 📜 Prior 1 Q: "Who did the home owner give permission to enter his house for painkillers?"
+                ├── 📜 Prior 1 A: "The home owner gave permission to Lillo Brancato Jr."
+                ├── 📜 Prior 2 Q: "What did the home owner own?"
+                ├── 📜 Prior 2 A: "The home owner owned the neighbor's house."
+                └── ✅ FINAL: "Lillo Brancato Jr. worked as an actor, known for his roles in The Sopranos and A Bronx Tale."
+

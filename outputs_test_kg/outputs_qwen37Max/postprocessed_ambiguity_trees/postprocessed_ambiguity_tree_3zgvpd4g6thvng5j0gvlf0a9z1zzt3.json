@@ -1,0 +1,154 @@
+{
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "HAS_AGE": {
+            "ambiguous": true,
+            "initial_question": "How old are most mail carriers?",
+            "clarification_options": [
+                [
+                    "Rudy Saldia",
+                    "NEVER_HURTS"
+                ],
+                [
+                    "MJ",
+                    "HAS_AGE"
+                ]
+            ],
+            "clarification_question": "Are you asking about Rudy Saldia's age, or the age of his cat MJ?",
+            "user": {
+                "Rudy Saldia": {
+                    "user_reply": "Rudy Saldia, the postman",
+                    "ambiguous": false,
+                    "final_answer_text": "Rudy Saldia is 25 years old.",
+                    "FinalAnswer": [
+                        [
+                            "25 Years Old",
+                            "HAS_AGE"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "How many blocks did Rudy Saldia cross on the second day of training with his cat?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He crossed two blocks."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "How far does Rudy Saldia ride each day with his cat MJ?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He rides 25 miles every day."
+                        }
+                    ]
+                },
+                "MJ": {
+                    "user_reply": "MJ, his cat",
+                    "ambiguous": false,
+                    "final_answer_text": "MJ is 6 months old.",
+                    "FinalAnswer": [
+                        [
+                            "6 Months Old",
+                            "HAS_AGE"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does MJ enjoy doing?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MJ enjoys moving around."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Does MJ ever hurt Rudy Saldia?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "No, MJ never hurts Rudy Saldia."
+                        }
+                    ]
+                }
+            }
+        },
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "initial_question": "Where would you see a postman with a cat on his shoulder?",
+            "clarification_options": [
+                [
+                    "Noisy Streets of Philadelphia",
+                    "ENJOYS"
+                ],
+                [
+                    "Drawer",
+                    "BORN_IN"
+                ]
+            ],
+            "clarification_question": "Are you asking about the noisy streets of Philadelphia, or the drawer where MJ was born?",
+            "user": {
+                "Noisy Streets of Philadelphia": {
+                    "user_reply": "Oh, the noisy streets of Philadelphia, for sure.",
+                    "ambiguous": false,
+                    "final_answer_text": "Rudy Saldia works in Philadelphia, so that’s where you’d see him with MJ.",
+                    "FinalAnswer": [
+                        [
+                            "Philadelphia",
+                            "LOCATED_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does MJ like about Philadelphia?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She likes the noisy streets of Philadelphia."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What is the name of Rudy Saldia's cat?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "His cat is named MJ."
+                        }
+                    ]
+                },
+                "Drawer": {
+                    "user_reply": "I was talking about the drawer, actually.",
+                    "ambiguous": false,
+                    "final_answer_text": "The drawer is in Rudy Saldia’s bedroom, where MJ was born.",
+                    "FinalAnswer": [
+                        [
+                            "Rudy Saldia's Bedroom",
+                            "LOCATED_IN"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Where was MJ born?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "MJ was born in a drawer."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What is the name of Rudy Saldia's cat?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "His cat is called MJ."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

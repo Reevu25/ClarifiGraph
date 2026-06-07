@@ -1,0 +1,220 @@
+[
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "KILLED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where were the warriors killed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the two chief conspirators, or the other chiefs?"
+            },
+            {
+                "speaker": "user",
+                "text": "The two chief conspirators"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The two chief conspirators were killed in Muzaffar's cavalry charge."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "KILLED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Whom did the chiefs plot against?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They plotted against Nazir Jung."
+            },
+            {
+                "speaker": "user",
+                "text": "Against whom did the chiefs mutiny?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They mutinied against Muzaffar Jung."
+            },
+            {
+                "speaker": "user",
+                "text": "Where were the warriors killed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the two chief conspirators, or the other chiefs?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was asking about the chiefs"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Muzaffar was killed while pursuing the third chief."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "ACCOMPANIED_BY",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which French troops did Count Bussy lead?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Count Bussy led the flower of the French force."
+            },
+            {
+                "speaker": "user",
+                "text": "What title did Bussy bestow on the son of Nazir Jung?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He proclaimed him Subadar of the Deccan."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was accompanied on the journey?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you referring to Bussy or the chiefs?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant Bussy."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The son of Nazir Jung was accompanied by Count Bussy on the journey."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "ACCOMPANIED_BY",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Against whom did the chiefs conspire?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They conspired against Nazir Jung."
+            },
+            {
+                "speaker": "user",
+                "text": "Who did the chiefs conspire against?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The chiefs conspired against Muzaffar Jung."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was accompanied on the journey?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you referring to Bussy or the chiefs?"
+            },
+            {
+                "speaker": "user",
+                "text": "The chiefs, actually."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Muzaffar Jung was accompanied by the French contingent on his journey."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "COMMANDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who accompanied Bussy to Hyderabad?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The son of Nazir Jung accompanied Bussy to Hyderabad."
+            },
+            {
+                "speaker": "user",
+                "text": "What title did Bussy bestow upon the son of Nazir Jung?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Bussy proclaimed him Subadar of the Deccan."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was in command?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are we talking about Bussy or the chiefs?"
+            },
+            {
+                "speaker": "user",
+                "text": "Bussy was in charge."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The flower of the French force was the unit under Bussy's command."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "COMMANDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did the chiefs conspire against?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The chiefs conspired against Nazir Jung."
+            },
+            {
+                "speaker": "user",
+                "text": "Against whom did the chiefs conspire?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The chiefs conspired against Muzaffar Jung."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was in command?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are we talking about Bussy or the chiefs?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant the chiefs."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Actually, Bussy was the one commanding, not the chiefs."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

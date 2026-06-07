@@ -1,0 +1,80 @@
+[
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "DISPLAYED",
+        "ambiguous": true,
+        "ambiguous_user_question": "What expression did one of the Rover boys have?",
+        "clarification_question": "Who exactly are you asking about: Tom Rover, Dick Rover, or Sam Rover?",
+        "branches": [
+            {
+                "reply": "Tom Rover.",
+                "ambiguous": false,
+                "final_answer": "Tom had a serious look on his face, a departure from his usual sunny expression.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did Tom Rover miss?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He missed his way."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What kind of face does Tom Rover usually have?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He usually has a sunny face."
+                    }
+                ]
+            },
+            {
+                "reply": "I meant Dick Rover.",
+                "ambiguous": false,
+                "final_answer": "A serious look was displayed on Tom Rover's face when Dick failed to answer their calls.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Did Dick Rover answer when Tom Rover called for him?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Dick Rover did not answer Tom Rover's call."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Did Dick Rover answer Sam Rover?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "No, Dick Rover did not answer Sam Rover."
+                    }
+                ]
+            },
+            {
+                "reply": "Sam Rover, that's the one.",
+                "ambiguous": false,
+                "final_answer": "An anxious look appeared in Sam Rover's clear eyes.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who did Sam Rover reply to when he acknowledged Tom's observation about the path?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Tom Rover."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Who is Sam Rover's older brother?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Tom Rover is Sam's older brother."
+                    }
+                ]
+            }
+        ]
+    }
+]

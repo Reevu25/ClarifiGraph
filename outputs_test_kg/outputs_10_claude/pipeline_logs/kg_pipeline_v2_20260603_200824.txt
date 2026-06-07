@@ -1,0 +1,48 @@
+======================================================================
+  KG PIPELINE v2 STARTED
+  Time      : 2026-06-03 20:08:24
+  Graph     : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\coqa_abg_kg_claude.json
+  Log       : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\outputs\pipeline_logs\kg_pipeline_v2_20260603_200824.txt
+======================================================================
+
+Stories to process (1): ['3r5f3lqfv2kfao0b4z9mlq4m150ozd']
+
+[Setup] Resolving LLM backend configuration
+[Setup] Gemini unavailable: Gemini API key not found. Provide 'gemini_api_key' directly, set GEMINI_API_KEY in environment, or define keys in .env as GEMINI_API_KEY_1, GEMINI_API_KEY_2, ... or GEMINI_API_KEYS={...}. Searched: C:\Users\reevu\Documents\Ambiguity_git\.env, C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\.env
+[Setup] GROQ fallback disabled: GROQ API key not found. Provide --groq-api-key, set GROQ_API_KEY, or define keys in .env as GROQ_API_KEY_1, GROQ_API_KEY_2, ... or GROQ_API_KEYS={...}. Searched: C:\Users\reevu\Documents\Ambiguity_git\.env, C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\.env
+[Setup] OpenRouter keys  : 1
+[Setup] OpenRouter models: ['moonshotai/kimi-k2.6:free', 'nvidia/nemotron-3-super-120b-a12b:free', 'deepseek/deepseek-v4-flash:free']
+[Setup] Configuring Step 2 client  : gemini-3-flash-preview
+[Setup] Configuring Step 3/4 client: gemini-3.1-pro-preview
+
+----------------------------------------------------------------------
+  STORY 1/1  ->  ID: 3r5f3lqfv2kfao0b4z9mlq4m150ozd
+----------------------------------------------------------------------
+
+  [0/5] SKIPPED (story text already extracted for story 3r5f3lqfv2kfao0b4z9mlq4m150ozd)
+
+  [1/5] Step 1: Ambiguity detection for story 3r5f3lqfv2kfao0b4z9mlq4m150ozd
+    Running Step 1 (ambiguity detection) for story 3r5f3lqfv2kfao0b4z9mlq4m150ozd
+    [OK] Step 1 done — 1 ambiguous relation(s) → algo_ambiguity_tree_3r5f3lqfv2kfao0b4z9mlq4m150ozd.json
+
+  [2/5] Step 2: Dialogue generation for story 3r5f3lqfv2kfao0b4z9mlq4m150ozd (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3r5f3lqfv2kfao0b4z9mlq4m150ozd
+    [OK] Step 2a done — prior turns generated for 0 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3r5f3lqfv2kfao0b4z9mlq4m150ozd
+    [TRIM] Dropping 1 non-ambiguous relation(s) with no clarification value: ['RESISTED']
+    [SKIP] No ambiguous relations in algo tree for story 3r5f3lqfv2kfao0b4z9mlq4m150ozd — writing empty outputs
+
+  [3/5] SKIPPED (post-processed outputs already exist for story 3r5f3lqfv2kfao0b4z9mlq4m150ozd)
+
+  [4/5] SKIPPED (collapsed tree already exists for story 3r5f3lqfv2kfao0b4z9mlq4m150ozd)
+
+  [OK] — story 3r5f3lqfv2kfao0b4z9mlq4m150ozd finished in 1.3s
+
+======================================================================
+  KG PIPELINE v2 COMPLETE
+  Total time  : 1.3s (0.0 min)
+  Successful  : 1 stories — ['3r5f3lqfv2kfao0b4z9mlq4m150ozd']
+  Failed      : 0 stories — []
+  Log         : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\outputs\pipeline_logs\kg_pipeline_v2_20260603_200824.txt
+  Summary     : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\outputs\pipeline_logs\kg_pipeline_v2_summary_20260603_200824.json
+======================================================================

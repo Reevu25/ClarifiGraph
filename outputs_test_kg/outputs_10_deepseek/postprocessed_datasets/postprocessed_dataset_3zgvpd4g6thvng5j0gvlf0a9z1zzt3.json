@@ -1,0 +1,135 @@
+[
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is Rudy Saldia's job?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He is a postman."
+            },
+            {
+                "speaker": "user",
+                "text": "Where is Rudy Saldia from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He is from America."
+            },
+            {
+                "speaker": "user",
+                "text": "How old does a cat have to be to ride on a mail carrier's shoulder?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or the cat, MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy's age or MJ's age?"
+            },
+            {
+                "speaker": "user",
+                "text": "His age."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rudy is 25 years old."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is Rudy Saldia's job?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He is a postman."
+            },
+            {
+                "speaker": "user",
+                "text": "Where is Rudy Saldia from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He is from America."
+            },
+            {
+                "speaker": "user",
+                "text": "How old does a cat have to be to ride on a mail carrier's shoulder?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or the cat, MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rudy Saldia."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy's age or MJ's age?"
+            },
+            {
+                "speaker": "user",
+                "text": "MJ's age."
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ is six months old."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "AGE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Has MJ ever injured Rudy Saldia?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ has never injured Rudy Saldia."
+            },
+            {
+                "speaker": "user",
+                "text": "Where does MJ live?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ lives in Philadelphia."
+            },
+            {
+                "speaker": "user",
+                "text": "How old does a cat have to be to ride on a mail carrier's shoulder?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Rudy Saldia or the cat, MJ?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant MJ."
+            },
+            {
+                "speaker": "assistant",
+                "text": "MJ is six months old."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

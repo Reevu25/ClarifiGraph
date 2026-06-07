@@ -1,0 +1,49 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "ALLOWS",
+        "ambiguous": true,
+        "ambiguous_user_question": "How do parents decide what they'll allow their kids to do with their phones?",
+        "clarification_question": "Are you asking about Kayla's parents, or about kids in general?",
+        "branches": [
+            {
+                "reply": "I was wondering about Kayla's parents.",
+                "ambiguous": false,
+                "final_answer": "It allowed Kayla's parents to keep in touch with her during after-school sports.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Why did Kayla's parents get her a cell phone?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They wanted a way to keep in touch with Kayla during her after-school sports."
+                    }
+                ]
+            },
+            {
+                "reply": "I meant children in general.",
+                "ambiguous": false,
+                "final_answer": "Text messaging allows children to start and keep social contacts.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "According to the story, what helps children start and keep social contacts?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Technology helps children start and keep social contacts."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What might children do to their family at supper when they use technology?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Children might ignore their family at supper."
+                    }
+                ]
+            }
+        ]
+    }
+]

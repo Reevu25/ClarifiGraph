@@ -1,0 +1,112 @@
+[
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "HAS_AGE",
+        "ambiguous": true,
+        "ambiguous_user_question": "How old are most mail carriers?",
+        "clarification_question": "Are you asking about Rudy Saldia's age, or the age of his cat MJ?",
+        "branches": [
+            {
+                "reply": "Rudy Saldia, the postman",
+                "ambiguous": false,
+                "final_answer": "Rudy Saldia is 25 years old.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "How many blocks did Rudy Saldia cross on the second day of training with his cat?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He crossed two blocks."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "How far does Rudy Saldia ride each day with his cat MJ?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He rides 25 miles every day."
+                    }
+                ]
+            },
+            {
+                "reply": "MJ, his cat",
+                "ambiguous": false,
+                "final_answer": "MJ is 6 months old.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What does MJ enjoy doing?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "MJ enjoys moving around."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Does MJ ever hurt Rudy Saldia?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "No, MJ never hurts Rudy Saldia."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3zgvpd4g6thvng5j0gvlf0a9z1zzt3",
+        "target_relation": "LOCATED_IN",
+        "ambiguous": true,
+        "ambiguous_user_question": "Where would you see a postman with a cat on his shoulder?",
+        "clarification_question": "Are you asking about the noisy streets of Philadelphia, or the drawer where MJ was born?",
+        "branches": [
+            {
+                "reply": "Oh, the noisy streets of Philadelphia, for sure.",
+                "ambiguous": false,
+                "final_answer": "Rudy Saldia works in Philadelphia, so that’s where you’d see him with MJ.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What does MJ like about Philadelphia?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "She likes the noisy streets of Philadelphia."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What is the name of Rudy Saldia's cat?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "His cat is named MJ."
+                    }
+                ]
+            },
+            {
+                "reply": "I was talking about the drawer, actually.",
+                "ambiguous": false,
+                "final_answer": "The drawer is in Rudy Saldia’s bedroom, where MJ was born.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Where was MJ born?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "MJ was born in a drawer."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What is the name of Rudy Saldia's cat?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "His cat is called MJ."
+                    }
+                ]
+            }
+        ]
+    }
+]

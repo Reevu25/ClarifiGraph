@@ -1,0 +1,178 @@
+[
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "BROTHER_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How do you know if two people are brothers?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know if Dick, Sam Rover, or Tom Rover is a brother of someone?"
+            },
+            {
+                "speaker": "user",
+                "text": "Dick definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover is the brother of Tom Rover"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "BROTHER_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How do you know if two people are brothers?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know if Dick, Sam Rover, or Tom Rover is a brother of someone?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sam Rover definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover is a brother"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "BROTHER_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did Tom Rover speak to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom Rover spoke to Sam Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "Who did Tom Rover retrace his steps with?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom Rover retraced his steps with Sam Rover."
+            },
+            {
+                "speaker": "user",
+                "text": "How do you know if two people are brothers?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know if Dick, Sam Rover, or Tom Rover is a brother of someone?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tom Rover"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover is a brother"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does Sam Rover believe about Sam And Tom?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover believes Sam And Tom are lost."
+            },
+            {
+                "speaker": "user",
+                "text": "What are Sam Rover's eyes described as?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover has Clear Eyes."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was spoken to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Sam Rover, Tom Rover, or Dick?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sam Rover"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom Rover spoke to him"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who was spoken to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Sam Rover, Tom Rover, or Dick?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tom Rover definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who was spoken to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Sam Rover, Tom Rover, or Dick?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Dick"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam Rover was spoken to"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

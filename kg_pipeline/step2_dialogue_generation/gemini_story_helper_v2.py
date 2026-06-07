@@ -39,6 +39,14 @@ QuestionBank = Dict[str, Dict[str, Any]]
 
 DATASET: List[DialogueRecord] = []
 
+# Punctuation→space table for fuzzy branch-key ↔ user-reply matching in the
+# ordered-tree builder. The user-reply prompt forbids trailing punctuation, so a
+# branch key such as "MCA Inc." must match a reply "It was MCA Inc" — raw
+# substring matching fails on the period and silently drops the branch's text.
+_MATCH_PUNCT_TABLE = str.maketrans(
+    {c: " " for c in r"""!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~"""}
+)
+
 
 def build_llm_client(
     gemini_api_key: Optional[str] = None,
@@ -499,6 +507,16 @@ Output rules:
                 for item in node:
                     sanitize_structure(item)
 
+        def _norm_for_match(text: str) -> str:
+            # Lowercase, drop punctuation, collapse whitespace. The user-reply
+            # prompt forbids end punctuation ("NO punctuation at the end"), so a
+            # branch key like "MCA Inc." would never match a reply "It was MCA
+            # Inc" under a raw substring test — leaving the tree node without
+            # user_reply / final_answer_text. Normalizing both sides fixes that.
+            if not isinstance(text, str):
+                return ""
+            return " ".join(text.lower().translate(_MATCH_PUNCT_TABLE).split())
+
         def get_all_matching_dialogues(
             dialogue_list: List[DialogueRecord],
             choice_sequence: List[str],
@@ -511,7 +529,8 @@ Output rules:
                     if user_turn_index >= len(dialogue["dialogue"]):
                         match = False
                         break
-                    if choice_key not in dialogue["dialogue"][user_turn_index]["text"]:
+                    reply_text = dialogue["dialogue"][user_turn_index]["text"]
+                    if _norm_for_match(choice_key) not in _norm_for_match(reply_text):
                         match = False
                         break
                 if match:

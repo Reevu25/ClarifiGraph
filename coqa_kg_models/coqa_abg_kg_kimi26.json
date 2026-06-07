@@ -1,0 +1,1715 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "Seagram": [
+            [
+                "Universal Music Group",
+                "FORMED"
+            ],
+            [
+                "Universal Music Group",
+                "WAS_PARENT_OF"
+            ],
+            [
+                "PolyGram",
+                "PURCHASED"
+            ],
+            [
+                "May 1998",
+                "PURCHASED_IN"
+            ]
+        ],
+        "2002 Settlement": [
+            [
+                "Universal Music Group",
+                "INCLUDED"
+            ],
+            [
+                "Sony Music",
+                "INCLUDED"
+            ],
+            [
+                "Warner Music Group",
+                "INCLUDED"
+            ],
+            [
+                "Bertelsmann Music Group",
+                "INCLUDED"
+            ],
+            [
+                "EMI Music",
+                "INCLUDED"
+            ]
+        ],
+        "Deutsche Grammophon": [
+            [
+                "Universal Music Group",
+                "OLDEST_UNIT_OF"
+            ],
+            [
+                "PolyGram",
+                "WAS_PART_OF"
+            ],
+            [
+                "Berliner Gramophone",
+                "TRACES_ANCESTRY_TO"
+            ],
+            [
+                "Berliner Gramophone",
+                "TRACES_ANCHESTRY_TO"
+            ]
+        ],
+        "Universal Music Group": [
+            [
+                "UMG Recordings, Inc.",
+                "ALSO_KNOWN_AS"
+            ],
+            [
+                "UMG Recordings, Inc.",
+                "ABBREVIATED_AS"
+            ],
+            [
+                "American",
+                "HAS_NATIONALITY"
+            ],
+            [
+                "global music corporation",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "Vivendi",
+                "IS_SUBSIDIARY_OF"
+            ],
+            [
+                "Santa Monica, California",
+                "HAS_HEADQUARTERS_IN"
+            ],
+            [
+                "Big Three record labels",
+                "MEMBER_OF"
+            ],
+            [
+                "Universal Pictures",
+                "WAS_ATTACHED_TO"
+            ],
+            [
+                "American Decca",
+                "ORIGINATES_FROM"
+            ],
+            [
+                "Deutsche Grammophon",
+                "HAS_OLDEST_UNIT"
+            ],
+            [
+                "$67.4 Million Fine",
+                "AGREED_TO_PAY"
+            ],
+            [
+                "CDs",
+                "AGREED_TO_DISTRIBUTE"
+            ]
+        ],
+        "Vivendi": [
+            [
+                "French media conglomerate",
+                "CLASSIFIED_AS"
+            ]
+        ],
+        "Sony Music": [
+            [
+                "Big Three record labels",
+                "MEMBER_OF"
+            ],
+            [
+                "$67.4 Million Fine",
+                "AGREED_TO_PAY"
+            ],
+            [
+                "CDs",
+                "AGREED_TO_DISTRIBUTE"
+            ]
+        ],
+        "Warner Music Group": [
+            [
+                "Big Three record labels",
+                "MEMBER_OF"
+            ],
+            [
+                "$67.4 Million Fine",
+                "AGREED_TO_PAY"
+            ],
+            [
+                "CDs",
+                "AGREED_TO_DISTRIBUTE"
+            ]
+        ],
+        "Universal Pictures": [
+            [
+                "film studio",
+                "CLASSIFIED_AS"
+            ]
+        ],
+        "MCA Inc.": [
+            [
+                "American Decca",
+                "MERGED_WITH"
+            ]
+        ],
+        "Decca Record Co. Ltd.": [
+            [
+                "American Decca",
+                "SPUN_OFF"
+            ],
+            [
+                "England",
+                "BASED_IN"
+            ]
+        ],
+        "American Decca": [
+            [
+                "September 1934",
+                "FOUNDED_IN"
+            ]
+        ],
+        "Compo Company": [
+            [
+                "Berliner Gramophone",
+                "WAS_BREAKAWAY_FROM"
+            ]
+        ],
+        "Universal Music Group Canadian Unit": [
+            [
+                "Compo Company",
+                "TRACES_ANCHESTRY_TO"
+            ]
+        ],
+        "Music Companies": [
+            [
+                "Compact Disc Prices",
+                "ARTIFICIALLY_INFLATED"
+            ],
+            [
+                "Illegal Marketing Practices",
+                "USED"
+            ],
+            [
+                "Price Wars",
+                "ACTED_TO_END"
+            ],
+            [
+                "Suppliers",
+                "OVERCHARGED"
+            ],
+            [
+                "Customers",
+                "OVERCHARGED"
+            ]
+        ],
+        "Illegal Marketing Practices": [
+            [
+                "Minimum Advertised Pricing",
+                "INCLUDED"
+            ]
+        ],
+        "Discounters": [
+            [
+                "Price Wars",
+                "BEGAN"
+            ],
+            [
+                "Best Buy",
+                "INCLUDED"
+            ],
+            [
+                "Target",
+                "INCLUDED"
+            ]
+        ],
+        "Price Wars": [
+            [
+                "Early 1990s",
+                "BEGAN_IN"
+            ]
+        ],
+        "Bertelsmann Music Group": [
+            [
+                "$67.4 Million Fine",
+                "AGREED_TO_PAY"
+            ],
+            [
+                "CDs",
+                "AGREED_TO_DISTRIBUTE"
+            ]
+        ],
+        "EMI Music": [
+            [
+                "$67.4 Million Fine",
+                "AGREED_TO_PAY"
+            ],
+            [
+                "CDs",
+                "AGREED_TO_DISTRIBUTE"
+            ]
+        ]
+    },
+    "3v5q80fxixr0io4dwuggacw4kvo32n": {
+        "Sam Rover": [
+            [
+                "Tom Rover",
+                "ANSWERED"
+            ],
+            [
+                "Tom Rover",
+                "YOUNGER_BROTHER_OF"
+            ],
+            [
+                "Dick",
+                "WORRIED_ABOUT"
+            ],
+            [
+                "Dick",
+                "MUST_RETURN_FOR"
+            ],
+            [
+                "Loud Cry",
+                "JOINED"
+            ],
+            [
+                "Anxious Look",
+                "DISPLAYED"
+            ],
+            [
+                "Clear Eyes",
+                "POSSESSED"
+            ],
+            [
+                "Mountainside",
+                "CLIMBED_DOWN"
+            ],
+            [
+                "Mountain",
+                "CLIMBED_DOWN"
+            ],
+            [
+                "Home",
+                "AIMED_FOR"
+            ],
+            [
+                "Steps",
+                "RETRACED"
+            ]
+        ],
+        "Dick": [
+            [
+                "Tom Rover",
+                "DID_NOT_ANSWER"
+            ],
+            [
+                "Sam Rover",
+                "DID_NOT_ANSWER"
+            ]
+        ],
+        "Storm": [
+            [
+                "Tom Rover",
+                "WOULD_OVERTAKE"
+            ],
+            [
+                "Tom Rover",
+                "WOULD_SOAK"
+            ],
+            [
+                "Sam Rover",
+                "WOULD_OVERTAKE"
+            ],
+            [
+                "Sam Rover",
+                "WOULD_SOAK"
+            ]
+        ],
+        "Tom Rover": [
+            [
+                "Sam Rover",
+                "SPOKE_TO"
+            ],
+            [
+                "Sam Rover",
+                "AGREED_WITH"
+            ],
+            [
+                "Sam Rover",
+                "HAS_YOUNGER_BROTHER"
+            ],
+            [
+                "Sam Rover",
+                "WALKED_BESIDE"
+            ],
+            [
+                "Serious Look",
+                "DISPLAYED"
+            ],
+            [
+                "Sunny Face",
+                "POSSESSED"
+            ],
+            [
+                "Dick",
+                "QUESTIONED"
+            ],
+            [
+                "Dick",
+                "CALLED_TO"
+            ],
+            [
+                "Dick",
+                "MUST_RETURN_FOR"
+            ],
+            [
+                "Loud Cry",
+                "UTTERED"
+            ],
+            [
+                "Mountainside",
+                "CLIMBED_DOWN"
+            ],
+            [
+                "Storm",
+                "WARNED_ABOUT"
+            ],
+            [
+                "Mountain",
+                "CLIMBED_DOWN"
+            ],
+            [
+                "Home",
+                "AIMED_FOR"
+            ],
+            [
+                "Steps",
+                "RETRACED"
+            ]
+        ],
+        "Trees": [
+            [
+                "Tom Rover and Sam Rover",
+                "SURROUNDED"
+            ]
+        ],
+        "Brushwood": [
+            [
+                "Tom Rover and Sam Rover",
+                "SURROUNDED"
+            ]
+        ],
+        "Ridges": [
+            [
+                "Tom Rover and Sam Rover",
+                "SURROUNDED"
+            ]
+        ],
+        "Tom Rover and Sam Rover": [
+            [
+                "Way",
+                "MISSED"
+            ],
+            [
+                "Wrong Turn",
+                "MADE"
+            ],
+            [
+                "Cliff",
+                "SLID_DOWN"
+            ],
+            [
+                "Dick",
+                "LISTENED_FOR"
+            ],
+            [
+                "Mountainside",
+                "OCCUPIED"
+            ],
+            [
+                "Clear Weather",
+                "EXPERIENCED"
+            ],
+            [
+                "Sunshine",
+                "EXPERIENCED"
+            ]
+        ],
+        "Sky": [
+            [
+                "Overcast",
+                "BECAME"
+            ]
+        ],
+        "Weather": [
+            [
+                "Rain",
+                "LOOKED_LIKE"
+            ],
+            [
+                "Rain",
+                "THREATENED"
+            ]
+        ],
+        "Climbing Down": [
+            [
+                "Climbing Up",
+                "WAS_EASIER_THAN"
+            ]
+        ]
+    },
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {},
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "Mirth Pham": [
+            [
+                "Ladder",
+                "SAW"
+            ],
+            [
+                "Ladder",
+                "CLIMBED"
+            ],
+            [
+                "Children",
+                "ASKED_ABOUT"
+            ],
+            [
+                "Phone Number",
+                "GAVE"
+            ],
+            [
+                "Vietnamese Friend",
+                "WALKED_WITH"
+            ],
+            [
+                "Elderly Couple",
+                "TOLD"
+            ],
+            [
+                "Elderly Couple",
+                "OFFERED_HELP_TO"
+            ],
+            [
+                "Elderly Couple",
+                "DISAGREES_WITH"
+            ],
+            [
+                "Vietnam",
+                "LEFT"
+            ],
+            [
+                "Vietnam",
+                "BORN_IN"
+            ],
+            [
+                "America",
+                "LIVES_IN"
+            ],
+            [
+                "America",
+                "DOES_NOT_UNDERSTAND"
+            ],
+            [
+                "Supermarket",
+                "VISITED"
+            ],
+            [
+                "Old Man",
+                "SAW"
+            ],
+            [
+                "Old Woman",
+                "SAW"
+            ],
+            [
+                "Box of Cereal",
+                "GOT"
+            ],
+            [
+                "Box of Cereal",
+                "HANDED"
+            ]
+        ],
+        "Children": [
+            [
+                "Parents",
+                "HELP"
+            ],
+            [
+                "Elderly Couple",
+                "DID_NOT_HELP"
+            ],
+            [
+                "Lives",
+                "HAVE"
+            ]
+        ],
+        "Elderly Couple": [
+            [
+                "Independence",
+                "VALUE"
+            ],
+            [
+                "Mirth Pham",
+                "THANKED"
+            ],
+            [
+                "Mirth Pham",
+                "INVITED"
+            ],
+            [
+                "Mirth Pham",
+                "DID_NOT_ASK"
+            ]
+        ],
+        "High Shelf": [
+            [
+                "Box of Cereal",
+                "HELD"
+            ]
+        ],
+        "Old Man": [
+            [
+                "Box of Cereal",
+                "WANTED"
+            ],
+            [
+                "Box of Cereal",
+                "COULD_NOT_REACH"
+            ]
+        ],
+        "Old Woman": [
+            [
+                "Box of Cereal",
+                "WANTED"
+            ],
+            [
+                "Box of Cereal",
+                "COULD_NOT_REACH"
+            ]
+        ]
+    },
+    "3mmn5bl1wz4qps866cz0pla2r51m34": {
+        "Mobile Phones": [
+            [
+                "Distraction",
+                "SERVE_AS"
+            ]
+        ],
+        "Tim Shannon": [
+            [
+                "Parents Must Monitor Mobile Phone Use",
+                "SAID"
+            ],
+            [
+                "Technology Helps Communication",
+                "SAID"
+            ],
+            [
+                "Children Use Technology To Ignore Family",
+                "SAID"
+            ],
+            [
+                "Carle Clinic",
+                "WORKS_AT"
+            ],
+            [
+                "Child Psychologist",
+                "WORKS_AS"
+            ]
+        ],
+        "Carle Clinic": [
+            [
+                "Bloomington",
+                "LOCATED_IN"
+            ]
+        ],
+        "Parents": [
+            [
+                "Mobile Phone Use",
+                "MUST_MONITOR"
+            ]
+        ],
+        "Children": [
+            [
+                "Family",
+                "IGNORE"
+            ]
+        ],
+        "Linda Roper": [
+            [
+                "Linda Roper's Children",
+                "RAISES"
+            ],
+            [
+                "Texting During Meals",
+                "PROHIBITS"
+            ]
+        ],
+        "Linda Roper's Children": [
+            [
+                "Homework",
+                "COMPLETE"
+            ],
+            [
+                "Discipline",
+                "DISPLAY"
+            ]
+        ],
+        "Gary and Mary Carstens": [
+            [
+                "Kayla's Mobile Phone",
+                "PROVIDED"
+            ],
+            [
+                "Gary and Mary Carstens' Children",
+                "RAISES"
+            ],
+            [
+                "Texting At Supper",
+                "PROHIBITS"
+            ],
+            [
+                "Texting At Family Get-Togethers",
+                "PROHIBITS"
+            ],
+            [
+                "Kayla",
+                "HAVE_DAUGHTER"
+            ]
+        ],
+        "Kayla": [
+            [
+                "Text Messaging",
+                "LIKES"
+            ],
+            [
+                "After-Class Sports",
+                "PARTICIPATES_IN"
+            ],
+            [
+                "Weekends",
+                "TEXTS_MORE_ON"
+            ],
+            [
+                "Weekend Free Time",
+                "GETS"
+            ]
+        ],
+        "Kayla's Mobile Phone": [
+            [
+                "Parental Contact",
+                "ENABLES"
+            ]
+        ],
+        "Mary Carstens": [
+            [
+                "Modern Technology Benefits Kids",
+                "BELIEVES"
+            ]
+        ],
+        "Technology": [
+            [
+                "Communication",
+                "HELP"
+            ],
+            [
+                "Communication",
+                "ENABLES"
+            ],
+            [
+                "Social Contacts",
+                "ENABLES_STARTING"
+            ],
+            [
+                "Social Contacts",
+                "ENABLES_KEEPING"
+            ]
+        ],
+        "Staci Roper": [
+            [
+                "Kingsley Junior High",
+                "ATTENDS"
+            ],
+            [
+                "Text Messaging",
+                "STRUGGLES_TO_STOP"
+            ],
+            [
+                "Text Messages",
+                "SENDS"
+            ],
+            [
+                "Mobile Phones",
+                "MUST_STORE"
+            ],
+            [
+                "Eighth-Grader",
+                "ENROLLED_AS"
+            ]
+        ],
+        "Text Messaging": [
+            [
+                "Social Communication",
+                "ENABLES"
+            ],
+            [
+                "Telephone Use",
+                "EASIER_THAN"
+            ],
+            [
+                "Youth",
+                "USED_BY"
+            ],
+            [
+                "Passing Notes",
+                "FUNCTIONS_AS"
+            ]
+        ],
+        "Sara Roper": [
+            [
+                "Texting Easier Than Telephone Use",
+                "SAID"
+            ],
+            [
+                "Text Messages",
+                "SENDS"
+            ],
+            [
+                "Mobile Phones",
+                "MUST_STORE"
+            ],
+            [
+                "Staci Roper",
+                "RELATED_AS_SISTER"
+            ]
+        ],
+        "Richard Sullivan": [
+            [
+                "Text Messaging Is New Way Of Passing Notes",
+                "SAID"
+            ],
+            [
+                "Text Messaging Important Tool For Social Communication",
+                "SAID"
+            ],
+            [
+                "Illinois State University",
+                "TEACHES_AT"
+            ]
+        ]
+    },
+    "3r5f3lqfv2kfao0b4z9mlq4m150ozd": {
+        "Chiefs": [
+            [
+                "Muzaffar Jung",
+                "MUTINIED_AGAINST"
+            ],
+            [
+                "Nazir Jung",
+                "CONSPIRED_AGAINST"
+            ]
+        ],
+        "Son of Nazir Jung": [
+            [
+                "Hyderabad",
+                "TRAVELED_TO"
+            ],
+            [
+                "Subadar of the Deccan",
+                "BECAME"
+            ],
+            [
+                "Grants of territory",
+                "CEDED"
+            ],
+            [
+                "French",
+                "CEDED_TO"
+            ]
+        ],
+        "Muzaffar Jung": [
+            [
+                "Hyderabad",
+                "SET_OUT_FOR"
+            ],
+            [
+                "French contingent",
+                "ACCOMPANIED_BY"
+            ],
+            [
+                "Chiefs",
+                "CHARGED"
+            ],
+            [
+                "Two of the three chief conspirators",
+                "KILLED"
+            ],
+            [
+                "Third chief conspirator",
+                "PURSUED"
+            ]
+        ],
+        "Bussy": [
+            [
+                "French contingent",
+                "COMMANDED"
+            ],
+            [
+                "Son of Nazir Jung",
+                "PROCLAIMED"
+            ],
+            [
+                "Son of Nazir Jung",
+                "ESCORTED"
+            ],
+            [
+                "Son of Nazir Jung",
+                "RELEASED"
+            ],
+            [
+                "Son of Nazir Jung",
+                "RECEIVED_FROM"
+            ],
+            [
+                "Grants of territory",
+                "RECEIVED"
+            ]
+        ],
+        "English": [
+            [
+                "Three towns",
+                "HELD"
+            ]
+        ],
+        "Three towns": [
+            [
+                "French authority",
+                "RESISTED"
+            ]
+        ],
+        "Trichinopoli": [
+            [
+                "French authority",
+                "RESISTED"
+            ]
+        ],
+        "Tanjore": [
+            [
+                "French authority",
+                "RESISTED"
+            ]
+        ],
+        "Muhammud Ali": [
+            [
+                "Further resistance",
+                "DEEMED_HOPELESS"
+            ],
+            [
+                "Negotiations",
+                "OPENED"
+            ],
+            [
+                "Dupleix",
+                "NEGOTIATED_WITH"
+            ],
+            [
+                "Surrender of Trichinopoli",
+                "NEGOTIATED_FOR"
+            ]
+        ]
+    },
+    "3jmsru9hqiucpdic9ohnv8xc9s5evg": {
+        "Joseph Tacopina": [
+            [
+                "Lillo Brancato Jr.",
+                "REPRESENTS"
+            ]
+        ],
+        "Home Owner": [
+            [
+                "Lillo Brancato Jr.",
+                "GAVE_PERMISSION_TO"
+            ],
+            [
+                "Neighbor's House",
+                "OWNED"
+            ],
+            [
+                "Vietnam Veteran",
+                "IDENTIFIED_AS"
+            ]
+        ],
+        "Steven Armento": [
+            [
+                "Lillo Brancato Jr.",
+                "WAS_FRIEND_OF"
+            ],
+            [
+                "Daniel Enchautegui",
+                "SHOT"
+            ],
+            [
+                "Neighbor's House",
+                "ENTERED"
+            ],
+            [
+                "Strip Club",
+                "DRANK_AT"
+            ],
+            [
+                "Valium",
+                "SOUGHT"
+            ],
+            [
+                ".357 Magnum",
+                "USED"
+            ],
+            [
+                "Life Without Parole",
+                "SENTENCED_TO"
+            ],
+            [
+                "November",
+                "SENTENCED_IN"
+            ]
+        ],
+        "Lillo Brancato Jr.": [
+            [
+                "Three To 15 Years",
+                "FACES"
+            ],
+            [
+                "Actor",
+                "WORKED_AS"
+            ],
+            [
+                "The Sopranos",
+                "APPEARED_ON"
+            ],
+            [
+                "Killing",
+                "ACQUITTED_OF"
+            ],
+            [
+                "Attempted Burglary",
+                "FOUND_GUILTY_OF"
+            ],
+            [
+                "Neighbor's House",
+                "ENTERED"
+            ],
+            [
+                "Burglary",
+                "DENIED"
+            ],
+            [
+                "Burglary",
+                "ACQUITTED_OF"
+            ],
+            [
+                "A Bronx Tale",
+                "APPEARED_IN"
+            ],
+            [
+                "Robert De Niro",
+                "PLAYED_ALONGSIDE"
+            ],
+            [
+                "Three Years",
+                "SERVED"
+            ],
+            [
+                "Trial",
+                "PARTICIPATED_IN"
+            ],
+            [
+                "Trial",
+                "TESTIFIED_AT"
+            ],
+            [
+                "Break-in",
+                "DENIED"
+            ],
+            [
+                "Home Owner",
+                "KNEW"
+            ],
+            [
+                "Strip Club",
+                "DRANK_AT"
+            ],
+            [
+                "Steven Armento",
+                "WAS_WITH"
+            ],
+            [
+                "Valium",
+                "SOUGHT"
+            ],
+            [
+                "Jury",
+                "TESTIFIED_TO"
+            ],
+            [
+                "Window",
+                "BROKE"
+            ],
+            [
+                "Heroin Withdrawal",
+                "SUFFERED_FROM"
+            ]
+        ],
+        "Daniel Enchautegui": [
+            [
+                "Killing",
+                "VICTIM_OF"
+            ],
+            [
+                "Police Officer",
+                "WORKED_AS"
+            ],
+            [
+                "Attempted Burglary",
+                "INTERRUPTED"
+            ],
+            [
+                "Home Owner",
+                "LIVED_NEXT_TO"
+            ]
+        ],
+        "Killing": [
+            [
+                "Attempted Burglary",
+                "OCCURRED_DURING"
+            ]
+        ],
+        "Attempted Burglary": [
+            [
+                "Neighbor's House",
+                "OCCURRED_AT"
+            ],
+            [
+                "The Bronx",
+                "OCCURRED_IN"
+            ],
+            [
+                "December 2005",
+                "OCCURRED_IN"
+            ]
+        ],
+        "Robert De Niro": [
+            [
+                "A Bronx Tale",
+                "APPEARED_IN"
+            ]
+        ],
+        "Jury": [
+            [
+                "Trial",
+                "PARTICIPATED_IN"
+            ],
+            [
+                "Steven Armento",
+                "CONVICTED"
+            ]
+        ]
+    },
+    "345lhzdedxs920dffeqmgvrw4wwu36": {
+        "News Corporation": [
+            [
+                "News International",
+                "OWNS"
+            ],
+            [
+                "News Limited",
+                "OWNS"
+            ],
+            [
+                "Dow Jones & Company",
+                "OWNS"
+            ],
+            [
+                "HarperCollins",
+                "OWNS"
+            ],
+            [
+                "Fox Entertainment Group",
+                "OWNS"
+            ],
+            [
+                "Publicly traded company",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "Revenue",
+                "RANKED_BY"
+            ],
+            [
+                "New York City",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "1211 Avenue of the Americas",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "Rockefeller Center complex",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "NASDAQ",
+                "LISTED_ON"
+            ],
+            [
+                "21st Century Fox",
+                "RENAMED_TO"
+            ],
+            [
+                "Fourth-largest media group",
+                "RANKED_AS"
+            ],
+            [
+                "Delaware General Corporation Law",
+                "REINCORPORATED_UNDER"
+            ],
+            [
+                "Adelaide",
+                "INCORPORATED_IN"
+            ],
+            [
+                "South Australia",
+                "INCORPORATED_IN"
+            ],
+            [
+                "Publicly traded companies",
+                "SPLIT_ASSETS_INTO"
+            ],
+            [
+                "Scandals",
+                "FACED"
+            ],
+            [
+                "Jos\u00e9 Mar\u00eda Aznar",
+                "HAD_BOARD_MEMBER"
+            ],
+            [
+                "American multinational mass media corporation",
+                "OPERATES_AS"
+            ]
+        ],
+        "Jos\u00e9 Mar\u00eda Aznar": [
+            [
+                "Spain",
+                "WAS_PRIME_MINISTER_OF"
+            ]
+        ],
+        "Shareholders": [
+            [
+                "Re-incorporation",
+                "APPROVED"
+            ],
+            [
+                "Scandals",
+                "RAISED_CONCERNS_ABOUT"
+            ]
+        ],
+        "Rupert Murdoch": [
+            [
+                "Asset split",
+                "ANNOUNCED"
+            ],
+            [
+                "Australia",
+                "NATIVE_OF"
+            ]
+        ],
+        "Corporate spin-off": [
+            [
+                "28 June 2013",
+                "OCCURRED_ON"
+            ],
+            [
+                "New News Corp",
+                "CREATED"
+            ],
+            [
+                "News Corporation",
+                "PRODUCED"
+            ]
+        ],
+        "News International": [
+            [
+                "The Times",
+                "OWNS"
+            ],
+            [
+                "The Sun",
+                "OWNS"
+            ],
+            [
+                "News of the World",
+                "OWNS"
+            ],
+            [
+                "United Kingdom",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "newspaper publisher",
+                "OPERATES_AS"
+            ]
+        ],
+        "21st Century Fox": [
+            [
+                "media outlets",
+                "CONSISTS_OF"
+            ]
+        ],
+        "New News Corp": [
+            [
+                "publishing assets",
+                "TOOK_ON"
+            ],
+            [
+                "Australian broadcasting assets",
+                "TOOK_ON"
+            ]
+        ],
+        "News Limited": [
+            [
+                "Australia",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "newspaper publishers",
+                "CONSISTS_OF"
+            ]
+        ],
+        "News of the World": [
+            [
+                "phone hacking scandal",
+                "SUBJECT_OF"
+            ],
+            [
+                "July 2011",
+                "CLOSED_IN"
+            ],
+            [
+                "phone hacking scandal",
+                "CLOSED_DUE_TO"
+            ]
+        ],
+        "Dow Jones & Company": [
+            [
+                "The Wall Street Journal",
+                "OWNS"
+            ],
+            [
+                "United States",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "financial news outlets",
+                "PUBLISHES"
+            ]
+        ],
+        "HarperCollins": [
+            [
+                "book publisher",
+                "OPERATES_AS"
+            ]
+        ],
+        "Fox Entertainment Group": [
+            [
+                "20th Century Fox",
+                "OWNS"
+            ],
+            [
+                "Fox Broadcasting Company",
+                "OWNS"
+            ]
+        ],
+        "20th Century Fox": [
+            [
+                "film studio",
+                "OPERATES_AS"
+            ]
+        ],
+        "Fox Broadcasting Company": [
+            [
+                "United States",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "television network",
+                "OPERATES_AS"
+            ]
+        ]
+    },
+    "3z7ishfuh0vcpwdvxikqo4emms2z8b": {
+        "British television professionals": [
+            [
+                "Doctor Who",
+                "GREW_UP_WATCHING"
+            ]
+        ],
+        "Russell T Davies": [
+            [
+                "Doctor Who",
+                "RELAUNCHED"
+            ],
+            [
+                "first five years",
+                "HELD_ROLE_FOR"
+            ],
+            [
+                "Doctor Who revival",
+                "WAS_SHOWRUNNER"
+            ],
+            [
+                "Doctor Who revival",
+                "WAS_HEAD_WRITER"
+            ],
+            [
+                "Torchwood",
+                "CREATED"
+            ],
+            [
+                "The Sarah Jane Adventures",
+                "CREATED"
+            ]
+        ],
+        "Doctor Who": [
+            [
+                "British science-fiction television programme",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "BBC",
+                "PRODUCED_BY"
+            ],
+            [
+                "The Doctor",
+                "DEPICTS_ADVENTURES_OF"
+            ],
+            [
+                "British popular culture",
+                "IS_PART_OF"
+            ],
+            [
+                "cult television favourite",
+                "HAS_BECOME"
+            ],
+            [
+                "British television professionals",
+                "INFLUENCED"
+            ],
+            [
+                "Doctor Who revival",
+                "HAD_REVIVAL"
+            ],
+            [
+                "Torchwood",
+                "SPAWNED"
+            ],
+            [
+                "The Sarah Jane Adventures",
+                "SPAWNED"
+            ],
+            [
+                "K-9",
+                "SPAWNED"
+            ],
+            [
+                "K-9 and Company",
+                "SPAWNED"
+            ]
+        ],
+        "The Doctor": [
+            [
+                "Time Lord",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "humanoid alien",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "space",
+                "TRAVELS_THROUGH"
+            ],
+            [
+                "time",
+                "TRAVELS_THROUGH"
+            ],
+            [
+                "universe",
+                "EXPLORES"
+            ],
+            [
+                "TARDIS",
+                "TRAVELS_IN"
+            ],
+            [
+                "companions",
+                "ACCOMPANIED_BY"
+            ],
+            [
+                "foes",
+                "COMBATS"
+            ],
+            [
+                "civilisations",
+                "SAVES"
+            ],
+            [
+                "people",
+                "HELPS"
+            ]
+        ],
+        "TARDIS": [
+            [
+                "time",
+                "TRAVELS_THROUGH"
+            ],
+            [
+                "sentient spaceship",
+                "CLASSIFIED_AS"
+            ]
+        ],
+        "TARDIS exterior": [
+            [
+                "blue British police box",
+                "APPEARS_AS"
+            ]
+        ],
+        "British police box": [
+            [
+                "Britain",
+                "COMMON_IN"
+            ]
+        ],
+        "Doctor Who revival": [
+            [
+                "BBC Wales",
+                "PRODUCED_BY"
+            ],
+            [
+                "Cardiff",
+                "PRODUCED_IN"
+            ]
+        ],
+        "BBC Wales": [
+            [
+                "Cardiff",
+                "LOCATED_IN"
+            ],
+            [
+                "Doctor Who revival",
+                "PRODUCED"
+            ]
+        ],
+        "BBC": [
+            [
+                "First Series Of The 21st Century",
+                "PRODUCED"
+            ]
+        ],
+        "First Series Of The 21st Century": [
+            [
+                "Christopher Eccleston",
+                "FEATURED"
+            ]
+        ],
+        "Christopher Eccleston": [
+            [
+                "Title Role",
+                "PLAYED"
+            ]
+        ]
+    },
+    "338jkrmm26z4hz6gouyxkogcfobhas": {
+        "Kitty": [
+            [
+                "Scolding",
+                "ENDURED"
+            ],
+            [
+                "Crying",
+                "ENDURED"
+            ]
+        ],
+        "Helen": [
+            [
+                "Lucy",
+                "MENTIONED"
+            ],
+            [
+                "Even-handed Justice",
+                "COMMENTED_ON"
+            ],
+            [
+                "Harriet",
+                "MENTIONED"
+            ],
+            [
+                "Harriet",
+                "CHALLENGED"
+            ],
+            [
+                "Papa",
+                "ASKED_ABOUT"
+            ],
+            [
+                "Mrs. Hazleby",
+                "ASKED_ABOUT"
+            ]
+        ],
+        "Elizabeth": [
+            [
+                "Lucy",
+                "CANNOT_BEAR"
+            ],
+            [
+                "Harriet",
+                "WATCHED"
+            ],
+            [
+                "Harriet",
+                "CHALLENGED"
+            ],
+            [
+                "Harriet",
+                "INSULTED"
+            ],
+            [
+                "Long Breath",
+                "DREW_BREATH"
+            ],
+            [
+                "Anne",
+                "WALKED_WITH"
+            ],
+            [
+                "Helen",
+                "RESPONDED_TO"
+            ],
+            [
+                "Helen",
+                "WALKED_WITH"
+            ],
+            [
+                "The Scrape",
+                "LED_INTO"
+            ],
+            [
+                "Eyes",
+                "BLINDED_EYES"
+            ],
+            [
+                "Kitty",
+                "PITIES"
+            ],
+            [
+                "Papa's Eye",
+                "SAW"
+            ],
+            [
+                "Papa's Eye",
+                "WATCHED"
+            ]
+        ],
+        "Lucy": [
+            [
+                "Good Behavior",
+                "DISPLAYED"
+            ],
+            [
+                "Nobility",
+                "EXEMPLIFIES"
+            ]
+        ],
+        "Papa's Eye": [
+            [
+                "Harriet",
+                "OBSERVED"
+            ]
+        ],
+        "Anne": [
+            [
+                "Harriet",
+                "ASKED_ABOUT"
+            ],
+            [
+                "Goose",
+                "ACTED_LIKE"
+            ],
+            [
+                "Matter",
+                "ASKED_ABOUT"
+            ],
+            [
+                "Anne's Uncle",
+                "ASKED_ABOUT"
+            ]
+        ],
+        "Spectacle": [
+            [
+                "Elizabeth",
+                "SICKENED"
+            ]
+        ],
+        "Even-handed Justice": [
+            [
+                "Story Book Justice",
+                "FALLS_SHORT_OF"
+            ]
+        ],
+        "Harriet": [
+            [
+                "Deceit",
+                "PRACTICED"
+            ],
+            [
+                "Impunity",
+                "EXPERIENCED"
+            ],
+            [
+                "Papa",
+                "LISTENED_TO"
+            ],
+            [
+                "Mrs. Hazleby",
+                "LISTENED_TO"
+            ],
+            [
+                "Papa's Eye",
+                "SAT_UNDER"
+            ],
+            [
+                "Papa's Eye",
+                "ENDURED"
+            ],
+            [
+                "Contentment",
+                "DISPLAYED"
+            ],
+            [
+                "Matter",
+                "SHARED_IN"
+            ]
+        ],
+        "Impunity": [
+            [
+                "Punishment",
+                "ACTS_AS"
+            ],
+            [
+                "Reproof",
+                "EXCEEDS"
+            ]
+        ]
+    }
+}

@@ -1,0 +1,265 @@
+{
+    "3v5q80fxixr0io4dwuggacw4kvo32n": {
+        "MISSED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Way",
+                    "MISSED"
+                ]
+            ]
+        },
+        "SLID_DOWN": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Cliff",
+                    "SLID_DOWN"
+                ]
+            ]
+        },
+        "TOOK": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Wrong Turn",
+                    "TOOK"
+                ]
+            ]
+        },
+        "CALLED_TO": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Dick Rover",
+                    "CALLED_TO"
+                ]
+            ]
+        },
+        "DECIDED_TO_RETRIEVE": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Dick Rover",
+                    "DECIDED_TO_RETRIEVE"
+                ]
+            ]
+        },
+        "LISTENED_FOR": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Answer",
+                    "LISTENED_FOR"
+                ]
+            ]
+        },
+        "DISPLAYED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Tom Rover",
+                    "REPLIED_TO"
+                ],
+                [
+                    "Dick Rover",
+                    "WORRIED_ABOUT"
+                ],
+                [
+                    "Sam Rover",
+                    "DISPLAYED"
+                ]
+            ],
+            "user": {
+                "Tom Rover": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sam Rover",
+                            "##&first"
+                        ],
+                        [
+                            "Tom Rover",
+                            "REPLIED_TO"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Serious Look",
+                            "DISPLAYED"
+                        ]
+                    ]
+                },
+                "Dick Rover": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sam Rover",
+                            "##&first"
+                        ],
+                        [
+                            "Dick Rover",
+                            "WORRIED_ABOUT"
+                        ],
+                        [
+                            "Tom Rover",
+                            "FAILED_TO_ANSWER"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Serious Look",
+                            "DISPLAYED"
+                        ]
+                    ]
+                },
+                "Sam Rover": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sam Rover",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Anxious Look",
+                            "DISPLAYED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "LOCATED_ON": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Mountainside",
+                    "LOCATED_ON"
+                ]
+            ]
+        },
+        "CLIMBED_UP": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Mountainside",
+                    "CLIMBED_UP"
+                ]
+            ]
+        },
+        "NEEDED_TO_DESCEND": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Mountain",
+                    "NEEDED_TO_DESCEND"
+                ]
+            ]
+        },
+        "WANTED_TO_REACH": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Home",
+                    "WANTED_TO_REACH"
+                ]
+            ]
+        },
+        "RETRACED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sam Rover",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Steps",
+                    "RETRACED"
+                ]
+            ]
+        },
+        "SURROUNDED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Sam Rover",
+                    "SURROUNDED"
+                ],
+                [
+                    "Tom Rover",
+                    "SURROUNDED"
+                ]
+            ]
+        }
+    }
+}

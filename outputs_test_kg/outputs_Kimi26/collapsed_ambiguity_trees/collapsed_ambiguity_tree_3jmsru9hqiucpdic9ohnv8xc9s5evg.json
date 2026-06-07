@@ -1,0 +1,79 @@
+{
+    "3jmsru9hqiucpdic9ohnv8xc9s5evg": {
+        "WORKED_AS": {
+            "ambiguous": true,
+            "initial_question": "What kind of work did they do?",
+            "clarification_options": [
+                [
+                    "Daniel Enchautegui",
+                    "WORKED_AS"
+                ],
+                [
+                    "Home Owner",
+                    "LIVED_NEXT_TO"
+                ]
+            ],
+            "clarification_question": "Could you clarify—are you asking about Daniel Enchautegui's occupation, or the home owner's?",
+            "user": {
+                "Daniel Enchautegui": {
+                    "user_reply": "Daniel Enchautegui, the officer.",
+                    "ambiguous": false,
+                    "final_answer_text": "Daniel Enchautegui worked as an off-duty New York City police officer.",
+                    "FinalAnswer": [
+                        [
+                            "Police Officer",
+                            "WORKED_AS"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What was Daniel Enchautegui the victim of?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He was the victim of a killing."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What did Daniel Enchautegui interrupt?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He interrupted an attempted burglary."
+                        }
+                    ]
+                },
+                "Home Owner": {
+                    "user_reply": "The home owner, for sure.",
+                    "ambiguous": false,
+                    "final_answer_text": "Lillo Brancato Jr. worked as an actor, known for his roles in The Sopranos and A Bronx Tale.",
+                    "FinalAnswer": [
+                        [
+                            "Actor",
+                            "WORKED_AS"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who did the home owner give permission to enter his house for painkillers?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The home owner gave permission to Lillo Brancato Jr."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What did the home owner own?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "The home owner owned the neighbor's house."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

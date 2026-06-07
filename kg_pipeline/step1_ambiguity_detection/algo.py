@@ -16,7 +16,7 @@ from typing import Dict, List
 
 from .clarify_all_ambiguity import clarifyAmbiguity2
 from .component_extractor import split_into_components
-from .tree_collapse import collapse_convergent_paths
+from .tree_collapse import collapse_convergent_paths, collapse_redundant_subforks
 
 
 StoryGraph = Dict[str, List[List[str]]]
@@ -83,6 +83,7 @@ def process_story(graph: StoryGraph, story_id: str) -> Dict[str, dict]:
                     )
 
             relation_tree = collapse_convergent_paths(relation_tree)
+            relation_tree = collapse_redundant_subforks(relation_tree)
             final_output[story_id][relation_name] = relation_tree
         else:
             component_root = candidate_components[0]
@@ -93,6 +94,7 @@ def process_story(graph: StoryGraph, story_id: str) -> Dict[str, dict]:
                     relation_name,
                 )
                 relation_tree = collapse_convergent_paths(relation_tree)
+                relation_tree = collapse_redundant_subforks(relation_tree)
                 final_output[story_id][relation_name] = relation_tree
             except Exception as exc:
                 print(f"Error for story '{story_id}', relation '{relation_name}': {exc}")

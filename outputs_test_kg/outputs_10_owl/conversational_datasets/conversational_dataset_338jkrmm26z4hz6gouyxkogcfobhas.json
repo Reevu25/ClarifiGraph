@@ -1,0 +1,338 @@
+[
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "LOOKED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it mean when someone looks at you like that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Harriet or Papa sitting by and listening without reacting?"
+            },
+            {
+                "speaker": "user",
+                "text": "Papa, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the look from Papa or Elizabeth?"
+            },
+            {
+                "speaker": "user",
+                "text": "Papa definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It looked stern"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "LOOKED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it mean when someone looks at you like that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Harriet or Papa sitting by and listening without reacting?"
+            },
+            {
+                "speaker": "user",
+                "text": "Papa, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the look from Papa or Elizabeth?"
+            },
+            {
+                "speaker": "user",
+                "text": "Elizabeth, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Harriet or Papa being questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "Harriet, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what it means for Papa to truly listen or for Harriet to truly listen?"
+            },
+            {
+                "speaker": "user",
+                "text": "Papa, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The glance looked stern"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "LOOKED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it mean when someone looks at you like that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Harriet or Papa sitting by and listening without reacting?"
+            },
+            {
+                "speaker": "user",
+                "text": "Papa, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the look from Papa or Elizabeth?"
+            },
+            {
+                "speaker": "user",
+                "text": "Elizabeth, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Harriet or Papa being questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "Harriet, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what it means for Papa to truly listen or for Harriet to truly listen?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Harriet"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She looked contented"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "LOOKED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it mean when someone looks at you like that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Harriet or Papa sitting by and listening without reacting?"
+            },
+            {
+                "speaker": "user",
+                "text": "Papa, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the look from Papa or Elizabeth?"
+            },
+            {
+                "speaker": "user",
+                "text": "Elizabeth, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Harriet or Papa being questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "Papa, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It looked stern"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "LOOKED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it mean when someone looks at you like that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Harriet or Papa sitting by and listening without reacting?"
+            },
+            {
+                "speaker": "user",
+                "text": "Harriet, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She looked contented"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Anne act like in Elizabeth's opinion?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She acted like a goose."
+            },
+            {
+                "speaker": "user",
+                "text": "What does it truly mean to be questioned?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what it means for Anne to be questioned or for Helen to be questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "Anne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what it means for Anne, Harriet, or the uncle to be questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "Anne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Harriet was questioned by her uncle"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Anne act like in Elizabeth's opinion?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She acted like a goose."
+            },
+            {
+                "speaker": "user",
+                "text": "What does it truly mean to be questioned?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what it means for Anne to be questioned or for Helen to be questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "Anne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what it means for Anne, Harriet, or the uncle to be questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "Harriet, without a doubt"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Harriet was questioned"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Anne act like in Elizabeth's opinion?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She acted like a goose."
+            },
+            {
+                "speaker": "user",
+                "text": "What does it truly mean to be questioned?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what it means for Anne to be questioned or for Helen to be questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "Anne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what it means for Anne, Harriet, or the uncle to be questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was uncle"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Harriet was questioned."
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it truly mean to be questioned?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what it means for Anne to be questioned or for Helen to be questioned?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Helen"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Harriet was questioned"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

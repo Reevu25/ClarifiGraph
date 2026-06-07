@@ -1,0 +1,300 @@
+[
+    {
+        "story_id": "345lhzdedxs920dffeqmgvrw4wwu36",
+        "target_relation": "HEADQUARTERED_IN",
+        "ambiguous": true,
+        "ambiguous_user_question": "Where was it headquartered?",
+        "clarification_question": "Are you asking about the headquarters of News Corporation or Dow Jones & Company?",
+        "branches": [
+            {
+                "reply": "I meant Dow Jones & Company.",
+                "ambiguous": false,
+                "final_answer": "Dow Jones & Company is headquartered in the United States.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What newspaper is part of Dow Jones & Company?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The Wall Street Journal is part of Dow Jones & Company."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which American publisher of financial news outlets was a major holding of News Corporation?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Dow Jones & Company was a major holding of News Corporation."
+                    }
+                ]
+            },
+            {
+                "reply": "News Corporation, yes.",
+                "ambiguous": false,
+                "final_answer": "News Corporation was headquartered in New York City.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What American publisher of financial news outlets was among the major holdings of News Corporation?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Dow Jones & Company was among the major holdings of News Corporation."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which book publisher was among News Corporation's major holdings?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "HarperCollins was among News Corporation's major holdings."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "345lhzdedxs920dffeqmgvrw4wwu36",
+        "target_relation": "PUBLISHES",
+        "ambiguous": true,
+        "ambiguous_user_question": "What does News Corp publish?",
+        "clarification_question": "Are you asking about their US financial publisher Dow Jones & Company, or the UK newspaper group News International?",
+        "branches": [
+            {
+                "reply": "I was asking about Dow Jones & Company.",
+                "ambiguous": false,
+                "final_answer": "Through Dow Jones & Company, News Corp publishes The Wall Street Journal.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Where is Dow Jones & Company headquartered?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Dow Jones & Company is headquartered in the United States."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which American financial news publisher was part of News Corporation?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News Corporation's holdings included Dow Jones & Company."
+                    }
+                ]
+            },
+            {
+                "reply": "I meant News International.",
+                "ambiguous": false,
+                "final_answer": "Through News International, News Corp publishes The Times, The Sun, and News of the World.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Where does News International operate?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News International operates in the United Kingdom."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which company did News Corporation possess?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News Corporation possessed News International."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "345lhzdedxs920dffeqmgvrw4wwu36",
+        "target_relation": "CLASSIFIED_AS",
+        "ambiguous": true,
+        "ambiguous_user_question": "What kind of company was it?",
+        "clarification_question": "Which one did you mean — HarperCollins or Fox Entertainment Group?",
+        "branches": [
+            {
+                "reply": "I meant HarperCollins",
+                "ambiguous": false,
+                "final_answer": "HarperCollins is a book publisher",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which publishing company was owned by News Corporation?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News Corporation owned HarperCollins."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which company did José María Aznar serve on the board of?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "José María Aznar served on the board of News Corporation."
+                    }
+                ]
+            },
+            {
+                "reply": "I was asking about Fox Entertainment Group",
+                "ambiguous": false,
+                "final_answer": "Fox Entertainment Group is a film studio",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which film studio is part of Fox Entertainment Group?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "20th Century Fox is part of Fox Entertainment Group."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which company is part of Fox Entertainment Group?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Fox Entertainment Group includes the Fox Broadcasting Company."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "345lhzdedxs920dffeqmgvrw4wwu36",
+        "target_relation": "OWNS",
+        "ambiguous": true,
+        "ambiguous_user_question": "What does ownership mean in a corporate context?",
+        "clarification_question": "Do you mean News Corporation or Fox Entertainment Group?",
+        "branches": [
+            {
+                "reply": "News Corporation, yes",
+                "ambiguous": false,
+                "final_answer": "At the time of the split, News Corp owned Dow Jones & Company, HarperCollins, Fox Entertainment Group, News International, and News Limited.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Where is News Corporation headquartered?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News Corporation is headquartered at 1211 Avenue of the Americas."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Where was News Corporation headquartered?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News Corporation was headquartered in New York City."
+                    }
+                ]
+            },
+            {
+                "reply": "Fox Entertainment Group, yes",
+                "ambiguous": false,
+                "final_answer": "Fox Entertainment Group owned the 20th Century Fox film studio and the Fox Broadcasting Company.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What entertainment group was part of News Corporation?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The Fox Entertainment Group was part of News Corporation."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which company did José María Aznar serve on the board of?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "José María Aznar served on the board of News Corporation."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "345lhzdedxs920dffeqmgvrw4wwu36",
+        "target_relation": "OPERATES_IN",
+        "ambiguous": true,
+        "ambiguous_user_question": "Where does the company operate?",
+        "clarification_question": "Which one are you referring to: Fox Entertainment Group, News International, or News Limited?",
+        "branches": [
+            {
+                "reply": "I meant Fox Entertainment Group",
+                "ambiguous": false,
+                "final_answer": "Fox Entertainment Group operates in the United States, encompassing the 20th Century Fox film studio and the Fox Broadcasting Company.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which film studio is part of the Fox Entertainment Group?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The Fox Entertainment Group includes the 20th Century Fox film studio."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which television network is part of Fox Entertainment Group?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Fox Broadcasting Company."
+                    }
+                ]
+            },
+            {
+                "reply": "I'm referring to News International",
+                "ambiguous": false,
+                "final_answer": "News International operates in the United Kingdom, publishing newspapers such as The Times and The Sun.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which newspaper was owned by News International?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News International owned News of the World."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What is the name of the British tabloid owned by News International?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News International owns the British tabloid The Sun."
+                    }
+                ]
+            },
+            {
+                "reply": "That would be News Limited",
+                "ambiguous": false,
+                "final_answer": "News Limited operates in Australia, being a part of News Corporation where former Spanish prime minister José María Aznar served on the board.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which company is part of News Corporation?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News Limited is part of News Corporation."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which company's board was José María Aznar a member of?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He served on the board of News Corporation."
+                    }
+                ]
+            }
+        ]
+    }
+]

@@ -1,0 +1,29 @@
+root: 37trt2x24qr5rf6yi81ercgxb2ybjt
+└── UNDERGO
+    └── ❓ Initial Q: "What happens when a person has to learn new ways of life?"
+        └── ❓ Clarification: "Are you asking about what happens to a person, or what happens to people on the street?"
+            ├── 🗣️ Reply: "People On Street for sure"
+            │   ├── 📜 Prior 1 Q: "What did people on the street do when Minh held his friend's hand?"
+            │   ├── 📜 Prior 1 A: "They stared at Minh."
+            │   └── ✅ FINAL: "Minh Pham undergoes Re-socialization and Socialization"
+            └── 🗣️ Reply: "Person, definitely"
+                ├── 📜 Prior 1 Q: "What does Minh Pham learn to live in?"
+                ├── 📜 Prior 1 A: "He learns to live in American society."
+                └── ✅ FINAL: "Minh undergoes socialization"
+
+└── REQUIRES
+    └── ❓ Initial Q: "What does it require to learn a new way of life?"
+        └── ❓ Clarification: "Are you asking about Re-socialization or Minh?"
+            ├── 🗣️ Reply: "It was Re-socialization"
+            │   ├── 📜 Prior 1 Q: "What process is Minh going through as he learns to live in a new society?"
+            │   ├── 📜 Prior 1 A: "Minh is going through re-socialization."
+            │   ├── 📜 Prior 2 Q: "Who did the elderly couple thank in the supermarket?"
+            │   ├── 📜 Prior 2 A: "They thanked Minh."
+            │   └── ✅ FINAL: "Resocialization requires many years"
+            └── 🗣️ Reply: "Minh, definitely"
+                ├── 📜 Prior 1 Q: "What country did Minh leave when he was 21 years old?"
+                ├── 📜 Prior 1 A: "Minh left Vietnam."
+                ├── 📜 Prior 2 Q: "Where was Minh born?"
+                ├── 📜 Prior 2 A: "Minh was born in Vietnam."
+                └── ✅ FINAL: "Re-socialization requires further learning"
+

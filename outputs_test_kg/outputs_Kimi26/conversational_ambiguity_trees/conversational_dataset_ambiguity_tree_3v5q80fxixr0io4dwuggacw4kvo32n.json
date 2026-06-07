@@ -1,0 +1,220 @@
+{
+    "3v5q80fxixr0io4dwuggacw4kvo32n": {
+        "DISPLAYED": {
+            "ambiguous": true,
+            "initial_question": "What can be shown without speaking?",
+            "clarification_options": [
+                [
+                    "Tom Rover",
+                    "ANSWERED"
+                ],
+                [
+                    "Dick",
+                    "WORRIED_ABOUT"
+                ],
+                [
+                    "Sam Rover",
+                    "DISPLAYED"
+                ]
+            ],
+            "clarification_question": "Whose \"no answer\" are you asking about: Tom Rover's, Dick's, or Sam Rover's?",
+            "user": {
+                "Tom Rover": {
+                    "user_reply": "It was Tom Rover",
+                    "ambiguous": false,
+                    "final_answer_text": "Tom Rover displayed a serious look",
+                    "FinalAnswer": [
+                        [
+                            "Serious Look",
+                            "DISPLAYED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who did Tom Rover speak to?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Tom Rover spoke to Sam Rover."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who did Tom Rover agree with when they realized they were lost?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He agreed with Sam Rover."
+                        }
+                    ]
+                },
+                "Dick": {
+                    "user_reply": "Dick, no doubt",
+                    "ambiguous": false,
+                    "final_answer_text": "Tom displayed a serious look",
+                    "FinalAnswer": [
+                        [
+                            "Serious Look",
+                            "DISPLAYED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Whose call did Dick not answer?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Dick did not answer Tom Rover's call."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Did Dick answer Sam Rover?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Dick did not answer Sam Rover."
+                        }
+                    ]
+                },
+                "Sam Rover": {
+                    "user_reply": "Sam Rover, naturally",
+                    "ambiguous": false,
+                    "final_answer_text": "An anxious look was displayed",
+                    "FinalAnswer": [
+                        [
+                            "Anxious Look",
+                            "DISPLAYED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who did Sam Rover answer when Tom Rover said they had missed the path?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sam Rover answered Tom Rover."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Which Rover brother is younger, Sam or Tom?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sam Rover is younger than Tom Rover."
+                        }
+                    ]
+                }
+            }
+        },
+        "POSSESSED": {
+            "ambiguous": true,
+            "initial_question": "What might have been left behind?",
+            "clarification_options": [
+                [
+                    "Tom Rover",
+                    "ANSWERED"
+                ],
+                [
+                    "Dick",
+                    "WORRIED_ABOUT"
+                ],
+                [
+                    "Sam Rover",
+                    "POSSESSED"
+                ]
+            ],
+            "clarification_question": "Are you asking about Tom, Dick, or Sam not answering?",
+            "user": {
+                "Tom Rover": {
+                    "user_reply": "Tom Rover",
+                    "ambiguous": false,
+                    "final_answer_text": "Tom Rover possessed a sunny face",
+                    "FinalAnswer": [
+                        [
+                            "Sunny Face",
+                            "POSSESSED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who did Tom Rover speak to about the wrong path?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Tom Rover spoke to Sam Rover."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who did Tom Rover agree with?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Tom Rover agreed with Sam Rover."
+                        }
+                    ]
+                },
+                "Dick": {
+                    "user_reply": "It was Dick",
+                    "ambiguous": false,
+                    "final_answer_text": "Tom Rover possessed a sunny face",
+                    "FinalAnswer": [
+                        [
+                            "Sunny Face",
+                            "POSSESSED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Did Dick answer when Tom Rover called out?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "No, Dick did not answer Tom Rover's call."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Did Dick answer Sam when he called?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "No, Dick did not answer Sam Rover."
+                        }
+                    ]
+                },
+                "Sam Rover": {
+                    "user_reply": "Sam Rover, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Sam possessed clear eyes",
+                    "FinalAnswer": [
+                        [
+                            "Clear Eyes",
+                            "POSSESSED"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who did Sam Rover answer?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sam Rover answered Tom Rover."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who is Sam Rover's older brother?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Tom Rover is Sam Rover's older brother."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

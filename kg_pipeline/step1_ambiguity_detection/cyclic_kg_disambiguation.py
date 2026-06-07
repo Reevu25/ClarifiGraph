@@ -65,9 +65,19 @@ def can_reach(
     blocked_edges: FrozenSet[Edge],
     graph,
     max_depth: int = 5,
+    blocked_nodes: Optional[Set[NodeId]] = None,
 ) -> bool:
+    """Return True if a ``target_relation`` edge is reachable from ``start_node``.
+
+    ``blocked_nodes`` are treated as un-enterable: the BFS never steps onto them.
+    This is used to forbid routes that loop back onto nodes already on the current
+    clarification path (cycle handling). On an acyclic graph no descendant can reach
+    an ancestor, so passing the path nodes here is a no-op — reachability, and hence
+    the resulting tree, is unchanged.
+    """
+    pre_blocked: Set[NodeId] = set(blocked_nodes or ())
     queue: deque = deque([(start_node, 0)])
-    visited_nodes: Set[NodeId] = {start_node}
+    visited_nodes: Set[NodeId] = {start_node} | pre_blocked
 
     while queue:
         current_node, depth = queue.popleft()

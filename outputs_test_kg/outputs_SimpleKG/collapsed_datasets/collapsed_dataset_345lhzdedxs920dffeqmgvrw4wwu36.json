@@ -1,0 +1,80 @@
+[
+    {
+        "story_id": "345lhzdedxs920dffeqmgvrw4wwu36",
+        "target_relation": "OWNS",
+        "ambiguous": true,
+        "ambiguous_user_question": "What does it own?",
+        "clarification_question": "Are you asking about News Corporation (original), News International, or Fox Entertainment Group?",
+        "branches": [
+            {
+                "reply": "I meant News Corporation (original).",
+                "ambiguous": false,
+                "final_answer": "The original News Corporation owned News Limited, News International, Dow Jones & Company, HarperCollins, and the Fox Entertainment Group.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "In which city was News Corporation (original) based?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News Corporation (original) was based in New York City."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "On which stock exchange was News Corporation (original) listed?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News Corporation (original) was listed on the NASDAQ."
+                    }
+                ]
+            },
+            {
+                "reply": "Let's talk about News International.",
+                "ambiguous": false,
+                "final_answer": "News International owns The Times, The Sun, and News of the World.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which company was part of the original News Corporation's holdings?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "News International was part of the original News Corporation's holdings."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which company did José María Aznar serve on the board of?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "José María Aznar served on the board of News Corporation (original)."
+                    }
+                ]
+            },
+            {
+                "reply": "How about Fox Entertainment Group?",
+                "ambiguous": false,
+                "final_answer": "The Fox Entertainment Group owns 20th Century Fox and the Fox Broadcasting Company.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What entertainment group was part of News Corporation (original)?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Fox Entertainment Group was part of News Corporation (original)."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which company's board did José María Aznar serve on?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "José María Aznar was a board member of News Corporation (original)."
+                    }
+                ]
+            }
+        ]
+    }
+]

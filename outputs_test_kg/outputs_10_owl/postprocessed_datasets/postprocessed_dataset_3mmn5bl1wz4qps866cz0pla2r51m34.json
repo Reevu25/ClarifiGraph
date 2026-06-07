@@ -1,0 +1,306 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "SAID",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is Richard Sullivan's job?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He is a teacher at Illinois State University."
+            },
+            {
+                "speaker": "user",
+                "text": "Where does Richard Sullivan work?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He is a teacher at Illinois State University."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they say?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what Richard Sullivan said, or Tim Shannon?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant Richard Sullivan."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Richard Sullivan said text messaging is the new way of passing notes, and that girls have to store their mobile phones during school because they can be distracting."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "SAID",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Tim Shannon say about children using technology during meals?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He commented on children ignoring family at supper."
+            },
+            {
+                "speaker": "user",
+                "text": "What is Tim Shannon's job?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He is a child psychologist."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they say?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what Richard Sullivan said, or Tim Shannon?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tim Shannon, I was wondering what he said."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tim Shannon said parents need to monitor their children's mobile phone use, and he mentioned that kids ignoring their family at supper is a problem."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "OCCUPATION",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "According to Richard Sullivan, what must girls do with their mobile phones during school?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Girls have to store mobile phones during school."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Richard Sullivan describe as the new way of passing notes?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Text messaging has become the new way of passing notes."
+            },
+            {
+                "speaker": "user",
+                "text": "What do they do for a living?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Richard Sullivan's job, or Tim Shannon's?"
+            },
+            {
+                "speaker": "user",
+                "text": "Richard Sullivan, that's the one."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Richard Sullivan is a teacher at Illinois State University."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "OCCUPATION",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Tim Shannon say parents should do about their children's phone use?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He said parents must monitor their children's mobile phone use."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Tim Shannon say about children ignoring their family at supper?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tim Shannon said that technology can be a problem if children use it to ignore their family at supper."
+            },
+            {
+                "speaker": "user",
+                "text": "What do they do for a living?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Richard Sullivan's job, or Tim Shannon's?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tim Shannon for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tim Shannon is a child psychologist at Carle Clinic in Bloomington."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "EMPLOYED_AT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Richard Sullivan say about girls and mobile phones at school?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Girls have to store their mobile phones during school."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Richard Sullivan say about text messaging?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He said text messaging is the new way of passing notes."
+            },
+            {
+                "speaker": "user",
+                "text": "Where are the experts mentioned in the article employed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which one are you asking about—Richard Sullivan or Tim Shannon?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was asking about Richard Sullivan."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Richard Sullivan is employed at Illinois State University."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "EMPLOYED_AT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "According to Tim Shannon, what should parents do about their children's mobile phone use?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Parents must monitor their children's mobile phone use."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Tim Shannon say about children ignoring family at supper?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He said technology can be a problem with children ignoring family at supper."
+            },
+            {
+                "speaker": "user",
+                "text": "Where are the experts mentioned in the article employed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which one are you asking about—Richard Sullivan or Tim Shannon?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tim Shannon, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tim Shannon works at Carle Clinic."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "To whom did Gary and Mary Carstens give a mobile phone?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They gave a mobile phone to Kayla Carstens."
+            },
+            {
+                "speaker": "user",
+                "text": "What's prohibited?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what Linda Roper doesn't allow, or what Gary and Mary Carstens don't allow?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant the Carstens."
+            },
+            {
+                "speaker": "assistant",
+                "text": "They don't let their kids text during supper or at family gatherings."
+            }
+        ],
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does Linda Roper say about her children's homework habits?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She says her children are disciplined and good about doing their homework."
+            },
+            {
+                "speaker": "user",
+                "text": "How did Linda Roper describe her children?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She described them as disciplined."
+            },
+            {
+                "speaker": "user",
+                "text": "What's prohibited?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what Linda Roper doesn't allow, or what Gary and Mary Carstens don't allow?"
+            },
+            {
+                "speaker": "user",
+                "text": "Linda Roper, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Linda Roper doesn't allow texting during meals."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

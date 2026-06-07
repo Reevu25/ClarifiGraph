@@ -1,0 +1,130 @@
+[
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "PRODUCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How do television series come to be made?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how television series are produced by the BBC or by BBC Wales?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was BBC"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Doctor Who produced the first series of the 21st century"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "PRODUCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How do television series come to be made?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how television series are produced by the BBC or by BBC Wales?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was BBC Wales"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Doctor Who revival was produced"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "AIRED_DURING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "During which decades was the show originally broadcast?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Torchwood, The Sarah Jane Adventures, or K-9 came out of Doctor Who?"
+            },
+            {
+                "speaker": "user",
+                "text": "Torchwood, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Torchwood aired during 2006-2011"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "AIRED_DURING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which Doctor Who spin-off series featuring Sarah Jane Smith was developed by Russell T Davies?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Sarah Jane Adventures."
+            },
+            {
+                "speaker": "user",
+                "text": "During which decades was the show originally broadcast?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Torchwood, The Sarah Jane Adventures, or K-9 came out of Doctor Who?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Sarah Jane Adventures"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It aired during 2007-2011"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 1
+    },
+    {
+        "story_id": "3z7ishfuh0vcpwdvxikqo4emms2z8b",
+        "target_relation": "AIRED_DURING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "During which decades was the show originally broadcast?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Torchwood, The Sarah Jane Adventures, or K-9 came out of Doctor Who?"
+            },
+            {
+                "speaker": "user",
+                "text": "K-9, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It aired during 2009-2010"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

@@ -1,0 +1,129 @@
+{
+    "3mmn5bl1wz4qps866cz0pla2r51m34": {
+        "SIBLING_OF": {
+            "ambiguous": true,
+            "initial_question": "How do siblings usually relate to each other?",
+            "clarification_options": [
+                [
+                    "Sara Roper",
+                    "SIBLING_OF"
+                ],
+                [
+                    "Staci Roper",
+                    "SIBLING_OF"
+                ]
+            ],
+            "clarification_question": "Are you asking how Sara Roper is a sibling of Staci Roper, or how Staci Roper is a sibling of Sara Roper?",
+            "user": {
+                "Sara Roper": {
+                    "user_reply": "Sara Roper",
+                    "ambiguous": false,
+                    "final_answer_text": "Staci Roper is a sibling",
+                    "FinalAnswer": [
+                        [
+                            "Staci Roper",
+                            "SIBLING_OF"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What is the name of Linda Roper's older daughter?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sara Roper is Linda Roper's older daughter."
+                        }
+                    ]
+                },
+                "Staci Roper": {
+                    "user_reply": "Staci Roper",
+                    "ambiguous": false,
+                    "final_answer_text": "Sara Roper is a sibling",
+                    "FinalAnswer": [
+                        [
+                            "Sara Roper",
+                            "SIBLING_OF"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Which school does Staci Roper go to?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "She goes to Kingsley Junior High."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who is Sara Roper's sister?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Staci Roper."
+                        }
+                    ]
+                }
+            }
+        },
+        "HAS_CHILD": {
+            "ambiguous": true,
+            "initial_question": "What does it mean to have a child?",
+            "clarification_options": [
+                [
+                    "Gary Carstens",
+                    "@@start"
+                ],
+                [
+                    "Linda Roper",
+                    "@@start"
+                ],
+                [
+                    "Mary Carstens",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking whether Gary Carstens, Linda Roper, or Mary Carstens has a child?",
+            "user": {
+                "Gary Carstens": {
+                    "user_reply": "Gary Carstens",
+                    "ambiguous": false,
+                    "final_answer_text": "Kayla Carstens",
+                    "FinalAnswer": [
+                        [
+                            "Kayla Carstens",
+                            "HAS_CHILD"
+                        ]
+                    ]
+                },
+                "Linda Roper": {
+                    "user_reply": "Linda Roper",
+                    "ambiguous": false,
+                    "final_answer_text": "Staci Roper and Sara Roper are children",
+                    "FinalAnswer": [
+                        [
+                            "Staci Roper",
+                            "HAS_CHILD"
+                        ],
+                        [
+                            "Sara Roper",
+                            "HAS_CHILD"
+                        ]
+                    ]
+                },
+                "Mary Carstens": {
+                    "user_reply": "Mary Carstens",
+                    "ambiguous": false,
+                    "final_answer_text": "They have Kayla Carstens as a child",
+                    "FinalAnswer": [
+                        [
+                            "Kayla Carstens",
+                            "HAS_CHILD"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

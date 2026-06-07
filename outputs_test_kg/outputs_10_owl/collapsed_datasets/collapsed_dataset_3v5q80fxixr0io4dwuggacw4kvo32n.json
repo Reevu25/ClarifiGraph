@@ -1,0 +1,85 @@
+[
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "SPEAKS_TO",
+        "ambiguous": true,
+        "ambiguous_user_question": "I'm trying to figure out who is speaking to whom in that part of the story.",
+        "clarification_question": "Are you asking about a connection involving Tom Rover, or one involving Sam Rover?",
+        "branches": [
+            {
+                "reply": "I was thinking of Tom Rover.",
+                "ambiguous": true,
+                "clarification_question": "Do you mean the part where Sam Rover agrees with Tom Rover, or who Tom Rover speaks to?",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which steps did Tom Rover go back over when Dick did not answer?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He went back over the brothers' steps."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Does Tom Rover agree with Sam Rover that Dick might be in trouble?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Yes, Tom Rover agrees with Sam Rover that Dick might be in trouble."
+                    }
+                ],
+                "branches": [
+                    {
+                        "reply": "Sam Rover, for sure.",
+                        "ambiguous": true,
+                        "clarification_question": "Is it Sam Rover talking to Tom Rover, or Tom Rover talking to Sam Rover?",
+                        "prior_turns": [],
+                        "branches": [
+                            {
+                                "reply": "Sam Rover, definitely.",
+                                "ambiguous": false,
+                                "final_answer": "Tom Rover is doing the speaking.",
+                                "prior_turns": []
+                            },
+                            {
+                                "reply": "Tom Rover, absolutely.",
+                                "ambiguous": false,
+                                "final_answer": "Sam Rover is the one who spoke.",
+                                "prior_turns": []
+                            }
+                        ]
+                    },
+                    {
+                        "reply": "Tom Rover, absolutely.",
+                        "ambiguous": false,
+                        "final_answer": "Sam Rover does the speaking.",
+                        "prior_turns": []
+                    }
+                ]
+            },
+            {
+                "reply": "Sam Rover, definitely.",
+                "ambiguous": false,
+                "final_answer": "Tom Rover is the one who speaks.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What is Sam Rover concerned might have happened to his older brother Dick?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Sam Rover is afraid that Dick Rover fell off a cliff."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What does Sam Rover fear has happened to Dick?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He fears that Dick Rover is hurt."
+                    }
+                ]
+            }
+        ]
+    }
+]

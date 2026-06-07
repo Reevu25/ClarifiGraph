@@ -1,0 +1,98 @@
+{
+    "3mmn5bl1wz4qps866cz0pla2r51m34": {
+        "PROHIBITS": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Linda Roper",
+                    "@@start"
+                ],
+                [
+                    "Students",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Linda Roper": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Linda Roper",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Texting During Meals",
+                            "PROHIBITS"
+                        ]
+                    ]
+                },
+                "Students": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Kayla",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Texting At Family Get-Togethers",
+                            "PROHIBITS"
+                        ],
+                        [
+                            "Texting During Meals",
+                            "PROHIBITS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "DESCRIBED_AS": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Linda Roper's Kids",
+                    "@@start"
+                ],
+                [
+                    "Richard Sullivan",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Linda Roper's Kids": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Linda Roper's Kids",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Disciplined",
+                            "DESCRIBED_AS"
+                        ]
+                    ]
+                },
+                "Richard Sullivan": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Richard Sullivan",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Teacher",
+                            "DESCRIBED_AS"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

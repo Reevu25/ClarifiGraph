@@ -1,0 +1,221 @@
+{
+    "3mmn5bl1wz4qps866cz0pla2r51m34": {
+        "FREQUENTLY_TEXTS": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Sara Roper",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "mobile phone",
+                    "FREQUENTLY_TEXTS"
+                ]
+            ]
+        },
+        "LOCATED_IN": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Bloomington",
+                    "LOCATED_IN"
+                ]
+            ]
+        },
+        "SAID": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Richard Sullivan",
+                    "@@start"
+                ],
+                [
+                    "Tim Shannon",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Richard Sullivan": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Richard Sullivan",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "girls have to store mobile phones during school",
+                            "SAID"
+                        ],
+                        [
+                            "text messaging",
+                            "SAID"
+                        ]
+                    ]
+                },
+                "Tim Shannon": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Tim Shannon",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "parents must monitor children's mobile phone use",
+                            "SAID"
+                        ],
+                        [
+                            "children ignoring family at supper",
+                            "SAID"
+                        ]
+                    ]
+                }
+            }
+        },
+        "OCCUPATION": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Richard Sullivan",
+                    "@@start"
+                ],
+                [
+                    "Tim Shannon",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Richard Sullivan": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Richard Sullivan",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "teacher",
+                            "OCCUPATION"
+                        ]
+                    ]
+                },
+                "Tim Shannon": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Tim Shannon",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "child psychologist",
+                            "OCCUPATION"
+                        ]
+                    ]
+                }
+            }
+        },
+        "EMPLOYED_AT": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Richard Sullivan",
+                    "@@start"
+                ],
+                [
+                    "Tim Shannon",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Richard Sullivan": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Richard Sullivan",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Illinois State University",
+                            "EMPLOYED_AT"
+                        ]
+                    ]
+                },
+                "Tim Shannon": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Tim Shannon",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Carle Clinic",
+                            "EMPLOYED_AT"
+                        ]
+                    ]
+                }
+            }
+        },
+        "PROHIBITS": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Gary and Mary Carstens",
+                    "@@start"
+                ],
+                [
+                    "Linda Roper",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Gary and Mary Carstens": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Gary and Mary Carstens",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "texting during meals",
+                            "PROHIBITS"
+                        ],
+                        [
+                            "Texting At Family Get-Togethers",
+                            "PROHIBITS"
+                        ]
+                    ]
+                },
+                "Linda Roper": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Linda Roper",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "texting during meals",
+                            "PROHIBITS"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

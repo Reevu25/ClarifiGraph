@@ -1,0 +1,49 @@
+{
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "GOING_TO": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Minh Pham",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "movie",
+                    "GOING_TO"
+                ]
+            ]
+        },
+        "WANTED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Minh Pham",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "box of cereal",
+                    "WANTED"
+                ]
+            ]
+        },
+        "COULD_NOT_REACH": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Minh Pham",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "box of cereal",
+                    "COULD_NOT_REACH"
+                ]
+            ]
+        }
+    }
+}

@@ -1,0 +1,224 @@
+{
+    "3v5q80fxixr0io4dwuggacw4kvo32n": {
+        "BROTHER_OF": {
+            "ambiguous": true,
+            "initial_question": "How do you know if two people are brothers?",
+            "clarification_options": [
+                [
+                    "Dick",
+                    "BROTHER_OF"
+                ],
+                [
+                    "Sam Rover",
+                    "BROTHER_OF"
+                ],
+                [
+                    "Tom Rover",
+                    "BROTHER_OF"
+                ]
+            ],
+            "clarification_question": "Do you want to know if Dick, Sam Rover, or Tom Rover is a brother of someone?",
+            "user": {
+                "Dick": {
+                    "user_reply": "Dick definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Sam Rover is the brother of Tom Rover",
+                    "FinalAnswer": [
+                        [
+                            "Sam Rover",
+                            "BROTHER_OF"
+                        ],
+                        [
+                            "Tom Rover",
+                            "BROTHER_OF"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Did Dick answer Sam Rover?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "No, Dick did not answer Sam Rover."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Why didn't Dick answer Tom Rover's call?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Dick did not answer Tom Rover when they called for him."
+                        }
+                    ]
+                },
+                "Sam Rover": {
+                    "user_reply": "Sam Rover definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Sam Rover is a brother",
+                    "FinalAnswer": [
+                        [
+                            "Sam Rover",
+                            "BROTHER_OF"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does Sam Rover think about Sam And Tom?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sam Rover thinks that Sam And Tom are lost."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What are Sam Rover's eyes described as?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sam Rover has Clear Eyes."
+                        }
+                    ]
+                },
+                "Tom Rover": {
+                    "user_reply": "Tom Rover",
+                    "ambiguous": false,
+                    "final_answer_text": "Sam Rover is a brother",
+                    "FinalAnswer": [
+                        [
+                            "Sam Rover",
+                            "BROTHER_OF"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who did Tom Rover speak to?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Tom Rover spoke to Sam Rover."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who did Tom Rover retrace his steps with?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Tom Rover retraced his steps with Sam Rover."
+                        }
+                    ]
+                }
+            }
+        },
+        "SPOKE_TO": {
+            "ambiguous": true,
+            "initial_question": "Who was spoken to?",
+            "clarification_options": [
+                [
+                    "Sam Rover",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Tom Rover",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Dick",
+                    "WORRIED_ABOUT"
+                ]
+            ],
+            "clarification_question": "Are you asking about Sam Rover, Tom Rover, or Dick?",
+            "user": {
+                "Sam Rover": {
+                    "user_reply": "Sam Rover",
+                    "ambiguous": false,
+                    "final_answer_text": "Tom Rover spoke to him",
+                    "FinalAnswer": [
+                        [
+                            "Tom Rover",
+                            "SPOKE_TO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "What does Sam Rover believe about Sam And Tom?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sam Rover believes Sam And Tom are lost."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "What are Sam Rover's eyes described as?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Sam Rover has Clear Eyes."
+                        }
+                    ]
+                },
+                "Tom Rover": {
+                    "user_reply": "Tom Rover definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Sam Rover",
+                    "FinalAnswer": [
+                        [
+                            "Sam Rover",
+                            "SPOKE_TO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who is Tom Rover's sibling?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "His brother is Sam Rover."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Who did Tom Rover retrace his steps with?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "He retraced his steps with Sam Rover."
+                        }
+                    ]
+                },
+                "Dick": {
+                    "user_reply": "It was Dick",
+                    "ambiguous": false,
+                    "final_answer_text": "Sam Rover was spoken to",
+                    "FinalAnswer": [
+                        [
+                            "Sam Rover",
+                            "SPOKE_TO"
+                        ]
+                    ],
+                    "prior_turns": [
+                        {
+                            "speaker": "user",
+                            "text": "Who is Dick's sibling?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Dick's sibling is Sam Rover."
+                        },
+                        {
+                            "speaker": "user",
+                            "text": "Did Dick answer Sam Rover?"
+                        },
+                        {
+                            "speaker": "assistant",
+                            "text": "Dick did not answer Sam Rover."
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

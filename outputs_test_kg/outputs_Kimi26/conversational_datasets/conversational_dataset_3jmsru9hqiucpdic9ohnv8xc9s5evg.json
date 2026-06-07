@@ -1,0 +1,66 @@
+[
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "WORKED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was Daniel Enchautegui the victim of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He was the victim of a killing."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Daniel Enchautegui interrupt?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He interrupted an attempted burglary."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of work was done?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the work of Daniel Enchautegui or the Home Owner?"
+            },
+            {
+                "speaker": "user",
+                "text": "Daniel Enchautegui"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He worked as a police officer"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "WORKED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind of work was done?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the work of Daniel Enchautegui or the Home Owner?"
+            },
+            {
+                "speaker": "user",
+                "text": "Home Owner, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Lillo Brancato Jr. worked as an actor"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]
