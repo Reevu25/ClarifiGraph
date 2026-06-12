@@ -2,7 +2,7 @@
 Gemini API client — model configuration, response parsing, and optional
 Groq fallback.
 
-Shared by: gemini_story_helper (Step 2), postprocess (Step 3),
+Shared by: dialogue_generator (Step 2), postprocess (Step 3),
 collapse_false_positives (Step 4).
 """
 

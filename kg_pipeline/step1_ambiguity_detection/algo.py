@@ -16,7 +16,12 @@ from typing import Dict, List
 
 from .clarify_all_ambiguity import clarifyAmbiguity2
 from .component_extractor import split_into_components
-from .tree_collapse import collapse_convergent_paths, collapse_redundant_subforks
+from .tree_collapse import (
+    collapse_convergent_paths,
+    collapse_redundant_subforks,
+    collapse_self_recurrence,
+    dedup_answer_options,
+)
 
 
 StoryGraph = Dict[str, List[List[str]]]
@@ -61,12 +66,38 @@ def process_story(graph: StoryGraph, story_id: str) -> Dict[str, dict]:
     for relation_name in relation_list:
         candidate_components = _components_containing_relation(components, relation_name)
 
+        # Entities that are a *subject* of this relation in the story graph. Used by
+        # the drift-dedup pass to tell genuine direct sources (always kept) from
+        # multi-hop navigation waypoints (de-duplicated when they add no new answer).
+        direct_subjects = frozenset(
+            source_node
+            for source_node, edges in graph.items()
+            for _target_node, edge_relation in edges
+            if edge_relation == relation_name
+        )
+
         if len(candidate_components) != 1:
-            relation_tree: dict = {
-                "ambiguous": True,
-                "clarificationOptions": [[component_root, "@@start"] for component_root in candidate_components],
-                "user": {},
-            }
+            # Multi-component relation. Naively wrapping every component behind a
+            # "[component_root, @@start]" choice produces a redundant clarification
+            # turn whenever the component is *itself* ambiguous: the user picks the
+            # component root, then is immediately re-clarified inside it (e.g.
+            # "Fred Barton or Irving Kahn?" -> pick Fred Barton -> "Fred Barton or
+            # Hubert?"). To avoid that, an internally-ambiguous component has its own
+            # root clarification options spliced directly into the top-level fork;
+            # only components that resolve unambiguously keep a single labeled option.
+            spliced_options: List[List[str]] = []
+            spliced_user: Dict[str, dict] = {}
+
+            def _add_option(label: str, edge_label: str, node: dict) -> None:
+                # De-collide keys across components (disjoint by construction, so a
+                # collision is unexpected, but keep the tree well-formed if it happens).
+                key = label
+                suffix = 2
+                while key in spliced_user:
+                    key = f"{label} ({suffix})"
+                    suffix += 1
+                spliced_options.append([key, edge_label])
+                spliced_user[key] = node
 
             for component_root in candidate_components:
                 try:
@@ -75,15 +106,33 @@ def process_story(graph: StoryGraph, story_id: str) -> Dict[str, dict]:
                         components[component_root],
                         relation_name,
                     )
-                    relation_tree["user"][component_root] = subtree
                 except Exception as exc:
                     print(
                         f"Error for story '{story_id}', relation '{relation_name}', "
                         f"component '{component_root}': {exc}"
                     )
+                    continue
+
+                if isinstance(subtree, dict) and subtree.get("ambiguous") is True:
+                    sub_options = subtree.get("clarificationOptions", [])
+                    sub_user = subtree.get("user", {})
+                    for option in sub_options:
+                        opt_label = option[0]
+                        opt_edge = option[1] if len(option) > 1 else "@@start"
+                        _add_option(opt_label, opt_edge, sub_user.get(opt_label))
+                else:
+                    _add_option(component_root, "@@start", subtree)
+
+            relation_tree: dict = {
+                "ambiguous": True,
+                "clarificationOptions": spliced_options,
+                "user": spliced_user,
+            }
 
             relation_tree = collapse_convergent_paths(relation_tree)
             relation_tree = collapse_redundant_subforks(relation_tree)
+            relation_tree = collapse_self_recurrence(relation_tree)
+            relation_tree = dedup_answer_options(relation_tree, direct_subjects)
             final_output[story_id][relation_name] = relation_tree
         else:
             component_root = candidate_components[0]
@@ -95,6 +144,8 @@ def process_story(graph: StoryGraph, story_id: str) -> Dict[str, dict]:
                 )
                 relation_tree = collapse_convergent_paths(relation_tree)
                 relation_tree = collapse_redundant_subforks(relation_tree)
+                relation_tree = collapse_self_recurrence(relation_tree)
+                relation_tree = dedup_answer_options(relation_tree, direct_subjects)
                 final_output[story_id][relation_name] = relation_tree
             except Exception as exc:
                 print(f"Error for story '{story_id}', relation '{relation_name}': {exc}")

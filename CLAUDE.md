@@ -58,7 +58,7 @@ Multi-hop clarification is the research contribution: a relation is disambiguate
 Known residual (pre-existing, not introduced here): `FinalAnswer` records only the destination node + relation, not the source, so two distinct routes to the same target node render with identical labels.
 
 ### Step 2 — Dialogue generation (LLM, Flash model)
-[kg_pipeline/step2_dialogue_generation/gemini_story_helper_v2.py](kg_pipeline/step2_dialogue_generation/gemini_story_helper_v2.py)
+[kg_pipeline/step2_dialogue_generation/dialogue_generator.py](kg_pipeline/step2_dialogue_generation/dialogue_generator.py)
 - DFS-traverses the algo tree, prompting the LLM with 4 templates (initial Q, clarification Q, user reply, final answer)
 - Produces conversational tree + flat dialogue dataset + ASCII viz
 - Outputs: `outputs/conversational_ambiguity_trees/`, `outputs/conversational_datasets/`, `outputs/tree_visualizations/`

@@ -1,0 +1,502 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "Decca Record Co. Ltd.": [
+            [
+                "England",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "American Decca",
+                "SPUN_OFF"
+            ]
+        ],
+        "American Decca": [
+            [
+                "September 1934",
+                "BEGAN_IN"
+            ]
+        ],
+        "Seagram": [
+            [
+                "PolyGram",
+                "PURCHASED"
+            ],
+            [
+                "Universal Music Group",
+                "PARENT_COMPANY_OF"
+            ],
+            [
+                "May 1998",
+                "PURCHASED_IN"
+            ]
+        ],
+        "PolyGram acquisition": [
+            [
+                "Deutsche Grammophon",
+                "INCLUDED"
+            ]
+        ],
+        "Deutsche Grammophon": [
+            [
+                "Berliner Gramophone",
+                "TRACES_ANCESTRY_TO"
+            ],
+            [
+                "Universal Music Group",
+                "OLDEST_UNIT_OF"
+            ]
+        ],
+        "UMG's Canadian unit": [
+            [
+                "Compo Company",
+                "TRACES_ANCESTRY_TO"
+            ]
+        ],
+        "Compo Company": [
+            [
+                "Berliner Gramophone",
+                "BREAKAWAY_FROM"
+            ]
+        ],
+        "Music companies": [
+            [
+                "Minimum Advertised Pricing",
+                "USED_PRACTICE"
+            ],
+            [
+                "$67.4 million fine",
+                "AGREED_TO_PAY"
+            ],
+            [
+                "$75.7 million in CDs",
+                "AGREED_TO_DISTRIBUTE"
+            ],
+            [
+                "Price Wars",
+                "AIMED_TO_END"
+            ],
+            [
+                "Compact Disc",
+                "INFLATED_PRICES_OF"
+            ],
+            [
+                "Price Fixing",
+                "COMMITTED"
+            ],
+            [
+                "Wrongdoing",
+                "ADMITTED_NO"
+            ]
+        ],
+        "Price Wars": [
+            [
+                "Best Buy",
+                "STARTED_BY"
+            ],
+            [
+                "Target",
+                "STARTED_BY"
+            ],
+            [
+                "Early 1990s",
+                "BEGAN_IN"
+            ]
+        ],
+        "Settlement": [
+            [
+                "Bertelsmann Music Group",
+                "INCLUDED"
+            ],
+            [
+                "EMI Music",
+                "INCLUDED"
+            ],
+            [
+                "Warner Music Group",
+                "INCLUDED"
+            ],
+            [
+                "Sony Music",
+                "INCLUDED"
+            ],
+            [
+                "Universal Music Group",
+                "INCLUDED"
+            ]
+        ],
+        "Warner Music Group": [
+            [
+                "Big Three record labels",
+                "IS_A"
+            ]
+        ],
+        "Sony Music": [
+            [
+                "Big Three record labels",
+                "IS_A"
+            ]
+        ],
+        "MCA Inc.": [
+            [
+                "American Decca",
+                "MERGED_WITH"
+            ]
+        ],
+        "PolyGram": [
+            [
+                "Universal Music Group",
+                "MERGED_WITH"
+            ]
+        ],
+        "Suppliers/customers": [
+            [
+                "$500 million",
+                "OVERCHARGED_BY"
+            ],
+            [
+                "$5",
+                "OVERCHARGED_PER_ALBUM"
+            ]
+        ],
+        "Vivendi": [
+            [
+                "French media conglomerate",
+                "IS_A"
+            ]
+        ],
+        "Universal Music Group": [
+            [
+                "Universal Music Group",
+                "ALSO_KNOWN_AS"
+            ],
+            [
+                "Big Three record labels",
+                "IS_A"
+            ],
+            [
+                "American Decca",
+                "ORIGINATED_FROM"
+            ],
+            [
+                "Santa Monica, California",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "Universal Pictures",
+                "ATTACHED_TO"
+            ],
+            [
+                "Universal Music Group",
+                "ABBREVIATED_AS"
+            ],
+            [
+                "Vivendi",
+                "SUBSIDIARY_OF"
+            ]
+        ]
+    },
+    "3v5q80fxixr0io4dwuggacw4kvo32n": {
+        "Mountainside": [
+            [
+                "Thick Brushwood",
+                "SURROUNDED_BY"
+            ],
+            [
+                "Ridges Of Rocks",
+                "SURROUNDED_BY"
+            ],
+            [
+                "Tall Trees",
+                "SURROUNDED_BY"
+            ]
+        ],
+        "Tom Rover": [
+            [
+                "Cliff",
+                "SLID_DOWN"
+            ],
+            [
+                "Sunny Face",
+                "HAS_FEATURE"
+            ],
+            [
+                "Dick",
+                "WORRIED_ABOUT"
+            ],
+            [
+                "Dick",
+                "CALLED_TO"
+            ],
+            [
+                "Dick",
+                "DECIDED_TO_RETURN_FOR"
+            ],
+            [
+                "Path",
+                "MISSED_WAY"
+            ],
+            [
+                "Mountainside",
+                "LOCATED_ON"
+            ],
+            [
+                "Mountainside",
+                "DESCENDING"
+            ],
+            [
+                "Sam Rover",
+                "SIBLING_OF"
+            ],
+            [
+                "Sam Rover",
+                "RETRACED_STEPS_WITH"
+            ]
+        ],
+        "Sam Rover": [
+            [
+                "Cliff",
+                "SLID_DOWN"
+            ],
+            [
+                "Cliff",
+                "FEARS_FELL_OFF"
+            ],
+            [
+                "Clear Eyes",
+                "HAS_FEATURE"
+            ],
+            [
+                "Wrong Turn",
+                "BELIEVES_MADE"
+            ],
+            [
+                "Dick",
+                "WORRIED_ABOUT"
+            ],
+            [
+                "Dick",
+                "CALLED_TO"
+            ],
+            [
+                "Dick",
+                "HOPES_FOR_SAFETY_OF"
+            ],
+            [
+                "Mountainside",
+                "LOCATED_ON"
+            ],
+            [
+                "Mountainside",
+                "DESCENDING"
+            ],
+            [
+                "Tom Rover",
+                "YOUNGER_BROTHER_OF"
+            ]
+        ],
+        "Sky": [
+            [
+                "Overcast",
+                "BECAME"
+            ]
+        ],
+        "Dick": [
+            [
+                "Tom Rover",
+                "DID_NOT_ANSWER"
+            ],
+            [
+                "Sam Rover",
+                "DID_NOT_ANSWER"
+            ]
+        ],
+        "Storm": [
+            [
+                "Tom Rover",
+                "THREATENS_TO_OVERTAKE"
+            ],
+            [
+                "Sam Rover",
+                "THREATENS_TO_OVERTAKE"
+            ]
+        ]
+    },
+    "3jmsru9hqiucpdic9ohnv8xc9s5evg": {
+        "Joseph Tacopina": [
+            [
+                "Lillo Brancato Jr.",
+                "ATTORNEY_FOR"
+            ]
+        ],
+        "Home Owner": [
+            [
+                "Lillo Brancato Jr.",
+                "GAVE_PERMISSION"
+            ],
+            [
+                "Vietnam Veteran",
+                "WAS"
+            ]
+        ],
+        "Lillo Brancato Jr.": [
+            [
+                "Actor",
+                "PROFESSION"
+            ],
+            [
+                "The Sopranos",
+                "APPEARED_IN"
+            ],
+            [
+                "Robert De Niro",
+                "ACTED_ALONGSIDE"
+            ],
+            [
+                "A Bronx Tale",
+                "APPEARED_IN"
+            ],
+            [
+                "Killing of Daniel Enchautegui",
+                "ACQUITTED_OF"
+            ],
+            [
+                "Attempted Burglary",
+                "FOUND_GUILTY_OF"
+            ],
+            [
+                "Two Counts of Burglary",
+                "ACQUITTED_OF"
+            ],
+            [
+                "Three to 15 years",
+                "FACES_PRISON_TERM"
+            ],
+            [
+                "Three years",
+                "ALREADY_SERVED"
+            ],
+            [
+                "Break-in",
+                "DENIED"
+            ],
+            [
+                "Trial",
+                "TESTIFIED_DURING"
+            ],
+            [
+                "Home Owner",
+                "KNEW"
+            ],
+            [
+                "Steven Armento",
+                "DRINKING_WITH"
+            ],
+            [
+                "Strip Club",
+                "DRINKING_AT"
+            ],
+            [
+                "Valium",
+                "DECIDED_TO_HUNT"
+            ],
+            [
+                "Window",
+                "ADMITTED_BREAKING"
+            ],
+            [
+                "Home",
+                "ENTERED"
+            ],
+            [
+                "Friend",
+                "TRIED_TO_WAKE"
+            ],
+            [
+                "Heroin Withdrawal",
+                "SUFFERED_FROM"
+            ]
+        ],
+        "Robert De Niro": [
+            [
+                "A Bronx Tale",
+                "APPEARED_IN"
+            ]
+        ],
+        "Steven Armento": [
+            [
+                "Daniel Enchautegui",
+                "SHOT"
+            ],
+            [
+                "Valium",
+                "DECIDED_TO_HUNT"
+            ],
+            [
+                "Home",
+                "ENTERED"
+            ],
+            [
+                ".357 Magnum",
+                "USED_WEAPON"
+            ],
+            [
+                "Life In Prison Without Parole",
+                "SENTENCED_TO"
+            ],
+            [
+                "November",
+                "SENTENCED_IN"
+            ]
+        ],
+        "Daniel Enchautegui": [
+            [
+                "Police Officer",
+                "PROFESSION"
+            ],
+            [
+                "Burglary Attempt",
+                "KILLED_DURING"
+            ],
+            [
+                "Home",
+                "CAME_OUTSIDE"
+            ],
+            [
+                "Next Door Neighbor",
+                "WAS"
+            ]
+        ],
+        "Burglary Attempt": [
+            [
+                "Daniel Enchautegui's Neighbor's House",
+                "OCCURRED_IN"
+            ],
+            [
+                "December 2005",
+                "OCCURRED_IN"
+            ]
+        ],
+        "Daniel Enchautegui's Neighbor's House": [
+            [
+                "Bronx",
+                "LOCATED_IN"
+            ]
+        ],
+        "Incident": [
+            [
+                "Bronx",
+                "OCCURRED_IN"
+            ],
+            [
+                "December 2005",
+                "OCCURRED_IN"
+            ]
+        ],
+        "Jury": [
+            [
+                "Steven Armento",
+                "CONVICTED"
+            ]
+        ]
+    }
+}

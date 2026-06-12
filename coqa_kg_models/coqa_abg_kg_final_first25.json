@@ -1,0 +1,5802 @@
+{
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "Universal Music Group": [
+            [
+                "American Decca Records",
+                "ORIGINATED_FROM"
+            ],
+            [
+                "Big Three Record Labels",
+                "MEMBER_OF"
+            ],
+            [
+                "Santa Monica",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "Universal Music Group",
+                "KNOWN_AS"
+            ],
+            [
+                "Universal Music Group",
+                "ABBREVIATED_AS"
+            ],
+            [
+                "Vivendi",
+                "SUBSIDIARY_OF"
+            ],
+            [
+                "United States",
+                "COUNTRY_OF_ORIGIN"
+            ],
+            [
+                "Music Corporation",
+                "BUSINESS_TYPE"
+            ],
+            [
+                "Universal Pictures",
+                "PREVIOUSLY_AFFILIATED_WITH"
+            ]
+        ],
+        "Vivendi": [
+            [
+                "France",
+                "COUNTRY_OF_ORIGIN"
+            ],
+            [
+                "Media Conglomerate",
+                "BUSINESS_TYPE"
+            ]
+        ],
+        "Santa Monica": [
+            [
+                "California",
+                "LOCATED_IN"
+            ]
+        ],
+        "Settlement": [
+            [
+                "Universal Music Group",
+                "INCLUDED"
+            ],
+            [
+                "Warner Music Group",
+                "INCLUDED"
+            ],
+            [
+                "Bertelsmann Music Group",
+                "INCLUDED"
+            ],
+            [
+                "EMI Music",
+                "INCLUDED"
+            ],
+            [
+                "Sony Music",
+                "INCLUDED"
+            ]
+        ],
+        "Warner Music Group": [
+            [
+                "Big Three Record Labels",
+                "MEMBER_OF"
+            ]
+        ],
+        "Music publishers and distributors": [
+            [
+                "$67.4 million fine",
+                "AGREED_TO_PAY"
+            ],
+            [
+                "$75.7 million in CDs",
+                "AGREED_TO_DISTRIBUTE"
+            ],
+            [
+                "Wrongdoing",
+                "DENIED"
+            ],
+            [
+                "Price fixing",
+                "COMMITTED"
+            ],
+            [
+                "Public and non-profit groups",
+                "DISTRIBUTED_CDS_TO"
+            ]
+        ],
+        "Suppliers and customers": [
+            [
+                "Nearly $500 million",
+                "OVERCHARGED_BY"
+            ],
+            [
+                "Up to $5 per album",
+                "OVERCHARGED_BY"
+            ]
+        ],
+        "Overcharge": [
+            [
+                "Proof of sale and purchase interests",
+                "CONFLICTS_WITH"
+            ]
+        ],
+        "American Decca Records": [
+            [
+                "September 1934",
+                "BEGAN_IN"
+            ]
+        ],
+        "Universal Pictures": [
+            [
+                "Film Studio",
+                "BUSINESS_TYPE"
+            ]
+        ],
+        "Decca Record Co. Ltd.": [
+            [
+                "American Decca Records",
+                "SPUN_OFF"
+            ],
+            [
+                "England",
+                "COUNTRY_OF_ORIGIN"
+            ]
+        ],
+        "MCA Inc.": [
+            [
+                "American Decca Records",
+                "MERGED_WITH"
+            ]
+        ],
+        "Seagram": [
+            [
+                "PolyGram",
+                "PURCHASED"
+            ],
+            [
+                "Universal Music Group",
+                "PARENT_COMPANY_OF"
+            ],
+            [
+                "May 1998",
+                "PURCHASED_IN"
+            ]
+        ],
+        "PolyGram": [
+            [
+                "Deutsche Grammophon",
+                "OWNED"
+            ],
+            [
+                "Early 1999",
+                "MERGED_IN"
+            ],
+            [
+                "Universal Music Group",
+                "MERGED_INTO"
+            ]
+        ],
+        "Deutsche Grammophon": [
+            [
+                "Berliner Gramophone",
+                "TRACES_ANCESTRY_TO"
+            ],
+            [
+                "Universal Music Group",
+                "OLDEST_UNIT_OF"
+            ],
+            [
+                "Universal Music Group",
+                "OLDEST_UNIT_OF"
+            ]
+        ],
+        "UMG's Canadian unit": [
+            [
+                "Compo Company",
+                "TRACES_ANCESTRY_TO"
+            ]
+        ],
+        "Compo Company": [
+            [
+                "Berliner Gramophone",
+                "BREAKAWAY_FIRM_OF"
+            ]
+        ],
+        "Music companies": [
+            [
+                "Compact disc prices",
+                "ARTIFICIALLY_INFLATED"
+            ],
+            [
+                "Price wars",
+                "ENDED"
+            ],
+            [
+                "Illegal marketing practices",
+                "UTILIZED"
+            ],
+            [
+                "Minimum advertised pricing",
+                "UTILIZED"
+            ]
+        ],
+        "Sony Music": [
+            [
+                "Big Three Record Labels",
+                "MEMBER_OF"
+            ]
+        ],
+        "Price wars": [
+            [
+                "Early 1990s",
+                "BEGAN_IN"
+            ]
+        ],
+        "Best Buy": [
+            [
+                "Price wars",
+                "INITIATED"
+            ],
+            [
+                "Discounter",
+                "OPERATES_AS"
+            ]
+        ],
+        "Target": [
+            [
+                "Price wars",
+                "INITIATED"
+            ],
+            [
+                "Discounter",
+                "OPERATES_AS"
+            ]
+        ]
+    },
+    "3v5q80fxixr0io4dwuggacw4kvo32n": {
+        "Sam Rover": [
+            [
+                "Tom Rover",
+                "REPLIED_TO"
+            ],
+            [
+                "Tom Rover",
+                "YOUNGER_BROTHER_OF"
+            ],
+            [
+                "Way",
+                "MISSED"
+            ],
+            [
+                "Cliff",
+                "SLID_DOWN"
+            ],
+            [
+                "Wrong Turn",
+                "TOOK"
+            ],
+            [
+                "Dick Rover",
+                "WORRIED_ABOUT"
+            ],
+            [
+                "Dick Rover",
+                "CALLED_TO"
+            ],
+            [
+                "Dick Rover",
+                "DECIDED_TO_RETRIEVE"
+            ],
+            [
+                "Dick Rover",
+                "FEARED_INJURY_TO"
+            ],
+            [
+                "Loud Cry",
+                "JOINED"
+            ],
+            [
+                "Answer",
+                "LISTENED_FOR"
+            ],
+            [
+                "Situation",
+                "DISLIKED"
+            ],
+            [
+                "Anxious Look",
+                "DISPLAYED"
+            ],
+            [
+                "Clear Eyes",
+                "REVEALED"
+            ],
+            [
+                "Mountainside",
+                "LOCATED_ON"
+            ],
+            [
+                "Mountainside",
+                "CLIMBED_UP"
+            ],
+            [
+                "Mountain",
+                "NEEDED_TO_DESCEND"
+            ],
+            [
+                "Home",
+                "WANTED_TO_REACH"
+            ],
+            [
+                "Steps",
+                "RETRACED"
+            ]
+        ],
+        "Tall Trees": [
+            [
+                "Tom Rover",
+                "SURROUNDED"
+            ],
+            [
+                "Sam Rover",
+                "SURROUNDED"
+            ]
+        ],
+        "Thick Brushwood": [
+            [
+                "Tom Rover",
+                "SURROUNDED"
+            ],
+            [
+                "Sam Rover",
+                "SURROUNDED"
+            ]
+        ],
+        "Immense Ridges of Rocks": [
+            [
+                "Tom Rover",
+                "SURROUNDED"
+            ],
+            [
+                "Sam Rover",
+                "SURROUNDED"
+            ]
+        ],
+        "Storm": [
+            [
+                "Tom Rover",
+                "THREATENED"
+            ],
+            [
+                "Sam Rover",
+                "THREATENED"
+            ]
+        ],
+        "Dick Rover": [
+            [
+                "Tom Rover",
+                "FAILED_TO_ANSWER"
+            ],
+            [
+                "Sam Rover",
+                "FAILED_TO_ANSWER"
+            ]
+        ],
+        "Climbing Up": [
+            [
+                "Climbing Down",
+                "EXCEEDS_DIFFICULTY_OF"
+            ]
+        ],
+        "Tom Rover": [
+            [
+                "Way",
+                "MISSED"
+            ],
+            [
+                "Serious Look",
+                "DISPLAYED"
+            ],
+            [
+                "Sunny Face",
+                "NORMALLY_SHOWS"
+            ],
+            [
+                "Cliff",
+                "SLID_DOWN"
+            ],
+            [
+                "Wrong Turn",
+                "TOOK"
+            ],
+            [
+                "Dick Rover",
+                "CALLED_TO"
+            ],
+            [
+                "Dick Rover",
+                "FEARED_TROUBLE_FOR"
+            ],
+            [
+                "Dick Rover",
+                "DECIDED_TO_RETRIEVE"
+            ],
+            [
+                "Loud Cry",
+                "EMITTED"
+            ],
+            [
+                "Answer",
+                "LISTENED_FOR"
+            ],
+            [
+                "Mountainside",
+                "LOCATED_ON"
+            ],
+            [
+                "Mountainside",
+                "CLIMBED_UP"
+            ],
+            [
+                "Painful Pause",
+                "SPOKE_AFTER"
+            ],
+            [
+                "Unsatisfactory Reply",
+                "GAVE"
+            ],
+            [
+                "Mountain",
+                "NEEDED_TO_DESCEND"
+            ],
+            [
+                "Home",
+                "WANTED_TO_REACH"
+            ],
+            [
+                "Steps",
+                "RETRACED"
+            ]
+        ],
+        "Day": [
+            [
+                "Clear Sunshiny Weather",
+                "FEATURED"
+            ]
+        ],
+        "Sky": [
+            [
+                "Overcast",
+                "BECAME"
+            ]
+        ],
+        "Weather": [
+            [
+                "Rain",
+                "INDICATED"
+            ]
+        ]
+    },
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "Rudy Saldia": [
+            [
+                "Two Blocks",
+                "CROSSED"
+            ],
+            [
+                "25 Miles",
+                "RIDES_DAILY"
+            ],
+            [
+                "100 Miles",
+                "HOPES_TO_RIDE"
+            ],
+            [
+                "One Block",
+                "CROSSED"
+            ],
+            [
+                "America",
+                "ORIGINATES_FROM"
+            ],
+            [
+                "Parcels",
+                "DELIVERS"
+            ],
+            [
+                "Philadelphia",
+                "LIVES_IN"
+            ],
+            [
+                "25 Years Old",
+                "HAS_AGE"
+            ],
+            [
+                "Postman",
+                "WORKS_AS"
+            ],
+            [
+                "MJ",
+                "OWNS"
+            ],
+            [
+                "MJ",
+                "TRAINED"
+            ],
+            [
+                "MJ",
+                "GETS_ALONG_WITH"
+            ],
+            [
+                "MJ",
+                "ENJOYS_WORKING_WITH"
+            ]
+        ],
+        "MJ": [
+            [
+                "Moving Around",
+                "ENJOYS"
+            ],
+            [
+                "Rudy Saldia",
+                "NEVER_HURTS"
+            ],
+            [
+                "Noisy Streets of Philadelphia",
+                "ENJOYS"
+            ],
+            [
+                "Siren",
+                "FEARS"
+            ],
+            [
+                "Rudi",
+                "PERCHES_ON"
+            ],
+            [
+                "April Fool's Day",
+                "BORN_ON"
+            ],
+            [
+                "6 Months Old",
+                "HAS_AGE"
+            ],
+            [
+                "Cat",
+                "HAS_SPECIES"
+            ],
+            [
+                "Other Cats",
+                "DIFFERS_FROM"
+            ],
+            [
+                "Rudy Saldia's Shoulders",
+                "SITS_ON"
+            ],
+            [
+                "Rudy Saldia's Shoulders",
+                "PREFERRED_RESTING_ON"
+            ],
+            [
+                "Mary Jane",
+                "HAS_FULL_NAME"
+            ],
+            [
+                "Drawer",
+                "BORN_IN"
+            ]
+        ],
+        "People": [
+            [
+                "Rudy Saldia",
+                "WATCH"
+            ],
+            [
+                "Rudy Saldia",
+                "PRAISE"
+            ],
+            [
+                "MJ",
+                "WATCH"
+            ]
+        ],
+        "Visitor": [
+            [
+                "Rudi",
+                "SEES"
+            ],
+            [
+                "Philadelphia",
+                "TRAVELS_TO"
+            ],
+            [
+                "MJ",
+                "SEES"
+            ]
+        ],
+        "Noisy Streets of Philadelphia": [
+            [
+                "Philadelphia",
+                "LOCATED_IN"
+            ]
+        ],
+        "Drawer": [
+            [
+                "Rudy Saldia's Bedroom",
+                "LOCATED_IN"
+            ]
+        ],
+        "Rudi": [
+            [
+                "Postman",
+                "WORKS_AS"
+            ],
+            [
+                "MJ",
+                "OWNS"
+            ],
+            [
+                "MJ",
+                "CARES_FOR"
+            ]
+        ]
+    },
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "Elderly Couple": [
+            [
+                "Minh",
+                "THANKED"
+            ],
+            [
+                "Minh",
+                "INVITED"
+            ],
+            [
+                "Minh",
+                "INVITED_TO_DINNER"
+            ],
+            [
+                "Minh",
+                "NEVER_REQUESTED_HELP_FROM"
+            ],
+            [
+                "Box Of Cereal",
+                "RECEIVED"
+            ],
+            [
+                "Box Of Cereal",
+                "WANTED"
+            ],
+            [
+                "Box Of Cereal",
+                "COULD_NOT_REACH"
+            ],
+            [
+                "Independence",
+                "PREFER"
+            ],
+            [
+                "Phone Number",
+                "RECEIVED"
+            ],
+            [
+                "Help",
+                "NEVER_REQUESTED"
+            ]
+        ],
+        "People On Street": [
+            [
+                "Minh",
+                "STARED_AT"
+            ]
+        ],
+        "Minh": [
+            [
+                "Vietnam",
+                "LEFT"
+            ],
+            [
+                "Vietnam",
+                "BORN_IN"
+            ],
+            [
+                "Vietnam",
+                "LIVED_IN"
+            ],
+            [
+                "21 Years Old",
+                "WAS_AGE"
+            ],
+            [
+                "America",
+                "LIVED_IN"
+            ],
+            [
+                "America",
+                "MOVED_TO"
+            ],
+            [
+                "America",
+                "LACKS_UNDERSTANDING_OF"
+            ],
+            [
+                "Two Years",
+                "RESIDED_FOR"
+            ],
+            [
+                "Re-socialization",
+                "UNDERGO"
+            ],
+            [
+                "Box Of Cereal",
+                "GAVE"
+            ],
+            [
+                "Box Of Cereal",
+                "RETRIEVED"
+            ],
+            [
+                "Children Of Elderly Couple",
+                "ASKED_ABOUT"
+            ],
+            [
+                "Independence",
+                "DISAPPROVES_OF"
+            ],
+            [
+                "Phone Number",
+                "GAVE"
+            ],
+            [
+                "Vietnamese Friend",
+                "WALKED_WITH"
+            ],
+            [
+                "Vietnamese Friend",
+                "PULLED"
+            ],
+            [
+                "Help",
+                "OFFERED"
+            ],
+            [
+                "Dinner",
+                "ATTENDED"
+            ],
+            [
+                "Socialization",
+                "UNDERGO"
+            ],
+            [
+                "New Society",
+                "ADAPTED_TO"
+            ],
+            [
+                "Movie",
+                "HEADED_TO"
+            ],
+            [
+                "Restaurant",
+                "WANTED_TO_VISIT"
+            ],
+            [
+                "Vietnamese Friend's Hand",
+                "HELD"
+            ],
+            [
+                "Further Learning",
+                "REQUIRES"
+            ],
+            [
+                "American Hand-Holding Custom",
+                "DISCOVERED"
+            ],
+            [
+                "Supermarket",
+                "VISITED"
+            ],
+            [
+                "Elderly Couple",
+                "SAW"
+            ],
+            [
+                "Elderly Couple",
+                "INSTRUCTED"
+            ],
+            [
+                "Ladder",
+                "SAW"
+            ],
+            [
+                "Ladder",
+                "CLIMBED"
+            ],
+            [
+                "American Way Of Life",
+                "LEARNED_ABOUT"
+            ]
+        ],
+        "Box Of Cereal": [
+            [
+                "High Shelf",
+                "LOCATED_ON"
+            ]
+        ],
+        "Children Of Elderly Couple": [
+            [
+                "Own Lives",
+                "HAVE"
+            ]
+        ],
+        "People In America": [
+            [
+                "Hand-Holding",
+                "ARE_UNACCUSTOMED_TO"
+            ]
+        ],
+        "Person": [
+            [
+                "Socialization",
+                "UNDERGO"
+            ],
+            [
+                "Society",
+                "LEARNS_TO_LIVE_IN"
+            ]
+        ],
+        "Vietnamese Friend": [
+            [
+                "Movie",
+                "HEADED_TO"
+            ]
+        ],
+        "Re-socialization": [
+            [
+                "Many Years",
+                "REQUIRES"
+            ]
+        ],
+        "Friends In Vietnam": [
+            [
+                "Hands",
+                "OFTEN_HOLD"
+            ]
+        ],
+        "Vietnamese Children": [
+            [
+                "Parents",
+                "HELP"
+            ]
+        ],
+        "Socialization": [
+            [
+                "Learning Process",
+                "DEFINED_AS"
+            ]
+        ],
+        "Vietnamese Way Of Life": [
+            [
+                "American Way Of Life",
+                "DIFFERS_FROM"
+            ]
+        ]
+    },
+    "3mmn5bl1wz4qps866cz0pla2r51m34": {
+        "Sara Roper": [
+            [
+                "Staci Roper",
+                "IS_SISTER_OF"
+            ],
+            [
+                "Text Messages",
+                "SENDS"
+            ],
+            [
+                "Text Messaging",
+                "PREFERS"
+            ],
+            [
+                "Mobile Phone",
+                "STORES"
+            ]
+        ],
+        "Staci Roper": [
+            [
+                "Text Messages",
+                "SENDS"
+            ],
+            [
+                "Kingsley Junior High",
+                "ATTENDS"
+            ],
+            [
+                "School",
+                "AVOIDS_TEXTING"
+            ],
+            [
+                "Text Messaging",
+                "STRUGGLES_TO_STOP"
+            ],
+            [
+                "Mobile Phone",
+                "STORES"
+            ]
+        ],
+        "Kayla": [
+            [
+                "Text Messaging",
+                "ENJOYS"
+            ],
+            [
+                "Gary Carstens",
+                "DAUGHTER_OF"
+            ],
+            [
+                "Mary Carstens",
+                "DAUGHTER_OF"
+            ],
+            [
+                "Weekends",
+                "TEXTS_MORE_ON"
+            ],
+            [
+                "Weekends",
+                "HAS_FREE_TIME"
+            ],
+            [
+                "After-Class Sports",
+                "PARTICIPATES_IN"
+            ]
+        ],
+        "Richard Sullivan": [
+            [
+                "Text Messaging",
+                "CONSIDERS_IMPORTANT"
+            ],
+            [
+                "Teacher",
+                "WORKS_AS"
+            ],
+            [
+                "Illinois State University",
+                "TEACHES_AT"
+            ]
+        ],
+        "Mary Carstens": [
+            [
+                "Technology",
+                "SUPPORTS"
+            ],
+            [
+                "Texting During Meals",
+                "PROHIBITS"
+            ],
+            [
+                "Texting At Family Get-Togethers",
+                "PROHIBITS"
+            ],
+            [
+                "Kayla",
+                "BOUGHT_PHONE_FOR"
+            ]
+        ],
+        "Teens": [
+            [
+                "Technology",
+                "USE"
+            ]
+        ],
+        "Technology": [
+            [
+                "Social Contacts",
+                "MAINTAINS"
+            ],
+            [
+                "Communication",
+                "FACILITATES"
+            ],
+            [
+                "Mary Carstens' Children",
+                "BENEFITS"
+            ]
+        ],
+        "Mobile Phone": [
+            [
+                "Distraction",
+                "CAUSE"
+            ],
+            [
+                "Kayla",
+                "ENABLES_CONTACT_WITH"
+            ]
+        ],
+        "Tim Shannon": [
+            [
+                "Parents",
+                "ADVISES"
+            ],
+            [
+                "Child Psychologist",
+                "WORKS_AS"
+            ],
+            [
+                "Carle Clinic",
+                "WORKS_AT"
+            ],
+            [
+                "Mobile Phone Use",
+                "DISCUSSED"
+            ]
+        ],
+        "Carle Clinic": [
+            [
+                "Bloomington",
+                "LOCATED_IN"
+            ]
+        ],
+        "Text Messaging": [
+            [
+                "Communication",
+                "FACILITATES"
+            ],
+            [
+                "Privacy",
+                "PROVIDES"
+            ]
+        ],
+        "Children": [
+            [
+                "Family",
+                "IGNORE"
+            ]
+        ],
+        "Linda Roper": [
+            [
+                "Texting During Meals",
+                "PROHIBITS"
+            ],
+            [
+                "Linda Roper's Children",
+                "RARELY_INTERVENES_WITH"
+            ]
+        ],
+        "Gary Carstens": [
+            [
+                "Texting During Meals",
+                "PROHIBITS"
+            ],
+            [
+                "Texting At Family Get-Togethers",
+                "PROHIBITS"
+            ],
+            [
+                "Kayla",
+                "BOUGHT_PHONE_FOR"
+            ]
+        ],
+        "Linda Roper's Children": [
+            [
+                "Discipline",
+                "EXHIBIT"
+            ],
+            [
+                "Homework",
+                "COMPLETE"
+            ]
+        ],
+        "Parents": [
+            [
+                "Mobile Phone Use",
+                "MONITOR"
+            ]
+        ]
+    },
+    "3r5f3lqfv2kfao0b4z9mlq4m150ozd": {
+        "Son Of Nazir Jung": [
+            [
+                "Hyderabad",
+                "TRAVELED_TO"
+            ],
+            [
+                "Subadar Of The Deccan",
+                "BECAME"
+            ],
+            [
+                "Territory Grants",
+                "CEDED"
+            ],
+            [
+                "The French",
+                "GRANTED_TERRITORY_TO"
+            ]
+        ],
+        "Muzaffar Jung": [
+            [
+                "Hyderabad",
+                "SET_OUT_FOR"
+            ],
+            [
+                "French Contingent",
+                "ACCOMPANIED_BY"
+            ],
+            [
+                "Chiefs",
+                "CHARGED"
+            ],
+            [
+                "Cavalry",
+                "LED"
+            ],
+            [
+                "Two Conspirators",
+                "KILLED"
+            ],
+            [
+                "Third Conspirator",
+                "PURSUED"
+            ]
+        ],
+        "Count Bussy": [
+            [
+                "Hyderabad",
+                "DEPLOYED_TO"
+            ],
+            [
+                "French Contingent",
+                "COMMANDED"
+            ],
+            [
+                "Son Of Nazir Jung",
+                "PROCLAIMED"
+            ],
+            [
+                "Son Of Nazir Jung",
+                "ESCORTED"
+            ],
+            [
+                "Son Of Nazir Jung",
+                "RELEASED"
+            ],
+            [
+                "French force",
+                "COMMANDED"
+            ]
+        ],
+        "Chapter 6": [
+            [
+                "The Arrival Of Clive",
+                "TITLED"
+            ]
+        ],
+        "Mr. Johnson": [
+            [
+                "The Story",
+                "NARRATED"
+            ]
+        ],
+        "Third Conspirator": [
+            [
+                "Muzaffar Jung",
+                "KILLED"
+            ]
+        ],
+        "Chiefs": [
+            [
+                "Muzaffar Jung",
+                "MUTINIED_AGAINST"
+            ],
+            [
+                "Nazir Jung",
+                "CONSPIRED_AGAINST"
+            ]
+        ],
+        "Muhammud Ali": [
+            [
+                "Time",
+                "GAINED"
+            ],
+            [
+                "Mr. Saunders",
+                "URGED"
+            ],
+            [
+                "The French",
+                "SEVERED_TIES_WITH"
+            ],
+            [
+                "The English",
+                "PROPOSED_ALLIANCE_TO"
+            ],
+            [
+                "Further Resistance",
+                "CONSIDERED_HOPELESS"
+            ],
+            [
+                "Dupleix",
+                "OPENED_NEGOTIATIONS_WITH"
+            ],
+            [
+                "Negotiations",
+                "TERMINATED"
+            ],
+            [
+                "Surrender of Trichinopoli",
+                "NEGOTIATED"
+            ],
+            [
+                "Fresh demands",
+                "RAISED"
+            ]
+        ],
+        "Fresh demands": [
+            [
+                "Ratification",
+                "REQUIRED"
+            ]
+        ],
+        "Mr. Saunders": [
+            [
+                "Mr. Floyer",
+                "REPLACED"
+            ],
+            [
+                "Common sense",
+                "POSSESSED"
+            ],
+            [
+                "Determination",
+                "POSSESSED"
+            ],
+            [
+                "Muhammud Ali",
+                "ASSURED"
+            ]
+        ],
+        "The English": [
+            [
+                "Mr. Floyer",
+                "RECALLED"
+            ],
+            [
+                "Enemy",
+                "OPPOSED"
+            ],
+            [
+                "French allies",
+                "RESISTED"
+            ],
+            [
+                "The French",
+                "RESISTED"
+            ],
+            [
+                "Three Towns",
+                "HELD"
+            ],
+            [
+                "Muhammud Ali",
+                "ASSISTED"
+            ]
+        ],
+        "Trichinopoli": [
+            [
+                "French Authority",
+                "RESISTED"
+            ]
+        ],
+        "Tanjore": [
+            [
+                "French Authority",
+                "RESISTED"
+            ]
+        ],
+        "Three Towns": [
+            [
+                "French Authority",
+                "RESISTED"
+            ]
+        ],
+        "Negotiations": [
+            [
+                "Surrender of Trichinopoli",
+                "TARGETED"
+            ]
+        ],
+        "Dupleix": [
+            [
+                "Conditions",
+                "AGREED_TO"
+            ]
+        ],
+        "Subadar": [
+            [
+                "Fresh demands",
+                "EXPECTED_TO_RATIFY"
+            ]
+        ]
+    },
+    "3jmsru9hqiucpdic9ohnv8xc9s5evg": {
+        "Joseph Tacopina": [
+            [
+                "Lillo Brancato Jr.",
+                "REPRESENTS"
+            ]
+        ],
+        "Steven Armento": [
+            [
+                "Lillo Brancato Jr.",
+                "WAS_FRIEND_OF"
+            ],
+            [
+                "Daniel Enchautegui",
+                "SHOT"
+            ],
+            [
+                "Neighbor's House",
+                "ENTERED"
+            ],
+            [
+                "Strip Club",
+                "DRANK_AT"
+            ],
+            [
+                "Valium",
+                "HUNTED_FOR"
+            ],
+            [
+                ".357 Magnum",
+                "OWNED"
+            ],
+            [
+                ".357 Magnum",
+                "USED"
+            ],
+            [
+                "Life Sentence",
+                "RECEIVED"
+            ],
+            [
+                "November",
+                "SENTENCED_IN"
+            ],
+            [
+                "Trial",
+                "FACED"
+            ]
+        ],
+        "Owner Of The Home": [
+            [
+                "Lillo Brancato Jr.",
+                "GRANTED_PERMISSION_TO"
+            ],
+            [
+                "Vietnam War",
+                "WAS_VETERAN_OF"
+            ],
+            [
+                "Painkillers",
+                "PERMITTED_TAKING_OF"
+            ]
+        ],
+        "Lillo Brancato Jr.": [
+            [
+                "Actor",
+                "WORKED_AS"
+            ],
+            [
+                "The Sopranos",
+                "ACTED_IN"
+            ],
+            [
+                "2005 Killing",
+                "ACQUITTED_OF"
+            ],
+            [
+                "Attempted Burglary",
+                "FOUND_GUILTY_OF"
+            ],
+            [
+                "Robert De Niro",
+                "PLAYED_ALONGSIDE"
+            ],
+            [
+                "A Bronx Tale",
+                "ACTED_IN"
+            ],
+            [
+                "Two Counts Of Burglary",
+                "ACQUITTED_OF"
+            ],
+            [
+                "Three To 15 Years",
+                "FACES_SENTENCE"
+            ],
+            [
+                "Three Years",
+                "SERVED_TIME"
+            ],
+            [
+                "Neighbor's House",
+                "ENTERED"
+            ],
+            [
+                "Break-In",
+                "DENIED"
+            ],
+            [
+                "Owner Of The Home",
+                "KNEW"
+            ],
+            [
+                "Steven Armento",
+                "ATTEMPTED_WAKING"
+            ],
+            [
+                "Strip Club",
+                "DRANK_AT"
+            ],
+            [
+                "Valium",
+                "HUNTED_FOR"
+            ],
+            [
+                "Jury",
+                "TESTIFIED_TO"
+            ],
+            [
+                "Painkillers",
+                "TOOK"
+            ],
+            [
+                "Painkillers",
+                "SOUGHT"
+            ],
+            [
+                "Window",
+                "BROKE"
+            ],
+            [
+                "Window Breaking",
+                "ADMITTED_TO"
+            ],
+            [
+                "Heroin Withdrawal",
+                "EXPERIENCED"
+            ],
+            [
+                "Night of Incident",
+                "EXPERIENCED_WITHDRAWAL"
+            ],
+            [
+                "Drugs",
+                "SOUGHT"
+            ]
+        ],
+        "Daniel Enchautegui": [
+            [
+                "Attempted Burglary",
+                "INTERRUPTED"
+            ],
+            [
+                "Daniel Enchautegui",
+                "WORKED_AS"
+            ],
+            [
+                "December 2005",
+                "KILLED_IN"
+            ],
+            [
+                "Neighbor's House",
+                "LIVED_NEXT_TO"
+            ],
+            [
+                "Neighbor's House",
+                "WENT_OUTSIDE"
+            ],
+            [
+                "Incident",
+                "INVESTIGATED"
+            ]
+        ],
+        "Robert De Niro": [
+            [
+                "A Bronx Tale",
+                "ACTED_IN"
+            ]
+        ],
+        "Attempted Burglary": [
+            [
+                "Neighbor's House",
+                "OCCURRED_AT"
+            ]
+        ],
+        "Prosecutors": [
+            [
+                "Steven Armento",
+                "ACCUSED"
+            ]
+        ],
+        "Jury": [
+            [
+                "Steven Armento",
+                "CONVICTED"
+            ],
+            [
+                "Six Hours",
+                "DELIBERATED"
+            ]
+        ],
+        "Neighbor's House": [
+            [
+                "Window",
+                "CONTAINED"
+            ],
+            [
+                "The Bronx",
+                "LOCATED_IN"
+            ]
+        ],
+        "Life Sentence": [
+            [
+                "Parole",
+                "DENIED"
+            ]
+        ]
+    },
+    "345lhzdedxs920dffeqmgvrw4wwu36": {
+        "new News Corp": [
+            [
+                "publishing assets",
+                "TOOK_ON"
+            ],
+            [
+                "Australian broadcasting assets",
+                "TOOK_ON"
+            ]
+        ],
+        "News Limited": [
+            [
+                "Australia",
+                "LOCATED_IN"
+            ],
+            [
+                "newspaper publishers",
+                "OPERATES_AS"
+            ]
+        ],
+        "News Corporation": [
+            [
+                "Mass Media Corporation",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "Revenue",
+                "RANKED_BY"
+            ],
+            [
+                "New York City",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "1211 Avenue of the Americas",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "News Limited",
+                "HELD"
+            ],
+            [
+                "News International",
+                "HELD"
+            ],
+            [
+                "Dow Jones & Company",
+                "HELD"
+            ],
+            [
+                "HarperCollins",
+                "HELD"
+            ],
+            [
+                "Fox Entertainment Group",
+                "HELD"
+            ],
+            [
+                "NASDAQ",
+                "LISTED_ON"
+            ],
+            [
+                "21st Century Fox",
+                "RENAMED_TO"
+            ],
+            [
+                "Fourth-largest media group",
+                "RANKED_AS"
+            ],
+            [
+                "Delaware General Corporation Law",
+                "REINCORPORATED_UNDER"
+            ],
+            [
+                "Adelaide",
+                "INCORPORATED_IN"
+            ],
+            [
+                "12 November 2004",
+                "REINCORPORATED_ON"
+            ],
+            [
+                "Media Company",
+                "SPLIT_INTO"
+            ],
+            [
+                "Publishing Company",
+                "SPLIT_INTO"
+            ]
+        ],
+        "Jos\u00e9 Mar\u00eda Aznar": [
+            [
+                "Spanish Prime Minister",
+                "SERVED_AS"
+            ],
+            [
+                "News Corporation Board",
+                "SERVED_ON"
+            ]
+        ],
+        "Adelaide": [
+            [
+                "South Australia",
+                "LOCATED_IN"
+            ]
+        ],
+        "News Corporation Shareholders": [
+            [
+                "Concerns",
+                "RAISED"
+            ],
+            [
+                "Reincorporation",
+                "APPROVED"
+            ]
+        ],
+        "1211 Avenue of the Americas": [
+            [
+                "Rockefeller Center complex",
+                "PART_OF"
+            ],
+            [
+                "New York City",
+                "LOCATED_IN"
+            ]
+        ],
+        "Rupert Murdoch": [
+            [
+                "Asset Split",
+                "ANNOUNCED"
+            ],
+            [
+                "Australia",
+                "NATIVE_TO"
+            ]
+        ],
+        "Asset Split": [
+            [
+                "28 June 2012",
+                "OCCURRED_ON"
+            ]
+        ],
+        "News Corporation Scandals": [
+            [
+                "Concerns",
+                "TRIGGERED"
+            ]
+        ],
+        "Media Company": [
+            [
+                "media",
+                "FOCUSED_ON"
+            ]
+        ],
+        "Publishing Company": [
+            [
+                "Publishing",
+                "FOCUSED_ON"
+            ]
+        ],
+        "Corporate spin-off": [
+            [
+                "28 June 2013",
+                "OCCURRED_ON"
+            ]
+        ],
+        "21st Century Fox": [
+            [
+                "media",
+                "ORIENTED_TOWARDS"
+            ]
+        ],
+        "News International": [
+            [
+                "United Kingdom",
+                "LOCATED_IN"
+            ],
+            [
+                "The Times",
+                "OWNED"
+            ],
+            [
+                "The Sun",
+                "OWNED"
+            ],
+            [
+                "News of the World",
+                "OWNED"
+            ]
+        ],
+        "News of the World": [
+            [
+                "phone hacking scandal",
+                "SUBJECT_OF"
+            ],
+            [
+                "July 2011",
+                "CLOSED_IN"
+            ]
+        ],
+        "phone hacking scandal": [
+            [
+                "News of the World",
+                "CAUSED_CLOSURE_OF"
+            ]
+        ],
+        "Dow Jones & Company": [
+            [
+                "United States",
+                "LOCATED_IN"
+            ],
+            [
+                "financial news outlets",
+                "PUBLISHED"
+            ],
+            [
+                "The Wall Street Journal",
+                "PUBLISHED"
+            ],
+            [
+                "publisher",
+                "OPERATES_AS"
+            ]
+        ],
+        "HarperCollins": [
+            [
+                "book publisher",
+                "OPERATES_AS"
+            ]
+        ],
+        "Fox Entertainment Group": [
+            [
+                "20th Century Fox film studio",
+                "OWNED"
+            ],
+            [
+                "Fox Broadcasting Company",
+                "OWNED"
+            ]
+        ],
+        "Fox Broadcasting Company": [
+            [
+                "United States",
+                "LOCATED_IN"
+            ],
+            [
+                "television network",
+                "OPERATES_AS"
+            ]
+        ],
+        "television network": [
+            [
+                "United States",
+                "LOCATED_IN"
+            ]
+        ]
+    },
+    "338jkrmm26z4hz6gouyxkogcfobhas": {
+        "Kitty": [
+            [
+                "Scolding",
+                "EXPERIENCED"
+            ],
+            [
+                "Crying",
+                "EXPERIENCED"
+            ],
+            [
+                "Other Delinquents",
+                "UNDERSTOOD_LESS_THAN"
+            ]
+        ],
+        "Lucy": [
+            [
+                "Good behavior",
+                "EXHIBITED"
+            ],
+            [
+                "Noble creature",
+                "DESCRIBED_AS"
+            ]
+        ],
+        "Helen": [
+            [
+                "Puzzle",
+                "DESCRIBED_SITUATION"
+            ],
+            [
+                "Harriet's behavior",
+                "QUESTIONED"
+            ],
+            [
+                "Harriet",
+                "REFERRED_TO"
+            ],
+            [
+                "Lucy",
+                "REFERRED_TO"
+            ]
+        ],
+        "Elizabeth": [
+            [
+                "Failure",
+                "DESCRIBED_SITUATION"
+            ],
+            [
+                "Punishment",
+                "VIEWED_IMPUNITY_AS"
+            ],
+            [
+                "Papa's eye",
+                "SAW"
+            ],
+            [
+                "Papa's eye",
+                "RECALLED"
+            ],
+            [
+                "Harriet's endurance",
+                "QUESTIONED"
+            ],
+            [
+                "Long breath",
+                "DREW"
+            ],
+            [
+                "Anne",
+                "WALKED_WITH"
+            ],
+            [
+                "Anne",
+                "LED_INTO_SCRAPE"
+            ],
+            [
+                "Helen",
+                "QUESTIONED"
+            ],
+            [
+                "Helen",
+                "WALKED_WITH"
+            ],
+            [
+                "Helen",
+                "LED_INTO_SCRAPE"
+            ],
+            [
+                "Helen",
+                "DISAGREED_WITH"
+            ],
+            [
+                "Harriet",
+                "WATCHED"
+            ],
+            [
+                "Kitty",
+                "LED_INTO_SCRAPE"
+            ],
+            [
+                "Lucy",
+                "LED_INTO_SCRAPE"
+            ],
+            [
+                "Lucy",
+                "HATED_THINKING_OF"
+            ],
+            [
+                "Eyes",
+                "WILFULLY_BLINDED"
+            ],
+            [
+                "Pity",
+                "RECEIVED"
+            ],
+            [
+                "Comfort",
+                "RECEIVED"
+            ]
+        ],
+        "Harriet": [
+            [
+                "Papa",
+                "LISTENED_TO"
+            ],
+            [
+                "Impunity",
+                "ENJOYS"
+            ],
+            [
+                "Mrs.",
+                "LISTENED_TO"
+            ],
+            [
+                "Mrs. Hazleby",
+                "LISTENED_TO"
+            ],
+            [
+                "Contentment",
+                "MAINTAINED"
+            ],
+            [
+                "Papa's glance",
+                "ENDURED"
+            ],
+            [
+                "Papa's eye",
+                "SAT_UNDER"
+            ],
+            [
+                "Successful deceit",
+                "COMMITTED"
+            ],
+            [
+                "Flying Colours",
+                "SUCCEEDED_WITH"
+            ],
+            [
+                "The matter",
+                "SHARED_IN"
+            ]
+        ],
+        "Papa": [
+            [
+                "Mrs. Hazleby",
+                "SPOKE_TO"
+            ],
+            [
+                "Sternness",
+                "EXPRESSED"
+            ],
+            [
+                "Harriet",
+                "GLANCED_AT"
+            ]
+        ],
+        "Anne": [
+            [
+                "Elizabeth",
+                "SPOKE_TO"
+            ],
+            [
+                "Very great goose",
+                "ACTED_LIKE"
+            ],
+            [
+                "Reputation for wisdom",
+                "MAINTAINED"
+            ],
+            [
+                "Elizabeth's certainty",
+                "QUESTIONED"
+            ],
+            [
+                "Harriet's knowledge",
+                "ASKED_ABOUT"
+            ],
+            [
+                "Anne's uncle",
+                "ASKED_ABOUT"
+            ]
+        ],
+        "The sight": [
+            [
+                "Elizabeth",
+                "SICKENED"
+            ]
+        ],
+        "Delinquents": [
+            [
+                "Four",
+                "NUMBERED"
+            ],
+            [
+                "Last Friday",
+                "ACTED_ON"
+            ]
+        ]
+    },
+    "3hsyg7lrbjy1v2ga66ejruz0dqgkk4": {
+        "Ruins of Antioch": [
+            [
+                "Antakya",
+                "LOCATED_NEAR"
+            ]
+        ],
+        "Antakya": [
+            [
+                "Turkey",
+                "LOCATED_IN"
+            ],
+            [
+                "Antioch",
+                "NAMED_AFTER"
+            ]
+        ],
+        "Seleucus I Nicator": [
+            [
+                "Antioch",
+                "FOUNDED"
+            ],
+            [
+                "Alexander the Great",
+                "GENERAL_OF"
+            ]
+        ],
+        "Spice trade": [
+            [
+                "Antioch",
+                "BENEFITED"
+            ]
+        ],
+        "Silk Road": [
+            [
+                "Antioch",
+                "BENEFITED"
+            ]
+        ],
+        "Persian Royal Road": [
+            [
+                "Antioch",
+                "BENEFITED"
+            ]
+        ],
+        "Urban development of Antioch": [
+            [
+                "Roman Empire",
+                "OCCURRED_DURING"
+            ]
+        ],
+        "Roman Empire": [
+            [
+                "Antioch",
+                "CONTROLLED"
+            ]
+        ],
+        "Christian New Testament": [
+            [
+                "Emergence of name Christian",
+                "ASSERTS"
+            ],
+            [
+                "Name Christian",
+                "ASSERTS_ORIGIN_OF"
+            ]
+        ],
+        "Name Christian": [
+            [
+                "Antioch",
+                "FIRST_EMERGED_IN"
+            ]
+        ],
+        "Antioch": [
+            [
+                "eastern Mediterranean area",
+                "LOCATED_IN"
+            ],
+            [
+                "Hellenistic Judaism",
+                "CONTRIBUTED_TO"
+            ],
+            [
+                "early Christianity",
+                "CONTRIBUTED_TO"
+            ],
+            [
+                "ancient Greco-Roman city",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "Orontes River",
+                "LOCATED_ON"
+            ],
+            [
+                "4th century BC",
+                "FOUNDED_IN"
+            ],
+            [
+                "Syrian tetrapolis",
+                "BELONGED_TO"
+            ],
+            [
+                "Alexandria",
+                "RIVALED"
+            ],
+            [
+                "Middle Ages",
+                "DECLINED_DURING"
+            ],
+            [
+                "Half a million people",
+                "HAD_POPULATION"
+            ],
+            [
+                "Near East",
+                "CHIEF_CITY_OF"
+            ],
+            [
+                "Hellenistic Judaism",
+                "MAIN_CENTER_OF"
+            ],
+            [
+                "Second Temple period",
+                "CENTER_DURING"
+            ],
+            [
+                "the cradle of Christianity",
+                "NICKNAMED"
+            ],
+            [
+                "Augustan times",
+                "WAS_METROPOLIS_IN"
+            ],
+            [
+                "Relative insignificance",
+                "DECLINED_TO"
+            ]
+        ],
+        "Decline of Antioch": [
+            [
+                "Warfare",
+                "CAUSED_BY"
+            ],
+            [
+                "Repeated earthquakes",
+                "CAUSED_BY"
+            ],
+            [
+                "Change in trade routes",
+                "CAUSED_BY"
+            ]
+        ],
+        "Trade routes": [
+            [
+                "Far east",
+                "ORIGINATED_FROM"
+            ],
+            [
+                "Antioch",
+                "BYPASSED"
+            ],
+            [
+                "Mongol conquests",
+                "CHANGED_FOLLOWING"
+            ]
+        ]
+    },
+    "3kms4qqvk2qqfgow5vnmbh7v4klfky": {
+        "Unified Communist Party of Nepal (Maoist)": [
+            [
+                "Nepal's parliament",
+                "LARGEST_PARTY_IN"
+            ],
+            [
+                "Majority",
+                "LACKS"
+            ],
+            [
+                "2008 Elections",
+                "BECAME_BIGGEST_IN"
+            ],
+            [
+                "Ten-Year Insurgency",
+                "FOUGHT"
+            ]
+        ],
+        "Nepal's parliament": [
+            [
+                "Baburam Bhattarai",
+                "ELECTED"
+            ]
+        ],
+        "Baburam Bhattarai": [
+            [
+                "Prime Minister",
+                "BECAME"
+            ],
+            [
+                "Prime Minister",
+                "ELECTED_AS"
+            ],
+            [
+                "Unified Communist Party of Nepal (Maoist)",
+                "VICE_CHAIRMAN_OF"
+            ],
+            [
+                "Baburam Bhattarai",
+                "APPOINTED_AS"
+            ],
+            [
+                "Baburam Bhattarai",
+                "RANKS_AS"
+            ],
+            [
+                "Peace Process",
+                "PLANS_TO_COMPLETE"
+            ],
+            [
+                "New Constitution",
+                "PLANS_TO_COMPLETE"
+            ],
+            [
+                "340 votes",
+                "RECEIVED"
+            ],
+            [
+                "Ram Chandra Poudel",
+                "DEFEATED"
+            ],
+            [
+                "Architecture",
+                "HAS_DEGREE_IN"
+            ],
+            [
+                "Regional Planning",
+                "HAS_DOCTORATE_IN"
+            ],
+            [
+                "Madhesi front",
+                "RECEIVED_SUPPORT_FROM"
+            ],
+            [
+                "12 ministerial posts",
+                "OFFERED"
+            ],
+            [
+                "Former Maoist rebels",
+                "LEADER_OF"
+            ],
+            [
+                "Former Maoist rebels",
+                "IS_SECOND_LEADER"
+            ]
+        ],
+        "Pushpa Kamal Dahal": [
+            [
+                "Prime Minister",
+                "SERVED_AS"
+            ],
+            [
+                "Unified Communist Party of Nepal (Maoist)",
+                "IS_CHAIRMAN_OF"
+            ],
+            [
+                "Nine Months",
+                "SERVED_FOR"
+            ],
+            [
+                "Dispute",
+                "RESIGNED_OVER"
+            ],
+            [
+                "President",
+                "HAD_DISPUTE_WITH"
+            ],
+            [
+                "Army Chief",
+                "FIRED"
+            ]
+        ],
+        "Jhalanath Khanal": [
+            [
+                "Prime Minister",
+                "RESIGNED_AS"
+            ],
+            [
+                "Former Maoist rebels",
+                "FAILED_TO_PERSUADE"
+            ],
+            [
+                "Fighters",
+                "SOUGHT_DEMOBILIZATION_OF"
+            ],
+            [
+                "Fighters",
+                "SOUGHT_REINTEGRATION_OF"
+            ],
+            [
+                "Deal",
+                "PROPOSED"
+            ]
+        ],
+        "Kathmandu": [
+            [
+                "Nepal",
+                "LOCATED_IN"
+            ]
+        ],
+        "Ram Chandra Poudel": [
+            [
+                "Nepali Congress",
+                "MEMBER_OF"
+            ],
+            [
+                "235 votes",
+                "RECEIVED"
+            ]
+        ],
+        "Madhesi front": [
+            [
+                "Southern Nepal",
+                "LOCATED_IN"
+            ],
+            [
+                "Five parties",
+                "INCLUDES"
+            ],
+            [
+                "65 votes",
+                "PROVIDED"
+            ]
+        ],
+        "President": [
+            [
+                "Army Chief",
+                "REINSTATED"
+            ]
+        ],
+        "Other Political Parties": [
+            [
+                "Deal",
+                "ACCEPTED"
+            ]
+        ],
+        "Ten-Year Insurgency": [
+            [
+                "16,000 People",
+                "KILLED"
+            ]
+        ]
+    },
+    "3018q3zvoiqh6tkjkzarysii31ware": {
+        "Cyber language": [
+            [
+                "Chinese netizens",
+                "IS_POPULAR_AMONG"
+            ],
+            [
+                "People's distances",
+                "SHORTENS"
+            ]
+        ],
+        "Chinese netizens": [
+            [
+                "English words",
+                "CREATED"
+            ],
+            [
+                "Chinese words and expressions",
+                "CREATED"
+            ],
+            [
+                "Chinese words",
+                "CREATED"
+            ],
+            [
+                "Chinese expressions",
+                "CREATED"
+            ],
+            [
+                "bei",
+                "ADOPTED_CHARACTER"
+            ]
+        ],
+        "English words": [
+            [
+                "novel phenomenon",
+                "REFLECT"
+            ]
+        ],
+        "Gelivable": [
+            [
+                "pinyin",
+                "COMBINES"
+            ],
+            [
+                "English suffix",
+                "COMBINES"
+            ],
+            [
+                "giving power",
+                "MEANS"
+            ],
+            [
+                "cool",
+                "MEANS"
+            ]
+        ],
+        "Geili": [
+            [
+                "Chinese characters",
+                "CONSISTS_OF"
+            ],
+            [
+                "giving strength",
+                "MEANS"
+            ]
+        ],
+        "Hengelivable": [
+            [
+                "very cool",
+                "MEANS"
+            ]
+        ],
+        "ungelivable": [
+            [
+                "dull",
+                "MEANS"
+            ],
+            [
+                "not cool",
+                "MEANS"
+            ]
+        ],
+        "Antizen": [
+            [
+                "college graduates",
+                "MEANS"
+            ]
+        ],
+        "college graduates": [
+            [
+                "small rented apartments",
+                "LIVE_IN"
+            ],
+            [
+                "poor salary",
+                "EARN"
+            ],
+            [
+                "ants",
+                "RESEMBLE"
+            ]
+        ],
+        "David Tool": [
+            [
+                "Beijing International Studies University",
+                "IS_PROFESSOR_AT"
+            ],
+            [
+                "word creation phenomenon",
+                "FINDS_INTERESTING"
+            ],
+            [
+                "English usage",
+                "NOTED"
+            ]
+        ],
+        "English": [
+            [
+                "Chinese people",
+                "IS_FAMILIAR_TO"
+            ]
+        ],
+        "Chinese people": [
+            [
+                "English",
+                "USE_FLEXIBLY"
+            ],
+            [
+                "personal experiences",
+                "DRAW_FROM"
+            ],
+            [
+                "bei",
+                "USE_CHARACTER"
+            ]
+        ],
+        "Suan Ni Hen": [
+            [
+                "Netizen-created expressions",
+                "EXEMPLIFIES"
+            ],
+            [
+                "Three characters",
+                "CONSISTS_OF"
+            ],
+            [
+                "Chinese words and expressions",
+                "IS_EXAMPLE_OF"
+            ],
+            [
+                "The listener wins",
+                "ORIGINALLY_MEANT"
+            ],
+            [
+                "High garlic prices",
+                "SATIRIZES"
+            ],
+            [
+                "High food prices",
+                "SATIRIZES"
+            ]
+        ],
+        "First character of Suan Ni Hen": [
+            [
+                "Garlic",
+                "SHARES_PRONUNCIATION_WITH"
+            ]
+        ],
+        "High garlic prices": [
+            [
+                "Winter",
+                "OCCURRED_IN"
+            ]
+        ],
+        "High food prices": [
+            [
+                "Winter",
+                "OCCURRED_IN"
+            ]
+        ],
+        "bei": [
+            [
+                "Passive voice",
+                "INDICATES"
+            ],
+            [
+                "Helplessness",
+                "EXPRESSES"
+            ],
+            [
+                "False conclusions",
+                "EXPRESSES_HELPLESSNESS_TOWARDS"
+            ],
+            [
+                "Fake media reports",
+                "EXPRESSES_HELPLESSNESS_TOWARDS"
+            ]
+        ],
+        "zisha": [
+            [
+                "Suicide",
+                "MEANS"
+            ]
+        ],
+        "beizisha": [
+            [
+                "Officially presumed suicide",
+                "MEANS"
+            ]
+        ],
+        "xiaokang": [
+            [
+                "Fairly comfortable life",
+                "MEANS"
+            ]
+        ],
+        "beixiaokang": [
+            [
+                "Presumed comfortable life",
+                "MEANS"
+            ]
+        ],
+        "Wu Zhongmin": [
+            [
+                "Party School of the Central Committee of the Communist Party of China",
+                "EMPLOYED_BY"
+            ],
+            [
+                "Professor",
+                "WORKS_AS"
+            ],
+            [
+                "word creation phenomenon",
+                "VIEWS"
+            ],
+            [
+                "Cyber language",
+                "CALLS_VIVID"
+            ]
+        ],
+        "word creation phenomenon": [
+            [
+                "Young people",
+                "ORIGINATES_FROM"
+            ]
+        ],
+        "Young people": [
+            [
+                "Social issues",
+                "NATURALLY_RESPOND_TO"
+            ]
+        ]
+    },
+    "3efe17qcrc58hvsa5uko5oai28hshr": {
+        "Unborn People": [
+            [
+                "Current Day",
+                "MISSED"
+            ]
+        ],
+        "Anne": [
+            [
+                "Current Day",
+                "PRAISED"
+            ],
+            [
+                "Long Breath",
+                "DREW"
+            ],
+            [
+                "Unborn People",
+                "PITIED"
+            ],
+            [
+                "School",
+                "WENT_TO"
+            ],
+            [
+                "School",
+                "COMMUTED_TO"
+            ],
+            [
+                "School Route",
+                "ENJOYED"
+            ],
+            [
+                "Diana",
+                "WALKED_WITH"
+            ],
+            [
+                "Main Road",
+                "DISLIKED"
+            ],
+            [
+                "Lover's Lane",
+                "NAMED"
+            ],
+            [
+                "Lover's Lane",
+                "TRAVELED_THROUGH"
+            ],
+            [
+                "Lover's Lane",
+                "CONSIDERED_ROMANTIC"
+            ],
+            [
+                "Willowmere",
+                "TRAVELED_THROUGH"
+            ],
+            [
+                "Willowmere",
+                "CONSIDERED_ROMANTIC"
+            ],
+            [
+                "Violet Vale",
+                "TRAVELED_THROUGH"
+            ],
+            [
+                "Violet Vale",
+                "CONSIDERED_ROMANTIC"
+            ],
+            [
+                "Birch Path",
+                "TRAVELED_THROUGH"
+            ],
+            [
+                "Birch Path",
+                "CONSIDERED_ROMANTIC"
+            ],
+            [
+                "Green Gables",
+                "LIVED_AT"
+            ]
+        ],
+        "Diana": [
+            [
+                "School",
+                "WENT_TO"
+            ],
+            [
+                "Path",
+                "PREFERRED"
+            ],
+            [
+                "Dinner Basket",
+                "PEEPED_INTO"
+            ],
+            [
+                "Tart Portion",
+                "CALCULATED"
+            ],
+            [
+                "Main Road",
+                "DISLIKED"
+            ],
+            [
+                "Lover's Lane",
+                "TRAVELED_THROUGH"
+            ],
+            [
+                "Willowmere",
+                "TRAVELED_THROUGH"
+            ],
+            [
+                "Violet Vale",
+                "TRAVELED_THROUGH"
+            ],
+            [
+                "Birch Path",
+                "TRAVELED_THROUGH"
+            ]
+        ],
+        "Dinner Basket": [
+            [
+                "Diana",
+                "BELONGED_TO"
+            ]
+        ],
+        "Raspberry Tarts": [
+            [
+                "Dinner Basket",
+                "RESTED_IN"
+            ],
+            [
+                "Ten Girls",
+                "DIVIDED_AMONG"
+            ],
+            [
+                "Ten Girls",
+                "TANTALIZED"
+            ]
+        ],
+        "Ten Girls": [
+            [
+                "Tart Portion",
+                "RECEIVED"
+            ]
+        ],
+        "Tart Division": [
+            [
+                "Ten Girls",
+                "TANTALIZED"
+            ]
+        ],
+        "Avonlea School Girls": [
+            [
+                "Lunches",
+                "POOLED"
+            ]
+        ],
+        "Solo Eating": [
+            [
+                "Student",
+                "BRANDED"
+            ]
+        ],
+        "Exclusive Sharing": [
+            [
+                "Student",
+                "BRANDED"
+            ]
+        ],
+        "Cows": [
+            [
+                "Lover's Lane",
+                "TRAVELED_THROUGH"
+            ],
+            [
+                "Back Pasture",
+                "TAKEN_TO"
+            ]
+        ],
+        "Wood": [
+            [
+                "Lover's Lane",
+                "HAULED_THROUGH"
+            ],
+            [
+                "Home",
+                "HAULED_TO"
+            ]
+        ],
+        "Lover's Lane": [
+            [
+                "Orchard",
+                "OPENED_BELOW"
+            ],
+            [
+                "Woods",
+                "STRETCHED_INTO"
+            ],
+            [
+                "Cuthbert Farm",
+                "ENDED_AT"
+            ]
+        ],
+        "Orchard": [
+            [
+                "Green Gables",
+                "LOCATED_AT"
+            ]
+        ]
+    },
+    "3zak8w07i4edl8eiwr83extp1no0uz": {
+        "American Revolutionary War": [
+            [
+                "Global war",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "Great Britain",
+                "INVOLVED_COMBATANT"
+            ],
+            [
+                "Thirteen Colonies",
+                "INVOLVED_COMBATANT"
+            ]
+        ],
+        "Great Britain": [
+            [
+                "Boston Harbor",
+                "CLOSED"
+            ],
+            [
+                "Massachusetts Militia",
+                "ATTEMPTED_TO_DISARM"
+            ],
+            [
+                "Invasion of 1777",
+                "LAUNCHED"
+            ],
+            [
+                "Punitive measures",
+                "PASSED"
+            ]
+        ],
+        "Thirteen Colonies": [
+            [
+                "Great Britain",
+                "BELONGED_TO"
+            ],
+            [
+                "United States of America",
+                "DECLARED_INDEPENDENCE_AS"
+            ]
+        ],
+        "Philosophical differences": [
+            [
+                "British-Colonial relationship",
+                "STRAINED"
+            ]
+        ],
+        "Political differences": [
+            [
+                "British-Colonial relationship",
+                "STRAINED"
+            ]
+        ],
+        "Stamp Act": [
+            [
+                "Patriot protests",
+                "PRECEDED"
+            ]
+        ],
+        "Patriot protests": [
+            [
+                "Boycotts",
+                "ESCALATED_INTO"
+            ],
+            [
+                "Taxation without representation",
+                "OPPOSED"
+            ]
+        ],
+        "Sons of Liberty": [
+            [
+                "Tea shipment",
+                "DESTROYED"
+            ]
+        ],
+        "Tea shipment": [
+            [
+                "Boston Harbor",
+                "LOCATED_IN"
+            ]
+        ],
+        "Punitive measures": [
+            [
+                "Massachusetts colony",
+                "TARGETED"
+            ]
+        ],
+        "Massachusetts colonists": [
+            [
+                "Shadow government",
+                "ESTABLISHED"
+            ],
+            [
+                "Suffolk Resolves",
+                "ISSUED"
+            ]
+        ],
+        "Shadow government": [
+            [
+                "The Crown",
+                "WRESTED_CONTROL_FROM"
+            ],
+            [
+                "Countryside",
+                "CONTROLLED"
+            ]
+        ],
+        "Twelve colonies": [
+            [
+                "Continental Congress",
+                "ESTABLISHED"
+            ]
+        ],
+        "Continental Congress": [
+            [
+                "Committees",
+                "ESTABLISHED"
+            ],
+            [
+                "Conventions",
+                "ESTABLISHED"
+            ],
+            [
+                "George Washington",
+                "APPOINTED"
+            ],
+            [
+                "Declaration of Independence",
+                "ISSUED"
+            ],
+            [
+                "Colonial resistance",
+                "COORDINATED"
+            ],
+            [
+                "Independence",
+                "VOTED_FOR"
+            ]
+        ],
+        "Committees": [
+            [
+                "Power",
+                "SEIZED"
+            ]
+        ],
+        "Conventions": [
+            [
+                "Power",
+                "SEIZED"
+            ]
+        ],
+        "Massachusetts Militia": [
+            [
+                "Boston",
+                "BESIEGED"
+            ],
+            [
+                "British Evacuation",
+                "FORCED"
+            ]
+        ],
+        "British Disarmament Attempt": [
+            [
+                "April 1775",
+                "OCCURRED_ON"
+            ],
+            [
+                "Concord",
+                "OCCURRED_AT"
+            ],
+            [
+                "Open Combat",
+                "LED_TO"
+            ]
+        ],
+        "British Evacuation": [
+            [
+                "March 1776",
+                "OCCURRED_ON"
+            ]
+        ],
+        "George Washington": [
+            [
+                "Continental Army",
+                "COMMANDED"
+            ]
+        ],
+        "Americans": [
+            [
+                "Quebec",
+                "ATTEMPTED_TO_INVADE"
+            ],
+            [
+                "Rebellion",
+                "ATTEMPTED_TO_RAISE"
+            ]
+        ],
+        "American Invasion Attempt": [
+            [
+                "Failure",
+                "ENDED_IN"
+            ]
+        ],
+        "Independence Vote": [
+            [
+                "July 2, 1776",
+                "OCCURRED_ON"
+            ]
+        ],
+        "Declaration of Independence": [
+            [
+                "July 4",
+                "ISSUED_ON"
+            ]
+        ],
+        "Sir William Howe": [
+            [
+                "New York City",
+                "CAPTURED"
+            ],
+            [
+                "Philadelphia Campaign",
+                "LED"
+            ],
+            [
+                "British Counter-Offensive",
+                "LAUNCHED"
+            ]
+        ],
+        "British Counter-Offensive": [
+            [
+                "American Morale",
+                "LOWERED"
+            ]
+        ],
+        "American Victories": [
+            [
+                "Trenton",
+                "OCCURRED_AT"
+            ],
+            [
+                "Princeton",
+                "OCCURRED_AT"
+            ],
+            [
+                "American Confidence",
+                "RESTORED"
+            ]
+        ],
+        "Invasion of 1777": [
+            [
+                "Quebec",
+                "ORIGINATED_FROM"
+            ],
+            [
+                "New England",
+                "INTENDED_TO_ISOLATE"
+            ]
+        ],
+        "John Burgoyne": [
+            [
+                "Invasion of 1777",
+                "LED"
+            ],
+            [
+                "Saratoga",
+                "DEFEATED_AT"
+            ]
+        ],
+        "Philadelphia Campaign": [
+            [
+                "Philadelphia",
+                "TARGETED"
+            ]
+        ],
+        "Defeat at Saratoga": [
+            [
+                "October 1777",
+                "OCCURRED_ON"
+            ]
+        ]
+    },
+    "3i33ic7zwf20293y59vqxkaaq2ka2o": {
+        "Calls": [
+            [
+                "World",
+                "ORIGINATED_FROM"
+            ]
+        ],
+        "Messages": [
+            [
+                "World",
+                "ORIGINATED_FROM"
+            ]
+        ],
+        "Ryan Fitzgerald": [
+            [
+                "Phone",
+                "TALKS_ON"
+            ],
+            [
+                "YouTube",
+                "USE"
+            ],
+            [
+                "People",
+                "INVITED"
+            ],
+            [
+                "People",
+                "HELPS"
+            ],
+            [
+                "People",
+                "LISTENS_TO"
+            ],
+            [
+                "Lonely People",
+                "RECOGNIZE"
+            ],
+            [
+                "Video",
+                "CREATED"
+            ],
+            [
+                "Video",
+                "PUBLISHED"
+            ],
+            [
+                "Phone Number",
+                "SHARED"
+            ],
+            [
+                "Calls",
+                "RECEIVED"
+            ],
+            [
+                "Messages",
+                "RECEIVED"
+            ]
+        ],
+        "YouTube Filmmakers": [
+            [
+                "Important Events",
+                "INFORM_ABOUT"
+            ],
+            [
+                "Video Clips",
+                "SHOW"
+            ],
+            [
+                "People In Need",
+                "SHOW"
+            ],
+            [
+                "YouTube",
+                "USE"
+            ],
+            [
+                "People",
+                "INFORM"
+            ],
+            [
+                "Professional Status",
+                "LACK"
+            ],
+            [
+                "Everyday People",
+                "CONSIST_OF"
+            ]
+        ],
+        "TV News Shows": [
+            [
+                "Important Events",
+                "COVER"
+            ],
+            [
+                "Information",
+                "LACK"
+            ]
+        ],
+        "Video Clips": [
+            [
+                "Countries At War",
+                "DEPICT"
+            ]
+        ],
+        "Video Sharing": [
+            [
+                "Three Young Men",
+                "PRESENTED_DIFFICULTIES"
+            ]
+        ],
+        "People In Need": [
+            [
+                "Storm",
+                "AFFECTED_BY"
+            ]
+        ],
+        "Three Young Men": [
+            [
+                "Dinner Party",
+                "ATTENDED"
+            ],
+            [
+                "Party Video",
+                "WANTED_TO_SHARE"
+            ],
+            [
+                "Internet",
+                "WANTED_TO_USE"
+            ],
+            [
+                "YouTube",
+                "CREATED"
+            ],
+            [
+                "YouTube",
+                "NAMED"
+            ]
+        ],
+        "People": [
+            [
+                "Computers",
+                "USE"
+            ],
+            [
+                "YouTube",
+                "USE"
+            ],
+            [
+                "YouTube",
+                "VISIT"
+            ],
+            [
+                "YouTube",
+                "ENTERTAIN_ON"
+            ],
+            [
+                "YouTube",
+                "COMMUNICATE_VIA"
+            ],
+            [
+                "YouTube",
+                "USE_DAILY"
+            ],
+            [
+                "YouTube",
+                "DISCOVER_USES_FOR"
+            ],
+            [
+                "YouTube",
+                "INCREASE_USAGE_OF"
+            ],
+            [
+                "2.500 Million",
+                "WATCHED_VIDEO_COUNT"
+            ],
+            [
+                "1,000 Million",
+                "WATCH_DAILY_COUNT"
+            ],
+            [
+                "YouTube Filmmakers",
+                "LEARN_FROM"
+            ],
+            [
+                "Judson Laipply",
+                "INVITED"
+            ],
+            [
+                "Judson Laipply",
+                "RECOGNIZE"
+            ],
+            [
+                "Funny Dance Video",
+                "WATCHED"
+            ],
+            [
+                "Dance Videos",
+                "ANTICIPATE"
+            ],
+            [
+                "David Taub's Website",
+                "VISIT"
+            ],
+            [
+                "Free Lessons",
+                "ENJOYED"
+            ],
+            [
+                "Ryan Fitzgerald",
+                "CALL"
+            ]
+        ],
+        "YouTube": [
+            [
+                "Communication",
+                "FACILITATE"
+            ],
+            [
+                "Standard Websites",
+                "DIFFERS_FROM"
+            ],
+            [
+                "Video Sharing",
+                "FACILITATE"
+            ],
+            [
+                "Popularity",
+                "ACHIEVED"
+            ],
+            [
+                "People",
+                "HELPS"
+            ],
+            [
+                "People",
+                "CONNECTS"
+            ],
+            [
+                "70,000",
+                "RECEIVES_DAILY_COUNT"
+            ]
+        ],
+        "Dinner Party": [
+            [
+                "San Francisco",
+                "LOCATED_IN"
+            ]
+        ],
+        "E-mail": [
+            [
+                "Party Video",
+                "FAILED_TO_SHARE"
+            ]
+        ],
+        "Friends": [
+            [
+                "Missing Website",
+                "COMPLAINED_ABOUT"
+            ]
+        ],
+        "Judson Laipply": [
+            [
+                "YouTube",
+                "USE"
+            ],
+            [
+                "YouTube",
+                "ENTERTAIN_ON"
+            ],
+            [
+                "Funny Dance Video",
+                "CREATED"
+            ],
+            [
+                "Funny Dance Video",
+                "UPLOADED"
+            ],
+            [
+                "Parties",
+                "DANCED_AT"
+            ],
+            [
+                "Dance Videos",
+                "PLANS_TO_CREATE"
+            ]
+        ],
+        "David Taub": [
+            [
+                "YouTube",
+                "USE"
+            ],
+            [
+                "Business",
+                "WANTED_TO_INCREASE"
+            ],
+            [
+                "Business",
+                "ADVERTISES"
+            ],
+            [
+                "Guitar Teacher",
+                "WORKS_AS"
+            ],
+            [
+                "Guitar Lesson Videos",
+                "SELLS"
+            ],
+            [
+                "Guitar Lesson Videos",
+                "SELLS_WEEKLY"
+            ],
+            [
+                "Short Videos",
+                "UPLOADED"
+            ]
+        ],
+        "Video": [
+            [
+                "YouTube",
+                "PUBLISHED_ON"
+            ]
+        ],
+        "Funny Dance Video": [
+            [
+                "YouTube",
+                "HOSTED_ON"
+            ],
+            [
+                "10 Million Views",
+                "GARNERED"
+            ],
+            [
+                "Two Weeks",
+                "REACHED_MILESTONE_IN"
+            ]
+        ],
+        "Short Videos": [
+            [
+                "YouTube",
+                "HOSTED_ON"
+            ],
+            [
+                "Free Lessons",
+                "CONTAIN"
+            ]
+        ],
+        "Video Watching": [
+            [
+                "First Six Months",
+                "OCCURRED_IN"
+            ]
+        ],
+        "YouTube Videos": [
+            [
+                "10 Minutes",
+                "LAST_UP_TO"
+            ],
+            [
+                "Sleeping Cats",
+                "DEPICT"
+            ],
+            [
+                "Earthquakes",
+                "DEPICT"
+            ]
+        ],
+        "Women": [
+            [
+                "Judson Laipply",
+                "PROPOSED_TO"
+            ]
+        ],
+        "Guitar Lesson Videos": [
+            [
+                "David Taub's Website",
+                "SOLD_ON"
+            ]
+        ]
+    },
+    "3amywka6ybmdmeg02ucbosbrw1yo6h": {
+        "Western-style business model": [
+            [
+                "Economy of Dubai",
+                "DRIVES"
+            ]
+        ],
+        "Economy of Dubai": [
+            [
+                "Oil Exploration Concessions",
+                "BASED_ON"
+            ],
+            [
+                "Trade",
+                "BASED_ON"
+            ],
+            [
+                "Growth",
+                "RETURNED_TO"
+            ],
+            [
+                "Tourism",
+                "REVENUE_FROM"
+            ],
+            [
+                "Aviation",
+                "REVENUE_FROM"
+            ],
+            [
+                "Real estate",
+                "REVENUE_FROM"
+            ],
+            [
+                "Financial services",
+                "REVENUE_FROM"
+            ]
+        ],
+        "Salam Standard": [
+            [
+                "Dubai",
+                "RANKED"
+            ]
+        ],
+        "Innovative large construction projects": [
+            [
+                "World attention",
+                "ATTRACTED"
+            ]
+        ],
+        "Sports events": [
+            [
+                "World attention",
+                "ATTRACTED"
+            ]
+        ],
+        "Burj Khalifa": [
+            [
+                "Dubai",
+                "LOCATED_IN"
+            ],
+            [
+                "World's tallest building",
+                "STANDS_AS"
+            ]
+        ],
+        "Human rights violations": [
+            [
+                "Workforce of Dubai",
+                "AFFECTED"
+            ]
+        ],
+        "Workforce of Dubai": [
+            [
+                "South Asian workers",
+                "INCLUDES"
+            ],
+            [
+                "Filipino workers",
+                "INCLUDES"
+            ]
+        ],
+        "Oil Revenue": [
+            [
+                "Dubai Early Development",
+                "ACCELERATED"
+            ],
+            [
+                "Emirate of Dubai Revenue",
+                "CONSTITUTES_MINOR_PORTION_OF"
+            ]
+        ],
+        "Property market of Dubai": [
+            [
+                "Major deterioration",
+                "EXPERIENCED"
+            ]
+        ],
+        "Major deterioration": [
+            [
+                "2008-09",
+                "OCCURRED_IN"
+            ],
+            [
+                "Financial crisis of 2007-08",
+                "FOLLOWED"
+            ]
+        ],
+        "Southeast Coast": [
+            [
+                "Persian Gulf",
+                "PART_OF"
+            ]
+        ],
+        "Emirate of Dubai": [
+            [
+                "United Arab Emirates",
+                "PART_OF"
+            ]
+        ],
+        "Abu Dhabi": [
+            [
+                "Federal Supreme Council",
+                "HAS_VETO_POWER_IN"
+            ]
+        ],
+        "Federal Supreme Council": [
+            [
+                "United Arab Emirates",
+                "PART_OF"
+            ]
+        ],
+        "Northern Coastline": [
+            [
+                "Emirate of Dubai",
+                "PART_OF"
+            ]
+        ],
+        "Dubai": [
+            [
+                "Sports events",
+                "HOSTED"
+            ],
+            [
+                "Southeast Coast",
+                "LOCATED_ON"
+            ],
+            [
+                "Northern Coastline",
+                "LOCATED_ON"
+            ],
+            [
+                "Dubai-Sharjah-Ajman Metropolitan Area",
+                "HEADS"
+            ],
+            [
+                "Emirate of Dubai",
+                "CAPITAL_OF"
+            ],
+            [
+                "Best destination for Muslim travellers",
+                "RANKED_AS"
+            ],
+            [
+                "United Arab Emirates",
+                "MOST_POPULOUS_CITY_IN"
+            ],
+            [
+                "United Arab Emirates",
+                "LARGEST_CITY_IN"
+            ],
+            [
+                "Federal Supreme Council",
+                "HAS_VETO_POWER_IN"
+            ],
+            [
+                "World Expo 2020",
+                "WILL_HOST"
+            ],
+            [
+                "Global City",
+                "EMERGED_AS"
+            ],
+            [
+                "Innovative large construction projects",
+                "BUILT"
+            ],
+            [
+                "Middle East",
+                "BUSINESS_HUB_OF"
+            ],
+            [
+                "Passengers",
+                "TRANSPORT_HUB_FOR"
+            ],
+            [
+                "Cargo",
+                "TRANSPORT_HUB_FOR"
+            ],
+            [
+                "Oil Reserves",
+                "HAS_LIMITED"
+            ],
+            [
+                "Oil production levels",
+                "HAS_LOW"
+            ],
+            [
+                "Oil production levels",
+                "MAINTAINS_LOW"
+            ],
+            [
+                "Skyscrapers",
+                "RECOGNIZED_FOR"
+            ],
+            [
+                "Human rights violations",
+                "FACED_CRITICISM_FOR"
+            ],
+            [
+                "2015 budget surplus",
+                "EXPECTS"
+            ],
+            [
+                "Oil",
+                "REVENUE_FROM"
+            ]
+        ],
+        "United Arab Emirates": [
+            [
+                "Emirates",
+                "CONSISTS_OF"
+            ]
+        ]
+    },
+    "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j": {
+        "Unix": [
+            [
+                "simple tools",
+                "PROVIDES"
+            ],
+            [
+                "unified filesystem",
+                "USES"
+            ],
+            [
+                "shell scripting and command language",
+                "INCLUDES"
+            ],
+            [
+                "C programming language",
+                "WRITTEN_IN"
+            ],
+            [
+                "AT&T Unix",
+                "DERIVED_FROM"
+            ],
+            [
+                "Unix",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "modular design",
+                "CHARACTERIZED_BY"
+            ],
+            [
+                "Multitasking",
+                "SUPPORTS"
+            ],
+            [
+                "numerous platforms",
+                "REACHED"
+            ],
+            [
+                "predecessors",
+                "DISTINGUISHED_FROM"
+            ],
+            [
+                "Unix",
+                "WAS_FIRST"
+            ]
+        ],
+        "AT&T Unix": [
+            [
+                "Bell System",
+                "INTENDED_FOR"
+            ],
+            [
+                "Bell Labs research center",
+                "DEVELOPED_AT"
+            ],
+            [
+                "1970s",
+                "DEVELOPED_IN"
+            ]
+        ],
+        "University of California, Berkeley": [
+            [
+                "BSD",
+                "DEVELOPED"
+            ]
+        ],
+        "BSD": [
+            [
+                "Unix",
+                "VARIANT_OF"
+            ]
+        ],
+        "Ken Thompson": [
+            [
+                "AT&T Unix",
+                "DEVELOPED"
+            ]
+        ],
+        "Microsoft": [
+            [
+                "Xenix",
+                "DEVELOPED"
+            ]
+        ],
+        "Xenix": [
+            [
+                "Unix",
+                "VARIANT_OF"
+            ]
+        ],
+        "IBM": [
+            [
+                "AIX",
+                "DEVELOPED"
+            ]
+        ],
+        "AIX": [
+            [
+                "Unix",
+                "VARIANT_OF"
+            ]
+        ],
+        "Sun Microsystems": [
+            [
+                "Solaris",
+                "DEVELOPED"
+            ]
+        ],
+        "Solaris": [
+            [
+                "Unix",
+                "VARIANT_OF"
+            ]
+        ],
+        "Novell": [
+            [
+                "Santa Cruz Operation",
+                "SOLD_BUSINESS_TO"
+            ]
+        ],
+        "Santa Cruz Operation": [
+            [
+                "SCO",
+                "ABBREVIATED_AS"
+            ]
+        ],
+        "UNIX trademark": [
+            [
+                "The Open Group",
+                "TRANSFERRED_TO"
+            ]
+        ],
+        "The Open Group": [
+            [
+                "Industry standards consortium",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "UNIX trademark",
+                "ALLOWS_USE_OF"
+            ]
+        ],
+        "Certified operating systems": [
+            [
+                "Single UNIX Specification",
+                "COMPLIANT_WITH"
+            ]
+        ],
+        "AT&T": [
+            [
+                "Novell",
+                "SOLD_RIGHTS_TO"
+            ],
+            [
+                "Outside parties",
+                "LICENSED_TO"
+            ]
+        ],
+        "Single UNIX Specification": [
+            [
+                "SUS",
+                "ABBREVIATED_AS"
+            ]
+        ],
+        "Apple": [
+            [
+                "macOS",
+                "DEVELOPED"
+            ]
+        ],
+        "macOS": [
+            [
+                "Apple",
+                "DEVELOPED_BY"
+            ],
+            [
+                "Unix",
+                "VARIANT_OF"
+            ],
+            [
+                "Unix",
+                "CERTIFIED_AS"
+            ],
+            [
+                "Unix versions",
+                "HAD_LARGEST_INSTALLED_BASE_AMONG"
+            ]
+        ],
+        "modular design": [
+            [
+                "Unix philosophy",
+                "REFERRED_TO_AS"
+            ]
+        ],
+        "Dennis Ritchie": [
+            [
+                "AT&T Unix",
+                "DEVELOPED"
+            ]
+        ],
+        "simple tools": [
+            [
+                "limited well-defined functions",
+                "PERFORMS"
+            ]
+        ],
+        "unified filesystem": [
+            [
+                "main means of communication",
+                "SERVES_AS"
+            ]
+        ],
+        "shell scripting and command language": [
+            [
+                "complex workflows",
+                "PERFORMS"
+            ],
+            [
+                "simple tools",
+                "COMBINES"
+            ]
+        ],
+        "C programming language": [
+            [
+                "Unix",
+                "ENABLED_PORTABILITY_OF"
+            ]
+        ]
+    },
+    "3sb5n7y3o34ugqdncmjmaisyr0m0gh": {
+        "Leonel Fernandez": [
+            [
+                "Dominican Republic",
+                "LED"
+            ],
+            [
+                "Involvement",
+                "REFUSED"
+            ]
+        ],
+        "Venezuelan Embassy": [
+            [
+                "Washington",
+                "LOCATED_IN"
+            ],
+            [
+                "Request For Comment",
+                "RECEIVED"
+            ],
+            [
+                "Request For Comment",
+                "IGNORED"
+            ]
+        ],
+        "Dominican Republic Embassy": [
+            [
+                "Washington",
+                "LOCATED_IN"
+            ],
+            [
+                "Telephone Calls",
+                "IGNORED"
+            ]
+        ],
+        "Robert Pastor": [
+            [
+                "Latin America National Security Adviser",
+                "SERVED_AS"
+            ],
+            [
+                "Jimmy Carter",
+                "ADVISED"
+            ],
+            [
+                "Late 1970s",
+                "SERVED_DURING"
+            ],
+            [
+                "Saturday",
+                "RETURNED_ON"
+            ],
+            [
+                "Cuba",
+                "VISITED"
+            ],
+            [
+                "Weeklong Visit",
+                "COMPLETED"
+            ],
+            [
+                "Letter",
+                "AUTHORED"
+            ],
+            [
+                "Castaneda's Contentions",
+                "DISBELIEVED"
+            ],
+            [
+                "Jorge G. Castaneda",
+                "WROTE_TO"
+            ]
+        ],
+        "Letter": [
+            [
+                "Disbelief",
+                "EXPRESSED"
+            ]
+        ],
+        "Jorge G. Castaneda": [
+            [
+                "Report",
+                "AUTHORED"
+            ],
+            [
+                "Mexican foreign minister",
+                "SERVED_AS"
+            ],
+            [
+                "Newsweek",
+                "WROTE_IN"
+            ],
+            [
+                "Conspiracy",
+                "WROTE_ABOUT"
+            ],
+            [
+                "Quote",
+                "AUTHORED"
+            ]
+        ],
+        "Cuba watchers": [
+            [
+                "Report",
+                "EXPRESSED_SKEPTICISM_OVER"
+            ]
+        ],
+        "Fidel Castro": [
+            [
+                "Raul Castro",
+                "CEDED_POWER_TO"
+            ],
+            [
+                "Illness",
+                "SUFFERED_FROM"
+            ]
+        ],
+        "Endeavor": [
+            [
+                "Raul Castro",
+                "TARGETED"
+            ]
+        ],
+        "Carlos Lage Davila": [
+            [
+                "Raul Castro",
+                "PLOTTED_TO_OVERTHROW"
+            ],
+            [
+                "Raul Castro",
+                "FEARED_CONCESSIONS_BY"
+            ],
+            [
+                "Deputy Prime Minister",
+                "SERVED_AS"
+            ],
+            [
+                "Conspiracy",
+                "PARTICIPATED_IN"
+            ]
+        ],
+        "Felipe Perez Roque": [
+            [
+                "Raul Castro",
+                "PLOTTED_TO_OVERTHROW"
+            ],
+            [
+                "Raul Castro",
+                "FEARED_CONCESSIONS_BY"
+            ],
+            [
+                "Hugo Chavez",
+                "COLLABORATED_WITH"
+            ],
+            [
+                "Foreign Minister",
+                "SERVED_AS"
+            ],
+            [
+                "Conspiracy",
+                "PARTICIPATED_IN"
+            ],
+            [
+                "Endeavor",
+                "PARTICIPATED_IN"
+            ]
+        ],
+        "Conspiracy": [
+            [
+                "Raul Castro",
+                "PLOTTED_TO_OVERTHROW"
+            ]
+        ],
+        "Raul Castro": [
+            [
+                "Communist leader",
+                "SERVED_AS"
+            ],
+            [
+                "Carlos Lage Davila",
+                "REMOVED"
+            ],
+            [
+                "Felipe Perez Roque",
+                "REMOVED"
+            ],
+            [
+                "Fidel Castro",
+                "YOUNGER_BROTHER_OF"
+            ]
+        ],
+        "Lage": [
+            [
+                "Hugo Chavez",
+                "COLLABORATED_WITH"
+            ],
+            [
+                "Endeavor",
+                "PARTICIPATED_IN"
+            ]
+        ],
+        "Hugo Chavez": [
+            [
+                "Overthrow plot",
+                "SUPPORTED"
+            ],
+            [
+                "Endeavor",
+                "PARTICIPATED_IN"
+            ],
+            [
+                "Venezuela",
+                "REPRESENTED"
+            ],
+            [
+                "Latin American Leaders",
+                "SOUGHT_SUPPORT_FROM"
+            ],
+            [
+                "Leonel Fernandez",
+                "CONTACTED"
+            ]
+        ],
+        "Newsweek issue": [
+            [
+                "March 23",
+                "PUBLISHED_ON"
+            ]
+        ],
+        "Concessions": [
+            [
+                "Cuban Revolution",
+                "WOULD_BETRAY"
+            ]
+        ],
+        "Cuban Revolution": [
+            [
+                "50 years",
+                "SPANNED"
+            ]
+        ]
+    },
+    "39rp059mehtvsncjl5e6748ef2mbm2": {
+        "Led Zeppelin": [
+            [
+                "Stairway to Heaven",
+                "PERFORMED"
+            ],
+            [
+                "Led Zeppelin Album Covers",
+                "CREATED"
+            ],
+            [
+                "Spirit",
+                "OPENED_FOR"
+            ],
+            [
+                "United States",
+                "TOURED_IN"
+            ],
+            [
+                "Late 1968",
+                "BEGAN_TOURING"
+            ],
+            [
+                "Record label",
+                "SIGNED_TO"
+            ]
+        ],
+        "Lawsuit": [
+            [
+                "Surviving members of Led Zeppelin",
+                "TARGETS"
+            ],
+            [
+                "Surviving members of Led Zeppelin's record label",
+                "TARGETS"
+            ],
+            [
+                "May 31",
+                "FILED_ON"
+            ],
+            [
+                "Stairway to Heaven",
+                "ALLEGES_THEFT_OF"
+            ],
+            [
+                "Falsification of Rock N' Roll History",
+                "INCLUDES_CLAIM"
+            ]
+        ],
+        "Randy California": [
+            [
+                "Lead Guitarist",
+                "HELD_ROLE"
+            ],
+            [
+                "Musician",
+                "WORKED_AS"
+            ],
+            [
+                "Drowning",
+                "DIED_FROM"
+            ],
+            [
+                "Spirit",
+                "PLAYED_GUITAR_FOR"
+            ],
+            [
+                "1997 Printed Interview",
+                "MADE_CLAIMS_IN"
+            ]
+        ],
+        "Spirit": [
+            [
+                "Taurus",
+                "PERFORMED"
+            ],
+            [
+                "Spirit's Song",
+                "CREATED"
+            ],
+            [
+                "Taurus",
+                "RELEASED"
+            ],
+            [
+                "1960s",
+                "ACTIVE_DURING"
+            ]
+        ],
+        "Spirit's performances": [
+            [
+                "Jimmy Page",
+                "AFFECTED"
+            ]
+        ],
+        "Filing section headings typeface": [
+            [
+                "Led Zeppelin album covers typeface",
+                "RESEMBLES"
+            ]
+        ],
+        "Section Headings Of Filing": [
+            [
+                "Led Zeppelin Album Covers",
+                "RESEMBLES"
+            ]
+        ],
+        "The Suit": [
+            [
+                "Stairway to Heaven",
+                "CONTAINS_CLAIMS_ABOUT"
+            ]
+        ],
+        "Stairway to Heaven": [
+            [
+                "Music Fans",
+                "RECOGNIZABLE_TO"
+            ]
+        ],
+        "Parts Of Stairway To Heaven": [
+            [
+                "Portions Of Taurus",
+                "SOUND_IDENTICAL_TO"
+            ]
+        ],
+        "Music Fans": [
+            [
+                "The World",
+                "LOCATED_ACROSS"
+            ]
+        ],
+        "Estate of Randy California": [
+            [
+                "Lawsuit",
+                "FILED"
+            ],
+            [
+                "Court Ordered Damages",
+                "SEEKING"
+            ],
+            [
+                "United States District Court Eastern District of Pennsylvania",
+                "FILED_IN"
+            ],
+            [
+                "Randy California",
+                "SEEKING_WRITING_CREDIT_FOR"
+            ]
+        ],
+        "The Defense": [
+            [
+                "1997 Printed Interview",
+                "INCLUDES"
+            ]
+        ],
+        "Jimmy Page": [
+            [
+                "Interviews",
+                "GAVE"
+            ],
+            [
+                "Taurus",
+                "GREW_FAMILIAR_WITH"
+            ],
+            [
+                "Spirit's catalog",
+                "GREW_FAMILIAR_WITH"
+            ],
+            [
+                "Spirit",
+                "PRAISED"
+            ],
+            [
+                "Led Zeppelin",
+                "PLAYED_GUITAR_FOR"
+            ]
+        ],
+        "1997 Printed Interview": [
+            [
+                "Listener Magazine",
+                "PUBLISHED_IN"
+            ],
+            [
+                "Death Of Randy California",
+                "PRECEDED"
+            ],
+            [
+                "Randy California",
+                "CONDUCTED_WITH"
+            ]
+        ],
+        "Music From Stairway To Heaven": [
+            [
+                "Spirit's Song",
+                "TAKEN_FROM"
+            ]
+        ]
+    },
+    "34t446b1c0ehzexia0n3kr7jukuc08": {
+        "Newcastle upon Tyne": [
+            [
+                "Northumberland",
+                "SEPARATED_FROM"
+            ]
+        ],
+        "Northumberland county council": [
+            [
+                "Northumberland",
+                "GOVERNS"
+            ],
+            [
+                "Morpeth",
+                "LOCATED_IN"
+            ]
+        ],
+        "Dere Street": [
+            [
+                "Northumberland",
+                "CROSSES"
+            ],
+            [
+                "high moorland",
+                "PASSES_OVER"
+            ],
+            [
+                "Scotland",
+                "ENTERS"
+            ],
+            [
+                "Roman road",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "Corbridge",
+                "STARTS_AT"
+            ],
+            [
+                "Trimontium",
+                "ENDS_AT"
+            ]
+        ],
+        "Rome": [
+            [
+                "Northumberland",
+                "CONTROLLED"
+            ],
+            [
+                "Antonine Wall",
+                "EXTENDED_NORTH_TO"
+            ]
+        ],
+        "Alnwick": [
+            [
+                "Northumberland",
+                "COUNTY_TOWN_OF"
+            ]
+        ],
+        "Islandshire": [
+            [
+                "Northumberland",
+                "INCORPORATED_INTO"
+            ]
+        ],
+        "Bedlingtonshire": [
+            [
+                "Northumberland",
+                "INCORPORATED_INTO"
+            ]
+        ],
+        "Norhamshire": [
+            [
+                "Northumberland",
+                "INCORPORATED_INTO"
+            ]
+        ],
+        "Northumberland": [
+            [
+                "Northd",
+                "ABBREVIATED_AS"
+            ],
+            [
+                "North East England",
+                "LOCATED_IN"
+            ],
+            [
+                "County",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "County",
+                "INSTANCE_OF"
+            ],
+            [
+                "England",
+                "LOCATED_IN"
+            ],
+            [
+                "England",
+                "NORTHERNMOST_COUNTY_OF"
+            ],
+            [
+                "England",
+                "HAS_HIGHEST_CASTLE_COUNT"
+            ],
+            [
+                "Cumbria",
+                "BORDERS_WEST"
+            ],
+            [
+                "Newcastle upon Tyne",
+                "INCLUDED"
+            ],
+            [
+                "Tyne and Wear",
+                "BORDERS_SOUTH"
+            ],
+            [
+                "Tudor period",
+                "EXPANDED_IN"
+            ],
+            [
+                "Berwick-upon-Tweed",
+                "ANNEXED"
+            ],
+            [
+                "Tynedale",
+                "ANNEXED"
+            ],
+            [
+                "Tynemouth",
+                "ANNEXED"
+            ],
+            [
+                "Redesdale",
+                "ANNEXED"
+            ],
+            [
+                "Hexhamshire",
+                "ANNEXED"
+            ],
+            [
+                "Anglo-Scottish border",
+                "LOCATED_ON"
+            ],
+            [
+                "battles",
+                "SITE_OF"
+            ],
+            [
+                "undeveloped landscape",
+                "NOTED_FOR"
+            ],
+            [
+                "high moorland",
+                "FEATURES"
+            ],
+            [
+                "62 people per square kilometre",
+                "HAS_POPULATION_DENSITY"
+            ],
+            [
+                "Land of the people living north of the River Humber",
+                "ORIGINALLY_MEANT"
+            ],
+            [
+                "Land of the people living north of the River Humber",
+                "FORMS_CORE_OF"
+            ],
+            [
+                "Frontier zone",
+                "SERVED_AS"
+            ],
+            [
+                "Scotland",
+                "BORDERED"
+            ],
+            [
+                "Hadrian's Wall",
+                "LAY_NORTH_OF"
+            ],
+            [
+                "North Sea coastline",
+                "BORDERS_EAST"
+            ],
+            [
+                "Medieval times",
+                "MAINTAINED_BORDER_POSITION"
+            ],
+            [
+                "Alnwick Castle",
+                "CONTAINS"
+            ],
+            [
+                "Scottish Borders",
+                "BORDERS_NORTH"
+            ],
+            [
+                "Bamburgh Castle",
+                "CONTAINS"
+            ],
+            [
+                "Dunstanburgh Castle",
+                "CONTAINS"
+            ],
+            [
+                "Newcastle Castle",
+                "CONTAINS"
+            ],
+            [
+                "County Durham",
+                "BORDERS_SOUTH"
+            ],
+            [
+                "Warkworth Castle",
+                "CONTAINS"
+            ]
+        ],
+        "Tynemouth": [
+            [
+                "Tyne and Wear",
+                "TRANSFERRED_TO"
+            ],
+            [
+                "North Tyneside",
+                "LOCATED_IN"
+            ],
+            [
+                "Local Government Act 1972",
+                "TRANSFERRED_UNDER"
+            ]
+        ],
+        "high moorland": [
+            [
+                "Northumberland National Park",
+                "PROTECTED_AS"
+            ],
+            [
+                "Cheviot Hills",
+                "LOCATED_WEST_OF"
+            ]
+        ],
+        "Northumberland National Park": [
+            [
+                "high moorland",
+                "PROTECTS"
+            ]
+        ],
+        "Trimontium": [
+            [
+                "Melrose",
+                "ALSO_KNOWN_AS"
+            ]
+        ],
+        "North Sea coastline": [
+            [
+                "long distance path",
+                "CONTAINS"
+            ]
+        ]
+    },
+    "3hwrjooet52wxl18ftcikld5ao4sei": {
+        "Rio de Janeiro: Carioca Landscapes between the Mountain and the Sea": [
+            [
+                "Rio de Janeiro",
+                "LOCATED_IN"
+            ],
+            [
+                "Cultural Landscape",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "World Heritage Site",
+                "CLASSIFIED_AS"
+            ]
+        ],
+        "Portuguese": [
+            [
+                "Rio de Janeiro",
+                "FOUNDED"
+            ]
+        ],
+        "Queen Maria I of Portugal": [
+            [
+                "Rio de Janeiro",
+                "HELD_COURT_IN"
+            ],
+            [
+                "Brazil",
+                "ELEVATED_STATUS_OF"
+            ]
+        ],
+        "Rio de Janeiro": [
+            [
+                "River of January",
+                "TRANSLATES_TO"
+            ],
+            [
+                "Brazil",
+                "LOCATED_IN"
+            ],
+            [
+                "Americas",
+                "LOCATED_IN"
+            ],
+            [
+                "Second-most populous municipality in Brazil",
+                "HAS_POPULATION_STATUS"
+            ],
+            [
+                "Sixth-most populous in the Americas",
+                "HAS_POPULATION_STATUS"
+            ],
+            [
+                "Rio de Janeiro metropolitan area",
+                "ANCHORS"
+            ],
+            [
+                "State of Rio de Janeiro",
+                "FUNCTIONS_AS_CAPITAL"
+            ],
+            [
+                "Captaincy of Rio de Janeiro",
+                "HOUSED_SEAT_FOR"
+            ],
+            [
+                "State of Brazil",
+                "BECAME_CAPITAL_OF"
+            ],
+            [
+                "Portuguese Royal Court",
+                "BECAME_SEAT_OF"
+            ],
+            [
+                "Lusitanian monarchy",
+                "REMAINED_CAPITAL_OF"
+            ],
+            [
+                "Empire of Brazil",
+                "BECAME_CAPITAL_OF"
+            ],
+            [
+                "Republican Brazil",
+                "BECAME_CAPITAL_OF"
+            ]
+        ],
+        "Rio de Janeiro metropolitan area": [
+            [
+                "Brazil",
+                "LOCATED_IN"
+            ],
+            [
+                "Americas",
+                "LOCATED_IN"
+            ],
+            [
+                "Sixth-most populous in the Americas",
+                "HAS_POPULATION_STATUS"
+            ]
+        ],
+        "State of Rio de Janeiro": [
+            [
+                "Brazil",
+                "LOCATED_IN"
+            ]
+        ],
+        "Portuguese Royal Court": [
+            [
+                "Brazil",
+                "TRANSFERRED_TO"
+            ],
+            [
+                "Portugal",
+                "TRANSFERRED_FROM"
+            ]
+        ],
+        "UNESCO": [
+            [
+                "Rio de Janeiro: Carioca Landscapes between the Mountain and the Sea",
+                "DESIGNATED"
+            ],
+            [
+                "1 July 2012",
+                "MADE_DESIGNATION_ON"
+            ]
+        ],
+        "Captaincy of Rio de Janeiro": [
+            [
+                "Portuguese Empire",
+                "BELONGED_TO"
+            ]
+        ],
+        "State of Brazil": [
+            [
+                "Portuguese Empire",
+                "BELONGED_TO"
+            ]
+        ],
+        "Prince Regent": [
+            [
+                "Queen Maria I of Portugal",
+                "SON_OF"
+            ],
+            [
+                "Queen Maria I of Portugal",
+                "ACTED_AS_REGENT"
+            ],
+            [
+                "King Jo\u00e3o VI of Portugal",
+                "LATER_BECAME"
+            ]
+        ],
+        "Transfer of the Portuguese Royal Court": [
+            [
+                "Colonial Capital",
+                "SHIFTED"
+            ]
+        ],
+        "Empire of Brazil": [
+            [
+                "Independent Monarchy",
+                "OPERATED_AS"
+            ]
+        ],
+        "Capital of Brazil": [
+            [
+                "Bras\u00edlia",
+                "TRANSFERRED_TO"
+            ]
+        ],
+        "Brazil": [
+            [
+                "United Kingdom of Portugal, Brazil, and Algarves",
+                "BECAME_KINGDOM_WITHIN"
+            ]
+        ]
+    },
+    "39owyr0epkrlzldd9aodkpm63cryf0": {
+        "Reddy Fox": [
+            [
+                "Danny Meadow Mouse",
+                "HUNTS"
+            ]
+        ],
+        "Billy Mink": [
+            [
+                "Danny Meadow Mouse",
+                "HUNTS"
+            ]
+        ],
+        "Shadow the Weasel": [
+            [
+                "Danny Meadow Mouse",
+                "HUNTS"
+            ]
+        ],
+        "Whitetail the Marsh Hawk": [
+            [
+                "Danny Meadow Mouse",
+                "HUNTS"
+            ],
+            [
+                "Predators",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "Marsh Hawk",
+                "SPECIES"
+            ]
+        ],
+        "Hooty the Owl": [
+            [
+                "Danny Meadow Mouse",
+                "HUNTS"
+            ],
+            [
+                "Night",
+                "PREFERS_HUNTING"
+            ],
+            [
+                "Night",
+                "HUNTS_AT"
+            ],
+            [
+                "Predators",
+                "CLASSIFIED_AS"
+            ],
+            [
+                "Owl",
+                "SPECIES"
+            ]
+        ],
+        "Predators": [
+            [
+                "Danny Meadow Mouse",
+                "HUNTS"
+            ]
+        ],
+        "Furry-coated people": [
+            [
+                "Danny Meadow Mouse",
+                "DESIRE_TO_EAT"
+            ]
+        ],
+        "Feather-wearers": [
+            [
+                "Danny Meadow Mouse",
+                "DESIRE_TO_EAT"
+            ]
+        ],
+        "Certain creatures": [
+            [
+                "Danny Meadow Mouse",
+                "FEIGN_FRIENDSHIP_WITH"
+            ]
+        ],
+        "Tunnels": [
+            [
+                "Danny Meadow Mouse",
+                "HID"
+            ]
+        ],
+        "Danny Meadow Mouse": [
+            [
+                "Hide and Seek",
+                "PLAYS"
+            ],
+            [
+                "Hide and Seek",
+                "TREATS_LIFE_AS"
+            ],
+            [
+                "Fatness",
+                "EXHIBITS"
+            ],
+            [
+                "Certain creatures",
+                "WATCHES"
+            ],
+            [
+                "Peter Rabbit",
+                "TRUSTS"
+            ],
+            [
+                "Jimmy Skunk",
+                "TRUSTS"
+            ],
+            [
+                "Striped Chipmunk",
+                "TRUSTS"
+            ],
+            [
+                "Happy Jack Squirrel",
+                "TRUSTS"
+            ],
+            [
+                "Reddy Fox",
+                "GUARDS_AGAINST"
+            ],
+            [
+                "Billy Mink",
+                "GUARDS_AGAINST"
+            ],
+            [
+                "Shadow the Weasel",
+                "GUARDS_AGAINST"
+            ],
+            [
+                "Whitetail the Marsh Hawk",
+                "GUARDS_AGAINST"
+            ],
+            [
+                "Hooty the Owl",
+                "GUARDS_AGAINST"
+            ],
+            [
+                "Stout-heartedness",
+                "HAS_TRAIT"
+            ],
+            [
+                "Warm Coat",
+                "POSSESSES"
+            ],
+            [
+                "Warm Coat",
+                "SNUGGLED_IN"
+            ],
+            [
+                "House Of Grass",
+                "LIVES_IN"
+            ],
+            [
+                "House Of Grass",
+                "WAITED_IN"
+            ],
+            [
+                "Snow",
+                "LIKED"
+            ],
+            [
+                "Snow",
+                "DUG_IN"
+            ],
+            [
+                "Snow",
+                "SCAMPERED_ON"
+            ],
+            [
+                "Tunnels",
+                "LIKED"
+            ],
+            [
+                "Tunnels",
+                "MADE"
+            ],
+            [
+                "Tunnels",
+                "TRAVELED_THROUGH"
+            ],
+            [
+                "Other Animals",
+                "HID_FROM"
+            ],
+            [
+                "Other Animals",
+                "VERIFIED_ABSENCE_OF"
+            ],
+            [
+                "Round Doorway",
+                "MADE"
+            ],
+            [
+                "Round Doorway",
+                "PEEPED_THROUGH"
+            ],
+            [
+                "Round Doorway",
+                "SCAMPERED_FROM"
+            ],
+            [
+                "White World",
+                "LOOKED_AT"
+            ],
+            [
+                "White World",
+                "PEEPED_AT"
+            ],
+            [
+                "Fresh Cold Air",
+                "BREATHED"
+            ],
+            [
+                "Another Doorway",
+                "SCAMPERED_TO"
+            ],
+            [
+                "Footprints",
+                "MADE"
+            ]
+        ],
+        "Snow": [
+            [
+                "Green Meadows",
+                "COVERED"
+            ]
+        ],
+        "Brother North Wind": [
+            [
+                "Green Meadows",
+                "BLEW_ACROSS"
+            ],
+            [
+                "Snow Clouds",
+                "TORE_APART"
+            ],
+            [
+                "Snow",
+                "SHOOK_OUT"
+            ]
+        ],
+        "Footprints": [
+            [
+                "Snow",
+                "LOCATED_ON"
+            ],
+            [
+                "Prettiest",
+                "DESCRIBED_AS"
+            ],
+            [
+                "Little",
+                "DESCRIBED_AS"
+            ]
+        ],
+        "Round Doorway": [
+            [
+                "Stiff Stalk Of Grass",
+                "LOCATED_BESIDE"
+            ]
+        ]
+    },
+    "3pwwm24lhsymjlaj8bbc1t4f0hq82u": {
+        "Ormsgill": [
+            [
+                "Nares",
+                "SPOKE_TO"
+            ],
+            [
+                "Nares",
+                "LOOKED_AT"
+            ],
+            [
+                "The Man",
+                "ENCOUNTERED"
+            ],
+            [
+                "An hour earlier",
+                "ENCOUNTERED_AT_TIME"
+            ],
+            [
+                "Vast morass",
+                "VIEWED"
+            ],
+            [
+                "Man With Rifle",
+                "FAILS_TO_UNDERSTAND"
+            ],
+            [
+                "Scattered huts",
+                "LOOKED_THROUGH"
+            ],
+            [
+                "Next Question",
+                "AUTHORED"
+            ],
+            [
+                "Questions",
+                "ASKED"
+            ],
+            [
+                "Hot white sand",
+                "LAY_IN"
+            ]
+        ],
+        "Man With Rifle": [
+            [
+                "Nares",
+                "SQUATTED_NEAR"
+            ],
+            [
+                "Nares",
+                "PROVIDED_INFORMATION_TO"
+            ],
+            [
+                "Snider rifle",
+                "OWNED"
+            ],
+            [
+                "Snider rifle",
+                "POSSESSED"
+            ],
+            [
+                "Muscular build",
+                "DISPLAYED"
+            ],
+            [
+                "Heavy expressionless face",
+                "DISPLAYED"
+            ],
+            [
+                "Vacantly unconcerned",
+                "DISPLAYED"
+            ],
+            [
+                "Next Question",
+                "WAITED_FOR"
+            ],
+            [
+                "Ormsgill",
+                "SQUATTED_NEAR"
+            ],
+            [
+                "Ormsgill",
+                "PROVIDED_INFORMATION_TO"
+            ]
+        ],
+        "Negroes": [
+            [
+                "Nares",
+                "RARELY_AGREE_WITH"
+            ],
+            [
+                "Ormsgill",
+                "RARELY_AGREE_WITH"
+            ]
+        ],
+        "Nares": [
+            [
+                "Provided Information",
+                "CONSIDERS_CORRECT"
+            ],
+            [
+                "Empty Hut",
+                "SAT_AGAINST"
+            ],
+            [
+                "The Man",
+                "ENCOUNTERED"
+            ],
+            [
+                "An hour earlier",
+                "ENCOUNTERED_AT_TIME"
+            ],
+            [
+                "Vast morass",
+                "VIEWED"
+            ],
+            [
+                "Man With Rifle",
+                "FAILS_TO_UNDERSTAND"
+            ],
+            [
+                "Scattered huts",
+                "LOOKED_THROUGH"
+            ],
+            [
+                "Next Question",
+                "AUTHORED"
+            ],
+            [
+                "Questions",
+                "ASKED"
+            ],
+            [
+                "Ormsgill",
+                "SPOKE_TO"
+            ],
+            [
+                "Ormsgill",
+                "NODDED_AT"
+            ]
+        ],
+        "Cotton Cloth": [
+            [
+                "Man's Hips",
+                "HUNG_FROM"
+            ]
+        ],
+        "Snider rifle": [
+            [
+                "The Man",
+                "LAY_BESIDE"
+            ],
+            [
+                "Man With Rifle",
+                "LAY_BESIDE"
+            ]
+        ],
+        "The Man": [
+            [
+                "Muscular build",
+                "POSSESSED_PHYSIQUE"
+            ],
+            [
+                "Heavy expressionless face",
+                "HAD_FACIAL_FEATURES"
+            ],
+            [
+                "Ormsgill's questions",
+                "EVADED"
+            ],
+            [
+                "Nares's questions",
+                "EVADED"
+            ],
+            [
+                "Vacantly unconcerned",
+                "DISPLAYED_DEMEANOR"
+            ]
+        ],
+        "The Man's face": [
+            [
+                "The Man's thoughts",
+                "CONCEALED"
+            ],
+            [
+                "The Man's intelligence",
+                "CAST_DOUBT_ON"
+            ]
+        ],
+        "Heavy dingy sky": [
+            [
+                "Vast morass",
+                "HUNG_OVER"
+            ]
+        ],
+        "Thin haze": [
+            [
+                "Vast morass",
+                "FLOATED_OVER"
+            ],
+            [
+                "Forest",
+                "STREAKED"
+            ]
+        ],
+        "Deserted village": [
+            [
+                "Vast morass",
+                "BORDERED"
+            ]
+        ],
+        "Ormsgill's questions": [
+            [
+                "The Man's activities",
+                "CONCERNED"
+            ]
+        ],
+        "Nares's questions": [
+            [
+                "The Man's activities",
+                "CONCERNED"
+            ]
+        ],
+        "Morning": [
+            [
+                "Oppressive heat",
+                "EXHIBITED_WEATHER"
+            ]
+        ],
+        "Vast morass": [
+            [
+                "Interior",
+                "STRETCHED_TOWARDS"
+            ]
+        ],
+        "Forest": [
+            [
+                "Vast morass edge",
+                "CREPT_TOWARDS"
+            ]
+        ],
+        "Carriers": [
+            [
+                "White blue and ebony",
+                "DISPLAYED_COLORS"
+            ],
+            [
+                "Deserted village",
+                "STOPPED_IN"
+            ],
+            [
+                "Mission Station",
+                "MARCHED_FROM"
+            ],
+            [
+                "Arduous March",
+                "COMPLETED"
+            ],
+            [
+                "Hot white sand",
+                "LAY_IN"
+            ]
+        ],
+        "Blotches": [
+            [
+                "Ebony",
+                "HAD_COLOR"
+            ],
+            [
+                "White",
+                "HAD_COLOR"
+            ],
+            [
+                "Blue",
+                "HAD_COLOR"
+            ]
+        ],
+        "Negro": [
+            [
+                "Time",
+                "DID_NOT_VALUE"
+            ]
+        ]
+    },
+    "3w2lolrxlbfni6t5wqngs6le8llkre": {
+        "Reston": [
+            [
+                "Virginia",
+                "LOCATED_IN"
+            ]
+        ],
+        "Lakewood": [
+            [
+                "Colorado",
+                "LOCATED_IN"
+            ]
+        ],
+        "Menlo Park": [
+            [
+                "California",
+                "LOCATED_IN"
+            ]
+        ],
+        "USGS": [
+            [
+                "Classification of public lands",
+                "CHARGED_WITH"
+            ],
+            [
+                "Examination of geological structure",
+                "CHARGED_WITH"
+            ],
+            [
+                "Examination of mineral resources",
+                "CHARGED_WITH"
+            ],
+            [
+                "Examination of products of national domain",
+                "CHARGED_WITH"
+            ],
+            [
+                "March 3, 1879",
+                "CREATED_ON"
+            ],
+            [
+                "Act of Congress",
+                "CREATED_BY"
+            ],
+            [
+                "Menlo Park",
+                "HAS_OFFICE_IN"
+            ],
+            [
+                "Lakewood",
+                "HAS_OFFICE_NEAR"
+            ],
+            [
+                "Denver Federal Center",
+                "HAS_OFFICE_AT"
+            ],
+            [
+                "science for a changing world",
+                "USES_MOTTO"
+            ],
+            [
+                "Earth Science in the Public Service",
+                "USED_SLOGAN"
+            ],
+            [
+                "Vast lands",
+                "NEEDED_TO_INVENTORY"
+            ]
+        ],
+        "science for a changing world": [
+            [
+                "August 1997",
+                "IN_USE_SINCE"
+            ]
+        ],
+        "Earth Science in the Public Service": [
+            [
+                "USGS hundredth anniversary",
+                "ADOPTED_DURING"
+            ]
+        ],
+        "National Academy of Sciences": [
+            [
+                "National Academy of Sciences report",
+                "PRODUCED_REPORT"
+            ]
+        ],
+        "National Academy of Sciences report": [
+            [
+                "USGS",
+                "PROMPTED_CREATION_OF"
+            ]
+        ],
+        "Congress": [
+            [
+                "Act of Congress",
+                "PASSED"
+            ]
+        ],
+        "Louisiana Purchase": [
+            [
+                "United States",
+                "ADDED_LANDS_TO"
+            ]
+        ],
+        "Mexican-American War": [
+            [
+                "United States",
+                "ADDED_LANDS_TO"
+            ]
+        ],
+        "Natural Hazards": [
+            [
+                "United States",
+                "THREATEN"
+            ]
+        ],
+        "United States Geological Survey": [
+            [
+                "United States Government",
+                "BELONGS_TO"
+            ],
+            [
+                "Reston",
+                "HEADQUARTERED_IN"
+            ],
+            [
+                "Regulatory Responsibility",
+                "LACKS"
+            ],
+            [
+                "Menlo Park",
+                "HAS_OFFICE_IN"
+            ],
+            [
+                "8670 People",
+                "EMPLOYS"
+            ],
+            [
+                "Lakewood",
+                "HAS_OFFICE_NEAR"
+            ],
+            [
+                "Denver Federal Center",
+                "HAS_OFFICE_AT"
+            ],
+            [
+                "Fact-Finding Research Organization",
+                "FUNCTIONS_AS"
+            ],
+            [
+                "Scientific Agency",
+                "FUNCTIONS_AS"
+            ],
+            [
+                "Biology",
+                "INCLUDES_DISCIPLINE"
+            ],
+            [
+                "Geography",
+                "INCLUDES_DISCIPLINE"
+            ],
+            [
+                "Geology",
+                "INCLUDES_DISCIPLINE"
+            ],
+            [
+                "Hydrology",
+                "INCLUDES_DISCIPLINE"
+            ],
+            [
+                "United States Department of the Interior",
+                "BUREAU_OF"
+            ],
+            [
+                "United States Department of the Interior",
+                "ONLY_SCIENTIFIC_AGENCY_OF"
+            ]
+        ],
+        "United States Geological Survey Scientists": [
+            [
+                "United States Natural Resources",
+                "STUDY"
+            ],
+            [
+                "Natural Hazards",
+                "STUDY"
+            ],
+            [
+                "United States Landscape",
+                "STUDY"
+            ]
+        ]
+    },
+    "3jpsl1dz5szwrvsrrstap8d824han0": {
+        "Hubert Joseph Schlafly": [
+            [
+                "TelePrompTer Corporation",
+                "FOUNDED"
+            ],
+            [
+                "Jobs",
+                "LEFT"
+            ],
+            [
+                "Teleprompter",
+                "INVENTED"
+            ],
+            [
+                "Electrical Engineer",
+                "WORKED_AS"
+            ],
+            [
+                "Television Speech",
+                "IMPROVED"
+            ],
+            [
+                "Commercial Sales",
+                "ANTICIPATED"
+            ]
+        ],
+        "Teleprompter": [
+            [
+                "Television Actors",
+                "ASSISTS"
+            ],
+            [
+                "The First Hundred Years",
+                "DEBUTED_ON"
+            ],
+            [
+                "Words",
+                "STOPPED_DISPLAYING"
+            ],
+            [
+                "Live Television Broadcasts",
+                "BECAME_STANDARD_FOR"
+            ]
+        ],
+        "Fred Barton": [
+            [
+                "TelePrompTer Corporation",
+                "FOUNDED"
+            ],
+            [
+                "Actor",
+                "WORKED_AS"
+            ],
+            [
+                "Hubert Joseph Schlafly",
+                "WORKED_WITH"
+            ],
+            [
+                "Teleprompter",
+                "CONCEIVED"
+            ]
+        ],
+        "Irving Kahn": [
+            [
+                "TelePrompTer Corporation",
+                "FOUNDED"
+            ],
+            [
+                "Vice-President",
+                "WORKED_AS"
+            ],
+            [
+                "20thCentury Fox",
+                "WORKED_AT"
+            ],
+            [
+                "Radio and Television",
+                "OVERSAW"
+            ],
+            [
+                "Hubert Joseph Schlafly",
+                "WORKED_WITH"
+            ]
+        ],
+        "Printed Paper": [
+            [
+                "Big Letters",
+                "FEATURED"
+            ]
+        ],
+        "The First Hundred Years": [
+            [
+                "Television Program",
+                "BROADCAST_AS"
+            ]
+        ],
+        "Later Teleprompter Versions": [
+            [
+                "Television Screens",
+                "USED"
+            ]
+        ],
+        "Television Screens": [
+            [
+                "Words",
+                "DISPLAYED"
+            ]
+        ],
+        "TelePrompTer Corporation": [
+            [
+                "Teleprompter",
+                "SOLD"
+            ]
+        ],
+        "Hub Schlafly": [
+            [
+                "Teleprompter",
+                "INVENTED"
+            ]
+        ],
+        "Co-workers": [
+            [
+                "Teleprompter",
+                "INVENTED"
+            ]
+        ],
+        "Herbert Hoover": [
+            [
+                "Teleprompter",
+                "USED"
+            ],
+            [
+                "Former President",
+                "HELD_TITLE"
+            ],
+            [
+                "Republican National Convention",
+                "SPOKE_AT"
+            ],
+            [
+                "Speech",
+                "STOPPED_READING"
+            ],
+            [
+                "Unscripted Subject",
+                "TALKED_ABOUT"
+            ],
+            [
+                "Teleprompter",
+                "PIONEERED_USE_OF"
+            ],
+            [
+                "Speech",
+                "WANTED_TO_CONTINUE"
+            ],
+            [
+                "Teleprompter",
+                "REQUESTED_RESTART_OF"
+            ]
+        ],
+        "Republican National Convention": [
+            [
+                "Chicago",
+                "LOCATED_IN"
+            ]
+        ],
+        "Chicago": [
+            [
+                "USA",
+                "LOCATED_IN"
+            ]
+        ],
+        "First Teleprompter": [
+            [
+                "Printed Paper",
+                "USED"
+            ]
+        ],
+        "Viewers": [
+            [
+                "Teleprompter",
+                "BECAME_AWARE_OF"
+            ]
+        ],
+        "Reporters": [
+            [
+                "Incident",
+                "WROTE_ABOUT"
+            ],
+            [
+                "Teleprompter",
+                "GENERATED_PUBLICITY_FOR"
+            ]
+        ],
+        "Politicians": [
+            [
+                "Prepared Statements",
+                "READ"
+            ],
+            [
+                "Teleprompter",
+                "USED"
+            ],
+            [
+                "Television Camera",
+                "FACED"
+            ],
+            [
+                "Notes",
+                "AVOIDED_LOOKING_AT"
+            ]
+        ]
+    }
+}

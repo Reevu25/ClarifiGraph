@@ -83,7 +83,7 @@ from .kg_pipeline.step2a_prior_turns import (
     find_ancestor_edges,
     generate_prior_turns_for_relation,
 )
-from .kg_pipeline.step2_dialogue_generation.gemini_story_helper_v2 import run_story_pipeline
+from .kg_pipeline.step2_dialogue_generation.dialogue_generator import run_story_pipeline
 from .kg_pipeline.step3_postprocessing.postprocess_v2 import (
     load_story_text,
     postprocess_relation,

@@ -154,3 +154,165 @@ def collapse_redundant_subforks(tree: dict) -> dict:
     are collapsed.
     """
     return _collapse_redundant_subforks(tree, set())
+
+
+def _collapse_self_recurrence(node: dict, ancestor_entities: FrozenSet[str]) -> dict:
+    """Collapse a fork that re-offers an entity the user already chose upstream.
+
+    Genuine multi-hop clarification introduces a *new* entity at each fork. When a
+    fork instead re-offers an entity already committed to earlier on the path
+    (e.g. pick "Judson Laipply" -> then asked "YouTube, *Judson Laipply*, or ...?"),
+    that re-presentation is redundant: the user has already named the entity, so the
+    fork should resolve to that entity's own direct answer rather than ask again.
+
+    A re-offered entity can only ever be the stop-here self-option
+    ``[entity, target_relation]`` — the node-level no-revisit guard in
+    ``clarify_all_ambiguity`` already prevents *continue*-candidates from stepping
+    onto a path node — so the redundant branch is always a leaf carrying that
+    entity's direct target answers. We resolve the whole fork to those answers; any
+    sibling branches are onward hops past the already-chosen entity (not what the
+    user asked for) and are dropped with it.
+    """
+    if not isinstance(node, dict) or node.get("error") is True:
+        return node
+    if node.get("ambiguous") is False:
+        return node
+
+    options = node.get("clarificationOptions", [])
+    user = node.get("user", {})
+
+    redundant_entities = [
+        opt[0] for opt in options
+        if isinstance(opt, list) and opt and opt[0] in ancestor_entities
+    ]
+    if redundant_entities:
+        answers: List[List[str]] = []
+        seen: Set[Tuple[str, ...]] = set()
+        for entity in redundant_entities:
+            child = user.get(entity, {})
+            # Self-option is a leaf by construction; fall back to a leaf-answer
+            # union only if that invariant is ever violated, so we never emit an
+            # ambiguous node with an empty FinalAnswer.
+            child_answers = child.get("FinalAnswer") if isinstance(child, dict) else None
+            if not child_answers:
+                leaf_sets = _collect_leaf_answers(child)
+                child_answers = _union_final_answer(leaf_sets) if leaf_sets else []
+            for entry in child_answers:
+                key = tuple(entry)
+                if key not in seen:
+                    seen.add(key)
+                    answers.append(list(entry))
+        return {
+            "ambiguous": False,
+            "currentPath": list(node.get("currentPath", [])),
+            "FinalAnswer": answers,
+        }
+
+    new_user = {}
+    any_changed = False
+    for key, child in user.items():
+        collapsed_child = _collapse_self_recurrence(child, ancestor_entities | {key})
+        new_user[key] = collapsed_child
+        if collapsed_child is not child:
+            any_changed = True
+
+    if not any_changed:
+        return node
+
+    working = dict(node)
+    working["user"] = new_user
+    return working
+
+
+def collapse_self_recurrence(tree: dict) -> dict:
+    """Top-level entry: collapse forks that re-offer an already-chosen entity.
+
+    Run *after* ``collapse_redundant_subforks``. The root receives an empty
+    ancestor set, so the first clarification turn is never collapsed — only nested
+    forks that redundantly re-present an upstream choice are.
+    """
+    return _collapse_self_recurrence(tree, frozenset())
+
+
+def _dedup_answer_options(node: dict, direct_subjects: FrozenSet[str]) -> dict:
+    """Drop redundant *drift* clarification options that add no new answer.
+
+    A clarification turn only earns its keep if each option leads somewhere the
+    others don't. But "distinctness" must not punish genuine entities: in the KG the
+    answer is only the bare target node, so two real sources can share a coarse
+    answer (e.g. Herbert Hoover and Politicians both "USED -> Teleprompter"). Those
+    are kept — they are *direct subjects* of the relation and each is a legitimate
+    clarification the dialogue stage fleshes out differently.
+
+    Only *drift* options are de-duplicated: an option whose entity is **not** a
+    direct subject of the relation reaches its answer by multi-hop navigation
+    (e.g. several paths all wandering to "YouTube was CREATED"). A drift option is
+    dropped when its full answer-set already appears among the options kept so far
+    (direct or drift). A drift option that is the *only* route to some answer-set
+    survives, so no answer is ever lost.
+
+    Processed bottom-up. If pruning leaves a single surviving option, the fork is a
+    no-op choice and is replaced by that option's subtree (its own internal
+    distinctions are preserved).
+    """
+    if not isinstance(node, dict) or node.get("error") is True:
+        return node
+    if node.get("ambiguous") is False:
+        return node
+
+    user = node.get("user", {})
+    options = node.get("clarificationOptions", [])
+
+    new_user: Dict[str, dict] = {}
+    any_child_changed = False
+    for key, child in user.items():
+        deduped = _dedup_answer_options(child, direct_subjects)
+        new_user[key] = deduped
+        if deduped is not child:
+            any_child_changed = True
+
+    kept_options: List[list] = []
+    kept_user: Dict[str, dict] = {}
+    kept_signatures: Set[object] = set()
+    for option in options:
+        if not (isinstance(option, list) and option):
+            continue
+        entity = option[0]
+        child = new_user.get(entity)
+        answer_sets = _collect_leaf_answers(child) if isinstance(child, dict) else None
+        signature: object
+        if answer_sets is None:
+            signature = ("__unresolved__", len(kept_options))
+        else:
+            signature = frozenset(answer_sets)
+
+        is_direct = entity in direct_subjects
+        # Direct subjects are always kept. A drift option is dropped only when its
+        # answer-set is already covered by a previously-kept option.
+        if not is_direct and signature in kept_signatures:
+            continue
+        kept_options.append(option)
+        kept_user[entity] = child
+        kept_signatures.add(signature)
+
+    dropped_any = len(kept_options) != len(options)
+    if not dropped_any and not any_child_changed:
+        return node
+
+    if len(kept_options) == 1:
+        # A one-way "choice" is no choice; promote the surviving subtree.
+        return kept_user[kept_options[0][0]]
+
+    working = dict(node)
+    working["clarificationOptions"] = kept_options
+    working["user"] = kept_user
+    return working
+
+
+def dedup_answer_options(tree: dict, direct_subjects: FrozenSet[str]) -> dict:
+    """Top-level entry: drop redundant multi-hop drift options that add no new answer.
+
+    ``direct_subjects`` is the set of entities that are a subject of the target
+    relation in the story graph; options keyed by such an entity are never dropped.
+    """
+    return _dedup_answer_options(tree, frozenset(direct_subjects))

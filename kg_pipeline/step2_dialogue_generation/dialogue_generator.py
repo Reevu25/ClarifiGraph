@@ -1,12 +1,12 @@
 """
-Gemini-powered multi-turn dialogue generation from ambiguity trees — v2.
+Multi-turn clarification-dialogue generation from ambiguity trees (Step 2).
 
-v2 changes: adds OpenRouter as a third LLM backend (after Gemini and GROQ).
-Priority order: Gemini → GROQ → OpenRouter.
+Backend-agnostic: the LLM client chains Gemini → GROQ → OpenRouter
+(priority order), so this module is not tied to any single provider.
 
 Uses 4 prompt templates (initial question, clarification question,
-user reply, final answer) and DFS traversal to generate complete
-conversational disambiguation datasets.
+user reply, final answer) and DFS traversal of the ambiguity tree to
+generate complete conversational disambiguation datasets.
 """
 
 import json
@@ -115,7 +115,7 @@ class _OpenRouterShim:
         return _TextResponse(self.generate_text(prompt, verbose=False))
 
 
-class GeminiStoryHelper:
+class DialogueGenerator:
     INITIAL_QUESTION_TEMPLATE = """
 You are a dataset generation system.
 Your task is to generate ONLY a single user question.
@@ -165,18 +165,24 @@ Original ambiguous user question:
 Target relation under clarification:
 {rel}
 
-Available options:
+Available options (each line is "<option name>" followed by the underlying fact that
+shows that entity's ROLE in the relation — who did what to whom):
 {options}
 
 Task:
 Generate ONE short, natural clarification question that asks the user to pick between the available options.
 The assistant is responding directly to the user's question above — keep it brief and on-point.
 
+Direction matters:
+- Each option names an entity, and the fact beside it shows that entity's role in the relation "{rel}".
+- The SAME entity may appear on different sides of the relation across options (e.g. as the one acting in one option and the one acted upon in another).
+- Phrase the clarification so the DIRECTION is unambiguous — distinguish "who {rel} someone" from "who was {rel} by someone" — instead of merely listing the entity names. Use the facts to decide the correct direction; do NOT assume the option entity is always the answer.
+
 Strict requirements:
-- The clarification question MUST explicitly mention ALL provided options.
+- The clarification question MUST explicitly mention every option's "<option name>".
 - The clarification question MUST ask the user to choose exactly ONE option.
 - Do NOT introduce new entities or concepts not already in the options or story.
-- Do NOT answer the question.
+- Do NOT answer the question (do not reveal the fact's resolved value as the answer).
 - Do NOT repeat the original question verbatim.
 - Do NOT add preamble phrases like "Just to clarify", "To make sure I understand", or "I want to confirm".
 - Start directly with the question — e.g. "Are you asking about X or Y?"
@@ -320,18 +326,72 @@ Output rules:
             label=f"Initial question for relation '{relation}'",
         )
 
+    @staticmethod
+    def _resolved_objects(node: Dict[str, Any]) -> List[str]:
+        """Collect the resolved answer values (target-relation objects) under a branch.
+
+        Walks to the leaves and returns the first element of each ``FinalAnswer``
+        entry — the object of the target-relation fact that this branch resolves to.
+        Used to gloss each clarification option with its underlying fact so the LLM
+        can phrase the relation's direction correctly.
+        """
+        objects: List[str] = []
+        seen: set = set()
+
+        def _walk(current: Any) -> None:
+            if not isinstance(current, dict):
+                return
+            if current.get("ambiguous") is False:
+                for entry in current.get("FinalAnswer") or []:
+                    if isinstance(entry, list) and entry:
+                        value = entry[0]
+                        if value not in seen:
+                            seen.add(value)
+                            objects.append(value)
+            else:
+                for child in (current.get("user") or {}).values():
+                    _walk(child)
+
+        _walk(node)
+        return objects
+
+    def _format_option_facts(
+        self,
+        options: List[str],
+        target_relation: str,
+        option_facts: Optional[List[str]],
+    ) -> str:
+        """Render the options block, annotating each option with its underlying fact."""
+        rel_readable = target_relation.replace("_", " ").lower()
+        lines: List[str] = []
+        for index, option in enumerate(options):
+            fact = None
+            if option_facts is not None and index < len(option_facts):
+                fact = option_facts[index]
+            if fact:
+                lines.append(f'- "{option}"  (fact: {option} {rel_readable} {fact})')
+            else:
+                lines.append(f'- "{option}"')
+        return "\n".join(lines)
+
     def llm_clarification_question(
         self,
         relation: str,
         options: List[str],
         initial_question: str,
+        option_facts: Optional[List[str]] = None,
+        answer_relation: Optional[str] = None,
     ) -> str:
-        options_str = ", ".join(options)
+        # ``relation`` is the edge-relation label used as the question-bank key; the
+        # direction gloss should read in terms of the *answer* (target) relation,
+        # which is what each option's FinalAnswer is about.
+        rel_for_facts = answer_relation or relation
+        options_str = self._format_option_facts(options, rel_for_facts, option_facts)
         return self.generate_question_from_template(
             self.CLARIFICATION_QUESTION_TEMPLATE,
             {
                 "story": self.story_text,
-                "rel": relation,
+                "rel": rel_for_facts,
                 "options": options_str,
                 "initial_question": initial_question,
             },
@@ -348,11 +408,20 @@ Output rules:
             initial_question = self.llm_initial_question(relation)
             initial_questions = [initial_question]
 
-            def make_clarification_fn(rel: str, initial_q: str) -> Callable[[List[str]], str]:
-                def clarification_fn(options: List[str]) -> str:
-                    if rel == "@@start":
-                        return self.llm_clarification_question("entity", options, initial_q)
-                    return self.llm_clarification_question(rel, options, initial_q)
+            def make_clarification_fn(rel: str, initial_q: str) -> Callable[..., str]:
+                def clarification_fn(
+                    options: List[str],
+                    option_facts: Optional[List[str]] = None,
+                    answer_relation: Optional[str] = None,
+                ) -> str:
+                    relation_key = "entity" if rel == "@@start" else rel
+                    return self.llm_clarification_question(
+                        relation_key,
+                        options,
+                        initial_q,
+                        option_facts=option_facts,
+                        answer_relation=answer_relation,
+                    )
                 return clarification_fn
 
             question_bank[relation] = {
@@ -383,8 +452,12 @@ Output rules:
         relation: str,
         options: List[str],
         question_bank: QuestionBank,
+        option_facts: Optional[List[str]] = None,
+        answer_relation: Optional[str] = None,
     ) -> str:
-        return question_bank[relation]["clarification_fn"](options)
+        return question_bank[relation]["clarification_fn"](
+            options, option_facts, answer_relation,
+        )
 
     def dfs_generate_dialogues(
         self,
@@ -410,13 +483,24 @@ Output rules:
         options = [option for option, _ in clarification_options]
         relation = clarification_options[0][1]
 
+        # Gloss each option with the underlying fact (entity + target relation +
+        # resolved object) so the clarification prompt can phrase the relation's
+        # direction correctly instead of just listing entity names.
+        option_facts = [
+            ", ".join(self._resolved_objects(node["user"].get(option, {}))) or ""
+            for option in options
+        ]
+
         if relation == "@@start":
             clarification_question = self.start_clarification_question(
                 target_relation, options, question_bank,
+                option_facts=option_facts, answer_relation=target_relation,
             )
         else:
             clarification_fn = question_bank[relation]["clarification_fn"]
-            clarification_question = clarification_fn(options)
+            clarification_question = clarification_fn(
+                options, option_facts, target_relation,
+            )
 
         dialogue_with_clarification = dialogue_so_far + [
             {"speaker": "assistant", "text": clarification_question}
@@ -704,11 +788,11 @@ def run_story_pipeline(
     # (already ambiguous-only-filtered) tree — at any depth. We need the
     # top-level target relations AND every inner-edge relation appearing in
     # nested clarificationOptions, because the DFS dialogue generator looks
-    # those up too (gemini_story_helper_v2.py:425).
+    # those up too (see build_question_bank_llm / dfs_generate_dialogues).
     relations = _collect_referenced_relations(story_ambiguity_tree.get(story_id, {}))
     log(f"Building question bank for {len(relations)} referenced relation(s)")
 
-    helper = GeminiStoryHelper(
+    helper = DialogueGenerator(
         story_text=story_text,
         gemini_api_key=gemini_api_key,
         model_name=model_name,
