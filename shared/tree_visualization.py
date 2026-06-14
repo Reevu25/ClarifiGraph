@@ -123,6 +123,26 @@ def load_input_data(input_path: Path) -> Dict[str, Any]:
         )
 
 
+def _write_prior_turns(node: Dict[str, Any], file_obj: TextIO, content_prefix: str) -> None:
+    """Render a node's shared prior-context block (Step 2a) as Q/A pairs.
+
+    Prior turns are branch-independent and stored once on the relation root, so
+    this is called only at the root, not per branch.
+    """
+    prior_turns = node.get("prior_turns")
+    if not isinstance(prior_turns, list) or not prior_turns:
+        return
+    idx = 0
+    i = 0
+    while i + 1 < len(prior_turns):
+        idx += 1
+        q = prior_turns[i].get("text", "") if isinstance(prior_turns[i], dict) else ""
+        a = prior_turns[i + 1].get("text", "") if isinstance(prior_turns[i + 1], dict) else ""
+        file_obj.write(f"{content_prefix}├── \U0001f4dc Prior {idx} Q: \"{q}\"\n")
+        file_obj.write(f"{content_prefix}├── \U0001f4dc Prior {idx} A: \"{a}\"\n")
+        i += 2
+
+
 def save_tree_diagram(
     node: Dict[str, Any],
     file_obj: TextIO,
@@ -141,6 +161,10 @@ def save_tree_diagram(
             f"{prefix}{child_prefix}\u2514\u2500\u2500 \u2753 Clarification: \"{node.get('clarification_question', 'N/A')}\"\n"
         )
 
+        # Prior context turns (Step 2a) are branch-independent \u2014 render the single
+        # shared block once here, under the relation root, not per branch.
+        _write_prior_turns(node, file_obj, prefix + child_prefix + "    ")
+
         if "user" in node:
             keys = list(node["user"].keys())
             for index, key in enumerate(keys):
@@ -157,24 +181,6 @@ def save_tree_diagram(
     file_obj.write(f"{prefix}{connector}\U0001f5e3\ufe0f Reply: \"{user_reply}\"\n")
 
     content_prefix = prefix + child_prefix
-
-    # Render prior context turns (Step 2a output) if this branch has them.
-    prior_turns = node.get("prior_turns")
-    if isinstance(prior_turns, list) and prior_turns:
-        pairs = []
-        i = 0
-        while i + 1 < len(prior_turns):
-            q = prior_turns[i].get("text", "") if isinstance(prior_turns[i], dict) else ""
-            a = prior_turns[i + 1].get("text", "") if isinstance(prior_turns[i + 1], dict) else ""
-            pairs.append((q, a))
-            i += 2
-        for idx, (q, a) in enumerate(pairs, start=1):
-            file_obj.write(
-                f"{content_prefix}\u251c\u2500\u2500 \U0001f4dc Prior {idx} Q: \"{q}\"\n"
-            )
-            file_obj.write(
-                f"{content_prefix}\u251c\u2500\u2500 \U0001f4dc Prior {idx} A: \"{a}\"\n"
-            )
 
     if node.get("ambiguous"):
         clarification = node.get("clarification_question", "N/A")
