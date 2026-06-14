@@ -24,12 +24,13 @@ Usage (as module):
 
 import argparse
 import json
+import re
 import sys
 import time
 from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -80,8 +81,9 @@ from .shared.tree_visualization import write_visualization
 from .kg_pipeline.step1_ambiguity_detection.algo import process_story as step1_process_story
 from .kg_pipeline.step2a_prior_turns import (
     build_reverse_graph,
-    find_ancestor_edges,
+    find_shared_context_edges,
     generate_prior_turns_for_relation,
+    judge_contextual_ambiguity,
 )
 from .kg_pipeline.step2_dialogue_generation.dialogue_generator import run_story_pipeline
 from .kg_pipeline.step3_postprocessing.postprocess_v2 import (
@@ -408,13 +410,17 @@ def _step2_done(story_id: str, requested_k: int) -> bool:
     if not all(_is_valid_conv_like_node(node) for node in conv_relation_map.values()):
         return False
 
-    # Step 2 drops algo relations whose root is non-ambiguous (see run_step2),
-    # so the conversational tree carries only the ambiguous-root subset.
+    # Step 2 keeps only a SUBSET of the ambiguous-root relations: it drops
+    # non-ambiguous roots, relations left with <2 branches after dedup, and
+    # (answer-aware Step 2b) relations whose branches all resolve to the same
+    # answer. So require conv_relations ⊆ ambiguous_algo_relations rather than
+    # equality — equality would force a perpetual re-run whenever Step 2
+    # legitimately dropped a relation.
     ambiguous_algo_relations = {
         rel for rel, node in algo_relation_map.items()
         if isinstance(node, dict) and node.get("ambiguous") is True
     }
-    if ambiguous_algo_relations != conv_relations:
+    if not conv_relations <= ambiguous_algo_relations:
         return False
     if not all(_is_valid_algo_node(node) for node in algo_relation_map.values()):
         return False
@@ -423,9 +429,12 @@ def _step2_done(story_id: str, requested_k: int) -> bool:
         return False
 
     # Invalidate cache when the stamped prior-turns K does not match the request.
-    saved_k = _saved_prior_turns_k(dialogues)
-    if saved_k != requested_k:
-        return False
+    # Only meaningful when dialogues exist; an all-dropped story legitimately has
+    # none, and an empty list carries no K to compare.
+    if dialogues:
+        saved_k = _saved_prior_turns_k(dialogues)
+        if saved_k != requested_k:
+            return False
     return True
 
 
@@ -572,10 +581,83 @@ def _save_story_outputs(story_id: str, coqa_path: Path) -> None:
 
 # ── Per-step runners ──────────────────────────────────────────────────────────
 
+def _branch_subject(node: Any) -> Optional[str]:
+    """The entity that actually owns a branch's answer relation.
+
+    A branch resolves the target relation from the *last* node of its
+    ``currentPath`` (that node's outgoing target-relation edges become the
+    ``FinalAnswer``). That node — not the first hop reached toward it — is the
+    real subject the clarification option should name. Falls back to ``None``
+    when no usable ``currentPath`` is present, so the caller keeps the old label.
+    """
+    if not isinstance(node, dict):
+        return None
+    path = node.get("currentPath")
+    if isinstance(path, list) and path:
+        last = path[-1]
+        if isinstance(last, list) and last and isinstance(last[0], str) and last[0].strip():
+            return last[0]
+    return None
+
+
+def _relabel_clarification_options(node: Any) -> Any:
+    """Rewrite each clarification option to the true subject of its branch.
+
+    Step 1 labels an option by the *first hop* node reached toward the answer
+    (clarify_all_ambiguity multi-hop branches) or by the arbitrary component
+    root (the algo.py multi-component splice), not by the entity that owns the
+    answer relation. That makes the rendered clarification name the wrong entity
+    — e.g. "sisters-in-law" when the writer is James, or "Steven Armento" / "the
+    jury" when the person who WORKED_AS is Daniel Enchautegui.
+
+    For every ambiguous node we relabel each option — and its key in the parallel
+    ``user`` map — to ``currentPath[-1][0]`` of its branch, then drop duplicate
+    branches that now share a subject (first occurrence wins; same subject of the
+    same relation yields the same answer, so the dropped branch is redundant).
+    The option's second element (edge relation) is preserved, so phrasing-function
+    and "@@start" detection on ``clarificationOptions[0][1]`` is unaffected.
+    Applied recursively to nested ambiguous branches. Non-ambiguous leaves are
+    returned unchanged.
+    """
+    if not isinstance(node, dict) or node.get("ambiguous") is not True:
+        return node
+
+    options = node.get("clarificationOptions")
+    user_map = node.get("user")
+    if not isinstance(options, list) or not isinstance(user_map, dict):
+        return node
+
+    new_options: List[List[str]] = []
+    new_user: Dict[str, Any] = {}
+    for option in options:
+        if not (isinstance(option, list) and len(option) >= 2):
+            continue
+        old_key, edge_relation = option[0], option[1]
+        branch = _relabel_clarification_options(user_map.get(old_key))
+        new_label = _branch_subject(branch) or old_key
+        if new_label in new_user:
+            # Branch collapses to a subject already represented — drop as duplicate.
+            continue
+        new_user[new_label] = branch
+        new_options.append([new_label, edge_relation])
+
+    if new_options:
+        node["clarificationOptions"] = new_options
+        node["user"] = new_user
+    return node
+
+
 def run_step1(story_id: str, graph: Dict[str, Any], log) -> bool:
     log(f"    Running Step 1 (ambiguity detection) for story {story_id}")
     try:
         result = step1_process_story(graph[story_id], story_id)
+        # Correct first-hop / component-root mislabeling: each clarification
+        # option is renamed to the entity that actually owns its answer relation,
+        # and branches that collapse to the same subject are merged.
+        story_map = result.get(story_id, {})
+        if isinstance(story_map, dict):
+            for rel_name, rel_node in story_map.items():
+                story_map[rel_name] = _relabel_clarification_options(rel_node)
         algo_tree_path = ALGO_TREE_DIR / f"algo_ambiguity_tree_{story_id}.json"
         algo_tree_path.parent.mkdir(parents=True, exist_ok=True)
         save_json(result, algo_tree_path)
@@ -588,23 +670,24 @@ def run_step1(story_id: str, graph: Dict[str, Any], log) -> bool:
 
 
 def _reattach_prior_turns(original_node: Any, cleaned_node: Any) -> None:
-    """Copy ``prior_turns`` from original branch nodes onto the cleaned tree.
+    """Copy the relation's shared ``prior_turns`` block onto the cleaned tree.
 
-    Step 3's LLM rewrite only echoes back structural + text fields. Auxiliary
-    metadata like ``prior_turns`` would be silently dropped without this.
-    Recursively walks ``user`` maps; matches branches by key.
+    Step 3's LLM rewrite only echoes back structural + text fields, so the
+    branch-independent ``prior_turns`` block — now stored once on the relation
+    root — would be silently dropped without this. Recursively walks ``user``
+    maps so a block attached at any level is preserved (in practice only the
+    root carries one).
     """
     if not isinstance(original_node, dict) or not isinstance(cleaned_node, dict):
         return
+    if "prior_turns" in original_node:
+        cleaned_node["prior_turns"] = original_node["prior_turns"]
     orig_users = original_node.get("user") or {}
     clean_users = cleaned_node.get("user") or {}
     for key, orig_child in orig_users.items():
         clean_child = clean_users.get(key)
-        if not isinstance(clean_child, dict):
-            continue
-        if isinstance(orig_child, dict) and "prior_turns" in orig_child:
-            clean_child["prior_turns"] = orig_child["prior_turns"]
-        _reattach_prior_turns(orig_child, clean_child)
+        if isinstance(clean_child, dict):
+            _reattach_prior_turns(orig_child, clean_child)
 
 
 def _branch_source_from_dialogue(
@@ -700,6 +783,34 @@ def _dedup_by_ambiguous_suffix(
     return [d for i, d in enumerate(dialogues) if i in keep_indices]
 
 
+def _prior_turns_name_subject(
+    turns: List[Dict[str, str]],
+    competing_subjects: Iterable[str],
+) -> Optional[str]:
+    """Sanity-assertion (structural, no LLM): does any prior turn name a competing subject?
+
+    ``find_shared_context_edges`` guarantees no edge *endpoint* is a competing
+    subject, but the LLM sees the whole story and could still volunteer one of
+    those names while phrasing a turn. If it does, the opening question is no
+    longer ambiguous wrt the prior turns. Returns the first offending subject
+    found (so the caller can log + degrade to K=0), else ``None``.
+
+    Matching is case-insensitive and word-boundary anchored so a subject like
+    "Al" does not spuriously match inside "also".
+    """
+    haystack = " ".join(
+        str(t.get("text", "")) for t in turns if isinstance(t, dict)
+    ).lower()
+    if not haystack.strip():
+        return None
+    for subject in competing_subjects:
+        if not isinstance(subject, str) or not subject.strip():
+            continue
+        if re.search(r"\b" + re.escape(subject.lower()) + r"\b", haystack):
+            return subject
+    return None
+
+
 def run_step2a(
     story_id: str,
     graph: Dict[str, Any],
@@ -707,11 +818,16 @@ def run_step2a(
     llm_client: Any,
     prior_turns_k: int,
     log,
+    stats: Optional[Dict[str, Any]] = None,
 ) -> Optional[Dict[str, Dict[str, List[Dict[str, str]]]]]:
     """Generate K unambiguous prior turns per ambiguous-branch source.
 
     Returns ``{relation: {branch_source: [turn, turn, ...]}}`` or ``None`` on failure.
     Returns ``{}`` (empty dict) when ``prior_turns_k == 0`` — caller treats as no-op.
+
+    When ``stats`` is provided it is populated with a ``relations`` map recording,
+    per relation, the prior-turn outcome reason: ``ok`` (kept), ``no_neutral_edges``
+    or ``name_leak:<subject>`` (degraded to K=0 by Step 2a's structural guards).
     """
     if prior_turns_k <= 0:
         log("    [Step 2a] prior-turns K=0 → skipping (no prior context will be prepended)")
@@ -735,25 +851,47 @@ def run_step2a(
         prior: Dict[str, Dict[str, List[Dict[str, str]]]] = {}
         for rel_name, node in algo_relations.items():
             branches = list((node.get("user") or {}).keys())
+            competing = set(branches)
             prior[rel_name] = {}
-            for branch_source in branches:
-                edges = find_ancestor_edges(
-                    reverse,
-                    branch_source,
-                    prior_turns_k,
-                    forward_graph=story_graph,
-                    exclude_relation=rel_name,
-                )
-                if not edges:
-                    log(f"      [Step 2a] '{rel_name}' branch '{branch_source}': no ancestors — K′=0")
-                    prior[rel_name][branch_source] = []
-                    continue
+
+            # Branch-INDEPENDENT shared context: one set of prior turns per
+            # relation, drawn from edges that name no competing subject, so the
+            # opening question stays ambiguous wrt the prior turns. The same
+            # turns are assigned to every branch (genuine shared history).
+            edges = find_shared_context_edges(
+                forward_graph=story_graph,
+                reverse_graph=reverse,
+                competing_subjects=competing,
+                k=prior_turns_k,
+                exclude_relation=rel_name,
+            )
+
+            shared_turns: List[Dict[str, str]] = []
+            reason = "ok"
+            if not edges:
+                reason = "no_neutral_edges"
                 log(
-                    f"      [Step 2a] '{rel_name}' branch '{branch_source}': "
-                    f"K′={len(edges)} ancestor edge(s)"
+                    f"      [Step 2a] '{rel_name}': no subject-neutral context edges "
+                    f"— degrading to K=0 (no prior turns)"
                 )
+            else:
+                log(f"      [Step 2a] '{rel_name}': K′={len(edges)} shared context edge(s)")
                 turns, _ = generate_prior_turns_for_relation(llm_client, story_text, edges)
-                prior[rel_name][branch_source] = turns
+                leaked = _prior_turns_name_subject(turns, competing)
+                if leaked is not None:
+                    reason = f"name_leak:{leaked}"
+                    log(
+                        f"      [Step 2a] '{rel_name}': prior turns named competing "
+                        f"subject '{leaked}' — sanity check failed, degrading to K=0"
+                    )
+                else:
+                    shared_turns = turns
+
+            for branch_source in branches:
+                prior[rel_name][branch_source] = list(shared_turns)
+
+            if stats is not None:
+                stats.setdefault("relations", {})[rel_name] = {"reason": reason}
 
         log(f"    [OK] Step 2a done — prior turns generated for {len(prior)} relation(s)")
         return prior
@@ -770,8 +908,15 @@ def run_step2b(
     prior_turns_by_relation: Dict[str, Dict[str, List[Dict[str, str]]]],
     prior_turns_k: int,
     log,
+    stats: Optional[Dict[str, Any]] = None,
 ) -> bool:
-    """Generate the ambiguity-and-clarification dialogues, prepend prior turns, save."""
+    """Generate the ambiguity-and-clarification dialogues, prepend prior turns, save.
+
+    When ``stats`` is provided it is finalized here: per-relation ``k_prime`` and
+    ``status`` (``kept`` / ``degraded`` / ``dropped``) are recorded from what was
+    actually written, the judge marks ``reason="judge_resolved"`` on relations it
+    strips, and top-level ``requested_k`` / ``kept`` / ``degraded`` counts are set.
+    """
     log(f"    Running Step 2b (ambiguity dialogue generation) for story {story_id}")
     try:
         coqa_entries = load_coqa_entries(coqa_path)
@@ -820,13 +965,59 @@ def run_step2b(
         ordered_tree = result["ordered_tree"]
         dialogues = result["dialogues"]
 
+        flagged_unambiguous = result.get("flagged_unambiguous") or []
+        if flagged_unambiguous:
+            log(
+                f"    [TRIM] Dropped {len(flagged_unambiguous)} not-genuinely-ambiguous "
+                f"relation(s) (same answer across all branches): {flagged_unambiguous}"
+            )
+
+        # Semantic judge (one LLM call per relation that has prior turns): do the
+        # shared prior turns *contextually* resolve the opening ambiguity? The
+        # Step-2a structural guard only catches a prior turn that NAMES a competing
+        # subject; the judge also catches INDIRECT resolution — a prior turn that
+        # lets a reader infer one subject without naming it (e.g. "the man from
+        # Panama" ⇒ Pedro). On a "resolved" verdict we strip the relation's prior
+        # turns (degrade to K=0), so the turn stays a genuine turn-0 ambiguity
+        # rather than a context-answerable one. Conservative: keeps on any failure.
+        # Dialogues are still pre-prepend here, so turns[0] is the opening question.
+        keep_prior_by_relation: Dict[str, bool] = {}
+        for record_d in dialogues:
+            rel = record_d.get("target_relation")
+            if rel in keep_prior_by_relation:
+                continue
+            turns = record_d.get("dialogue") or []
+            branch_source = _branch_source_from_dialogue(turns)
+            prior_turns = (
+                prior_turns_by_relation.get(rel, {}).get(branch_source, [])
+                if branch_source is not None else []
+            )
+            if not prior_turns:
+                keep_prior_by_relation[rel] = True
+                continue
+            opening_q = ""
+            if turns and turns[0].get("speaker") == "user":
+                opening_q = str(turns[0].get("text", ""))
+            competing = set(prior_turns_by_relation.get(rel, {}).keys())
+            still_ambiguous, reason = judge_contextual_ambiguity(
+                llm_client, story_text, prior_turns, opening_q, competing,
+            )
+            keep_prior_by_relation[rel] = still_ambiguous
+            if not still_ambiguous:
+                log(
+                    f"    [Step 2b] relation '{rel}': prior turns contextually "
+                    f"resolve the ambiguity ({reason}) — stripping prior turns (K=0)"
+                )
+                if stats is not None:
+                    stats.setdefault("relations", {}).setdefault(rel, {})["reason"] = "judge_resolved"
+
         # Prepend prior turns per branch and stamp K onto every record.
         for record_d in dialogues:
             rel = record_d.get("target_relation")
             turns = record_d.get("dialogue") or []
             branch_source = _branch_source_from_dialogue(turns)
             prior_turns: List[Dict[str, str]] = []
-            if branch_source is not None:
+            if branch_source is not None and keep_prior_by_relation.get(rel, True):
                 prior_turns = (
                     prior_turns_by_relation.get(rel, {}).get(branch_source, [])
                 )
@@ -835,17 +1026,21 @@ def run_step2b(
             if prior_turns:
                 record_d["dialogue"] = list(prior_turns) + list(turns)
 
-        # Also annotate the ordered tree so the visualizer can show prior turns
-        # under each branch. The tree is keyed as: tree[story_id][rel]["user"][branch].
+        # Also annotate the ordered tree so the visualizer can show prior turns.
+        # Prior turns are branch-INDEPENDENT, so store ONE shared block on the
+        # relation root rather than duplicating it onto every branch. The flat
+        # postprocessed/collapsed datasets re-source this single block per branch
+        # downstream. The tree is keyed as: tree[story_id][rel].
         story_relations = ordered_tree.get(story_id, {}) if isinstance(ordered_tree, dict) else {}
         for rel_name, branch_map in prior_turns_by_relation.items():
+            if not keep_prior_by_relation.get(rel_name, True):
+                continue  # judge said prior turns resolve the ambiguity — don't show them
             rel_node = story_relations.get(rel_name)
             if not isinstance(rel_node, dict):
                 continue
-            branches = rel_node.get("user") or {}
-            for branch_source, branch_turns in branch_map.items():
-                if branch_source in branches and branch_turns:
-                    branches[branch_source]["prior_turns"] = list(branch_turns)
+            shared = next((t for t in branch_map.values() if t), None)
+            if shared:
+                rel_node["prior_turns"] = list(shared)
 
         # Dedup by ambiguous-turn-onward content within each (story, relation).
         #
@@ -894,6 +1089,41 @@ def run_step2b(
         for rel_name in list(story_relations.keys()):
             if rel_name in degenerate_rels:
                 del story_relations[rel_name]
+
+        # Finalize prior-turn stats from what actually got written. k_prime is the
+        # largest prior_turns_count among a relation's surviving records; status is
+        # kept (K′>0), degraded (K′=0 but relation survived), or dropped (relation
+        # gone after dedup/<2-branch trim). Reasons set by Step 2a / the judge are
+        # preserved; a degraded relation with no recorded reason is annotated.
+        if stats is not None:
+            relations_stats: Dict[str, Any] = stats.setdefault("relations", {})
+            final_kp: Dict[str, int] = {}
+            for d in dialogues:
+                r = d.get("target_relation")
+                final_kp[r] = max(final_kp.get(r, 0), int(d.get("prior_turns_count", 0) or 0))
+            kept = degraded = 0
+            for r, kp in final_kp.items():
+                rs = relations_stats.setdefault(r, {"reason": "ok"})
+                rs["k_prime"] = kp
+                if kp > 0:
+                    rs["status"] = "kept"
+                    kept += 1
+                else:
+                    rs["status"] = "degraded"
+                    if rs.get("reason") in (None, "ok"):
+                        rs["reason"] = "no_branch_source_or_empty"
+                    degraded += 1
+            for r, rs in relations_stats.items():
+                if r not in final_kp:
+                    rs["status"] = "dropped"
+                    rs.setdefault("k_prime", 0)
+            stats["requested_k"] = prior_turns_k
+            stats["kept"] = kept
+            stats["degraded"] = degraded
+            log(
+                f"    [Step 2b] prior-turn outcomes — kept K≥1: {kept}, "
+                f"degraded to K=0: {degraded} (requested K={prior_turns_k})"
+            )
 
         CONVERSATIONAL_TREES_DIR.mkdir(parents=True, exist_ok=True)
         CONVERSATIONAL_DATASETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -1238,6 +1468,7 @@ def main() -> None:
                 f"\n  [2/5] Step 2: Dialogue generation for story {story_id} "
                 f"(prior-turns K={args.prior_turns})"
             )
+            prior_turns_stats: Dict[str, Any] = {}
             prior_turns_by_relation = run_step2a(
                 story_id=story_id,
                 graph=graph_data,
@@ -1245,6 +1476,7 @@ def main() -> None:
                 llm_client=step2_llm_client,
                 prior_turns_k=args.prior_turns,
                 log=log,
+                stats=prior_turns_stats,
             )
             if prior_turns_by_relation is None:
                 story_result["steps"]["step2"] = "failed"
@@ -1261,7 +1493,9 @@ def main() -> None:
                 prior_turns_by_relation=prior_turns_by_relation,
                 prior_turns_k=args.prior_turns,
                 log=log,
+                stats=prior_turns_stats,
             )
+            story_result["prior_turns"] = prior_turns_stats
             story_result["steps"]["step2"] = "ok" if ok else "failed"
             if not ok:
                 story_result["success"] = False
@@ -1320,6 +1554,17 @@ def main() -> None:
     ok_stories = [s for s, v in summary.items() if v["success"]]
     failed_stories = [s for s, v in summary.items() if not v["success"]]
 
+    # Corpus-level prior-turn tally (logged only; per-story detail is in the JSON
+    # under each story's "prior_turns" key).
+    total_kept = sum(int(v.get("prior_turns", {}).get("kept", 0)) for v in summary.values())
+    total_degraded = sum(int(v.get("prior_turns", {}).get("degraded", 0)) for v in summary.values())
+    degrade_reasons: Dict[str, int] = {}
+    for v in summary.values():
+        for rs in v.get("prior_turns", {}).get("relations", {}).values():
+            if rs.get("status") == "degraded":
+                key = str(rs.get("reason", "unknown")).split(":", 1)[0]
+                degrade_reasons[key] = degrade_reasons.get(key, 0) + 1
+
     save_json(summary, summary_path)
 
     log("\n" + "=" * 70)
@@ -1327,6 +1572,9 @@ def main() -> None:
     log(f"  Total time  : {total_elapsed:.1f}s ({total_elapsed / 60:.1f} min)")
     log(f"  Successful  : {len(ok_stories)} stories — {ok_stories}")
     log(f"  Failed      : {len(failed_stories)} stories — {failed_stories}")
+    log(f"  Prior turns : kept K≥1: {total_kept}, degraded to K=0: {total_degraded}")
+    if degrade_reasons:
+        log(f"  Degrade why : {degrade_reasons}")
     log(f"  Log         : {log_path}")
     log(f"  Summary     : {summary_path}")
     log("=" * 70)
