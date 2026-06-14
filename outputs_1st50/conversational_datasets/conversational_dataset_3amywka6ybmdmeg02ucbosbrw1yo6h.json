@@ -1,0 +1,162 @@
+[
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "REVENUE_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which council does Abu Dhabi have veto power?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Abu Dhabi has veto power in the Federal Supreme Council."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the Burj Khalifa?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Burj Khalifa is the world's tallest building."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the main source of revenue for Dubai?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the revenue source for Dubai or for the Economy of Dubai?"
+            },
+            {
+                "speaker": "user",
+                "text": "Dubai"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dubai's revenue comes from oil"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "REVENUE_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is the main source of revenue for Dubai?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the revenue source for Dubai or for the Economy of Dubai?"
+            },
+            {
+                "speaker": "user",
+                "text": "Economy of Dubai definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The emirate's main revenues come from tourism, aviation, real estate and financial services"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "PART_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it belong to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what the Federal Supreme Council, the Southeast Coast, the Northern Coastline, or the Emirate of Dubai belongs to?"
+            },
+            {
+                "speaker": "user",
+                "text": "Federal Supreme Council"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dubai is part of the United Arab Emirates"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "PART_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it belong to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what the Federal Supreme Council, the Southeast Coast, the Northern Coastline, or the Emirate of Dubai belongs to?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Southeast Coast"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is part of the Persian Gulf"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "PART_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it belong to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what the Federal Supreme Council, the Southeast Coast, the Northern Coastline, or the Emirate of Dubai belongs to?"
+            },
+            {
+                "speaker": "user",
+                "text": "Northern Coastline it is"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is part of the Emirate of Dubai"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "PART_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it belong to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what the Federal Supreme Council, the Southeast Coast, the Northern Coastline, or the Emirate of Dubai belongs to?"
+            },
+            {
+                "speaker": "user",
+                "text": "Emirate of Dubai, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dubai is part of the United Arab Emirates"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

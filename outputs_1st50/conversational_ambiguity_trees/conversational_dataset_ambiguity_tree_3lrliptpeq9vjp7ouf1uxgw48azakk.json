@@ -1,0 +1,232 @@
+{
+    "3lrliptpeq9vjp7ouf1uxgw48azakk": {
+        "PERFORMS": {
+            "ambiguous": true,
+            "initial_question": "What kind of show does he put on?",
+            "clarification_options": [
+                [
+                    "Larry Dunne",
+                    "@@start"
+                ],
+                [
+                    "Pedro Mendez",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the kind of show Larry Dunne puts on or the kind of show Pedro Mendez puts on?",
+            "user": {
+                "Larry Dunne": {
+                    "user_reply": "It was Larry Dunne",
+                    "ambiguous": false,
+                    "final_answer_text": "A comedy show is performed",
+                    "FinalAnswer": [
+                        [
+                            "Comedy Show",
+                            "PERFORMS"
+                        ]
+                    ]
+                },
+                "Pedro Mendez": {
+                    "user_reply": "Pedro Mendez, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Pedro Mendez performs Latin Style Humor",
+                    "FinalAnswer": [
+                        [
+                            "Latin Style Humor",
+                            "PERFORMS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What time must the audience arrive to buy tickets at the door?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Audience members must arrive by 7:00 p.m."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What is the latest time the Chuckle Bar staff sell tickets at the door?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The Chuckle Bar staff sell tickets at the door until 7:00 p.m."
+                }
+            ]
+        },
+        "CATEGORIZED_AS": {
+            "ambiguous": true,
+            "initial_question": "What kind is it?",
+            "clarification_options": [
+                [
+                    "Larry Dunne",
+                    "@@start"
+                ],
+                [
+                    "Pedro Mendez Had A Farm In Panama",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about what kind of comedian Larry Dunne is, or what kind of routine \"Pedro Mendez Had A Farm In Panama\" is?",
+            "user": {
+                "Larry Dunne": {
+                    "user_reply": "It was Larry Dunne",
+                    "ambiguous": false,
+                    "final_answer_text": "Larry Dunne is categorized as an Old Style Comedian",
+                    "FinalAnswer": [
+                        [
+                            "Old Style Comedian",
+                            "CATEGORIZED_AS"
+                        ]
+                    ]
+                },
+                "Pedro Mendez Had A Farm In Panama": {
+                    "user_reply": "It was Pedro Mendez Had A Farm In Panama",
+                    "ambiguous": false,
+                    "final_answer_text": "I had a farm in Panama is categorized as Classic Routine",
+                    "FinalAnswer": [
+                        [
+                            "Classic Routine",
+                            "CATEGORIZED_AS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "By what time should the audience arrive at the Chuckle Bar to buy tickets at the door?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They should arrive by 7:00 p.m."
+                },
+                {
+                    "speaker": "user",
+                    "text": "When are the Chuckle Bar staff required to be at the door?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They must be at the door by 7:00 p.m."
+                }
+            ]
+        },
+        "GREW_UP_IN": {
+            "ambiguous": true,
+            "initial_question": "Where did the comedian grow up?",
+            "clarification_options": [
+                [
+                    "Pedro Mendez",
+                    "@@start"
+                ],
+                [
+                    "Rodney Mann",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about Pedro Mendez or Rodney Mann?",
+            "user": {
+                "Pedro Mendez": {
+                    "user_reply": "Pedro Mendez definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "He grew up on a small farm",
+                    "FinalAnswer": [
+                        [
+                            "Small Farm",
+                            "GREW_UP_IN"
+                        ]
+                    ]
+                },
+                "Rodney Mann": {
+                    "user_reply": "Rodney Mann, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "He grew up in New York",
+                    "FinalAnswer": [
+                        [
+                            "New York",
+                            "GREW_UP_IN"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "By what time should the audience arrive at the Chuckle Bar?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The audience should arrive by 7:00 p.m."
+                },
+                {
+                    "speaker": "user",
+                    "text": "By what time do the Chuckle Bar staff need to arrive?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The Chuckle Bar staff are due by 7:00 p.m."
+                }
+            ]
+        },
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "initial_question": "Where is it?",
+            "clarification_options": [
+                [
+                    "Comedy Show",
+                    "@@start"
+                ],
+                [
+                    "Small Farm",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the location of the Comedy Show or the Small Farm?",
+            "user": {
+                "Comedy Show": {
+                    "user_reply": "Comedy Show",
+                    "ambiguous": false,
+                    "final_answer_text": "The comedy show is located in the Chuckle Bar",
+                    "FinalAnswer": [
+                        [
+                            "Chuckle Bar",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Small Farm": {
+                    "user_reply": "Small Farm, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "It is located in Panama",
+                    "FinalAnswer": [
+                        [
+                            "Panama",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What is Pedro Mendez filming?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "A new TV programme."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What is Pedro Mendez currently filming?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He is filming a new TV programme."
+                }
+            ]
+        }
+    }
+}

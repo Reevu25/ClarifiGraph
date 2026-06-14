@@ -1,0 +1,13 @@
+root: 3pwwm24lhsymjlaj8bbc1t4f0hq82u
+├── SPOKE_TO
+    └── ❓ Initial Q: "Who was he talking to?"
+        └── 🔎 Clarification: "Do you mean Ormsgill speaking to Nares, or Nares speaking to Ormsgill?"
+            ├── 📜 Prior 1 Q: "What kind of face did the man with the rifle have?"
+            ├── 📜 Prior 1 A: "He had a heavy expressionless face."
+            ├── 📜 Prior 2 Q: "What kind of build did the man with the rifle have?"
+            ├── 📜 Prior 2 A: "He had a muscular build."
+            ├── 🗣️ Reply: "Ormsgill, definitely"
+            │   └── ✅ FINAL: "Ormsgill spoke to Nares"
+            └── 🗣️ Reply: "I meant Nares"
+                └── ✅ FINAL: "Nares spoke to Ormsgill"
+

@@ -1,0 +1,25 @@
+root: 3mmn5bl1wz4qps866cz0pla2r51m34
+└── WORKS_AS
+    └── ❓ Initial Q: "What's his job?"
+        └── ❓ Clarification: "Do you mean Richard Sullivan or Tim Shannon?"
+            ├── 📜 Prior 1 Q: "Where is Carle Clinic located?"
+            ├── 📜 Prior 1 A: "Carle Clinic is in Bloomington."
+            ├── 📜 Prior 2 Q: "What might children do at supper if they use their phones, according to the story?"
+            ├── 📜 Prior 2 A: "Ignore their family."
+            ├── 🗣️ Reply: "Richard Sullivan"
+            │   └── ✅ FINAL: "He's a teacher at Illinois State University."
+            └── 🗣️ Reply: "Tim Shannon"
+                └── ✅ FINAL: "He's a child psychologist at Carle Clinic in Bloomington."
+
+└── PROHIBITS
+    └── ❓ Initial Q: "What are the parents not letting their kids do on their phones?"
+        └── ❓ Clarification: "Are you asking about Linda Roper's rules, or Gary Carstens's?"
+            ├── 📜 Prior 1 Q: "Where is Carle Clinic?"
+            ├── 📜 Prior 1 A: "Carle Clinic is in Bloomington."
+            ├── 📜 Prior 2 Q: "What might children use mobile phones to do at supper, according to the psychologist?"
+            ├── 📜 Prior 2 A: "They may ignore their family."
+            ├── 🗣️ Reply: "I meant Linda Roper."
+            │   └── ✅ FINAL: "Linda Roper doesn't allow texting during meals."
+            └── 🗣️ Reply: "Gary Carstens."
+                └── ✅ FINAL: "Gary Carstens doesn't allow texting during meals or at family get-togethers."
+

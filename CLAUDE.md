@@ -25,6 +25,9 @@ Common flags:
 - `--graph PATH` — adjacency-list JSON of story graphs (default: [AdjList_20.json](AdjList_20.json))
 - `--story-ids 3679,5238` — comma-separated subset; omit to process every story in the graph
 - `--coqa-path PATH` — CoQA dataset for story text (default: [coqa-train-v1.0.json](coqa-train-v1.0.json))
+- `--prior-turns K` — number of unambiguous Q/A turns to prepend before the ambiguous turn (default: 2, matching Abg-CoQA's 2-turn-history protocol; K=0 = legacy turn-0 behaviour)
+- `--model openrouter/<model-id>` — shorthand to route both Step 2 and Step 3/4 to OpenRouter (e.g. `--model openrouter/deepseek/deepseek-v4-pro`); overrides `--openrouter-model`
+- `--openrouter-provider NAME` — pin OpenRouter to a specific upstream provider (e.g. `deepseek`); routes exclusively to that provider and skips Gemini/GROQ entirely
 - `--skip-step1`..`--skip-step4` — bypass individual steps
 - `--dotenv-path PATH` — override `.env` location
 
@@ -55,24 +58,63 @@ Multi-hop clarification is the research contribution: a relation is disambiguate
 
 **Acyclic graphs are provably unaffected**: the cap is disabled on acyclic components, and node-no-revisit is a no-op on a DAG (a descendant can never reach an ancestor, so nothing is ever blocked). Verified: every acyclic relation in `coqa_abg_kg_claude.json` is byte-identical before/after; cyclic-but-already-small relations are unchanged too. Post-fix `3v5q80fx` `BROTHER_OF`/`SPOKE_TO` resolve in one turn (depth 2, 4 nodes each); the on-disk artifact shrank 545 KB → 7 KB.
 
-Known residual (pre-existing, not introduced here): `FinalAnswer` records only the destination node + relation, not the source, so two distinct routes to the same target node render with identical labels.
+#### Clarification-option relabeling (post-Step-1, in `run_step1`)
+
+Step 1 labels a clarification option by the *first hop* node reached toward the answer (multi-hop branches in `clarify_all_ambiguity.py`) or by the arbitrary *component root* (the multi-component splice in `algo.py:124`), **not** by the entity that owns the answer relation. That makes the rendered clarification name the wrong entity — e.g. "sisters-in-law" when the writer is James, or "Steven Armento" / "the jury" when the person who WORKED_AS is Daniel Enchautegui.
+
+`_relabel_clarification_options` ([run_kg_pipeline_v2.py](run_kg_pipeline_v2.py), called at the end of `run_step1`) rewrites every option — and its parallel `user`-map key — to `currentPath[-1][0]` of its branch (the node that emits the `FinalAnswer`), then drops branches that now share a subject (first wins; same subject ⇒ same answer, so the dropped branch is redundant). The option's second element (edge relation) is preserved so `clarificationOptions[0][1]`-based phrasing / `@@start` detection in Step 2 is unaffected. Applied recursively. This fully resolves the "Known residual" below for the *label* (the source entity now drives the label); it does **not** make the semantic judgment of whether a relabeled multi-hop subject (e.g. SOLD→"Huqi's Team") is a real answer vs. a navigation waypoint — that is Step 4's job.
+
+Known residual (pre-existing): `FinalAnswer` records only the destination node + relation, not the source, so two distinct routes to the same target node still resolve to the same answer (now correctly deduped by the relabel pass).
 
 ### Step 2 — Dialogue generation (LLM, Flash model)
-[kg_pipeline/step2_dialogue_generation/dialogue_generator.py](kg_pipeline/step2_dialogue_generation/dialogue_generator.py)
+
+Step 2 is split into two sub-steps:
+
+**Step 2a — Prior-turn generation** ([kg_pipeline/step2a_prior_turns/](kg_pipeline/step2a_prior_turns/))
+- Generates K unambiguous Q/A turns that precede the ambiguous turn, matching Abg-CoQA's mid-dialogue protocol
+- Prior turns are **branch-independent** (identical for every branch of a relation), drawn from subject-neutral KG edges so the opening question stays ambiguous wrt the prior context
+- Applies three-layer ambiguity-preservation stack (see "K-parameterized pipeline extension" in Research section)
+- Records per-relation outcome in `prior_turns_stats` (reason: `ok`, `no_neutral_edges`, `name_leak:<subject>`, `judge_resolved`)
+
+**Step 2b — Ambiguity dialogue generation** ([kg_pipeline/step2_dialogue_generation/dialogue_generator.py](kg_pipeline/step2_dialogue_generation/dialogue_generator.py))
 - DFS-traverses the algo tree, prompting the LLM with 4 templates (initial Q, clarification Q, user reply, final answer)
+- Runs the contextual-ambiguity LLM judge per relation that has prior turns; strips prior turns (→ K=0) on a `"resolved"` verdict
+- Prepends surviving prior turns to every branch's dialogue and stamps `prior_turns_k` / `prior_turns_count` onto each record. Prior turns are branch-independent, so the **tree** stores them once on the relation root (`rel_node["prior_turns"]`) and the visualizer renders the block once under the clarification (not duplicated per branch). The flat datasets (Steps 2/3/4) re-source that single block per branch, so each training example stays self-contained / Abg-CoQA-shaped.
+- Deduplicates by ambiguous-turn-onward content within each (story, relation); keeps the variant with the largest K′
+- Drops relations left with <2 branches after dedup
 - Produces conversational tree + flat dialogue dataset + ASCII viz
 - Outputs: `outputs/conversational_ambiguity_trees/`, `outputs/conversational_datasets/`, `outputs/tree_visualizations/`
+
+#### Answer-aware initial question + same-answer drop
+
+The opening ("ambiguous user") question was originally generated from the story + bare relation name only (`INITIAL_QUESTION_TEMPLATE`), blind to what each branch resolves to, with the prompt ordering the model to be "vague" yet "grounded". With no view of the branches the model invented a unifying theme — questions naming entities absent from the story ("Where is that building?"), describing only one branch, or whose answer was unrelated to any branch.
+
+Fix (`INITIAL_QUESTION_AWARE_TEMPLATE` + `llm_initial_question_aware`): for each **top-level ambiguous** relation the initial question is now generated *answer-aware* — the model is shown every branch as `subject → resolved answer` (via `_branch_answer_summary` / `_resolved_objects`) and must produce one question that **every** branch genuinely answers, grounded only in story entities, ambiguous only about *which* subject is meant. The output is JSON; the question is validated against the downstream contract (single `?`, no quotes) and falls back to the relation-only generator on any parse/validation failure. Inner-edge (non-top-level) relations keep the old generator — their initial question is never used as an opening turn. No extra LLM call (it replaces the old initial-question call).
+
+The same call also judges `genuinely_ambiguous`. Relations whose branches all collapse to the **same answer** (e.g. Olympics `COMPETED_IN` → all "London") are recorded in `flagged_unambiguous_relations` and **dropped** by `run_story_pipeline` before any dialogue is generated, so they never reach the dataset/tree/viz. (Default is "ambiguous unless the model explicitly says false," to avoid over-dropping genuine ambiguities.)
 
 ### Step 3 — Post-processing (LLM, Pro model)
 [kg_pipeline/step3_postprocessing/postprocess_v2.py](kg_pipeline/step3_postprocessing/postprocess_v2.py)
 - Rewrites mechanical LLM turns into natural language while preserving tree structure
 - Per-relation processing with per-node fallbacks (keeps original on LLM failure)
+- `_reattach_prior_turns` ([run_kg_pipeline_v2.py](run_kg_pipeline_v2.py)) copies the shared `prior_turns` block from the original Step-2 **relation root** onto the rewritten tree root after each relation is processed — the LLM rewrite only echoes structural + text fields and would otherwise silently drop this auxiliary metadata. `tree_to_dialogues` then re-sources that single block and splices it once in front of each branch's flat dialogue.
 - Outputs: `outputs/postprocessed_ambiguity_trees/`, `outputs/postprocessed_datasets/`, `outputs/postprocessed_tree_visualizations/`
 
 ### Step 4 — False-positive collapse (LLM, Pro model)
 [kg_pipeline/step4_false_positive_collapse/collapse_false_positives_v2.py](kg_pipeline/step4_false_positive_collapse/collapse_false_positives_v2.py)
 - LLM judges which ambiguous splits are spurious given the story; collapses those nodes
 - Outputs: `outputs/collapsed_ambiguity_trees/`, `outputs/collapsed_datasets/`, `outputs/collapsed_tree_visualizations/`
+
+Two judgments run per resolved ambiguous node (`walk_and_collapse`, bottom-up):
+
+1. **Per-option pruning** (`prune_spurious_options`, runs first) — `FALSE_POSITIVE_PROMPT` only ever *merged a whole node* for spatial-containment granularity (town vs building); it could not remove a single bad option. `SPURIOUS_OPTION_PROMPT` audits each option individually (shown with its resolved answer via `_options_with_answers_block`) and drops only the clearly spurious ones: **mislabelled** (answer is about a different entity than the option names), **duplicate** (same answer as another kept option), or **not grounded** (story doesn't support that entity answering this question). It is conservative ("when in doubt, keep"; never below 2 unless all collapse to one) and rewrites the clarification question to name only survivors. If one genuine option remains, the node collapses to that single answer (`_collapse_to_single_answer`) and the relation is then dropped by `process_story` (no ambiguity left). On parse failure it keeps everything.
+2. **Granularity collapse** (`check_false_positive`, unchanged) — the original whole-node spatial-containment merge, run on the pruned survivors.
+
+This is what removes e.g. a `QUESTIONED→Elizabeth` option whose answer is actually about Helen, while keeping the rest of a genuine ambiguity. Adds one LLM call per resolved ambiguous node (the prune call). `_parse_json_block` is the shared JSON extractor for both judgments.
+
+#### Multi-hop clarification — when it is produced, and what survives Step 4
+
+Empirical findings on whether the pipeline emits **nested** (multi-hop) clarification, the structural trigger for it, and the Step-4 **spatial-vs-non-spatial survival rule** (spatial-containment multi-hops collapse by design; entity/role/authorship chains survive) are written up as research notes in [Research.md](Research.md) §1, with reproduction artifacts in `coqa_kg_models/multihop_*`. Keep that file as the source of truth for the multi-hop story; this is just a pointer.
 
 ---
 
@@ -191,14 +233,17 @@ A practical first PR: introduce `evaluation/matchers.py` (protocol + 2 implement
 
 ## LLM backend chain
 
-Priority chain is built by `_build_client` in [run_kg_pipeline_v2.py:91-176](run_kg_pipeline_v2.py#L91-L176):
+Priority chain is built by `_build_client` in [run_kg_pipeline_v2.py](run_kg_pipeline_v2.py):
 
 | Mode | Order |
 |---|---|
 | Default | Gemini → GROQ → OpenRouter |
-| `--openrouter-api-key` passed | Gemini → OpenRouter (GROQ skipped) |
+| `--openrouter-api-key` or `--model openrouter/…` passed | Gemini → OpenRouter (GROQ skipped) |
+| `--openrouter-provider NAME` passed | OpenRouter only (Gemini + GROQ skipped entirely) |
 
-The `openrouter_explicit` branch exists specifically so placeholder GROQ keys in `.env` don't intercept calls when OpenRouter is the intended backend.
+The `openrouter_explicit` flag is set when any of: `--openrouter-api-key`, `--model openrouter/…`, or `--openrouter-provider` is supplied. It skips GROQ so placeholder keys in `.env` don't intercept when OpenRouter is the intended backend.
+
+Provider pinning (`--openrouter-provider`) takes precedence: when set, `_build_client` bypasses all other backends and routes exclusively to the named OpenRouter provider. Useful for pinning to DeepSeek, Together, etc. Comma-separated for multiple allowed providers (`--openrouter-provider deepseek,together`).
 
 Two clients are built: a **Flash** client for Step 2, a **Pro** client for Steps 3–4. Models default to:
 - `DEFAULT_GEMINI_FLASH_MODEL = "gemini-3-flash-preview"`
@@ -248,6 +293,35 @@ outputs/
   pipeline_logs/                            kg_pipeline_v2_<timestamp>.txt + summary JSON
 ```
 
+### Summary JSON schema (`kg_pipeline_v2_summary_<timestamp>.json`)
+
+Keyed by story_id. Each entry:
+
+```json
+{
+  "story_id": "...",
+  "steps": { "extract_story": "ok", "step1": "ok", "step2": "ok", "step3": "ok", "step4": "ok" },
+  "success": true,
+  "elapsed_seconds": 42.1,
+  "prior_turns": {
+    "requested_k": 2,
+    "kept": 1,
+    "degraded": 3,
+    "relations": {
+      "PERFORMS_COMEDY": { "reason": "ok",                   "k_prime": 2, "status": "kept" },
+      "WORKED_AS":       { "reason": "no_neutral_edges",     "k_prime": 0, "status": "degraded" },
+      "QUESTIONED":      { "reason": "name_leak:Pedro",      "k_prime": 0, "status": "degraded" },
+      "SOLD":            { "reason": "judge_resolved",       "k_prime": 0, "status": "degraded" },
+      "BORN_IN":         { "reason": "ok",                   "k_prime": 0, "status": "dropped" }
+    }
+  }
+}
+```
+
+`reason` values: `ok` (kept), `no_neutral_edges` (Step 2a: no subject-neutral edge existed), `name_leak:<subject>` (Step 2a string guard fired), `judge_resolved` (LLM judge stripped), `no_branch_source_or_empty` (branch matching failed at prepend time). `status`: `kept` (K′>0), `degraded` (K′=0, relation survived), `dropped` (relation removed by dedup / <2-branch trim).
+
+Corpus-level aggregate is printed to the log (not the JSON, to avoid breaking `summary.items()` iteration): `Prior turns : kept K≥1: N, degraded to K=0: M` and `Degrade why : {reason: count, …}`.
+
 ---
 
 ## Idempotency & skip logic
@@ -258,6 +332,12 @@ Each `_stepN_done` predicate validates **structural integrity** — not just fil
 - Viz files: contain each relation name as a substring
 
 This means corrupting an output file forces a clean re-run of that step. Validators live at [run_kg_pipeline_v2.py:236-417](run_kg_pipeline_v2.py#L236-L417).
+
+`_step2_done` requires the conversational relations to be a **subset** (`conv_relations ⊆ ambiguous_algo_relations`), not equal — because Step 2 legitimately drops relations: non-ambiguous roots, relations left with `<2` branches after dedup, and (answer-aware) relations whose branches all resolve to the same answer. Requiring equality forced a perpetual re-run whenever any of these were dropped. The `prior_turns_k` stamp is also only checked when dialogues exist (an all-dropped story legitimately has none).
+
+`_step2_done` also checks the stamped `prior_turns_k` against the requested `--prior-turns K` — a K change forces a full Step-2 re-run. **Caveat**: changing the prior-turn *content* (e.g. after the branch-independent generator fix) without changing K is **not** detected — stale K≥1 caches must be manually deleted.
+
+Note: these validators check **structure**, not content. The Step-1 relabel, Step-2 answer-aware question, and Step-4 pruning fixes are all **code-only** — they do not invalidate already-cached outputs (labels/questions changed, but the schema didn't). Existing `outputs/` artifacts stay stale until their caches are deleted and the pipeline re-run for the affected stories.
 
 ---
 
@@ -378,27 +458,36 @@ Report:
 - `K=0` → current pipeline (ambiguity at turn 0) = Path α
 - `K≥1` → new Path β
 
-**Construction rule** (replaces the earlier generic "K random non-critical edges" sketch):
+**Construction rule** (current implementation — `find_shared_context_edges` in [step2a_prior_turns/ancestor_path.py](kg_pipeline/step2a_prior_turns/ancestor_path.py)):
 
-> Find the ancestor path `source_node → ... → ambiguity_node` in the KG. Walk that ancestor path forward, generating one unambiguous Q/A per edge using existing Step 2 prompt templates. Append the existing `ambiguity_node → ... → target_node` ambiguity-and-clarification phase.
+> For each top-level ambiguous relation, generate **one branch-independent set** of K unambiguous Q/A prior turns, drawn from KG edges that name **no competing subject** (no branch key appears as either endpoint), preferring edges off the **shared ancestors of all branches** ("above the fork") and falling back to any other subject-neutral edge. Prepend the same prior turns to every branch, then append the existing ambiguity-and-clarification phase.
 
-Full dialogue traces **source → ambiguity_node → target**. Ambiguity-and-clarification phase is structurally unchanged from the current pipeline; only prior turns are new.
+The ambiguity-and-clarification phase is structurally unchanged; only the prior turns are new, and they are now identical across branches (genuine shared history).
 
-**Ambiguity preservation is automatic by construction** — ancestor-path turns are upstream of the ambiguous fork in the KG and cannot mention the disambiguating downstream descendants. The preservation check becomes a sanity-check assertion, not a load-bearing filter.
+**Ambiguity preservation is NOT automatic — it is enforced in three layers.** The earlier draft of this section claimed preservation was "automatic by construction" because prior turns are upstream of the fork. That was false in practice: the original `find_ancestor_edges` generated prior turns **per branch**, sourced primarily from the branch entity's *own forward edges*, so they named the disambiguating subject (e.g. "What show is Larry Dunne in?") and the opening question "what does *the comedian* perform?" became resolvable from context. Enforcement now stacks:
+
+1. **Edge selection (structural, Step 2a)** — `find_shared_context_edges` never lets a competing subject **name** appear in an edge endpoint; prefers shared-ancestor edges; falls back to any subject-neutral edge anywhere in the KG (so a degraded relation still gets 1–2 *unrelated* filler facts rather than zero prior turns). The endpoint test is a **word-boundary substring** match (`_mentions_forbidden`), aligned with layer 2: an exact-match-only test would *admit* possessive nodes like `"Albert Einstein's Parents"` (≠ subject `"Albert Einstein"`), let the LLM narrate them, and then have layer 2 nuke the whole set — burning the K budget and forcing K=0 even though genuinely-neutral edges (Beethoven/Edison facts) existed. Matching substrings here makes the selector skip the leak-prone possessives and reach those neutral edges.
+2. **Name-leak sanity assertion (structural, Step 2a)** — `_prior_turns_name_subject` in [run_kg_pipeline_v2.py](run_kg_pipeline_v2.py), a word-boundary string check (no LLM) catching a model that volunteers a subject *name* anyway.
+3. **Contextual-ambiguity judge (semantic, Step 2b)** — `judge_contextual_ambiguity` in [context_ambiguity_judge.py](kg_pipeline/step2a_prior_turns/context_ambiguity_judge.py), an LLM judge over `(prior_turns, ambiguous_question, competing_subjects)` + story. This catches what layers 1–2 cannot: **indirect** resolution where a prior turn never names a subject but lets a reader infer one (e.g. "the man from Panama" ⇒ Pedro). Runs once per relation that has prior turns, in `run_step2b` (where the phrased opening question exists). Conservative — verdict defaults to *ambiguous* on any parse/LLM failure, and only `"resolved"` triggers action.
+
+Any layer firing → the relation's prior turns are stripped and it **degrades to K=0** (genuine turn-0 ambiguity), rather than emitting a context-answerable "ambiguous" turn. Remaining scope limits: layers guard the *top-level* opening ambiguity only (not nested clarifications), and protect against subject leak, not answer leak. Alias surface forms ("Mr. Dunne" for node "Larry Dunne") can still evade layer 2's exact-node string match, but layer 3 will usually catch the resulting inference.
 
 **Edge cases**:
-- Ambiguous node is a root (no ancestors) → degenerates to `K=0`
-- Multiple ancestor paths exist → sample one, or emit multiple dialogue variants per ambiguity
-- Ancestor path very long → cap effective `K` by config parameter
+- No subject-neutral edge exists anywhere in the graph for a relation → degenerates to `K=0` (`reason: no_neutral_edges`). With the word-boundary endpoint filter the selector now reaches unrelated filler edges, so this is rarer — it fires only when *every* KG edge names a competing subject.
+- LLM volunteers a competing subject name despite neutral edge selection → `_prior_turns_name_subject` regex fires → K=0 (`reason: name_leak:<subject>`). Far less common now that the selector skips possessive endpoints that contain a subject name rather than handing them to the LLM.
+- Prior turns exist but indirectly resolve the ambiguity (e.g. via cultural inference) → LLM judge fires → K=0 (`reason: judge_resolved`)
+- After dedup, a relation is left with <2 branches → `status: dropped` (relation removed entirely)
+- Effective K′ may be less than requested K when fewer than K neutral edges exist in the graph — `find_shared_context_edges` returns what it can, up to `k`
 
-### Engineering — new module `kg_pipeline/step1_5_prior_turn_generation/`
+### Engineering — module `kg_pipeline/step2a_prior_turns/` (implemented)
 
-Phase 1.5 deliverable (~1 week):
-- `generate_ancestor_path(graph, ambiguity_node) -> List[Edge]` — extract ancestor path edges in order
-- `prior_turns_from_path(path, story_text, llm_client) -> List[Tuple[str, str]]` — one Q/A per edge using existing Step 2 templates
-- `assert_ambiguity_preserved(prior_turns, ambiguous_question, ambiguity_targets)` — sanity assertion (should pass by construction)
-- Step 2 small edit: accept `prior_turns` arg, prepend to generated dialogue
-- Idempotency check + skip-logic in `_step1_5_done(story_id, K)`
+Prior-turn generation runs as **Step 2a**, before the ambiguity dialogue (Step 2b). Actual modules:
+- [reverse_adjacency.py](kg_pipeline/step2a_prior_turns/reverse_adjacency.py) — `build_reverse_graph`: invert `source→[[target,relation]]` to `target→[(source,relation)]`.
+- [ancestor_path.py](kg_pipeline/step2a_prior_turns/ancestor_path.py) — `find_shared_context_edges(forward_graph, reverse_graph, competing_subjects, k, exclude_relation)`: the branch-independent, subject-neutral edge selector described above (shared-ancestors-first, then any neutral edge). `find_ancestor_edges` is the superseded per-branch version, kept but no longer called.
+- [prior_turns.py](kg_pipeline/step2a_prior_turns/prior_turns.py) — `generate_prior_turns_for_relation(llm_client, story_text, edges)`: one Q/A turn pair per edge via the Step-2a prompt templates.
+- [context_ambiguity_judge.py](kg_pipeline/step2a_prior_turns/context_ambiguity_judge.py) — `judge_contextual_ambiguity(llm_client, story_text, prior_turns, ambiguous_question, competing_subjects)`: the semantic judge (layer 3 above). Returns `(still_ambiguous, reason)`; conservative `True` on any failure.
+- Orchestration in [run_kg_pipeline_v2.py](run_kg_pipeline_v2.py): `run_step2a` builds `{relation: {branch_source: turns}}` (same turns for every branch), runs the `_prior_turns_name_subject` sanity assertion, degrades to K=0 on failure or when no neutral edge exists. `run_step2b` runs the contextual-ambiguity judge per relation, strips prior turns (→ K=0) on a `"resolved"` verdict, then prepends surviving turns and stamps `prior_turns_k` / `prior_turns_count` onto each dialogue record.
+- Skip-logic: `_step2_done(story_id, K)` re-runs Step 2 when the stamped `prior_turns_k` differs from the requested K. **Caveat:** changing the prior-turn *content* (as this fix does) without changing K is **not** detected by the structural skip-check — stale K≥1 caches must be deleted manually to pick up the new turns.
 
 ### Ambiguity-type scope vs Abg-CoQA
 
@@ -526,8 +615,9 @@ Pipeline LLM-call cost per story: ~15–60 calls (Step 2 ~10–50, Step 3 ~3–1
 - [ ] Open PR upstream + HF `evaluate` release + tag `v0.1.0`
 
 #### Phase 1.5 — weeks 5–6 — K-parameterized prior turns (β)
-- [ ] Build `step1_5_prior_turn_generation/`
-- [ ] Regenerate dataset at `K=2`, `K=4` on stories where `K=0` already ran
+- [x] Built `kg_pipeline/step2a_prior_turns/` (branch-independent generator + LLM judge) — implemented
+- [x] `--prior-turns K` flag wired into main pipeline; default K=2 — implemented
+- [ ] Regenerate dataset at `K=2`, `K=4` on stories where `K=0` already ran (delete Step-2–4 caches first)
 - [ ] Sanity check: intrinsic numbers unchanged across K
 
 #### Phase 2 — weeks 7–8 — Direction #2 (if GPU) OR annotation (if not)

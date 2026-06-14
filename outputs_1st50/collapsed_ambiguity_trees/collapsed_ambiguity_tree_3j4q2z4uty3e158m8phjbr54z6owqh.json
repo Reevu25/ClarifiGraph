@@ -1,0 +1,65 @@
+{
+    "3j4q2z4uty3e158m8phjbr54z6owqh": {
+        "ALSO_KNOWN_AS": {
+            "ambiguous": true,
+            "initial_question": "What's the other name for the base area?",
+            "clarification_options": [
+                [
+                    "Akrotiri Base Area",
+                    "INCLUDES"
+                ],
+                [
+                    "Dhekelia Cantonment",
+                    "INCLUDES"
+                ]
+            ],
+            "clarification_question": "Do you mean what Akrotiri Base Area is also known as, or Dhekelia Cantonment?",
+            "user": {
+                "Akrotiri Base Area": {
+                    "user_reply": "Akrotiri Base Area, that one.",
+                    "ambiguous": false,
+                    "final_answer_text": "Akrotiri Base Area is also called the Western Sovereign Base Area.",
+                    "FinalAnswer": [
+                        [
+                            "Western Sovereign Base Area",
+                            "ALSO_KNOWN_AS"
+                        ]
+                    ]
+                },
+                "Dhekelia Cantonment": {
+                    "user_reply": "Dhekelia Cantonment",
+                    "ambiguous": false,
+                    "final_answer_text": "Dhekelia Cantonment is the Eastern Sovereign Base Area, often shortened to ESBA.",
+                    "FinalAnswer": [
+                        [
+                            "Eastern Sovereign Base Area",
+                            "ALSO_KNOWN_AS"
+                        ],
+                        [
+                            "ESBA",
+                            "ALSO_KNOWN_AS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What is the abbreviation for Akrotiri and Dhekelia?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Akrotiri and Dhekelia is abbreviated as SBA."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What is Akrotiri and Dhekelia classified as?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Akrotiri and Dhekelia is a British Overseas Territory."
+                }
+            ]
+        }
+    }
+}

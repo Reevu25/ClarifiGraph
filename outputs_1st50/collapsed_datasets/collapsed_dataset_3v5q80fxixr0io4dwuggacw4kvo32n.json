@@ -1,0 +1,57 @@
+[
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "DISPLAYED",
+        "ambiguous": true,
+        "ambiguous_user_question": "What look did he have?",
+        "clarification_question": "Are you asking about Tom Rover's serious look, or Sam Rover's anxious look?",
+        "branches": [
+            {
+                "reply": "Tom Rover, definitely.",
+                "ambiguous": false,
+                "final_answer": "Tom Rover had a serious look on his face.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "In the story, is climbing up or climbing down a steep mountainside more difficult?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Climbing up is more difficult than climbing down."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What kind of weather did the day feature before the sky became overcast?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The day featured clear sunshiny weather."
+                    }
+                ]
+            },
+            {
+                "reply": "I meant Sam Rover.",
+                "ambiguous": false,
+                "final_answer": "Sam Rover had an anxious look in his eyes.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "In the story, is climbing up or climbing down a steep mountainside more difficult?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Climbing up is more difficult than climbing down."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What kind of weather did the day feature before the sky became overcast?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The day featured clear sunshiny weather."
+                    }
+                ]
+            }
+        ]
+    }
+]

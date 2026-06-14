@@ -1,0 +1,37 @@
+root: 3lwjhtcvccmcqjmri07j73j44zufqq
+└── REPRESENTS
+    └── ❓ Initial Q: "What do they represent?"
+        └── ❓ Clarification: "Are you asking what Athletes represent, or what Wojdan Shaherkani represents?"
+            ├── 📜 Prior 1 Q: "What does Brigitte Lacombe believe in?"
+            ├── 📜 Prior 1 A: "Brigitte Lacombe believes in inclusion."
+            ├── 📜 Prior 2 Q: "What did Brigitte Lacombe take for the 'Hey-Ya' exhibition?"
+            ├── 📜 Prior 2 A: "She took all the photographs."
+            ├── 🗣️ Reply: "It was Athletes"
+            │   └── ✅ FINAL: "The exhibition represents countries"
+            └── 🗣️ Reply: "It was Wojdan Shaherkani"
+                └── ✅ FINAL: "She represents Saudi Arabia"
+
+└── ORIGINATE_FROM
+    └── ❓ Initial Q: "Where are the female athletes from?"
+        └── ❓ Clarification: "Are you asking about Female athletes or Saudi Athletes?"
+            ├── 📜 Prior 1 Q: "What do the athletes represent in the Olympic Games?"
+            ├── 📜 Prior 1 A: "They represent countries."
+            ├── 📜 Prior 2 Q: "What does Brigitte Lacombe believe is about to turn the corner for women?"
+            ├── 📜 Prior 2 A: "She believes in inclusion."
+            ├── 🗣️ Reply: "Female athletes, definitely"
+            │   └── ✅ FINAL: "They originate from the Arab world"
+            └── 🗣️ Reply: "Saudi Athletes definitely"
+                └── ✅ FINAL: "She originates from Saudi Arabia"
+
+└── PARTICIPATED_IN
+    └── ❓ Initial Q: "What were the athletes involved in?"
+        └── ❓ Clarification: "Are you asking about what Wojdan Shaherkani was involved in, or what the young athletes were involved in?"
+            ├── 📜 Prior 1 Q: "Which countries are sending female athletes to the Olympic Games for the first time in London 2012?"
+            ├── 📜 Prior 1 A: "Saudi Arabia, Qatar, and Brunei are sending female athletes for the first time."
+            ├── 📜 Prior 2 Q: "What does Brigitte Lacombe think is essential for advancing women's sports?"
+            ├── 📜 Prior 2 A: "She believes in inclusion."
+            ├── 🗣️ Reply: "Wojdan Shaherkani"
+            │   └── ✅ FINAL: "She participated in the Olympic judo competition"
+            └── 🗣️ Reply: "Young athletes"
+                └── ✅ FINAL: "She participated in the Project"
+

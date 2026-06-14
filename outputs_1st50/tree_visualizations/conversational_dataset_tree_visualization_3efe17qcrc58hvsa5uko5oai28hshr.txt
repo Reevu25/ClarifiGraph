@@ -1,0 +1,15 @@
+root: 3efe17qcrc58hvsa5uko5oai28hshr
+└── TRAVELED_THROUGH
+    └── ❓ Initial Q: "Which way did they travel?"
+        └── ❓ Clarification: "Are you asking about the path taken by Diana, Anne, or the cows?"
+            ├── 📜 Prior 1 Q: "What did the Avonlea school girls do with their lunches?"
+            ├── 📜 Prior 1 A: "They always combined their lunches to share among everyone."
+            ├── 📜 Prior 2 Q: "What would exclusively sharing tarts brand a student as?"
+            ├── 📜 Prior 2 A: "It would brand a student as awful mean."
+            ├── 🗣️ Reply: "Diana, definitely"
+            │   └── ✅ FINAL: "Anne and Diana traveled through Lover's Lane, Willowmere, Violet Vale and Birch Path"
+            ├── 🗣️ Reply: "It was Anne"
+            │   └── ✅ FINAL: "They traveled through Lover's Lane, Willowmere, Violet Vale and the Birch Path"
+            └── 🗣️ Reply: "Cows, definitely"
+                └── ✅ FINAL: "They traveled through Lover's Lane"
+

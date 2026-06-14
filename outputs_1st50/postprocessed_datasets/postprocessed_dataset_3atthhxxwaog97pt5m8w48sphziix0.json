@@ -1,0 +1,344 @@
+[
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "COUNTRY_OF_ORIGIN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When was American Decca Records formed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "American Decca Records was formed in September 1934."
+            },
+            {
+                "speaker": "user",
+                "text": "Which discount retailer helped begin the price wars in the early 1990s?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Best Buy was one of the discounters that started the price wars."
+            },
+            {
+                "speaker": "user",
+                "text": "What country is it from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the country of origin for Decca Record Co. Ltd., Vivendi, or Universal Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "Oh, I was asking about Decca Record Co. Ltd."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Decca Record Co. Ltd. originated in England."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "COUNTRY_OF_ORIGIN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When was American Decca Records formed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "American Decca Records was formed in September 1934."
+            },
+            {
+                "speaker": "user",
+                "text": "Which discount retailer helped begin the price wars in the early 1990s?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Best Buy was one of the discounters that started the price wars."
+            },
+            {
+                "speaker": "user",
+                "text": "What country is it from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the country of origin for Decca Record Co. Ltd., Vivendi, or Universal Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "Vivendi, actually."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Vivendi is from France."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "COUNTRY_OF_ORIGIN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When was American Decca Records formed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "American Decca Records was formed in September 1934."
+            },
+            {
+                "speaker": "user",
+                "text": "Which discount retailer helped begin the price wars in the early 1990s?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Best Buy was one of the discounters that started the price wars."
+            },
+            {
+                "speaker": "user",
+                "text": "What country is it from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the country of origin for Decca Record Co. Ltd., Vivendi, or Universal Music Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "I'm talking about Universal Music Group."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group originates from the United States."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BUSINESS_TYPE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind of company is it exactly?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Vivendi (the parent company), Universal Music Group itself, or Universal Pictures (the film studio it used to be attached to)?"
+            },
+            {
+                "speaker": "user",
+                "text": "Vivendi, the French conglomerate that owns UMG."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Vivendi is a French media conglomerate."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BUSINESS_TYPE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind of company is it exactly?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Vivendi (the parent company), Universal Music Group itself, or Universal Pictures (the film studio it used to be attached to)?"
+            },
+            {
+                "speaker": "user",
+                "text": "Universal Music Group itself—the music corporation."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Music Group is an American global music corporation, one of the Big Three record labels."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BUSINESS_TYPE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind of company is it exactly?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Vivendi (the parent company), Universal Music Group itself, or Universal Pictures (the film studio it used to be attached to)?"
+            },
+            {
+                "speaker": "user",
+                "text": "Universal Pictures, the film studio."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Universal Pictures is a film studio, not a music company."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BEGAN_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "According to the text, what type of business is Best Buy?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Best Buy is a discounter."
+            },
+            {
+                "speaker": "user",
+                "text": "What company did the Compo Company originally split from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It originally split from Berliner Gramophone."
+            },
+            {
+                "speaker": "user",
+                "text": "When did it all begin?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking when the price wars started, or when American Decca Records was founded?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was referring to the price wars."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The price wars began in the early 1990s, sparked by discounters like Best Buy and Target."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "BEGAN_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "According to the text, what type of business is Best Buy?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Best Buy is a discounter."
+            },
+            {
+                "speaker": "user",
+                "text": "What company did the Compo Company originally split from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It originally split from Berliner Gramophone."
+            },
+            {
+                "speaker": "user",
+                "text": "When did it all begin?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking when the price wars started, or when American Decca Records was founded?"
+            },
+            {
+                "speaker": "user",
+                "text": "American Decca Records, actually."
+            },
+            {
+                "speaker": "assistant",
+                "text": "American Decca Records was originally formed in September 1934."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "TRACES_ANCESTRY_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did American Decca Records begin?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "American Decca Records began in September 1934."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Best Buy start in the early 1990s?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Best Buy initiated price wars."
+            },
+            {
+                "speaker": "user",
+                "text": "Which company did that Universal Music Group unit trace its origins back to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the original predecessor of Deutsche Grammophon, or of UMG's Canadian unit?"
+            },
+            {
+                "speaker": "user",
+                "text": "Deutsche Grammophon, for sure."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Deutsche Grammophon traces its ancestry back to Berliner Gramophone."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "target_relation": "TRACES_ANCESTRY_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did American Decca Records begin?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "American Decca Records began in September 1934."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Best Buy start in the early 1990s?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Best Buy initiated price wars."
+            },
+            {
+                "speaker": "user",
+                "text": "Which company did that Universal Music Group unit trace its origins back to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the original predecessor of Deutsche Grammophon, or of UMG's Canadian unit?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was talking about UMG's Canadian unit."
+            },
+            {
+                "speaker": "assistant",
+                "text": "UMG's Canadian unit traces its ancestry back to Compo Company."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

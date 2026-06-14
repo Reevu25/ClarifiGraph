@@ -1,0 +1,9 @@
+root: 3hsyg7lrbjy1v2ga66ejruz0dqgkk4
+└── LOCATED_IN
+    └── ❓ Initial Q: "Where is that city?"
+        └── ❓ Clarification: "Are you asking about the location of Antioch or Antakya?"
+            ├── 🗣️ Reply: "It was Antioch"
+            │   └── ✅ FINAL: "It was located in the eastern Mediterranean area"
+            └── 🗣️ Reply: "Antakya, absolutely"
+                └── ✅ FINAL: "Antioch is located in Turkey"
+

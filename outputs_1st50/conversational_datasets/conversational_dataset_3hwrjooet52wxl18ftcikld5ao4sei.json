@@ -1,0 +1,210 @@
+[
+    {
+        "story_id": "3hwrjooet52wxl18ftcikld5ao4sei",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking where Rio de Janeiro, the Rio de Janeiro metropolitan area, the State of Rio de Janeiro, or the UNESCO site \"Rio de Janeiro: Carioca Landscapes between the Mountain and the Sea\" is located?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rio de Janeiro is the correct answer"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rio de Janeiro is located in Brazil in the Americas"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3hwrjooet52wxl18ftcikld5ao4sei",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking where Rio de Janeiro, the Rio de Janeiro metropolitan area, the State of Rio de Janeiro, or the UNESCO site \"Rio de Janeiro: Carioca Landscapes between the Mountain and the Sea\" is located?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rio de Janeiro metropolitan area, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rio de Janeiro is located in Brazil and the Americas"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3hwrjooet52wxl18ftcikld5ao4sei",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking where Rio de Janeiro, the Rio de Janeiro metropolitan area, the State of Rio de Janeiro, or the UNESCO site \"Rio de Janeiro: Carioca Landscapes between the Mountain and the Sea\" is located?"
+            },
+            {
+                "speaker": "user",
+                "text": "State of Rio de Janeiro, obviously"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rio de Janeiro is located in Brazil"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3hwrjooet52wxl18ftcikld5ao4sei",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking where Rio de Janeiro, the Rio de Janeiro metropolitan area, the State of Rio de Janeiro, or the UNESCO site \"Rio de Janeiro: Carioca Landscapes between the Mountain and the Sea\" is located?"
+            },
+            {
+                "speaker": "user",
+                "text": "It is Rio de Janeiro: Carioca Landscapes between the Mountain and the Sea"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is located in Rio de Janeiro"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3hwrjooet52wxl18ftcikld5ao4sei",
+        "target_relation": "HAS_POPULATION_STATUS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is the population status of Rio de Janeiro?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the population status of Rio de Janeiro or Rio de Janeiro metropolitan area?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rio de Janeiro is the answer"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rio de Janeiro is the second-most populous municipality in Brazil and the sixth-most populous in the Americas"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3hwrjooet52wxl18ftcikld5ao4sei",
+        "target_relation": "HAS_POPULATION_STATUS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is the population status of Rio de Janeiro?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the population status of Rio de Janeiro or Rio de Janeiro metropolitan area?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Rio de Janeiro metropolitan area"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Rio de Janeiro is sixth-most populous in the Americas"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3hwrjooet52wxl18ftcikld5ao4sei",
+        "target_relation": "TRANSFERRED_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did it move to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking where the Capital of Brazil transferred to, or where the Portuguese Royal Court transferred to?"
+            },
+            {
+                "speaker": "user",
+                "text": "Capital of Brazil, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The capital was transferred to Brasília"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3hwrjooet52wxl18ftcikld5ao4sei",
+        "target_relation": "TRANSFERRED_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In 1815, Brazil was raised to a kingdom within which union?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Brazil became a kingdom within the United Kingdom of Portugal, Brazil, and Algarves."
+            },
+            {
+                "speaker": "user",
+                "text": "Which empire did the Captaincy of Rio de Janeiro belong to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Captaincy of Rio de Janeiro belonged to the Portuguese Empire."
+            },
+            {
+                "speaker": "user",
+                "text": "Where did it move to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking where the Capital of Brazil transferred to, or where the Portuguese Royal Court transferred to?"
+            },
+            {
+                "speaker": "user",
+                "text": "Portuguese Royal Court"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was transferred to Brazil"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

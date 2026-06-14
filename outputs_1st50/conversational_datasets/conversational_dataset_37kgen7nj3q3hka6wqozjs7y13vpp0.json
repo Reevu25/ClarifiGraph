@@ -1,0 +1,258 @@
+[
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "DERIVED_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where does it all begin?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what Latin translatio derived from, what the English word translation derived from, or what Romance translation equivalents derived from?"
+            },
+            {
+                "speaker": "user",
+                "text": "Latin translatio, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Translation is derived from trans- and fero"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "DERIVED_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where does it all begin?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what Latin translatio derived from, what the English word translation derived from, or what Romance translation equivalents derived from?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was English word translation"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is derived from Latin translatio"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "DERIVED_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Since when has the actual practice of translation hardly changed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It has hardly changed since antiquity."
+            },
+            {
+                "speaker": "user",
+                "text": "In which century were adapters notably active according to the text?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Adapters were notably active in the 18th century."
+            },
+            {
+                "speaker": "user",
+                "text": "Where does it all begin?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what Latin translatio derived from, what the English word translation derived from, or what Romance translation equivalents derived from?"
+            },
+            {
+                "speaker": "user",
+                "text": "Romance translation equivalents"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The English word translation is derived from Latin translatio and Latin traducere"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does that mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the meaning of \"vertaling\", \"Latin traducere\", or \"Latin translatio\"?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was vertaling"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Translation means re-language-ing"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does that mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the meaning of \"vertaling\", \"Latin traducere\", or \"Latin translatio\"?"
+            },
+            {
+                "speaker": "user",
+                "text": "Latin traducere, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Traducere means to lead across or to bring across"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does that mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the meaning of \"vertaling\", \"Latin traducere\", or \"Latin translatio\"?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Latin translatio"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It means a carrying across or a bringing across"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "USES",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is the equivalent for translation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the equivalent term that the Dutch language uses, or the equivalent approaches that translators use?"
+            },
+            {
+                "speaker": "user",
+                "text": "Dutch language it is"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dutch uses vertaling"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "USES",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is the equivalent for translation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the equivalent term that the Dutch language uses, or the equivalent approaches that translators use?"
+            },
+            {
+                "speaker": "user",
+                "text": "Translators, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Translation uses literal equivalents and paraphrastic equivalents"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "OPERATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "During which historical periods were they particularly active?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the periods when Adapters were particularly active, or when Extreme Metaphrasers were?"
+            },
+            {
+                "speaker": "user",
+                "text": "Adapters, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Adapters operated in Pre-Classical Rome and the 18th Century"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "OPERATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "During which historical periods were they particularly active?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the periods when Adapters were particularly active, or when Extreme Metaphrasers were?"
+            },
+            {
+                "speaker": "user",
+                "text": "Extreme Metaphrasers, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Extreme metaphrasers operated in the Early Christian Period and the Middle Ages"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

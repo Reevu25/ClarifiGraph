@@ -1,0 +1,112 @@
+{
+    "3atpcq38j8aq3uw5yu2l6obf6v5yac": {
+        "CONVEYED": {
+            "ambiguous": true,
+            "initial_question": "What sentiment was being conveyed?",
+            "clarification_options": [
+                [
+                    "Note",
+                    "SURPRISED"
+                ],
+                [
+                    "Sound",
+                    "EMITTED"
+                ]
+            ],
+            "clarification_question": "Are you asking about the note that brought the unexpected news, or the sound Louis made in reaction?",
+            "user": {
+                "Note": {
+                    "user_reply": "I was referring to the note.",
+                    "ambiguous": false,
+                    "final_answer_text": "The note from James conveyed anxiety and distress over the unexpected twins.",
+                    "FinalAnswer": [
+                        [
+                            "Anxiety",
+                            "CONVEYED"
+                        ],
+                        [
+                            "Distress",
+                            "CONVEYED"
+                        ]
+                    ]
+                },
+                "Sound": {
+                    "user_reply": "The sound he made, definitely.",
+                    "ambiguous": false,
+                    "final_answer_text": "The sound Louis made expressed consternation and amusement, surprising his father.",
+                    "FinalAnswer": [
+                        [
+                            "Consternation",
+                            "CONVEYED"
+                        ],
+                        [
+                            "Amusement",
+                            "CONVEYED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "WROTE": {
+            "ambiguous": true,
+            "initial_question": "What writing appears in this chapter?",
+            "clarification_options": [
+                [
+                    "E. A. Poe",
+                    "@@start"
+                ],
+                [
+                    "James",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Do you mean the poem by E. A. Poe, or the note from James?",
+            "user": {
+                "E. A. Poe": {
+                    "user_reply": "I meant Poe's poem.",
+                    "ambiguous": false,
+                    "final_answer_text": "The chapter opens with a poem by Edgar Allan Poe.",
+                    "FinalAnswer": [
+                        [
+                            "Poem",
+                            "WROTE"
+                        ]
+                    ]
+                },
+                "James": {
+                    "user_reply": "The note James wrote.",
+                    "ambiguous": false,
+                    "final_answer_text": "James wrote a note to his friend, and later a letter to Lady Conway.",
+                    "FinalAnswer": [
+                        [
+                            "Note",
+                            "WROTE"
+                        ],
+                        [
+                            "Letter",
+                            "WROTE"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "In which season did the breakfast occur?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The breakfast occurred in summer."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What is the title of Chapter XI?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The title of Chapter XI is Aunt Catharine's Home."
+                }
+            ]
+        }
+    }
+}

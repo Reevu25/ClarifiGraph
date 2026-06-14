@@ -1,0 +1,126 @@
+[
+    {
+        "story_id": "3velcll3gkjo9f2axlh462bwwp9f16",
+        "target_relation": "ABBREVIATED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What's the abbreviation for that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you referring to the abbreviation for 'British Foreign and Commonwealth Office' or for 'Knight Commander'?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant the British Foreign and Commonwealth Office."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The British Foreign and Commonwealth Office is abbreviated as FCO."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3velcll3gkjo9f2axlh462bwwp9f16",
+        "target_relation": "ABBREVIATED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What's the abbreviation for that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you referring to the abbreviation for 'British Foreign and Commonwealth Office' or for 'Knight Commander'?"
+            },
+            {
+                "speaker": "user",
+                "text": "Knight Commander, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Knight Commander is abbreviated as KCMG."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3velcll3gkjo9f2axlh462bwwp9f16",
+        "target_relation": "APPOINTED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How is the British Foreign and Commonwealth Office commonly abbreviated?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is abbreviated as FCO."
+            },
+            {
+                "speaker": "user",
+                "text": "For whom did George, Prince Regent serve as regent?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He served as regent for King George III."
+            },
+            {
+                "speaker": "user",
+                "text": "What exactly is a British Ambassador appointed as?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the official position a British Ambassador holds, or about the specific honor Sir David Manning was appointed to?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was asking about the role of a British Ambassador"
+            },
+            {
+                "speaker": "assistant",
+                "text": "British Ambassadors are commonly appointed as either a CMG or a KCMG."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3velcll3gkjo9f2axlh462bwwp9f16",
+        "target_relation": "APPOINTED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How is the British Foreign and Commonwealth Office commonly abbreviated?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is abbreviated as FCO."
+            },
+            {
+                "speaker": "user",
+                "text": "For whom did George, Prince Regent serve as regent?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He served as regent for King George III."
+            },
+            {
+                "speaker": "user",
+                "text": "What exactly is a British Ambassador appointed as?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the official position a British Ambassador holds, or about the specific honor Sir David Manning was appointed to?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sir David Manning, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sir David Manning was appointed a CMG during his time at the Foreign Office."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

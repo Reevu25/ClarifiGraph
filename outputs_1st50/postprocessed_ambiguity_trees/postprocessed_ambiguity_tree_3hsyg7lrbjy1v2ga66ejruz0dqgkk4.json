@@ -1,0 +1,43 @@
+{
+    "3hsyg7lrbjy1v2ga66ejruz0dqgkk4": {
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "initial_question": "Where is that city located?",
+            "clarification_options": [
+                [
+                    "Antioch",
+                    "@@start"
+                ],
+                [
+                    "Antakya",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Just to clarify—are you asking where ancient Antioch was, or where modern Antakya is?",
+            "user": {
+                "Antioch": {
+                    "user_reply": "I was referring to Antioch.",
+                    "ambiguous": false,
+                    "final_answer_text": "Antioch was located in the eastern Mediterranean area, on the eastern bank of the Orontes River.",
+                    "FinalAnswer": [
+                        [
+                            "eastern Mediterranean area",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Antakya": {
+                    "user_reply": "Antakya, I mean the modern city.",
+                    "ambiguous": false,
+                    "final_answer_text": "Antakya is located in Turkey.",
+                    "FinalAnswer": [
+                        [
+                            "Turkey",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

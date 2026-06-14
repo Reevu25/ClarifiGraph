@@ -1,0 +1,61 @@
+{
+    "3pwwm24lhsymjlaj8bbc1t4f0hq82u": {
+        "SPOKE_TO": {
+            "ambiguous": true,
+            "initial_question": "Who was he talking to?",
+            "clarification_options": [
+                [
+                    "Ormsgill",
+                    "FAILS_TO_UNDERSTAND"
+                ],
+                [
+                    "Nares",
+                    "SPOKE_TO"
+                ]
+            ],
+            "clarification_question": "Do you mean Ormsgill speaking to Nares, or Nares speaking to Ormsgill?",
+            "user": {
+                "Ormsgill": {
+                    "user_reply": "Ormsgill, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Ormsgill spoke to Nares",
+                    "FinalAnswer": [
+                        [
+                            "Nares",
+                            "SPOKE_TO"
+                        ]
+                    ]
+                },
+                "Nares": {
+                    "user_reply": "I meant Nares",
+                    "ambiguous": false,
+                    "final_answer_text": "Nares spoke to Ormsgill",
+                    "FinalAnswer": [
+                        [
+                            "Ormsgill",
+                            "SPOKE_TO"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What kind of face did the man with the rifle have?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He had a heavy expressionless face."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What kind of build did the man with the rifle have?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He had a muscular build."
+                }
+            ]
+        }
+    }
+}

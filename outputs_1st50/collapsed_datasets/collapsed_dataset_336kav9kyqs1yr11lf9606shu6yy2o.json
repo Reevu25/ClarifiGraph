@@ -1,0 +1,23 @@
+[
+    {
+        "story_id": "336kav9kyqs1yr11lf9606shu6yy2o",
+        "target_relation": "DISPLAYED",
+        "ambiguous": true,
+        "ambiguous_user_question": "What caught your eye in the drawing-room?",
+        "clarification_question": "Are you asking about something Wyndham himself was showing, or something the room showed?",
+        "branches": [
+            {
+                "reply": "Wyndham, I was thinking of him.",
+                "ambiguous": false,
+                "final_answer": "Flora noticed that Harry looked worn and tired, and his usual sparkle was missing.",
+                "prior_turns": []
+            },
+            {
+                "reply": "The room, I meant the room's look.",
+                "ambiguous": false,
+                "final_answer": "The drawing-room displayed Flora's artistic taste—plain but tasteful, even though Chisholm wasn't rich.",
+                "prior_turns": []
+            }
+        ]
+    }
+]

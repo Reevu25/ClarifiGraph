@@ -1,0 +1,289 @@
+{
+    "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j": {
+        "CLASSIFIED_AS": {
+            "ambiguous": true,
+            "initial_question": "So what is that?",
+            "clarification_options": [
+                [
+                    "Unix",
+                    "@@start"
+                ],
+                [
+                    "The Open Group",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Do you mean what Unix is classified as, or The Open Group?",
+            "user": {
+                "Unix": {
+                    "user_reply": "Unix, for sure.",
+                    "ambiguous": false,
+                    "final_answer_text": "Unix is a family of multitasking, multiuser operating systems.",
+                    "FinalAnswer": [
+                        [
+                            "Unix",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                },
+                "The Open Group": {
+                    "user_reply": "The Open Group, specifically.",
+                    "ambiguous": false,
+                    "final_answer_text": "The Open Group is classified as an industry standards consortium.",
+                    "FinalAnswer": [
+                        [
+                            "Industry standards consortium",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "DEVELOPED": {
+            "ambiguous": true,
+            "initial_question": "So which Unix variant did they actually develop?",
+            "clarification_options": [
+                [
+                    "Dennis Ritchie",
+                    "@@start"
+                ],
+                [
+                    "IBM",
+                    "@@start"
+                ],
+                [
+                    "Ken Thompson",
+                    "@@start"
+                ],
+                [
+                    "Microsoft",
+                    "@@start"
+                ],
+                [
+                    "Sun Microsystems",
+                    "@@start"
+                ],
+                [
+                    "University of California, Berkeley",
+                    "@@start"
+                ],
+                [
+                    "Apple",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Do you mean which Unix variant was created by Dennis Ritchie, IBM, Ken Thompson, Microsoft, Sun Microsystems, University of California, Berkeley, or Apple? Which developer are you asking about?",
+            "user": {
+                "Dennis Ritchie": {
+                    "user_reply": "Dennis Ritchie, for sure.",
+                    "ambiguous": false,
+                    "final_answer_text": "Dennis Ritchie co-developed the original AT&T Unix alongside Ken Thompson and others at Bell Labs.",
+                    "FinalAnswer": [
+                        [
+                            "AT&T Unix",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "IBM": {
+                    "user_reply": "IBM, actually — the one that made AIX.",
+                    "ambiguous": false,
+                    "final_answer_text": "IBM developed AIX, its own variant of Unix.",
+                    "FinalAnswer": [
+                        [
+                            "AIX",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "Ken Thompson": {
+                    "user_reply": "Ken Thompson, that's who I meant.",
+                    "ambiguous": false,
+                    "final_answer_text": "Ken Thompson was a key figure in developing the original AT&T Unix at Bell Labs.",
+                    "FinalAnswer": [
+                        [
+                            "AT&T Unix",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "Microsoft": {
+                    "user_reply": "Microsoft — they created Xenix, right?",
+                    "ambiguous": false,
+                    "final_answer_text": "Microsoft developed Xenix, a Unix variant.",
+                    "FinalAnswer": [
+                        [
+                            "Xenix",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "Sun Microsystems": {
+                    "user_reply": "Sun Microsystems, definitely.",
+                    "ambiguous": false,
+                    "final_answer_text": "Sun Microsystems created Solaris, a Unix-based operating system.",
+                    "FinalAnswer": [
+                        [
+                            "Solaris",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "University of California, Berkeley": {
+                    "user_reply": "The University of California, Berkeley — they did BSD.",
+                    "ambiguous": false,
+                    "final_answer_text": "The University of California, Berkeley developed the BSD variant of Unix.",
+                    "FinalAnswer": [
+                        [
+                            "BSD",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "Apple": {
+                    "user_reply": "It was Apple I was thinking of.",
+                    "ambiguous": false,
+                    "final_answer_text": "Apple developed macOS, which is the Unix version with the largest installed base as of 2014.",
+                    "FinalAnswer": [
+                        [
+                            "macOS",
+                            "DEVELOPED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "AIX is a variant of which operating system?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "AIX is a variant of Unix."
+                },
+                {
+                    "speaker": "user",
+                    "text": "To whom did AT&T license Unix?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "AT&T licensed Unix to outside parties."
+                }
+            ]
+        },
+        "ABBREVIATED_AS": {
+            "ambiguous": true,
+            "initial_question": "What does that stand for?",
+            "clarification_options": [
+                [
+                    "Santa Cruz Operation",
+                    "@@start"
+                ],
+                [
+                    "Single UNIX Specification",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking what SCO stands for, or what SUS stands for?",
+            "user": {
+                "Santa Cruz Operation": {
+                    "user_reply": "Santa Cruz Operation",
+                    "ambiguous": false,
+                    "final_answer_text": "SCO stands for Santa Cruz Operation.",
+                    "FinalAnswer": [
+                        [
+                            "SCO",
+                            "ABBREVIATED_AS"
+                        ]
+                    ]
+                },
+                "Single UNIX Specification": {
+                    "user_reply": "Single UNIX Specification",
+                    "ambiguous": false,
+                    "final_answer_text": "SUS stands for Single UNIX Specification.",
+                    "FinalAnswer": [
+                        [
+                            "SUS",
+                            "ABBREVIATED_AS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What operating system family does AIX belong to?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "AIX is a variant of Unix."
+                },
+                {
+                    "speaker": "user",
+                    "text": "To whom did AT&T license Unix?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "AT&T licensed Unix to outside parties."
+                }
+            ]
+        },
+        "PERFORMS": {
+            "ambiguous": true,
+            "initial_question": "What do they actually accomplish in the Unix philosophy?",
+            "clarification_options": [
+                [
+                    "shell scripting and command language",
+                    "PERFORMS"
+                ],
+                [
+                    "simple tools",
+                    "COMBINES"
+                ]
+            ],
+            "clarification_question": "Are you asking about what the shell scripting and command language does, or what the simple tools do?",
+            "user": {
+                "shell scripting and command language": {
+                    "user_reply": "The shell scripting and command language part, that’s what I was wondering about.",
+                    "ambiguous": false,
+                    "final_answer_text": "Unix performs complex workflows",
+                    "FinalAnswer": [
+                        [
+                            "complex workflows",
+                            "PERFORMS"
+                        ]
+                    ]
+                },
+                "simple tools": {
+                    "user_reply": "I meant the simple tools.",
+                    "ambiguous": false,
+                    "final_answer_text": "Each simple tool performs a limited, well-defined function",
+                    "FinalAnswer": [
+                        [
+                            "limited well-defined functions",
+                            "PERFORMS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "AIX is a variant of which operating system?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "AIX is a variant of Unix."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What operating system did Apple develop?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Apple developed macOS."
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,25 @@
+root: 384pi804xs1x6vme7md3zwb1grc0su
+├── EXHIBITED
+    └── ❓ Initial Q: "What did that comment actually exhibit?"
+        └── 🔎 Clarification: "Are you asking what Bonamy's reaction exhibited, or what Jacob's "Very urbane" remark exhibited?"
+            ├── 📜 Prior 1 Q: "Who did the chair man approach?"
+            ├── 📜 Prior 1 A: "The chair man approached Jacob."
+            ├── 📜 Prior 2 Q: "What did the chair man come for?"
+            ├── 📜 Prior 2 A: "The chair man came for pence."
+            ├── 🗣️ Reply: "Bonamy, exactly."
+            │   └── ✅ FINAL: "Bonamy exhibited sentimentality – the narrator describes him as tossed like a cork on waves, lacking steady insight into character."
+            └── 🗣️ Reply: "The "Very urbane" line, that one."
+                └── ✅ FINAL: "Jacob's comment "Very urbane" exhibited the shapeliness of his character, which Bonamy found daily more sublime and devastating."
+
+├── BELONGED_TO
+    └── ❓ Initial Q: "And what did that belong to?"
+        └── 🔎 Clarification: "Are you asking about 'shapeliness' or 'bark'?"
+            ├── 📜 Prior 1 Q: "From what did Bonamy derive no comfort?"
+            ├── 📜 Prior 1 A: "He derived no comfort from the works of the classics."
+            ├── 📜 Prior 2 Q: "What trait does the narrator suggest Bonamy displayed?"
+            ├── 📜 Prior 2 A: "He showed sentimentality."
+            ├── 🗣️ Reply: "Shapeliness, for sure."
+            │   └── ✅ FINAL: "The shapeliness belonged to a character – the one Bonamy found so sublime."
+            └── 🗣️ Reply: "Oh, the bark."
+                └── ✅ FINAL: "The bark belonged to the plane trees."
+

@@ -1,0 +1,25 @@
+root: 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+└── HAS_AGE
+    └── ❓ Initial Q: "How old are they?"
+        └── ❓ Clarification: "Are you asking about the age of Rudy Saldia or the age of MJ?"
+            ├── 📜 Prior 1 Q: "What is Rudi's occupation?"
+            ├── 📜 Prior 1 A: "Rudi is a postman."
+            ├── 📜 Prior 2 Q: "What does a visitor see in Philadelphia?"
+            ├── 📜 Prior 2 A: "A visitor sees Rudi."
+            ├── 🗣️ Reply: "Rudy Saldia definitely"
+            │   └── ✅ FINAL: "Rudy Saldia is 25 years old"
+            └── 🗣️ Reply: "MJ"
+                └── ✅ FINAL: "MJ is 6 months old"
+
+└── LOCATED_IN
+    └── ❓ Initial Q: "Where is that?"
+        └── ❓ Clarification: "Are you asking about the location of Noisy Streets of Philadelphia or the location of the Drawer as the secret to finding happiness in one's work?"
+            ├── 📜 Prior 1 Q: "When was MJ born?"
+            ├── 📜 Prior 1 A: "MJ was born on April Fool's Day."
+            ├── 📜 Prior 2 Q: "How is MJ different from other cats?"
+            ├── 📜 Prior 2 A: "Unlike other cats, MJ comfortably rides on her owner's shoulder during his postal route."
+            ├── 🗣️ Reply: "Noisy Streets of Philadelphia"
+            │   └── ✅ FINAL: "It is located in Philadelphia"
+            └── 🗣️ Reply: "Drawer, for sure"
+                └── ✅ FINAL: "It is located in Rudy Saldia's bedroom"
+

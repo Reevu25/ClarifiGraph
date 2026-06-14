@@ -1,0 +1,57 @@
+[
+    {
+        "story_id": "39owyr0epkrlzldd9aodkpm63cryf0",
+        "target_relation": "SPECIES",
+        "ambiguous": true,
+        "ambiguous_user_question": "What kind of bird is that?",
+        "clarification_question": "Are you asking about Whitetail the Marsh Hawk or Hooty the Owl as what Danny guards against?",
+        "branches": [
+            {
+                "reply": "Whitetail the Marsh Hawk for sure",
+                "ambiguous": false,
+                "final_answer": "The species is Marsh Hawk",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What does Billy Mink hunt?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Billy Mink hunts Danny Meadow Mouse."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which creatures pretend to be friends with Danny Meadow Mouse?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Some of the furry-coated and feathered creatures that would eat Danny Meadow Mouse pretend to be his friends."
+                    }
+                ]
+            },
+            {
+                "reply": "He guards against Hooty the Owl",
+                "ambiguous": false,
+                "final_answer": "The species is Owl",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What does Billy Mink hunt?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Billy Mink hunts Danny Meadow Mouse."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Which creatures pretend to be friends with Danny Meadow Mouse?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Some of the furry-coated and feathered creatures that would eat Danny Meadow Mouse pretend to be his friends."
+                    }
+                ]
+            }
+        ]
+    }
+]

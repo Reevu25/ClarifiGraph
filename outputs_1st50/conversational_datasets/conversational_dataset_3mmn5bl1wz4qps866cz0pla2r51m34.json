@@ -1,0 +1,146 @@
+[
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "WORKS_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is Carle Clinic located?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Carle Clinic is in Bloomington."
+            },
+            {
+                "speaker": "user",
+                "text": "What might children do at supper if they use their phones, according to the story?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Ignore their family."
+            },
+            {
+                "speaker": "user",
+                "text": "What is his job?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Richard Sullivan's job or Tim Shannon's job?"
+            },
+            {
+                "speaker": "user",
+                "text": "Richard Sullivan"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He works as a teacher"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "WORKS_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is Carle Clinic located?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Carle Clinic is in Bloomington."
+            },
+            {
+                "speaker": "user",
+                "text": "What might children do at supper if they use their phones, according to the story?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Ignore their family."
+            },
+            {
+                "speaker": "user",
+                "text": "What is his job?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Richard Sullivan's job or Tim Shannon's job?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tim Shannon"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He works as a Child Psychologist"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What have these parents forbidden their kids from doing with their phones?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what Linda Roper prohibits or what Gary Carstens prohibits?"
+            },
+            {
+                "speaker": "user",
+                "text": "Linda Roper definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Texting during meals is prohibited"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3mmn5bl1wz4qps866cz0pla2r51m34",
+        "target_relation": "PROHIBITS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is Carle Clinic?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Carle Clinic is in Bloomington."
+            },
+            {
+                "speaker": "user",
+                "text": "What might children use mobile phones to do at supper, according to the psychologist?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They may ignore their family."
+            },
+            {
+                "speaker": "user",
+                "text": "What have these parents forbidden their kids from doing with their phones?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what Linda Roper prohibits or what Gary Carstens prohibits?"
+            },
+            {
+                "speaker": "user",
+                "text": "Gary Carstens"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Texting during meals and texting at family get-togethers are prohibited"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

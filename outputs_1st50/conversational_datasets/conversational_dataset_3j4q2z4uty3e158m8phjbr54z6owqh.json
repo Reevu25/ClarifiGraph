@@ -1,0 +1,226 @@
+[
+    {
+        "story_id": "3j4q2z4uty3e158m8phjbr54z6owqh",
+        "target_relation": "ALSO_KNOWN_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is the other name for the base area?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what Akrotiri Base Area is also known as, or what Dhekelia Cantonment is also known as?"
+            },
+            {
+                "speaker": "user",
+                "text": "Akrotiri Base Area, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is also known as Western Sovereign Base Area"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3j4q2z4uty3e158m8phjbr54z6owqh",
+        "target_relation": "ALSO_KNOWN_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is the abbreviation for Akrotiri and Dhekelia?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Akrotiri and Dhekelia is abbreviated as SBA."
+            },
+            {
+                "speaker": "user",
+                "text": "What is Akrotiri and Dhekelia classified as?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Akrotiri and Dhekelia is a British Overseas Territory."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the other name for the base area?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what Akrotiri Base Area is also known as, or what Dhekelia Cantonment is also known as?"
+            },
+            {
+                "speaker": "user",
+                "text": "Dhekelia Cantonment"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Eastern Sovereign Base Area is also known as ESBA"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3j4q2z4uty3e158m8phjbr54z6owqh",
+        "target_relation": "INCLUDES",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it consist of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what British military bases, Akrotiri and Dhekelia, Akrotiri Base Area, or Dhekelia Cantonment consists of?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was British military bases"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It includes RAF Akrotiri and a British Army Garrison"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3j4q2z4uty3e158m8phjbr54z6owqh",
+        "target_relation": "INCLUDES",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it consist of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what British military bases, Akrotiri and Dhekelia, Akrotiri Base Area, or Dhekelia Cantonment consists of?"
+            },
+            {
+                "speaker": "user",
+                "text": "Akrotiri and Dhekelia, for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Akrotiri Base Area, Dhekelia Cantonment, British military bases and British military installations are included"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3j4q2z4uty3e158m8phjbr54z6owqh",
+        "target_relation": "INCLUDES",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it consist of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what British military bases, Akrotiri and Dhekelia, Akrotiri Base Area, or Dhekelia Cantonment consists of?"
+            },
+            {
+                "speaker": "user",
+                "text": "Akrotiri Base Area, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Western Sovereign Base Area includes RAF Akrotiri, Episkopi, Akrotiri Village district and village districts"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3j4q2z4uty3e158m8phjbr54z6owqh",
+        "target_relation": "INCLUDES",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does it consist of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what British military bases, Akrotiri and Dhekelia, Akrotiri Base Area, or Dhekelia Cantonment consists of?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Dhekelia Cantonment"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Sovereign Base Areas include Ayios Nikolaos Base and Village Districts"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3j4q2z4uty3e158m8phjbr54z6owqh",
+        "target_relation": "ABBREVIATED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Over which territory did the United Kingdom desire to retain sovereignty?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The United Kingdom desired sovereignty over the Sovereign Base Areas."
+            },
+            {
+                "speaker": "user",
+                "text": "What treaty did the United Kingdom sign in 1960 related to Cyprus?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The United Kingdom signed the 1960 treaty of independence."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the abbreviation of the area that includes RAF Akrotiri?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what \"Western Sovereign Base Area\" abbreviates to, or what \"Akrotiri and Dhekelia\" abbreviates to?"
+            },
+            {
+                "speaker": "user",
+                "text": "Western Sovereign Base Area"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is abbreviated as WSBA"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3j4q2z4uty3e158m8phjbr54z6owqh",
+        "target_relation": "ABBREVIATED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is the abbreviation of the area that includes RAF Akrotiri?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what \"Western Sovereign Base Area\" abbreviates to, or what \"Akrotiri and Dhekelia\" abbreviates to?"
+            },
+            {
+                "speaker": "user",
+                "text": "It's Akrotiri and Dhekelia"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is abbreviated as SBA"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

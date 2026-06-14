@@ -1,0 +1,146 @@
+{
+    "3efe17qcrc58hvsa5uko5oai28hshr": {
+        "WENT_TO": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Anne",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "School",
+                    "WENT_TO"
+                ]
+            ]
+        },
+        "DISLIKED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Anne",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Main Road",
+                    "DISLIKED"
+                ]
+            ]
+        },
+        "TRAVELED_THROUGH": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Diana",
+                    "WALKED_WITH"
+                ],
+                [
+                    "Anne",
+                    "TRAVELED_THROUGH"
+                ],
+                [
+                    "Cows",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Diana": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Anne",
+                            "##&first"
+                        ],
+                        [
+                            "Diana",
+                            "WALKED_WITH"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Lover's Lane",
+                            "TRAVELED_THROUGH"
+                        ],
+                        [
+                            "Willowmere",
+                            "TRAVELED_THROUGH"
+                        ],
+                        [
+                            "Violet Vale",
+                            "TRAVELED_THROUGH"
+                        ],
+                        [
+                            "Birch Path",
+                            "TRAVELED_THROUGH"
+                        ]
+                    ]
+                },
+                "Anne": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Anne",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Lover's Lane",
+                            "TRAVELED_THROUGH"
+                        ],
+                        [
+                            "Willowmere",
+                            "TRAVELED_THROUGH"
+                        ],
+                        [
+                            "Violet Vale",
+                            "TRAVELED_THROUGH"
+                        ],
+                        [
+                            "Birch Path",
+                            "TRAVELED_THROUGH"
+                        ]
+                    ]
+                },
+                "Cows": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Cows",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Lover's Lane",
+                            "TRAVELED_THROUGH"
+                        ]
+                    ]
+                }
+            }
+        },
+        "TANTALIZED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Ten Girls",
+                    "TANTALIZED"
+                ]
+            ]
+        },
+        "BRANDED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Student",
+                    "BRANDED"
+                ]
+            ]
+        }
+    }
+}

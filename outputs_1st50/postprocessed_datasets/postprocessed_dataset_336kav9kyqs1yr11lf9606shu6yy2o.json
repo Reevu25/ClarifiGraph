@@ -1,0 +1,126 @@
+[
+    {
+        "story_id": "336kav9kyqs1yr11lf9606shu6yy2o",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What caught your eye in the drawing-room?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about something Wyndham himself was showing, or something the room showed?"
+            },
+            {
+                "speaker": "user",
+                "text": "Wyndham, I was thinking of him."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Flora noticed that Harry looked worn and tired, and his usual sparkle was missing."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "336kav9kyqs1yr11lf9606shu6yy2o",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What caught your eye in the drawing-room?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about something Wyndham himself was showing, or something the room showed?"
+            },
+            {
+                "speaker": "user",
+                "text": "The room, I meant the room's look."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The drawing-room displayed Flora's artistic taste—plain but tasteful, even though Chisholm wasn't rich."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "336kav9kyqs1yr11lf9606shu6yy2o",
+        "target_relation": "POSSESSED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the duration of Ash?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Ash's duration was brevity."
+            },
+            {
+                "speaker": "user",
+                "text": "Was Chisholm wealthy?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He did not have wealth."
+            },
+            {
+                "speaker": "user",
+                "text": "Which characteristic stood out in the story?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about a trait of Harry's sober mood, or something that Flora had?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was asking about Harry's sober mood."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The drawing-room possessed a certain novelty."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "336kav9kyqs1yr11lf9606shu6yy2o",
+        "target_relation": "POSSESSED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the duration of Ash?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Ash's duration was brevity."
+            },
+            {
+                "speaker": "user",
+                "text": "Was Chisholm wealthy?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He did not have wealth."
+            },
+            {
+                "speaker": "user",
+                "text": "Which characteristic stood out in the story?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about a trait of Harry's sober mood, or something that Flora had?"
+            },
+            {
+                "speaker": "user",
+                "text": "It's about Flora."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Flora possessed loyalty."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

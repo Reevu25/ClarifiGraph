@@ -1,0 +1,118 @@
+{
+    "3zgvpd4g6thvng5j0gvlf0a9z1zzt3": {
+        "HAS_AGE": {
+            "ambiguous": true,
+            "initial_question": "How old are they?",
+            "clarification_options": [
+                [
+                    "Rudy Saldia",
+                    "NEVER_HURTS"
+                ],
+                [
+                    "MJ",
+                    "HAS_AGE"
+                ]
+            ],
+            "clarification_question": "Do you mean Rudy Saldia's age or MJ's age?",
+            "user": {
+                "Rudy Saldia": {
+                    "user_reply": "Rudy Saldia, I'm asking about him.",
+                    "ambiguous": false,
+                    "final_answer_text": "Rudy Saldia is 25 years old.",
+                    "FinalAnswer": [
+                        [
+                            "25 Years Old",
+                            "HAS_AGE"
+                        ]
+                    ]
+                },
+                "MJ": {
+                    "user_reply": "MJ, the cat.",
+                    "ambiguous": false,
+                    "final_answer_text": "MJ is just 6 months old.",
+                    "FinalAnswer": [
+                        [
+                            "6 Months Old",
+                            "HAS_AGE"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What is Rudi's occupation?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Rudi is a postman."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What does a visitor see in Philadelphia?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "A visitor sees Rudi."
+                }
+            ]
+        },
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "initial_question": "Where exactly is that?",
+            "clarification_options": [
+                [
+                    "Noisy Streets of Philadelphia",
+                    "ENJOYS"
+                ],
+                [
+                    "Drawer",
+                    "BORN_IN"
+                ]
+            ],
+            "clarification_question": "Do you mean the location of the noisy streets of Philadelphia, or the drawer where MJ was born?",
+            "user": {
+                "Noisy Streets of Philadelphia": {
+                    "user_reply": "The noisy streets of Philadelphia.",
+                    "ambiguous": false,
+                    "final_answer_text": "The noisy streets are in Philadelphia.",
+                    "FinalAnswer": [
+                        [
+                            "Philadelphia",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Drawer": {
+                    "user_reply": "The drawer, definitely.",
+                    "ambiguous": false,
+                    "final_answer_text": "The drawer MJ was born in is in Rudy Saldia's bedroom.",
+                    "FinalAnswer": [
+                        [
+                            "Rudy Saldia's Bedroom",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "When was MJ born?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "MJ was born on April Fool's Day."
+                },
+                {
+                    "speaker": "user",
+                    "text": "How is MJ different from other cats?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Unlike other cats, MJ comfortably rides on her owner's shoulder during his postal route."
+                }
+            ]
+        }
+    }
+}

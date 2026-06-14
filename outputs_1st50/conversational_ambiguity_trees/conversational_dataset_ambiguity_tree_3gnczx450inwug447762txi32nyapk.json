@@ -1,0 +1,76 @@
+{
+    "3gnczx450inwug447762txi32nyapk": {
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "initial_question": "Which country is that in?",
+            "clarification_options": [
+                [
+                    "Seoul",
+                    "@@start"
+                ],
+                [
+                    "University of Vienna",
+                    "@@start"
+                ],
+                [
+                    "University of Jena",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking which country Seoul, the University of Vienna, or the University of Jena is in?",
+            "user": {
+                "Seoul": {
+                    "user_reply": "It was Seoul",
+                    "ambiguous": false,
+                    "final_answer_text": "It is located in South Korea",
+                    "FinalAnswer": [
+                        [
+                            "South Korea",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "University of Vienna": {
+                    "user_reply": "University of Vienna, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "It is located in Austria",
+                    "FinalAnswer": [
+                        [
+                            "Austria",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "University of Jena": {
+                    "user_reply": "It was University of Jena",
+                    "ambiguous": false,
+                    "final_answer_text": "The University of Jena is located in Germany",
+                    "FinalAnswer": [
+                        [
+                            "Germany",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What did Dr. Angela Stoeger-Horwath think about the YouTube video of Koshik?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "She wasn't sure if the YouTube video was real or fake."
+                },
+                {
+                    "speaker": "user",
+                    "text": "To whom did Dr. Angela Stoeger-Horwath play the recordings of Koshik?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "She played them for native Korean speakers."
+                }
+            ]
+        }
+    }
+}

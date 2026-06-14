@@ -1,0 +1,100 @@
+{
+    "336kav9kyqs1yr11lf9606shu6yy2o": {
+        "DISPLAYED": {
+            "ambiguous": true,
+            "initial_question": "What was noticeable in the drawing-room?",
+            "clarification_options": [
+                [
+                    "Wyndham",
+                    "DISPLAYED"
+                ],
+                [
+                    "Room",
+                    "GLANCED_ABOUT"
+                ]
+            ],
+            "clarification_question": "Are you asking who displayed something noticeable: Wyndham or the room?",
+            "user": {
+                "Wyndham": {
+                    "user_reply": "Wyndham, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Harry's tiredness was displayed",
+                    "FinalAnswer": [
+                        [
+                            "Harry's Tiredness",
+                            "DISPLAYED"
+                        ]
+                    ]
+                },
+                "Room": {
+                    "user_reply": "Room, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Artistic taste was displayed",
+                    "FinalAnswer": [
+                        [
+                            "Artistic Taste",
+                            "DISPLAYED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "POSSESSED": {
+            "ambiguous": true,
+            "initial_question": "What characteristic did the story highlight?",
+            "clarification_options": [
+                [
+                    "Harry's Sober Mood",
+                    "@@start"
+                ],
+                [
+                    "Flora",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Do you mean the characteristic that Harry's Sober Mood possessed or the characteristic that Flora possessed?",
+            "user": {
+                "Harry's Sober Mood": {
+                    "user_reply": "Harry's Sober Mood",
+                    "ambiguous": false,
+                    "final_answer_text": "The drawing-room possessed a certain novelty",
+                    "FinalAnswer": [
+                        [
+                            "Novelty",
+                            "POSSESSED"
+                        ]
+                    ]
+                },
+                "Flora": {
+                    "user_reply": "It was Flora",
+                    "ambiguous": false,
+                    "final_answer_text": "She possessed loyalty",
+                    "FinalAnswer": [
+                        [
+                            "Loyalty",
+                            "POSSESSED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What was the duration of Ash?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Ash's duration was brevity."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Was Chisholm wealthy?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He did not have wealth."
+                }
+            ]
+        }
+    }
+}

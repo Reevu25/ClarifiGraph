@@ -1,0 +1,410 @@
+[
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "USE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What do they use?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what David Taub uses or what people use?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was David Taub"
+            },
+            {
+                "speaker": "assistant",
+                "text": "People use YouTube"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "USE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What do they use?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what David Taub uses or what people use?"
+            },
+            {
+                "speaker": "user",
+                "text": "People, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "People use computers to watch YouTube"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "INVITED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does David Taub advertise on YouTube?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He advertises his business."
+            },
+            {
+                "speaker": "user",
+                "text": "What does David Taub offer on his website?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He offers guitar lesson videos."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was invited?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking who People invited or who Ryan Fitzgerald invited?"
+            },
+            {
+                "speaker": "user",
+                "text": "People"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Judson Laipply was invited"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "INVITED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does David Taub advertise on YouTube?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He advertises his business."
+            },
+            {
+                "speaker": "user",
+                "text": "What does David Taub offer on his website?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He offers guitar lesson videos."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was invited?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking who People invited or who Ryan Fitzgerald invited?"
+            },
+            {
+                "speaker": "user",
+                "text": "Ryan Fitzgerald"
+            },
+            {
+                "speaker": "assistant",
+                "text": "People invited him"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "RECOGNIZE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who is recognized?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking who recognizes someone: People or Ryan Fitzgerald?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was People"
+            },
+            {
+                "speaker": "assistant",
+                "text": "People recognize Judson Laipply"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "RECOGNIZE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who is recognized?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking who recognizes someone: People or Ryan Fitzgerald?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Ryan Fitzgerald"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It recognizes lonely people"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "CREATED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does David Taub advertise on YouTube?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He advertises his business."
+            },
+            {
+                "speaker": "user",
+                "text": "What does David Taub sell?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He sells guitar lesson videos."
+            },
+            {
+                "speaker": "user",
+                "text": "What was made?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know what the Three Young Men, Judson Laipply, or Ryan Fitzgerald created?"
+            },
+            {
+                "speaker": "user",
+                "text": "Three Young Men"
+            },
+            {
+                "speaker": "assistant",
+                "text": "YouTube was created"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "CREATED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was made?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know what the Three Young Men, Judson Laipply, or Ryan Fitzgerald created?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Judson Laipply"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Funny Dance Video was created"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "CREATED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was made?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know what the Three Young Men, Judson Laipply, or Ryan Fitzgerald created?"
+            },
+            {
+                "speaker": "user",
+                "text": "Ryan Fitzgerald definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Video was created"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "LACK",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What do they lack?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what YouTube filmmakers lack or what TV news shows lack?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was YouTube Filmmakers"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They lack professional status"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "LACK",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What do they lack?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what YouTube filmmakers lack or what TV news shows lack?"
+            },
+            {
+                "speaker": "user",
+                "text": "TV News Shows, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "There is a lack of information"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "DEPICT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What can you find on YouTube?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what is depicted in Video Clips or in YouTube Videos?"
+            },
+            {
+                "speaker": "user",
+                "text": "Video Clips, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Some YouTube videos depict countries at war"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "DEPICT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What can you find on YouTube?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what is depicted in Video Clips or in YouTube Videos?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was YouTube Videos"
+            },
+            {
+                "speaker": "assistant",
+                "text": "YouTube videos depict sleeping cats and earthquakes"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "UPLOADED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did he put on YouTube?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Judson Laipply or David Taub as the person who uploaded videos?"
+            },
+            {
+                "speaker": "user",
+                "text": "Judson Laipply, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Funny Dance Video was uploaded"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3i33ic7zwf20293y59vqxkaaq2ka2o",
+        "target_relation": "UPLOADED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did he put on YouTube?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Judson Laipply or David Taub as the person who uploaded videos?"
+            },
+            {
+                "speaker": "user",
+                "text": "David Taub for advertising"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Short videos were uploaded"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

@@ -1,0 +1,29 @@
+root: 32at8r96gl9dmhyu5trno3z8vz1sub
+└── PROVIDED
+    └── ❓ Initial Q: "What were you thanked for at the party?"
+        └── ❓ Clarification: "Are you asking if the real reason people invite others is that Bill provided music, Martha provided music, Peter provided the invitation, or Betty provided the cake?"
+            ├── 🗣️ Reply: "Bill was invited"
+            │   └── ✅ FINAL: "Music was provided"
+            ├── 🗣️ Reply: "It was Martha"
+            │   └── ✅ FINAL: "Music was provided"
+            ├── 🗣️ Reply: "It was Peter"
+            │   └── ✅ FINAL: "Peter provided the invitation"
+            └── 🗣️ Reply: "It was Betty"
+                └── ✅ FINAL: "Betty's Cake was provided"
+
+└── OWNED
+    └── ❓ Initial Q: "What did they have?"
+        └── ❓ Clarification: "Are you asking who was the most persuasive: the owner of the violin (Bill) or the owners of the house (Jim Jackson, Mary Jackson, Jacksons)?"
+            ├── 📜 Prior 1 Q: "What did Betty bring to Peter's party?"
+            ├── 📜 Prior 1 A: "Betty brought Betty's Cake."
+            ├── 📜 Prior 2 Q: "What did Betty bring to Peter's party?"
+            ├── 📜 Prior 2 A: "She brought Betty's Cake."
+            ├── 🗣️ Reply: "It was Bill"
+            │   └── ✅ FINAL: "A violin was owned"
+            ├── 🗣️ Reply: "Jim Jackson"
+            │   └── ✅ FINAL: "The house was owned"
+            ├── 🗣️ Reply: "Mary Jackson"
+            │   └── ✅ FINAL: "The Jacksons owned the house"
+            └── 🗣️ Reply: "It was Jacksons"
+                └── ✅ FINAL: "The house was owned"
+

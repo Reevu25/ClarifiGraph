@@ -1,0 +1,153 @@
+{
+    "34t446b1c0ehzexia0n3kr7jukuc08": {
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "initial_question": "Where's that?",
+            "clarification_options": [
+                [
+                    "Northumberland",
+                    "LOCATED_IN"
+                ],
+                [
+                    "Tynemouth",
+                    "ANNEXED"
+                ],
+                [
+                    "Northumberland county council",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Sorry, do you mean where Northumberland is, where Tynemouth is, or where the county council is based?",
+            "user": {
+                "Northumberland": {
+                    "user_reply": "Northumberland, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Northumberland is located in North East England, England.",
+                    "FinalAnswer": [
+                        [
+                            "North East England",
+                            "LOCATED_IN"
+                        ],
+                        [
+                            "England",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Tynemouth": {
+                    "user_reply": "Tynemouth, please",
+                    "ambiguous": false,
+                    "final_answer_text": "Tynemouth is located in North Tyneside.",
+                    "FinalAnswer": [
+                        [
+                            "North Tyneside",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Northumberland county council": {
+                    "user_reply": "The county council, I meant",
+                    "ambiguous": false,
+                    "final_answer_text": "The Northumberland county council is based in Morpeth.",
+                    "FinalAnswer": [
+                        [
+                            "Morpeth",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What type of road is Dere Street?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Dere Street is a Roman road."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Where does Dere Street end?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Dere Street ends at Trimontium."
+                }
+            ]
+        },
+        "CONTAINS": {
+            "ambiguous": true,
+            "initial_question": "What does it contain?",
+            "clarification_options": [
+                [
+                    "North Sea coastline",
+                    "BORDERS_EAST"
+                ],
+                [
+                    "Northumberland",
+                    "CONTAINS"
+                ]
+            ],
+            "clarification_question": "Just to be clear—are you asking about what's along the North Sea coastline, or what's inside Northumberland on its eastern side?",
+            "user": {
+                "North Sea coastline": {
+                    "user_reply": "The coastline, for sure.",
+                    "ambiguous": false,
+                    "final_answer_text": "There's a long-distance walking path that follows the North Sea coast.",
+                    "FinalAnswer": [
+                        [
+                            "long distance path",
+                            "CONTAINS"
+                        ]
+                    ]
+                },
+                "Northumberland": {
+                    "user_reply": "I meant Northumberland itself.",
+                    "ambiguous": false,
+                    "final_answer_text": "Northumberland is home to several historic castles, like Alnwick, Bamburgh, Dunstanburgh, Newcastle, and Warkworth.",
+                    "FinalAnswer": [
+                        [
+                            "Alnwick Castle",
+                            "CONTAINS"
+                        ],
+                        [
+                            "Bamburgh Castle",
+                            "CONTAINS"
+                        ],
+                        [
+                            "Dunstanburgh Castle",
+                            "CONTAINS"
+                        ],
+                        [
+                            "Newcastle Castle",
+                            "CONTAINS"
+                        ],
+                        [
+                            "Warkworth Castle",
+                            "CONTAINS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What kind of road is Dere Street?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It is a Roman road."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Where does Dere Street end?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Dere Street ends at Trimontium."
+                }
+            ]
+        }
+    }
+}

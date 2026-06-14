@@ -1,0 +1,29 @@
+root: 32at8r96gl9dmhyu5trno3z8vz1sub
+└── PROVIDED
+    └── ❓ Initial Q: "What were people thanked for at Peter's party?"
+        └── ❓ Clarification: "Are you asking about Bill (who provided music), Martha (who also provided music), Peter (who provided the invitation), or Betty (who provided the cake)?"
+            ├── 🗣️ Reply: "I was asking about Bill."
+            │   └── ✅ FINAL: "Bill provided music, playing his violin and singing with Martha."
+            ├── 🗣️ Reply: "Martha, actually."
+            │   └── ✅ FINAL: "Martha provided music, singing alongside Bill."
+            ├── 🗣️ Reply: "No, I meant Peter."
+            │   └── ✅ FINAL: "Peter provided the invitation to the party."
+            └── 🗣️ Reply: "Betty, the baker."
+                └── ✅ FINAL: "Betty provided the cake, which she baked herself."
+
+└── OWNED
+    └── ❓ Initial Q: "What did they have?"
+        └── ❓ Clarification: "Are you asking about the owner of the violin — that's Bill — or the owners of the house, like Jim Jackson, Mary Jackson, and the Jacksons?"
+            ├── 📜 Prior 1 Q: "What did Betty bring to Peter's party?"
+            ├── 📜 Prior 1 A: "Betty brought Betty's Cake."
+            ├── 📜 Prior 2 Q: "What did Betty bring to Peter's party?"
+            ├── 📜 Prior 2 A: "She brought Betty's Cake."
+            ├── 🗣️ Reply: "I meant Bill, the one with the violin."
+            │   └── ✅ FINAL: "Bill owned the violin he played at the party."
+            ├── 🗣️ Reply: "Jim Jackson, one of the hosts."
+            │   └── ✅ FINAL: "Jim Jackson was one of the owners of the house."
+            ├── 🗣️ Reply: "Mary Jackson, exactly."
+            │   └── ✅ FINAL: "The Jacksons owned the house."
+            └── 🗣️ Reply: "The Jacksons, the couple who owned the place."
+                └── ✅ FINAL: "The house was owned by the Jacksons."
+

@@ -1,0 +1,104 @@
+{
+    "3kms4qqvk2qqfgow5vnmbh7v4klfky": {
+        "RECEIVED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Baburam Bhattarai",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Baburam Bhattarai",
+                    "RECEIVED"
+                ],
+                [
+                    "Ram Chandra Poudel",
+                    "DEFEATED"
+                ]
+            ],
+            "user": {
+                "Baburam Bhattarai": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Baburam Bhattarai",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "340 votes",
+                            "RECEIVED"
+                        ]
+                    ]
+                },
+                "Ram Chandra Poudel": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Baburam Bhattarai",
+                            "##&first"
+                        ],
+                        [
+                            "Ram Chandra Poudel",
+                            "DEFEATED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "235 votes",
+                            "RECEIVED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Kathmandu",
+                    "@@start"
+                ],
+                [
+                    "Madhesi front",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Kathmandu": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Kathmandu",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Nepal",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Madhesi front": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Madhesi front",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Southern Nepal",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

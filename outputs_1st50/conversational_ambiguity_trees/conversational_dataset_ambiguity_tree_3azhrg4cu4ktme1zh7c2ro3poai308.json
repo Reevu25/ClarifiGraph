@@ -1,0 +1,233 @@
+{
+    "3azhrg4cu4ktme1zh7c2ro3poai308": {
+        "ANNOUNCED": {
+            "ambiguous": true,
+            "initial_question": "What did officials announce in the Coatesville arson case?",
+            "clarification_options": [
+                [
+                    "Chester County Arson Task Force",
+                    "@@start"
+                ],
+                [
+                    "Joseph Carroll",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about what the Chester County Arson Task Force announced, or what Joseph Carroll announced?",
+            "user": {
+                "Chester County Arson Task Force": {
+                    "user_reply": "Chester County Arson Task Force",
+                    "ambiguous": false,
+                    "final_answer_text": "Authorities announced an arrest",
+                    "FinalAnswer": [
+                        [
+                            "Arrest",
+                            "ANNOUNCED"
+                        ]
+                    ]
+                },
+                "Joseph Carroll": {
+                    "user_reply": "Joseph Carroll announced it",
+                    "ambiguous": false,
+                    "final_answer_text": "The arraignment was announced",
+                    "FinalAnswer": [
+                        [
+                            "Arraignment",
+                            "ANNOUNCED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "In what town did the attempted arson occur?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The attempted arson occurred in Thorndale."
+                },
+                {
+                    "speaker": "user",
+                    "text": "On what date did the attempted arson in Thorndale occur?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The attempted arson in Thorndale occurred on January 25."
+                }
+            ]
+        },
+        "OCCURRED_IN": {
+            "ambiguous": true,
+            "initial_question": "Where or when did it happen?",
+            "clarification_options": [
+                [
+                    "Attempted Arson",
+                    "@@start"
+                ],
+                [
+                    "Fire spree",
+                    "@@start"
+                ],
+                [
+                    "Suspected Arsons",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the Attempted Arson, the Fire spree, or the Suspected Arsons?",
+            "user": {
+                "Attempted Arson": {
+                    "user_reply": "Attempted Arson",
+                    "ambiguous": false,
+                    "final_answer_text": "The attempted arson occurred in Thorndale",
+                    "FinalAnswer": [
+                        [
+                            "Thorndale",
+                            "OCCURRED_IN"
+                        ]
+                    ]
+                },
+                "Fire spree": {
+                    "user_reply": "Fire spree, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "It occurred in late January",
+                    "FinalAnswer": [
+                        [
+                            "Late January",
+                            "OCCURRED_IN"
+                        ]
+                    ]
+                },
+                "Suspected Arsons": {
+                    "user_reply": "It was Suspected Arsons",
+                    "ambiguous": false,
+                    "final_answer_text": "The arsons occurred in Coatesville",
+                    "FinalAnswer": [
+                        [
+                            "Coatesville",
+                            "OCCURRED_IN"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Who did authorities arrest?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Authorities arrested Mark Gilliam."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What did the Chester County Arson Task Force announce?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They announced an arrest."
+                }
+            ]
+        },
+        "CHARGED_WITH": {
+            "ambiguous": true,
+            "initial_question": "What is the suspect charged with?",
+            "clarification_options": [
+                [
+                    "Mark Gilliam",
+                    "@@start"
+                ],
+                [
+                    "Roger Leon Barlow",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the charges against Mark Gilliam or Roger Leon Barlow?",
+            "user": {
+                "Mark Gilliam": {
+                    "user_reply": "It was Mark Gilliam",
+                    "ambiguous": false,
+                    "final_answer_text": "The suspect is charged with attempted arson",
+                    "FinalAnswer": [
+                        [
+                            "Attempted Arson",
+                            "CHARGED_WITH"
+                        ]
+                    ]
+                },
+                "Roger Leon Barlow": {
+                    "user_reply": "Roger Leon Barlow",
+                    "ambiguous": false,
+                    "final_answer_text": "He was charged with related offenses and arson and related offenses",
+                    "FinalAnswer": [
+                        [
+                            "Related Offenses",
+                            "CHARGED_WITH"
+                        ],
+                        [
+                            "Arson and related offenses",
+                            "CHARGED_WITH"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Where did the attempted arson take place?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The attempted arson occurred in Thorndale."
+                },
+                {
+                    "speaker": "user",
+                    "text": "When did the attempted arson take place?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The attempted arson occurred on January 25."
+                }
+            ]
+        },
+        "RESIDES_IN": {
+            "ambiguous": true,
+            "initial_question": "Where does the arson suspect live?",
+            "clarification_options": [
+                [
+                    "Mark Gilliam",
+                    "@@start"
+                ],
+                [
+                    "Roger Leon Barlow",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about Mark Gilliam or Roger Leon Barlow?",
+            "user": {
+                "Mark Gilliam": {
+                    "user_reply": "Mark Gilliam",
+                    "ambiguous": false,
+                    "final_answer_text": "He resides in West Chester",
+                    "FinalAnswer": [
+                        [
+                            "West Chester",
+                            "RESIDES_IN"
+                        ]
+                    ]
+                },
+                "Roger Leon Barlow": {
+                    "user_reply": "It was Roger Leon Barlow",
+                    "ambiguous": false,
+                    "final_answer_text": "Roger Leon Barlow resides in Downingtown",
+                    "FinalAnswer": [
+                        [
+                            "Downingtown",
+                            "RESIDES_IN"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

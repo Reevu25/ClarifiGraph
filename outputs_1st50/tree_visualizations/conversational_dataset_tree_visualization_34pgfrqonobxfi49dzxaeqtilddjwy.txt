@@ -1,0 +1,27 @@
+root: 34pgfrqonobxfi49dzxaeqtilddjwy
+└── EXPERIENCED
+    └── ❓ Initial Q: "What was experienced in this chapter?"
+        └── ❓ Clarification: "Do you want to know what the Boys, the Young Fry, or Peter experienced in this chapter?"
+            ├── 📜 Prior 1 Q: "When did Aunt Jane pass away?"
+            ├── 📜 Prior 1 A: "Aunt Jane passed away two years ago."
+            ├── 📜 Prior 2 Q: "What did Cecily do when the Story Girl caressed Pat?"
+            ├── 📜 Prior 2 A: "Cecily began crying."
+            ├── 🗣️ Reply: "Boys, definitely"
+            │   └── ✅ FINAL: "We boys experienced a choky feeling"
+            ├── 🗣️ Reply: "Young Fry definitely"
+            │   └── ✅ FINAL: "They experienced sadness"
+            └── 🗣️ Reply: "Peter, definitely"
+                └── ✅ FINAL: "Peter had been experiencing a two year absence"
+
+└── DISPLAYED
+    └── ❓ Initial Q: "What did he display when Aunt Jane was brought up?"
+        └── ❓ Clarification: "Are you asking whether Peter displayed defiance or the Narrator displayed skepticism?"
+            ├── 📜 Prior 1 Q: "When did Aunt Jane pass away?"
+            ├── 📜 Prior 1 A: "She passed away two years ago."
+            ├── 📜 Prior 2 Q: "How did the boys feel about Pat's illness?"
+            ├── 📜 Prior 2 A: "The boys felt a choky feeling."
+            ├── 🗣️ Reply: "Peter"
+            │   └── ✅ FINAL: "Peter displayed defiance"
+            └── 🗣️ Reply: "Narrator, definitely"
+                └── ✅ FINAL: "Skepticism was displayed"
+

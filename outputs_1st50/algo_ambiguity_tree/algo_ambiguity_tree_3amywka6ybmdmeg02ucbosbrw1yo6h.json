@@ -1,0 +1,181 @@
+{
+    "3amywka6ybmdmeg02ucbosbrw1yo6h": {
+        "REVENUE_FROM": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Dubai",
+                    "@@start"
+                ],
+                [
+                    "Economy of Dubai",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Dubai": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Dubai",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Oil",
+                            "REVENUE_FROM"
+                        ]
+                    ]
+                },
+                "Economy of Dubai": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Economy of Dubai",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Tourism",
+                            "REVENUE_FROM"
+                        ],
+                        [
+                            "Aviation",
+                            "REVENUE_FROM"
+                        ],
+                        [
+                            "Real estate",
+                            "REVENUE_FROM"
+                        ],
+                        [
+                            "Financial services",
+                            "REVENUE_FROM"
+                        ]
+                    ]
+                }
+            }
+        },
+        "ATTRACTED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Dubai",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "World attention",
+                    "ATTRACTED"
+                ]
+            ]
+        },
+        "PART_OF": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Federal Supreme Council",
+                    "@@start"
+                ],
+                [
+                    "Southeast Coast",
+                    "LOCATED_ON"
+                ],
+                [
+                    "Northern Coastline",
+                    "LOCATED_ON"
+                ],
+                [
+                    "Emirate of Dubai",
+                    "CAPITAL_OF"
+                ]
+            ],
+            "user": {
+                "Federal Supreme Council": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Federal Supreme Council",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "United Arab Emirates",
+                            "PART_OF"
+                        ]
+                    ]
+                },
+                "Southeast Coast": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Dubai",
+                            "##&first"
+                        ],
+                        [
+                            "Southeast Coast",
+                            "LOCATED_ON"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Persian Gulf",
+                            "PART_OF"
+                        ]
+                    ]
+                },
+                "Northern Coastline": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Dubai",
+                            "##&first"
+                        ],
+                        [
+                            "Northern Coastline",
+                            "LOCATED_ON"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Emirate of Dubai",
+                            "PART_OF"
+                        ]
+                    ]
+                },
+                "Emirate of Dubai": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Dubai",
+                            "##&first"
+                        ],
+                        [
+                            "Emirate of Dubai",
+                            "CAPITAL_OF"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "United Arab Emirates",
+                            "PART_OF"
+                        ]
+                    ]
+                }
+            }
+        },
+        "HAS_VETO_POWER_IN": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Federal Supreme Council",
+                    "HAS_VETO_POWER_IN"
+                ]
+            ]
+        }
+    }
+}

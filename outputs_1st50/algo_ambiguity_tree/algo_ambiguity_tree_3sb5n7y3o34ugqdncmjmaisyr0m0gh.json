@@ -1,0 +1,336 @@
+{
+    "3sb5n7y3o34ugqdncmjmaisyr0m0gh": {
+        "LOCATED_IN": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Washington",
+                    "LOCATED_IN"
+                ]
+            ]
+        },
+        "IGNORED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Dominican Republic Embassy",
+                    "@@start"
+                ],
+                [
+                    "Venezuelan Embassy",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Dominican Republic Embassy": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Dominican Republic Embassy",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Telephone Calls",
+                            "IGNORED"
+                        ]
+                    ]
+                },
+                "Venezuelan Embassy": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Venezuelan Embassy",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Request For Comment",
+                            "IGNORED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "SERVED_AS": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Raul Castro",
+                    "SERVED_AS"
+                ],
+                [
+                    "Carlos Lage Davila",
+                    "REMOVED"
+                ],
+                [
+                    "Felipe Perez Roque",
+                    "REMOVED"
+                ],
+                [
+                    "Robert Pastor",
+                    "SERVED_AS"
+                ],
+                [
+                    "Jorge G. Castaneda",
+                    "WROTE_TO"
+                ]
+            ],
+            "user": {
+                "Raul Castro": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Raul Castro",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Communist leader",
+                            "SERVED_AS"
+                        ]
+                    ]
+                },
+                "Carlos Lage Davila": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Raul Castro",
+                            "##&first"
+                        ],
+                        [
+                            "Carlos Lage Davila",
+                            "REMOVED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Deputy Prime Minister",
+                            "SERVED_AS"
+                        ]
+                    ]
+                },
+                "Felipe Perez Roque": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Raul Castro",
+                            "##&first"
+                        ],
+                        [
+                            "Felipe Perez Roque",
+                            "REMOVED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Foreign Minister",
+                            "SERVED_AS"
+                        ]
+                    ]
+                },
+                "Robert Pastor": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Robert Pastor",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Latin America National Security Adviser",
+                            "SERVED_AS"
+                        ]
+                    ]
+                },
+                "Jorge G. Castaneda": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Robert Pastor",
+                            "##&first"
+                        ],
+                        [
+                            "Jorge G. Castaneda",
+                            "WROTE_TO"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Mexican foreign minister",
+                            "SERVED_AS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "AUTHORED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Robert Pastor",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Robert Pastor",
+                    "AUTHORED"
+                ],
+                [
+                    "Jorge G. Castaneda",
+                    "WROTE_TO"
+                ]
+            ],
+            "user": {
+                "Robert Pastor": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Robert Pastor",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Letter",
+                            "AUTHORED"
+                        ]
+                    ]
+                },
+                "Jorge G. Castaneda": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Robert Pastor",
+                            "##&first"
+                        ],
+                        [
+                            "Jorge G. Castaneda",
+                            "WROTE_TO"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Report",
+                            "AUTHORED"
+                        ],
+                        [
+                            "Quote",
+                            "AUTHORED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "PLOTTED_TO_OVERTHROW": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Carlos Lage Davila",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Raul Castro",
+                    "PLOTTED_TO_OVERTHROW"
+                ]
+            ]
+        },
+        "FEARED_CONCESSIONS_BY": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Carlos Lage Davila",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Raul Castro",
+                    "FEARED_CONCESSIONS_BY"
+                ]
+            ]
+        },
+        "PARTICIPATED_IN": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Lage",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Hugo Chavez",
+                    "COLLABORATED_WITH"
+                ],
+                [
+                    "Lage",
+                    "PARTICIPATED_IN"
+                ]
+            ],
+            "user": {
+                "Hugo Chavez": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Lage",
+                            "##&first"
+                        ],
+                        [
+                            "Hugo Chavez",
+                            "COLLABORATED_WITH"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Conspiracy",
+                            "PARTICIPATED_IN"
+                        ],
+                        [
+                            "Endeavor",
+                            "PARTICIPATED_IN"
+                        ]
+                    ]
+                },
+                "Lage": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Lage",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Endeavor",
+                            "PARTICIPATED_IN"
+                        ]
+                    ]
+                }
+            }
+        },
+        "COLLABORATED_WITH": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Lage",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Hugo Chavez",
+                    "COLLABORATED_WITH"
+                ]
+            ]
+        }
+    }
+}

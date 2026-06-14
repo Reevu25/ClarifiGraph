@@ -1,0 +1,25 @@
+root: 3yhh42uu5bfa2irondg2nax6ot4l0t
+└── MEMBER_OF
+    └── ❓ Initial Q: "So what was he a member of, anyway?"
+        └── ❓ Clarification: "To clarify, are you asking about John Fitzgerald Kennedy's memberships, or Richard Nixon's?"
+            ├── 📜 Prior 1 Q: "In which state is Brookline located?"
+            ├── 📜 Prior 1 A: "Brookline is in Massachusetts."
+            ├── 📜 Prior 2 Q: "Which Pulitzer Prize did Profiles in Courage win?"
+            ├── 📜 Prior 2 A: "Profiles in Courage won the Pulitzer Prize for Biography."
+            ├── 🗣️ Reply: "John Fitzgerald Kennedy, definitely — that's who I had in mind."
+            │   └── ✅ FINAL: "John F. Kennedy was a member of the Democratic Party and part of the Kennedy family."
+            └── 🗣️ Reply: "I was actually asking about Richard Nixon."
+                └── ✅ FINAL: "Richard Nixon was a member of the Republican Party."
+
+└── SERVED_AS
+    └── ❓ Initial Q: "What political office did he serve in?"
+        └── ❓ Clarification: "Do you mean the political offices that John Fitzgerald Kennedy served in, or the one that Richard Nixon served in?"
+            ├── 📜 Prior 1 Q: "In which state is Brookline?"
+            ├── 📜 Prior 1 A: "Brookline is in Massachusetts."
+            ├── 📜 Prior 2 Q: "What prestigious award was given to Profiles in Courage?"
+            ├── 📜 Prior 2 A: "Profiles in Courage received the Pulitzer Prize for Biography."
+            ├── 🗣️ Reply: "I meant John Fitzgerald Kennedy."
+            │   └── ✅ FINAL: "He served as the junior senator from Massachusetts and the 35th President of the United States."
+            └── 🗣️ Reply: "Actually, I was thinking of Richard Nixon."
+                └── ✅ FINAL: "He was the incumbent vice president at the time."
+

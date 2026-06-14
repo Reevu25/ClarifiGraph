@@ -1,0 +1,413 @@
+{
+    "3zak8w07i4edl8eiwr83extp1no0uz": {
+        "LAUNCHED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Great Britain",
+                    "@@start"
+                ],
+                [
+                    "Sir William Howe",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Great Britain": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Great Britain",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Invasion of 1777",
+                            "LAUNCHED"
+                        ]
+                    ]
+                },
+                "Sir William Howe": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sir William Howe",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "British Counter-Offensive",
+                            "LAUNCHED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "STRAINED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "British-Colonial relationship",
+                    "STRAINED"
+                ]
+            ]
+        },
+        "TARGETED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Punitive measures",
+                    "@@start"
+                ],
+                [
+                    "Philadelphia Campaign",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Punitive measures": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Punitive measures",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Massachusetts colony",
+                            "TARGETED"
+                        ]
+                    ]
+                },
+                "Philadelphia Campaign": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Philadelphia Campaign",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Philadelphia",
+                            "TARGETED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "ESTABLISHED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Massachusetts colonists",
+                    "@@start"
+                ],
+                [
+                    "Twelve colonies",
+                    "ESTABLISHED"
+                ],
+                [
+                    "Continental Congress",
+                    "ESTABLISHED"
+                ]
+            ],
+            "user": {
+                "Massachusetts colonists": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Massachusetts colonists",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Shadow government",
+                            "ESTABLISHED"
+                        ]
+                    ]
+                },
+                "Twelve colonies": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Twelve colonies",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Continental Congress",
+                            "ESTABLISHED"
+                        ]
+                    ]
+                },
+                "Continental Congress": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Twelve colonies",
+                            "##&first"
+                        ],
+                        [
+                            "Continental Congress",
+                            "ESTABLISHED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Committees",
+                            "ESTABLISHED"
+                        ],
+                        [
+                            "Conventions",
+                            "ESTABLISHED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "ISSUED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Massachusetts colonists",
+                    "@@start"
+                ],
+                [
+                    "Continental Congress",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Massachusetts colonists": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Massachusetts colonists",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Suffolk Resolves",
+                            "ISSUED"
+                        ]
+                    ]
+                },
+                "Continental Congress": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Continental Congress",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Declaration of Independence",
+                            "ISSUED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "SEIZED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Continental Congress",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Power",
+                    "SEIZED"
+                ]
+            ]
+        },
+        "OCCURRED_ON": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "British Evacuation",
+                    "@@start"
+                ],
+                [
+                    "British Disarmament Attempt",
+                    "@@start"
+                ],
+                [
+                    "Defeat at Saratoga",
+                    "@@start"
+                ],
+                [
+                    "Independence Vote",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "British Evacuation": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "British Evacuation",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "March 1776",
+                            "OCCURRED_ON"
+                        ]
+                    ]
+                },
+                "British Disarmament Attempt": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "British Disarmament Attempt",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "April 1775",
+                            "OCCURRED_ON"
+                        ]
+                    ]
+                },
+                "Defeat at Saratoga": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Defeat at Saratoga",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "October 1777",
+                            "OCCURRED_ON"
+                        ]
+                    ]
+                },
+                "Independence Vote": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Independence Vote",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "July 2, 1776",
+                            "OCCURRED_ON"
+                        ]
+                    ]
+                }
+            }
+        },
+        "OCCURRED_AT": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "American Victories",
+                    "@@start"
+                ],
+                [
+                    "British Disarmament Attempt",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "American Victories": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "American Victories",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Trenton",
+                            "OCCURRED_AT"
+                        ],
+                        [
+                            "Princeton",
+                            "OCCURRED_AT"
+                        ]
+                    ]
+                },
+                "British Disarmament Attempt": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "British Disarmament Attempt",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Concord",
+                            "OCCURRED_AT"
+                        ]
+                    ]
+                }
+            }
+        },
+        "LED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "John Burgoyne",
+                    "@@start"
+                ],
+                [
+                    "Sir William Howe",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "John Burgoyne": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "John Burgoyne",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Invasion of 1777",
+                            "LED"
+                        ]
+                    ]
+                },
+                "Sir William Howe": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sir William Howe",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Philadelphia Campaign",
+                            "LED"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

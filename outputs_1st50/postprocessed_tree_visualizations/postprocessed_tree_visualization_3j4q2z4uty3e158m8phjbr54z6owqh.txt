@@ -1,0 +1,41 @@
+root: 3j4q2z4uty3e158m8phjbr54z6owqh
+└── ALSO_KNOWN_AS
+    └── ❓ Initial Q: "What's the other name for the base area?"
+        └── ❓ Clarification: "Do you mean what Akrotiri Base Area is also known as, or Dhekelia Cantonment?"
+            ├── 📜 Prior 1 Q: "What is the abbreviation for Akrotiri and Dhekelia?"
+            ├── 📜 Prior 1 A: "Akrotiri and Dhekelia is abbreviated as SBA."
+            ├── 📜 Prior 2 Q: "What is Akrotiri and Dhekelia classified as?"
+            ├── 📜 Prior 2 A: "Akrotiri and Dhekelia is a British Overseas Territory."
+            ├── 🗣️ Reply: "Akrotiri Base Area, that one."
+            │   └── ✅ FINAL: "Akrotiri Base Area is also called the Western Sovereign Base Area."
+            └── 🗣️ Reply: "Dhekelia Cantonment"
+                └── ✅ FINAL: "Dhekelia Cantonment is the Eastern Sovereign Base Area, often shortened to ESBA."
+
+└── INCLUDES
+    └── ❓ Initial Q: "What does it consist of?"
+        └── ❓ Clarification: "Are you asking about the British military bases, Akrotiri and Dhekelia as a whole, the Akrotiri Base Area specifically, or Dhekelia Cantonment?"
+            ├── 📜 Prior 1 Q: "What territory on Cyprus did the United Kingdom desire sovereignty over?"
+            ├── 📜 Prior 1 A: "The United Kingdom desired sovereignty over the Sovereign Base Areas."
+            ├── 📜 Prior 2 Q: "What treaty did the United Kingdom agree to in 1960 for bases on Cyprus?"
+            ├── 📜 Prior 2 A: "The United Kingdom agreed to the 1960 treaty of independence."
+            ├── 🗣️ Reply: "I meant the British military bases."
+            │   └── ✅ FINAL: "The British military bases on Cyprus include RAF Akrotiri and a British Army Garrison."
+            ├── 🗣️ Reply: "Akrotiri and Dhekelia, absolutely."
+            │   └── ✅ FINAL: "Akrotiri and Dhekelia, the Sovereign Base Areas, consist of the Akrotiri Base Area (Western SBA), the Dhekelia Cantonment (Eastern SBA), British military bases, and British military installations."
+            ├── 🗣️ Reply: "Akrotiri Base Area, that's the one."
+            │   └── ✅ FINAL: "The Akrotiri Base Area, also called the Western Sovereign Base Area, includes RAF Akrotiri, Episkopi, the Akrotiri Village district (with Limassol Salt Lake), and parts of several other village districts."
+            └── 🗣️ Reply: "Dhekelia Cantonment, that's right."
+                └── ✅ FINAL: "The Dhekelia Cantonment, or Eastern Sovereign Base Area, includes Ayios Nikolaos Base and Village Districts."
+
+└── ABBREVIATED_AS
+    └── ❓ Initial Q: "What's the abbreviation for the area that includes RAF Akrotiri?"
+        └── ❓ Clarification: "Do you mean the abbreviation for "Western Sovereign Base Area" or for "Akrotiri and Dhekelia"?"
+            ├── 📜 Prior 1 Q: "Over which territory did the United Kingdom desire to retain sovereignty?"
+            ├── 📜 Prior 1 A: "The United Kingdom desired sovereignty over the Sovereign Base Areas."
+            ├── 📜 Prior 2 Q: "What treaty did the United Kingdom sign in 1960 related to Cyprus?"
+            ├── 📜 Prior 2 A: "The United Kingdom signed the 1960 treaty of independence."
+            ├── 🗣️ Reply: "The Western Sovereign Base Area."
+            │   └── ✅ FINAL: "The Western Sovereign Base Area is abbreviated as WSBA."
+            └── 🗣️ Reply: "I was referring to Akrotiri and Dhekelia."
+                └── ✅ FINAL: "The abbreviation for Akrotiri and Dhekelia is SBA."
+

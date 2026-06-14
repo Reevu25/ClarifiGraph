@@ -1,0 +1,76 @@
+======================================================================
+  KG PIPELINE v2 STARTED
+  Time      : 2026-06-14 14:08:11
+  Graph     : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\coqa_kg_models\coqa_abg_kg_final_first50.json
+  Log       : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\outputs\pipeline_logs\kg_pipeline_v2_20260614_140811.txt
+======================================================================
+[WARN] Story IDs not found in graph (skipping): ['3atthhxxwaog9']
+
+Stories to process (3): ['3a7y0r2p2ooc4i9zn4twg97pu6hjx7', '3amywka6ybmdmeg02ucbosbrw1yo6h', '3atpcq38j8aq3uw5yu2l6obf6v5yac']
+
+[Setup] Resolving LLM backend configuration
+[Setup] Gemini unavailable: Gemini API key not found. Provide 'gemini_api_key' directly, set GEMINI_API_KEY in environment, or define keys in .env as GEMINI_API_KEY_1, GEMINI_API_KEY_2, ... or GEMINI_API_KEYS={...}. Searched: C:\Users\reevu\Documents\Ambiguity_git\.env, C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\.env
+[Setup] GROQ fallback disabled: GROQ API key not found. Provide --groq-api-key, set GROQ_API_KEY, or define keys in .env as GROQ_API_KEY_1, GROQ_API_KEY_2, ... or GROQ_API_KEYS={...}. Searched: C:\Users\reevu\Documents\Ambiguity_git\.env, C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\.env
+[Setup] OpenRouter keys  : 1
+[Setup] OpenRouter models: ['deepseek/deepseek-v4-pro', 'nvidia/nemotron-3-super-120b-a12b:free', 'deepseek/deepseek-v4-flash:free']
+[Setup] OpenRouter provider pinned → ['deepseek'] (Gemini/GROQ skipped)
+[Setup] Configuring Step 2 client  : gemini-3-flash-preview
+[Setup] Configuring Step 3/4 client: gemini-3.1-pro-preview
+
+----------------------------------------------------------------------
+  STORY 1/3  ->  ID: 3a7y0r2p2ooc4i9zn4twg97pu6hjx7
+----------------------------------------------------------------------
+
+  [0/5] SKIPPED (story text already extracted for story 3a7y0r2p2ooc4i9zn4twg97pu6hjx7)
+
+  [1/5] SKIPPED (algo tree already exists for story 3a7y0r2p2ooc4i9zn4twg97pu6hjx7)
+
+  [2/5] SKIPPED (conversational tree already exists at K=2 for story 3a7y0r2p2ooc4i9zn4twg97pu6hjx7)
+
+  [3/5] SKIPPED (post-processed outputs already exist for story 3a7y0r2p2ooc4i9zn4twg97pu6hjx7)
+
+  [4/5] SKIPPED (collapsed tree already exists for story 3a7y0r2p2ooc4i9zn4twg97pu6hjx7)
+
+  [OK] — story 3a7y0r2p2ooc4i9zn4twg97pu6hjx7 finished in 0.1s
+
+----------------------------------------------------------------------
+  STORY 2/3  ->  ID: 3amywka6ybmdmeg02ucbosbrw1yo6h
+----------------------------------------------------------------------
+
+  [0/5] SKIPPED (story text already extracted for story 3amywka6ybmdmeg02ucbosbrw1yo6h)
+
+  [1/5] SKIPPED (algo tree already exists for story 3amywka6ybmdmeg02ucbosbrw1yo6h)
+
+  [2/5] SKIPPED (conversational tree already exists at K=2 for story 3amywka6ybmdmeg02ucbosbrw1yo6h)
+
+  [3/5] SKIPPED (post-processed outputs already exist for story 3amywka6ybmdmeg02ucbosbrw1yo6h)
+
+  [4/5] SKIPPED (collapsed tree already exists for story 3amywka6ybmdmeg02ucbosbrw1yo6h)
+
+  [OK] — story 3amywka6ybmdmeg02ucbosbrw1yo6h finished in 0.1s
+
+----------------------------------------------------------------------
+  STORY 3/3  ->  ID: 3atpcq38j8aq3uw5yu2l6obf6v5yac
+----------------------------------------------------------------------
+
+  [0/5] SKIPPED (story text already extracted for story 3atpcq38j8aq3uw5yu2l6obf6v5yac)
+
+  [1/5] SKIPPED (algo tree already exists for story 3atpcq38j8aq3uw5yu2l6obf6v5yac)
+
+  [2/5] SKIPPED (conversational tree already exists at K=2 for story 3atpcq38j8aq3uw5yu2l6obf6v5yac)
+
+  [3/5] SKIPPED (post-processed outputs already exist for story 3atpcq38j8aq3uw5yu2l6obf6v5yac)
+
+  [4/5] SKIPPED (collapsed tree already exists for story 3atpcq38j8aq3uw5yu2l6obf6v5yac)
+
+  [OK] — story 3atpcq38j8aq3uw5yu2l6obf6v5yac finished in 0.1s
+
+======================================================================
+  KG PIPELINE v2 COMPLETE
+  Total time  : 0.2s (0.0 min)
+  Successful  : 3 stories — ['3a7y0r2p2ooc4i9zn4twg97pu6hjx7', '3amywka6ybmdmeg02ucbosbrw1yo6h', '3atpcq38j8aq3uw5yu2l6obf6v5yac']
+  Failed      : 0 stories — []
+  Prior turns : kept K≥1: 0, degraded to K=0: 0
+  Log         : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\outputs\pipeline_logs\kg_pipeline_v2_20260614_140811.txt
+  Summary     : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\outputs\pipeline_logs\kg_pipeline_v2_summary_20260614_140811.json
+======================================================================

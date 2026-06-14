@@ -1,0 +1,49 @@
+root: 3lrliptpeq9vjp7ouf1uxgw48azakk
+└── PERFORMS
+    └── ❓ Initial Q: "So what kind of act does he do?"
+        └── ❓ Clarification: "Do you mean Larry Dunne or Pedro Mendez?"
+            ├── 📜 Prior 1 Q: "What time must the audience arrive to buy tickets at the door?"
+            ├── 📜 Prior 1 A: "Audience members must arrive by 7:00 p.m."
+            ├── 📜 Prior 2 Q: "What is the latest time the Chuckle Bar staff sell tickets at the door?"
+            ├── 📜 Prior 2 A: "The Chuckle Bar staff sell tickets at the door until 7:00 p.m."
+            ├── 🗣️ Reply: "Larry Dunne, that's who I meant."
+            │   └── ✅ FINAL: "Larry Dunne performs a comedy show with plenty of singing and dancing, and his material often pokes fun at American life."
+            └── 🗣️ Reply: "Definitely Pedro Mendez."
+                └── ✅ FINAL: "Pedro Mendez performs Latin-style humor; his signature routine is 'I had a farm in Panama'."
+
+└── CATEGORIZED_AS
+    └── ❓ Initial Q: "What kind is it?"
+        └── ❓ Clarification: "Just to be clear — are you asking about what type of comedian Larry Dunne is, or what category the routine 'Pedro Mendez Had A Farm In Panama' falls under?"
+            ├── 📜 Prior 1 Q: "By what time should the audience arrive at the Chuckle Bar to buy tickets at the door?"
+            ├── 📜 Prior 1 A: "They should arrive by 7:00 p.m."
+            ├── 📜 Prior 2 Q: "When are the Chuckle Bar staff required to be at the door?"
+            ├── 📜 Prior 2 A: "They must be at the door by 7:00 p.m."
+            ├── 🗣️ Reply: "I meant Larry Dunne."
+            │   └── ✅ FINAL: "Larry Dunne is an old style comedian, famous for incorporating singing and dancing into his routines."
+            └── 🗣️ Reply: "Oh, I was asking about the routine — 'Pedro Mendez Had A Farm In Panama'."
+                └── ✅ FINAL: "The routine 'I had a farm in Panama' is a classic — it's one of Pedro Mendez's most famous bits."
+
+└── GREW_UP_IN
+    └── ❓ Initial Q: "Where did the comedian grow up?"
+        └── ❓ Clarification: "Did you mean Pedro Mendez or Rodney Mann?"
+            ├── 📜 Prior 1 Q: "By what time should the audience arrive at the Chuckle Bar?"
+            ├── 📜 Prior 1 A: "The audience should arrive by 7:00 p.m."
+            ├── 📜 Prior 2 Q: "By what time do the Chuckle Bar staff need to arrive?"
+            ├── 📜 Prior 2 A: "The Chuckle Bar staff are due by 7:00 p.m."
+            ├── 🗣️ Reply: "I meant Pedro Mendez."
+            │   └── ✅ FINAL: "He grew up on a small farm in Panama."
+            └── 🗣️ Reply: "Rodney Mann, for sure."
+                └── ✅ FINAL: "He grew up in New York."
+
+└── LOCATED_IN
+    └── ❓ Initial Q: "Where is it, exactly?"
+        └── ❓ Clarification: "Do you mean the comedy show location, or Pedro's small farm?"
+            ├── 📜 Prior 1 Q: "What is Pedro Mendez filming?"
+            ├── 📜 Prior 1 A: "A new TV programme."
+            ├── 📜 Prior 2 Q: "What is Pedro Mendez currently filming?"
+            ├── 📜 Prior 2 A: "He is filming a new TV programme."
+            ├── 🗣️ Reply: "The comedy show"
+            │   └── ✅ FINAL: "The show is at the Chuckle Bar."
+            └── 🗣️ Reply: "Definitely the small farm"
+                └── ✅ FINAL: "Pedro's farm is in Panama, his home country."
+

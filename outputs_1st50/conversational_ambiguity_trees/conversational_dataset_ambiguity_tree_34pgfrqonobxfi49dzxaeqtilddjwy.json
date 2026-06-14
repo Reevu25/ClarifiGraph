@@ -1,0 +1,133 @@
+{
+    "34pgfrqonobxfi49dzxaeqtilddjwy": {
+        "EXPERIENCED": {
+            "ambiguous": true,
+            "initial_question": "What was experienced in this chapter?",
+            "clarification_options": [
+                [
+                    "Boys",
+                    "@@start"
+                ],
+                [
+                    "Young Fry",
+                    "DENIED_MOURNING"
+                ],
+                [
+                    "Peter",
+                    "EXPERIENCED"
+                ]
+            ],
+            "clarification_question": "Do you want to know what the Boys, the Young Fry, or Peter experienced in this chapter?",
+            "user": {
+                "Boys": {
+                    "user_reply": "Boys, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "We boys experienced a choky feeling",
+                    "FinalAnswer": [
+                        [
+                            "Choky Feeling",
+                            "EXPERIENCED"
+                        ]
+                    ]
+                },
+                "Young Fry": {
+                    "user_reply": "Young Fry definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "They experienced sadness",
+                    "FinalAnswer": [
+                        [
+                            "Sadness",
+                            "EXPERIENCED"
+                        ]
+                    ]
+                },
+                "Peter": {
+                    "user_reply": "Peter, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Peter had been experiencing a two year absence",
+                    "FinalAnswer": [
+                        [
+                            "Two Year Absence",
+                            "EXPERIENCED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "When did Aunt Jane pass away?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Aunt Jane passed away two years ago."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What did Cecily do when the Story Girl caressed Pat?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Cecily began crying."
+                }
+            ]
+        },
+        "DISPLAYED": {
+            "ambiguous": true,
+            "initial_question": "What did he display when Aunt Jane was brought up?",
+            "clarification_options": [
+                [
+                    "Peter",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Narrator",
+                    "DISPLAYED"
+                ]
+            ],
+            "clarification_question": "Are you asking whether Peter displayed defiance or the Narrator displayed skepticism?",
+            "user": {
+                "Peter": {
+                    "user_reply": "Peter",
+                    "ambiguous": false,
+                    "final_answer_text": "Peter displayed defiance",
+                    "FinalAnswer": [
+                        [
+                            "Defiance",
+                            "DISPLAYED"
+                        ]
+                    ]
+                },
+                "Narrator": {
+                    "user_reply": "Narrator, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Skepticism was displayed",
+                    "FinalAnswer": [
+                        [
+                            "Skepticism",
+                            "DISPLAYED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "When did Aunt Jane pass away?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "She passed away two years ago."
+                },
+                {
+                    "speaker": "user",
+                    "text": "How did the boys feel about Pat's illness?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The boys felt a choky feeling."
+                }
+            ]
+        }
+    }
+}

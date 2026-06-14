@@ -1,0 +1,426 @@
+{
+    "3i33ic7zwf20293y59vqxkaaq2ka2o": {
+        "USE": {
+            "ambiguous": true,
+            "initial_question": "What do they use?",
+            "clarification_options": [
+                [
+                    "David Taub",
+                    "USE"
+                ],
+                [
+                    "People",
+                    "USE"
+                ]
+            ],
+            "clarification_question": "Are you asking what David Taub uses to promote his lessons, or what people in general use to watch videos?",
+            "user": {
+                "David Taub": {
+                    "user_reply": "David Taub, the guitar teacher.",
+                    "ambiguous": false,
+                    "final_answer_text": "David Taub uses YouTube to share free guitar lessons and attract students to his own website.",
+                    "FinalAnswer": [
+                        [
+                            "YouTube",
+                            "USE"
+                        ]
+                    ]
+                },
+                "People": {
+                    "user_reply": "People in general, yes.",
+                    "ambiguous": false,
+                    "final_answer_text": "People use computers to watch YouTube—from funny dance clips to news about important events.",
+                    "FinalAnswer": [
+                        [
+                            "Computers",
+                            "USE"
+                        ],
+                        [
+                            "YouTube",
+                            "USE"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Where did the calls to Ryan Fitzgerald come from?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They came from all over the world."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Where was the dinner party in 2004 held?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The dinner party was in San Francisco."
+                }
+            ]
+        },
+        "INVITED": {
+            "ambiguous": true,
+            "initial_question": "Who was invited?",
+            "clarification_options": [
+                [
+                    "People",
+                    "INVITED"
+                ],
+                [
+                    "Ryan Fitzgerald",
+                    "CALL"
+                ]
+            ],
+            "clarification_question": "Do you mean who people invited, or who Ryan Fitzgerald invited?",
+            "user": {
+                "People": {
+                    "user_reply": "I'm asking who people invited.",
+                    "ambiguous": false,
+                    "final_answer_text": "Some people invited Judson Laipply to dance at their parties.",
+                    "FinalAnswer": [
+                        [
+                            "Judson Laipply",
+                            "INVITED"
+                        ]
+                    ]
+                },
+                "Ryan Fitzgerald": {
+                    "user_reply": "I'm asking who Ryan Fitzgerald invited.",
+                    "ambiguous": false,
+                    "final_answer_text": "Ryan Fitzgerald invited people to call him.",
+                    "FinalAnswer": [
+                        [
+                            "People",
+                            "INVITED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What does David Taub advertise on YouTube?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He advertises his business."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What does David Taub offer on his website?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He offers guitar lesson videos."
+                }
+            ]
+        },
+        "RECOGNIZE": {
+            "ambiguous": true,
+            "initial_question": "Who is recognized?",
+            "clarification_options": [
+                [
+                    "People",
+                    "RECOGNIZE"
+                ],
+                [
+                    "Ryan Fitzgerald",
+                    "CALL"
+                ]
+            ],
+            "clarification_question": "Do you mean who does the recognizing — people in general, or Ryan Fitzgerald?",
+            "user": {
+                "People": {
+                    "user_reply": "I was talking about people.",
+                    "ambiguous": false,
+                    "final_answer_text": "People often recognize Judson Laipply on the street as the 'YouTube dance guy' after his video went viral.",
+                    "FinalAnswer": [
+                        [
+                            "Judson Laipply",
+                            "RECOGNIZE"
+                        ]
+                    ]
+                },
+                "Ryan Fitzgerald": {
+                    "user_reply": "Ryan Fitzgerald, of course.",
+                    "ambiguous": false,
+                    "final_answer_text": "Ryan Fitzgerald recognizes lonely people by giving out his phone number and answering thousands of calls just to listen like a friend.",
+                    "FinalAnswer": [
+                        [
+                            "Lonely People",
+                            "RECOGNIZE"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What does David Taub use YouTube to advertise?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He uses YouTube to advertise his business."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What does David Taub sell?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "David Taub sells guitar lesson videos."
+                }
+            ]
+        },
+        "CREATED": {
+            "ambiguous": true,
+            "initial_question": "What was created?",
+            "clarification_options": [
+                [
+                    "Three Young Men",
+                    "USE"
+                ],
+                [
+                    "Judson Laipply",
+                    "INVITED"
+                ],
+                [
+                    "Ryan Fitzgerald",
+                    "CALL"
+                ]
+            ],
+            "clarification_question": "Are you asking about what the three young men created, or what Judson Laipply made, or Ryan Fitzgerald's video?",
+            "user": {
+                "Three Young Men": {
+                    "user_reply": "The three young men",
+                    "ambiguous": false,
+                    "final_answer_text": "The three young men created YouTube in 2004 to share a party video with their friends.",
+                    "FinalAnswer": [
+                        [
+                            "YouTube",
+                            "CREATED"
+                        ]
+                    ]
+                },
+                "Judson Laipply": {
+                    "user_reply": "I was asking about Judson Laipply",
+                    "ambiguous": false,
+                    "final_answer_text": "Judson Laipply created a funny dance video that went viral and got over 10 million views in just two weeks.",
+                    "FinalAnswer": [
+                        [
+                            "Funny Dance Video",
+                            "CREATED"
+                        ]
+                    ]
+                },
+                "Ryan Fitzgerald": {
+                    "user_reply": "Ryan Fitzgerald, for sure",
+                    "ambiguous": false,
+                    "final_answer_text": "Ryan Fitzgerald created a video where he gave out his phone number and invited lonely people to call him.",
+                    "FinalAnswer": [
+                        [
+                            "Video",
+                            "CREATED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What does David Taub advertise on YouTube?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He advertises his business."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What does David Taub sell?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He sells guitar lesson videos."
+                }
+            ]
+        },
+        "LACK": {
+            "ambiguous": true,
+            "initial_question": "What do they lack?",
+            "clarification_options": [
+                [
+                    "YouTube Filmmakers",
+                    "@@start"
+                ],
+                [
+                    "TV News Shows",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Do you mean what YouTube filmmakers lack, or what TV news shows lack?",
+            "user": {
+                "YouTube Filmmakers": {
+                    "user_reply": "I meant the YouTube filmmakers.",
+                    "ambiguous": false,
+                    "final_answer_text": "They lack professional status — most YouTube filmmakers are just everyday people, not professionals.",
+                    "FinalAnswer": [
+                        [
+                            "Professional Status",
+                            "LACK"
+                        ]
+                    ]
+                },
+                "TV News Shows": {
+                    "user_reply": "TV news shows, definitely.",
+                    "ambiguous": false,
+                    "final_answer_text": "There is a lack of information; TV news shows sometimes don't give enough details about important world events.",
+                    "FinalAnswer": [
+                        [
+                            "Information",
+                            "LACK"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Where did the calls to Ryan Fitzgerald come from?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They came from all over the world."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What does David Taub advertise on YouTube?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He advertises his business."
+                }
+            ]
+        },
+        "DEPICT": {
+            "ambiguous": true,
+            "initial_question": "What kind of stuff can you find on YouTube?",
+            "clarification_options": [
+                [
+                    "Video Clips",
+                    "@@start"
+                ],
+                [
+                    "YouTube Videos",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about what you'd see in specific video clips, or what's on YouTube videos in general?",
+            "user": {
+                "Video Clips": {
+                    "user_reply": "Video clips, for sure",
+                    "ambiguous": false,
+                    "final_answer_text": "Some YouTube videos show footage from countries at war.",
+                    "FinalAnswer": [
+                        [
+                            "Countries At War",
+                            "DEPICT"
+                        ]
+                    ]
+                },
+                "YouTube Videos": {
+                    "user_reply": "YouTube videos, actually",
+                    "ambiguous": false,
+                    "final_answer_text": "YouTube videos show everything from sleeping cats to earthquakes.",
+                    "FinalAnswer": [
+                        [
+                            "Sleeping Cats",
+                            "DEPICT"
+                        ],
+                        [
+                            "Earthquakes",
+                            "DEPICT"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Where did the calls and messages to Ryan Fitzgerald come from?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They came from all over the world."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What does David Taub use YouTube for?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He uses YouTube to advertise his business."
+                }
+            ]
+        },
+        "UPLOADED": {
+            "ambiguous": true,
+            "initial_question": "What did he actually put on YouTube?",
+            "clarification_options": [
+                [
+                    "Judson Laipply",
+                    "USE"
+                ],
+                [
+                    "David Taub",
+                    "UPLOADED"
+                ]
+            ],
+            "clarification_question": "There are two people in the story who uploaded videos — Judson Laipply and David Taub. Which one are you asking about?",
+            "user": {
+                "Judson Laipply": {
+                    "user_reply": "Judson Laipply, for sure",
+                    "ambiguous": false,
+                    "final_answer_text": "He uploaded a funny dance video that got over 10 million views in the first two weeks.",
+                    "FinalAnswer": [
+                        [
+                            "Funny Dance Video",
+                            "UPLOADED"
+                        ]
+                    ]
+                },
+                "David Taub": {
+                    "user_reply": "David Taub — the one advertising his guitar lessons",
+                    "ambiguous": false,
+                    "final_answer_text": "David Taub uploaded short videos with free guitar lessons to attract students to his own website.",
+                    "FinalAnswer": [
+                        [
+                            "Short Videos",
+                            "UPLOADED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Where did the calls to Ryan come from?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The calls came from all over the world."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Where was the dinner party?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It was in San Francisco."
+                }
+            ]
+        }
+    }
+}

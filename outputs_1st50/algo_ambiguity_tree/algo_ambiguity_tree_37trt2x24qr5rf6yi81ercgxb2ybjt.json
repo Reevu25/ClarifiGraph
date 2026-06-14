@@ -1,0 +1,123 @@
+{
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "UNDERGO": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Minh",
+                    "@@start"
+                ],
+                [
+                    "Person",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Minh": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Minh",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Re-socialization",
+                            "UNDERGO"
+                        ],
+                        [
+                            "Socialization",
+                            "UNDERGO"
+                        ]
+                    ]
+                },
+                "Person": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Person",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Socialization",
+                            "UNDERGO"
+                        ]
+                    ]
+                }
+            }
+        },
+        "HEADED_TO": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Minh",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Movie",
+                    "HEADED_TO"
+                ]
+            ]
+        },
+        "REQUIRES": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Minh",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Re-socialization",
+                    "UNDERGO"
+                ],
+                [
+                    "Minh",
+                    "REQUIRES"
+                ]
+            ],
+            "user": {
+                "Re-socialization": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Minh",
+                            "##&first"
+                        ],
+                        [
+                            "Re-socialization",
+                            "UNDERGO"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Many Years",
+                            "REQUIRES"
+                        ]
+                    ]
+                },
+                "Minh": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Minh",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Further Learning",
+                            "REQUIRES"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

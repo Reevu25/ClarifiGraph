@@ -1,0 +1,21 @@
+root: 336kav9kyqs1yr11lf9606shu6yy2o
+└── DISPLAYED
+    └── ❓ Initial Q: "What was noticeable in the drawing-room?"
+        └── ❓ Clarification: "Are you asking who displayed something noticeable: Wyndham or the room?"
+            ├── 🗣️ Reply: "Wyndham, definitely"
+            │   └── ✅ FINAL: "Harry's tiredness was displayed"
+            └── 🗣️ Reply: "Room, definitely"
+                └── ✅ FINAL: "Artistic taste was displayed"
+
+└── POSSESSED
+    └── ❓ Initial Q: "What characteristic did the story highlight?"
+        └── ❓ Clarification: "Do you mean the characteristic that Harry's Sober Mood possessed or the characteristic that Flora possessed?"
+            ├── 📜 Prior 1 Q: "What was the duration of Ash?"
+            ├── 📜 Prior 1 A: "Ash's duration was brevity."
+            ├── 📜 Prior 2 Q: "Was Chisholm wealthy?"
+            ├── 📜 Prior 2 A: "He did not have wealth."
+            ├── 🗣️ Reply: "Harry's Sober Mood"
+            │   └── ✅ FINAL: "The drawing-room possessed a certain novelty"
+            └── 🗣️ Reply: "It was Flora"
+                └── ✅ FINAL: "She possessed loyalty"
+

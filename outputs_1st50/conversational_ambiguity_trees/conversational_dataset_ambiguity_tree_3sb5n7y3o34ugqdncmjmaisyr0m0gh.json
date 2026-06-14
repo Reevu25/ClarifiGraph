@@ -1,0 +1,249 @@
+{
+    "3sb5n7y3o34ugqdncmjmaisyr0m0gh": {
+        "IGNORED": {
+            "ambiguous": true,
+            "initial_question": "What did the embassy in Washington ignore?",
+            "clarification_options": [
+                [
+                    "Dominican Republic Embassy",
+                    "@@start"
+                ],
+                [
+                    "Venezuelan Embassy",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the Dominican Republic Embassy ignoring telephone calls or the Venezuelan Embassy ignoring a request for comment?",
+            "user": {
+                "Dominican Republic Embassy": {
+                    "user_reply": "Dominican Republic Embassy for sure",
+                    "ambiguous": false,
+                    "final_answer_text": "Telephone calls were ignored",
+                    "FinalAnswer": [
+                        [
+                            "Telephone Calls",
+                            "IGNORED"
+                        ]
+                    ]
+                },
+                "Venezuelan Embassy": {
+                    "user_reply": "Venezuelan Embassy",
+                    "ambiguous": false,
+                    "final_answer_text": "The request for comment was ignored",
+                    "FinalAnswer": [
+                        [
+                            "Request For Comment",
+                            "IGNORED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What did Carlos Lage Davila fear Raul Castro would do?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Carlos Lage Davila feared that Raul Castro would make concessions betraying the Cuban Revolution."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What did a report claim Carlos Lage Davila participated in?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He participated in a conspiracy to overthrow Raul Castro."
+                }
+            ]
+        },
+        "SERVED_AS": {
+            "ambiguous": true,
+            "initial_question": "What was his position?",
+            "clarification_options": [
+                [
+                    "Raul Castro",
+                    "SERVED_AS"
+                ],
+                [
+                    "Carlos Lage Davila",
+                    "REMOVED"
+                ],
+                [
+                    "Felipe Perez Roque",
+                    "REMOVED"
+                ],
+                [
+                    "Robert Pastor",
+                    "SERVED_AS"
+                ],
+                [
+                    "Jorge G. Castaneda",
+                    "WROTE_TO"
+                ]
+            ],
+            "clarification_question": "Are you asking about Raul Castro's position, Carlos Lage Davila's position, Felipe Perez Roque's position, Robert Pastor's position, or Jorge G. Castaneda's position?",
+            "user": {
+                "Raul Castro": {
+                    "user_reply": "It was Raul Castro",
+                    "ambiguous": false,
+                    "final_answer_text": "He served as Communist leader",
+                    "FinalAnswer": [
+                        [
+                            "Communist leader",
+                            "SERVED_AS"
+                        ]
+                    ]
+                },
+                "Carlos Lage Davila": {
+                    "user_reply": "Carlos Lage Davila definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "He served as Deputy Prime Minister",
+                    "FinalAnswer": [
+                        [
+                            "Deputy Prime Minister",
+                            "SERVED_AS"
+                        ]
+                    ]
+                },
+                "Felipe Perez Roque": {
+                    "user_reply": "It was Felipe Perez Roque",
+                    "ambiguous": false,
+                    "final_answer_text": "He served as Foreign Minister",
+                    "FinalAnswer": [
+                        [
+                            "Foreign Minister",
+                            "SERVED_AS"
+                        ]
+                    ]
+                },
+                "Robert Pastor": {
+                    "user_reply": "It was Robert Pastor",
+                    "ambiguous": false,
+                    "final_answer_text": "He served as Latin America National Security Adviser",
+                    "FinalAnswer": [
+                        [
+                            "Latin America National Security Adviser",
+                            "SERVED_AS"
+                        ]
+                    ]
+                },
+                "Jorge G. Castaneda": {
+                    "user_reply": "Jorge G. Castaneda held that post",
+                    "ambiguous": false,
+                    "final_answer_text": "He served as Mexican foreign minister",
+                    "FinalAnswer": [
+                        [
+                            "Mexican foreign minister",
+                            "SERVED_AS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "AUTHORED": {
+            "ambiguous": true,
+            "initial_question": "What was written about the alleged coup?",
+            "clarification_options": [
+                [
+                    "Robert Pastor",
+                    "AUTHORED"
+                ],
+                [
+                    "Jorge G. Castaneda",
+                    "WROTE_TO"
+                ]
+            ],
+            "clarification_question": "Are you asking what was written by Robert Pastor or what was written by Jorge G. Castaneda?",
+            "user": {
+                "Robert Pastor": {
+                    "user_reply": "It was Robert Pastor",
+                    "ambiguous": false,
+                    "final_answer_text": "A letter was authored",
+                    "FinalAnswer": [
+                        [
+                            "Letter",
+                            "AUTHORED"
+                        ]
+                    ]
+                },
+                "Jorge G. Castaneda": {
+                    "user_reply": "It was Jorge G. Castaneda",
+                    "ambiguous": false,
+                    "final_answer_text": "The report and quote were authored",
+                    "FinalAnswer": [
+                        [
+                            "Report",
+                            "AUTHORED"
+                        ],
+                        [
+                            "Quote",
+                            "AUTHORED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What did Carlos Lage Davila fear Raul Castro would do according to the report?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He feared that Raul Castro would make concessions betraying the Cuban Revolution."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What was Carlos Lage Davila accused of in the Newsweek article?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He was accused of being part of a conspiracy."
+                }
+            ]
+        },
+        "PARTICIPATED_IN": {
+            "ambiguous": true,
+            "initial_question": "What did the person accused of conspiring against Raul Castro participate in?",
+            "clarification_options": [
+                [
+                    "Hugo Chavez",
+                    "COLLABORATED_WITH"
+                ],
+                [
+                    "Lage",
+                    "PARTICIPATED_IN"
+                ]
+            ],
+            "clarification_question": "Are you asking about Hugo Chavez or Lage as the external collaborator?",
+            "user": {
+                "Hugo Chavez": {
+                    "user_reply": "Hugo Chavez was the one",
+                    "ambiguous": false,
+                    "final_answer_text": "They participated in a conspiracy and endeavor",
+                    "FinalAnswer": [
+                        [
+                            "Conspiracy",
+                            "PARTICIPATED_IN"
+                        ],
+                        [
+                            "Endeavor",
+                            "PARTICIPATED_IN"
+                        ]
+                    ]
+                },
+                "Lage": {
+                    "user_reply": "Lage, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "They participated in the Endeavor",
+                    "FinalAnswer": [
+                        [
+                            "Endeavor",
+                            "PARTICIPATED_IN"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

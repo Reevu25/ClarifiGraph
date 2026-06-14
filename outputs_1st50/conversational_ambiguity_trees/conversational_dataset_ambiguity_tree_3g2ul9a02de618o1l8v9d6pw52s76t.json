@@ -1,0 +1,100 @@
+{
+    "3g2ul9a02de618o1l8v9d6pw52s76t": {
+        "GATHERED_AT": {
+            "ambiguous": true,
+            "initial_question": "Where did they meet?",
+            "clarification_options": [
+                [
+                    "Boys",
+                    "@@start"
+                ],
+                [
+                    "Other Teachers",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the Boys gathering or the Other Teachers gathering?",
+            "user": {
+                "Boys": {
+                    "user_reply": "It was the Boys",
+                    "ambiguous": false,
+                    "final_answer_text": "They gathered at the Parade Ground",
+                    "FinalAnswer": [
+                        [
+                            "Parade Ground",
+                            "GATHERED_AT"
+                        ]
+                    ]
+                },
+                "Other Teachers": {
+                    "user_reply": "It was Other Teachers",
+                    "ambiguous": false,
+                    "final_answer_text": "They gathered in the private office",
+                    "FinalAnswer": [
+                        [
+                            "Private Office",
+                            "GATHERED_AT"
+                        ]
+                    ]
+                }
+            }
+        },
+        "SUFFERS_FROM": {
+            "ambiguous": true,
+            "initial_question": "What is he suffering from?",
+            "clarification_options": [
+                [
+                    "Master Tubbs",
+                    "@@start"
+                ],
+                [
+                    "Sam",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about what Master Tubbs is suffering from or what Sam is suffering from?",
+            "user": {
+                "Master Tubbs": {
+                    "user_reply": "Master Tubbs, naturally",
+                    "ambiguous": false,
+                    "final_answer_text": "He suffers from a cold",
+                    "FinalAnswer": [
+                        [
+                            "Cold",
+                            "SUFFERS_FROM"
+                        ]
+                    ]
+                },
+                "Sam": {
+                    "user_reply": "Sam",
+                    "ambiguous": false,
+                    "final_answer_text": "Sam suffers from a heavy cold",
+                    "FinalAnswer": [
+                        [
+                            "Heavy Cold",
+                            "SUFFERS_FROM"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "After his fit, who did a big boy help to his room?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "A big boy helped Jasper Grinder up to his room."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Who helped Jasper Grinder up to his room?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "A big boy helped him."
+                }
+            ]
+        }
+    }
+}

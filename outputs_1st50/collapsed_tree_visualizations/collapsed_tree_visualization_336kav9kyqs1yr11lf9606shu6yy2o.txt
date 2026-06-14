@@ -1,0 +1,9 @@
+root: 336kav9kyqs1yr11lf9606shu6yy2o
+├── DISPLAYED
+    └── ❓ Initial Q: "What caught your eye in the drawing-room?"
+        └── 🔎 Clarification: "Are you asking about something Wyndham himself was showing, or something the room showed?"
+            ├── 🗣️ Reply: "Wyndham, I was thinking of him."
+            │   └── ✅ FINAL: "Flora noticed that Harry looked worn and tired, and his usual sparkle was missing."
+            └── 🗣️ Reply: "The room, I meant the room's look."
+                └── ✅ FINAL: "The drawing-room displayed Flora's artistic taste—plain but tasteful, even though Chisholm wasn't rich."
+

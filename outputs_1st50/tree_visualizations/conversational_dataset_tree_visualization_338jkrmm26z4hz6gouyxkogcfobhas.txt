@@ -1,0 +1,47 @@
+root: 338jkrmm26z4hz6gouyxkogcfobhas
+└── DESCRIBED_SITUATION
+    └── ❓ Initial Q: "What does she call the situation?"
+        └── ❓ Clarification: "Do you mean what Elizabeth called the situation, or what Helen called the situation?"
+            ├── 🗣️ Reply: "Elizabeth, definitely"
+            │   └── ✅ FINAL: "It is a failure"
+            └── 🗣️ Reply: "Helen definitely"
+                └── ✅ FINAL: "The described situation is a puzzle"
+
+└── QUESTIONED
+    └── ❓ Initial Q: "What did she ask?"
+        └── ❓ Clarification: "Are you asking what Elizabeth asked, what Anne asked, or what Helen asked?"
+            ├── 📜 Prior 1 Q: "On what day did the delinquents act?"
+            ├── 📜 Prior 1 A: "They acted last Friday."
+            ├── 📜 Prior 2 Q: "How many delinquents were there last Friday?"
+            ├── 📜 Prior 2 A: "There were four."
+            ├── 🗣️ Reply: "It was Elizabeth"
+            │   └── ✅ FINAL: "Helen questioned Harriet's endurance"
+            ├── 🗣️ Reply: "Anne"
+            │   └── ✅ FINAL: "Elizabeth's certainty is questioned"
+            └── 🗣️ Reply: "Helen, definitely"
+                └── ✅ FINAL: "Harriet's behavior was questioned"
+
+└── MAINTAINED
+    └── ❓ Initial Q: "What did she retain?"
+        └── ❓ Clarification: "Are you asking whether Elizabeth was the one who maintained contentment, or whether Anne was the one who maintained her reputation for wisdom?"
+            ├── 📜 Prior 1 Q: "When did the four delinquents get into the scrape?"
+            ├── 📜 Prior 1 A: "they got into the scrape last Friday"
+            ├── 📜 Prior 2 Q: "How many delinquents were there last Friday?"
+            ├── 📜 Prior 2 A: "There were four delinquents."
+            ├── 🗣️ Reply: "It was Elizabeth"
+            │   └── ✅ FINAL: "Contentment was maintained"
+            └── 🗣️ Reply: "It was Anne"
+                └── ✅ FINAL: "Anne maintained her reputation for wisdom"
+
+└── SPOKE_TO
+    └── ❓ Initial Q: "Who was speaking to whom?"
+        └── ❓ Clarification: "Are you asking about Anne speaking to Elizabeth, or Elizabeth speaking to Mrs. Hazleby?"
+            ├── 📜 Prior 1 Q: "When did the delinquents misbehave?"
+            ├── 📜 Prior 1 A: "They misbehaved last Friday."
+            ├── 📜 Prior 2 Q: "How many delinquents were there last Friday?"
+            ├── 📜 Prior 2 A: "There were four."
+            ├── 🗣️ Reply: "It was Anne"
+            │   └── ✅ FINAL: "Elizabeth was spoken to"
+            └── 🗣️ Reply: "Elizabeth, definitely"
+                └── ✅ FINAL: "Mrs. Hazleby was spoken to"
+

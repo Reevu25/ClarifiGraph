@@ -1,0 +1,210 @@
+[
+    {
+        "story_id": "3lrliptpeq9vjp7ouf1uxgw48azakk",
+        "target_relation": "PERFORMS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind of show does he put on?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the kind of show Larry Dunne puts on or the kind of show Pedro Mendez puts on?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Larry Dunne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "A comedy show is performed"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3lrliptpeq9vjp7ouf1uxgw48azakk",
+        "target_relation": "PERFORMS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind of show does he put on?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the kind of show Larry Dunne puts on or the kind of show Pedro Mendez puts on?"
+            },
+            {
+                "speaker": "user",
+                "text": "Pedro Mendez, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Pedro Mendez performs Latin Style Humor"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3lrliptpeq9vjp7ouf1uxgw48azakk",
+        "target_relation": "CATEGORIZED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what kind of comedian Larry Dunne is, or what kind of routine \"Pedro Mendez Had A Farm In Panama\" is?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Larry Dunne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Larry Dunne is categorized as an Old Style Comedian"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3lrliptpeq9vjp7ouf1uxgw48azakk",
+        "target_relation": "CATEGORIZED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what kind of comedian Larry Dunne is, or what kind of routine \"Pedro Mendez Had A Farm In Panama\" is?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Pedro Mendez Had A Farm In Panama"
+            },
+            {
+                "speaker": "assistant",
+                "text": "I had a farm in Panama is categorized as Classic Routine"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3lrliptpeq9vjp7ouf1uxgw48azakk",
+        "target_relation": "GREW_UP_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did the comedian grow up?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Pedro Mendez or Rodney Mann?"
+            },
+            {
+                "speaker": "user",
+                "text": "Pedro Mendez definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He grew up on a small farm"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3lrliptpeq9vjp7ouf1uxgw48azakk",
+        "target_relation": "GREW_UP_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did the comedian grow up?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Pedro Mendez or Rodney Mann?"
+            },
+            {
+                "speaker": "user",
+                "text": "Rodney Mann, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He grew up in New York"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3lrliptpeq9vjp7ouf1uxgw48azakk",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is Pedro Mendez filming?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "A new TV programme."
+            },
+            {
+                "speaker": "user",
+                "text": "What is Pedro Mendez currently filming?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He is filming a new TV programme."
+            },
+            {
+                "speaker": "user",
+                "text": "Where is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the location of the Comedy Show or the Small Farm?"
+            },
+            {
+                "speaker": "user",
+                "text": "Comedy Show"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The comedy show is located in the Chuckle Bar"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3lrliptpeq9vjp7ouf1uxgw48azakk",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the location of the Comedy Show or the Small Farm?"
+            },
+            {
+                "speaker": "user",
+                "text": "Small Farm, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is located in Panama"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

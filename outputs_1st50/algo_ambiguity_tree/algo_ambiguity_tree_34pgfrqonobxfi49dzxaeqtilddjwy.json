@@ -1,0 +1,156 @@
+{
+    "34pgfrqonobxfi49dzxaeqtilddjwy": {
+        "EXPERIENCED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Boys",
+                    "@@start"
+                ],
+                [
+                    "Young Fry",
+                    "DENIED_MOURNING"
+                ],
+                [
+                    "Peter",
+                    "EXPERIENCED"
+                ]
+            ],
+            "user": {
+                "Boys": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Boys",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Choky Feeling",
+                            "EXPERIENCED"
+                        ]
+                    ]
+                },
+                "Young Fry": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Peter",
+                            "##&first"
+                        ],
+                        [
+                            "Pat",
+                            "DENIED_MOURNING"
+                        ],
+                        [
+                            "Young Fry",
+                            "BELONGED_TO"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Sadness",
+                            "EXPERIENCED"
+                        ]
+                    ]
+                },
+                "Peter": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Peter",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Two Year Absence",
+                            "EXPERIENCED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "CARESSED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Pat",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Pat",
+                    "CARESSED"
+                ]
+            ]
+        },
+        "DISPLAYED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Narrator",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Peter",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Narrator",
+                    "DISPLAYED"
+                ]
+            ],
+            "user": {
+                "Peter": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Narrator",
+                            "##&first"
+                        ],
+                        [
+                            "Peter",
+                            "SPOKE_TO"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Defiance",
+                            "DISPLAYED"
+                        ]
+                    ]
+                },
+                "Narrator": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Narrator",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Skepticism",
+                            "DISPLAYED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "BEGAN": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Crying",
+                    "BEGAN"
+                ]
+            ]
+        }
+    }
+}

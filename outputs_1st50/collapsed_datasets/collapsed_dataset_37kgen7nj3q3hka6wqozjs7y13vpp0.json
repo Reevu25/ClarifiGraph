@@ -1,0 +1,268 @@
+[
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "DERIVED_FROM",
+        "ambiguous": true,
+        "ambiguous_user_question": "So where does it all start?",
+        "clarification_question": "Wait, are you asking about the origin of Latin translatio, the English word 'translation', or the equivalents in the Romance languages?",
+        "branches": [
+            {
+                "reply": "I was wondering about Latin translatio.",
+                "ambiguous": false,
+                "final_answer": "Latin translatio is derived from trans- and fero.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Since when has the actual practice of translation hardly changed?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It has hardly changed since antiquity."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "In which century were adapters notably active according to the text?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Adapters were notably active in the 18th century."
+                    }
+                ]
+            },
+            {
+                "reply": "Oh, I meant the English word 'translation'.",
+                "ambiguous": false,
+                "final_answer": "The English word 'translation' is derived from Latin translatio.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Since when has the actual practice of translation hardly changed?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It has hardly changed since antiquity."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "In which century were adapters notably active according to the text?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Adapters were notably active in the 18th century."
+                    }
+                ]
+            },
+            {
+                "reply": "Actually, I'm curious about the Romance equivalents.",
+                "ambiguous": false,
+                "final_answer": "The Romance equivalents for 'translation' are derived from either Latin translatio or Latin traducere.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Since when has the actual practice of translation hardly changed?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It has hardly changed since antiquity."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "In which century were adapters notably active according to the text?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Adapters were notably active in the 18th century."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "MEANS",
+        "ambiguous": true,
+        "ambiguous_user_question": "What does that mean?",
+        "clarification_question": "Which one did you mean: the Dutch word \"vertaling\", the Latin \"traducere\", or \"translatio\"?",
+        "branches": [
+            {
+                "reply": "I was talking about the Dutch word, vertaling.",
+                "ambiguous": false,
+                "final_answer": "Vertaling is a Dutch word that literally means \"re-language-ing\".",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Since when has the actual practice of translation hardly changed?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It has persisted since antiquity."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "In which century did adapters operate?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Adapters operated in the 18th century."
+                    }
+                ]
+            },
+            {
+                "reply": "Latin traducere, definitely",
+                "ambiguous": false,
+                "final_answer": "The Latin word \"traducere\" means \"to lead across\" or \"to bring across\".",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Since when has the actual practice of translation hardly changed?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It has persisted since antiquity."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "In which century did adapters operate?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Adapters operated in the 18th century."
+                    }
+                ]
+            },
+            {
+                "reply": "Actually, Latin translatio.",
+                "ambiguous": false,
+                "final_answer": "The Latin \"translatio\" means \"a carrying across\" or \"a bringing across\".",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Since when has the actual practice of translation hardly changed?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It has persisted since antiquity."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "In which century did adapters operate?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Adapters operated in the 18th century."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "USES",
+        "ambiguous": true,
+        "ambiguous_user_question": "What are the equivalents for 'translation'?",
+        "clarification_question": "Are you asking about the Dutch word for 'translation', or about the kinds of equivalents translators use?",
+        "branches": [
+            {
+                "reply": "I meant the Dutch word.",
+                "ambiguous": false,
+                "final_answer": "The Dutch equivalent is 'vertaling', literally 're-language-ing'.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Since when has the actual practice of translation hardly changed?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It has hardly changed since antiquity."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "During which century were adapters especially active in translation practice?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Adapters were especially active in the 18th century."
+                    }
+                ]
+            },
+            {
+                "reply": "I was asking about translators' approaches.",
+                "ambiguous": false,
+                "final_answer": "Translators use literal equivalents where possible, and paraphrastic equivalents where necessary.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Since when has the actual practice of translation hardly changed?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It has hardly changed since antiquity."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "During which century were adapters especially active in translation practice?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Adapters were especially active in the 18th century."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "37kgen7nj3q3hka6wqozjs7y13vpp0",
+        "target_relation": "OPERATED_IN",
+        "ambiguous": true,
+        "ambiguous_user_question": "Which periods of history were they particularly active in?",
+        "clarification_question": "Do you mean the Adapters, or the Extreme Metaphrasers?",
+        "branches": [
+            {
+                "reply": "Adapters, that's who I meant.",
+                "ambiguous": false,
+                "final_answer": "Adapters were notably active in Pre-Classical Rome and the 18th Century.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Since when has the actual practice of translation remained largely unchanged?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The actual practice of translation has hardly changed since antiquity."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What does context determine in translation according to the story?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Context determines crucial values such as style, verse form, and articulatory movements."
+                    }
+                ]
+            },
+            {
+                "reply": "Extreme metaphrasers, yes.",
+                "ambiguous": false,
+                "final_answer": "Extreme metaphrasers operated in the Early Christian Period and the Middle Ages.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Since when has the actual practice of translation remained largely unchanged?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The actual practice of translation has hardly changed since antiquity."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What does context determine in translation according to the story?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Context determines crucial values such as style, verse form, and articulatory movements."
+                    }
+                ]
+            }
+        ]
+    }
+]

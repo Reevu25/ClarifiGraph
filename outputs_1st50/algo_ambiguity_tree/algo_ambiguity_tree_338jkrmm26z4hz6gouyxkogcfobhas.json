@@ -1,0 +1,251 @@
+{
+    "338jkrmm26z4hz6gouyxkogcfobhas": {
+        "DESCRIBED_SITUATION": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Elizabeth",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Elizabeth",
+                    "DESCRIBED_SITUATION"
+                ],
+                [
+                    "Helen",
+                    "QUESTIONED"
+                ]
+            ],
+            "user": {
+                "Elizabeth": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Elizabeth",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Failure",
+                            "DESCRIBED_SITUATION"
+                        ]
+                    ]
+                },
+                "Helen": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Elizabeth",
+                            "##&first"
+                        ],
+                        [
+                            "Helen",
+                            "QUESTIONED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Puzzle",
+                            "DESCRIBED_SITUATION"
+                        ]
+                    ]
+                }
+            }
+        },
+        "QUESTIONED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Elizabeth",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Elizabeth",
+                    "QUESTIONED"
+                ],
+                [
+                    "Anne",
+                    "WALKED_WITH"
+                ],
+                [
+                    "Helen",
+                    "QUESTIONED"
+                ]
+            ],
+            "user": {
+                "Elizabeth": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Elizabeth",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Harriet's endurance",
+                            "QUESTIONED"
+                        ],
+                        [
+                            "Helen",
+                            "QUESTIONED"
+                        ]
+                    ]
+                },
+                "Anne": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Elizabeth",
+                            "##&first"
+                        ],
+                        [
+                            "Anne",
+                            "WALKED_WITH"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Elizabeth's certainty",
+                            "QUESTIONED"
+                        ]
+                    ]
+                },
+                "Helen": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Elizabeth",
+                            "##&first"
+                        ],
+                        [
+                            "Helen",
+                            "QUESTIONED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Harriet's behavior",
+                            "QUESTIONED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "MAINTAINED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Anne",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Elizabeth",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Anne",
+                    "MAINTAINED"
+                ]
+            ],
+            "user": {
+                "Elizabeth": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Anne",
+                            "##&first"
+                        ],
+                        [
+                            "Elizabeth",
+                            "SPOKE_TO"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Contentment",
+                            "MAINTAINED"
+                        ]
+                    ]
+                },
+                "Anne": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Anne",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Reputation for wisdom",
+                            "MAINTAINED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "SPOKE_TO": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Anne",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Anne",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Elizabeth",
+                    "SPOKE_TO"
+                ]
+            ],
+            "user": {
+                "Anne": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Anne",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Elizabeth",
+                            "SPOKE_TO"
+                        ]
+                    ]
+                },
+                "Elizabeth": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Anne",
+                            "##&first"
+                        ],
+                        [
+                            "Elizabeth",
+                            "SPOKE_TO"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Mrs. Hazleby",
+                            "SPOKE_TO"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

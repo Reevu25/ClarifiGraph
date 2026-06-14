@@ -456,12 +456,19 @@ def tree_to_dialogues(
 ) -> List[Dict[str, Any]]:
     """Walk a cleaned relation tree and emit one dialogue per ambiguous leaf path.
 
-    Reads ``prior_turns`` annotations attached to each branch's child node by
-    Step 2b's ``_reattach_prior_turns`` mirror and prepends them before the
-    branch's user reply, so the postprocessed dataset retains the K-extension
-    prior context that Step 2 generated.
+    Reads the branch-independent ``prior_turns`` block attached to the relation
+    root (mirrored onto the cleaned tree by ``_reattach_prior_turns``) and
+    prepends it once, so the postprocessed dataset retains the K-extension prior
+    context that Step 2 generated.
     """
     results: List[Dict[str, Any]] = []
+
+    # Prior turns are a shared block on the relation root (only present at the
+    # top of the walk). Splice them in front of the dialogue once.
+    prior_turns = node.get("prior_turns") or []
+    if isinstance(prior_turns, list) and prior_turns:
+        dialogue_so_far = list(prior_turns) + list(dialogue_so_far)
+        prior_turns_so_far = len(prior_turns) // 2
 
     if node.get("ambiguous") is False:
         final_text = node.get("final_answer_text", "N/A")
@@ -481,14 +488,10 @@ def tree_to_dialogues(
 
     for option_key, child_node in node.get("user", {}).items():
         user_reply = child_node.get("user_reply", option_key)
-        prior_turns = child_node.get("prior_turns") or []
-        prior_pairs = len(prior_turns) // 2 if isinstance(prior_turns, list) else 0
-        # Prior turns sit BEFORE the ambiguous segment (initial Q, clarify Q,
-        # user reply, final answer). dialogue_so_far carries only the initial
-        # question at this point — splice priors in front of it.
+        # Prior turns (if any) were already spliced into dialogue_with_clarification
+        # at the top of this call via dialogue_so_far — just carry the count down.
         branch_dialogue = (
-            list(prior_turns)
-            + list(dialogue_with_clarification)
+            list(dialogue_with_clarification)
             + [{"speaker": "user", "text": user_reply}]
         )
         results.extend(
@@ -497,7 +500,7 @@ def tree_to_dialogues(
                 relation_name,
                 child_node,
                 branch_dialogue,
-                prior_turns_so_far=prior_pairs,
+                prior_turns_so_far=prior_turns_so_far,
             )
         )
 

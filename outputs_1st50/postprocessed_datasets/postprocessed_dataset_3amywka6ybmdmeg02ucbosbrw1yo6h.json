@@ -1,0 +1,172 @@
+[
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "REVENUE_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which council does Abu Dhabi have veto power?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Abu Dhabi has veto power in the Federal Supreme Council."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the Burj Khalifa?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Burj Khalifa is the world's tallest building."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the main source of revenue for Dubai?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Dubai itself, or specifically the economy of Dubai?"
+            },
+            {
+                "speaker": "user",
+                "text": "Dubai"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Oil contributed to Dubai's revenue after its discovery in 1966, though it was never the primary source."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "REVENUE_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which council does Abu Dhabi have veto power?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Abu Dhabi has veto power in the Federal Supreme Council."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the Burj Khalifa?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Burj Khalifa is the world's tallest building."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the main source of revenue for Dubai?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Dubai itself, or specifically the economy of Dubai?"
+            },
+            {
+                "speaker": "user",
+                "text": "Economy of Dubai definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dubai's economy today is powered by tourism, aviation, real estate, and financial services."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "PART_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What's it part of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which one are you referring to? The Federal Supreme Council, the southeast coast, the northern coastline, or the Emirate of Dubai?"
+            },
+            {
+                "speaker": "user",
+                "text": "I'm asking about the Federal Supreme Council."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Federal Supreme Council is a key part of the United Arab Emirates."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "PART_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What's it part of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which one are you referring to? The Federal Supreme Council, the southeast coast, the northern coastline, or the Emirate of Dubai?"
+            },
+            {
+                "speaker": "user",
+                "text": "Oh, I meant the southeast coast."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dubai's southeast coast lies along the Persian Gulf."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "PART_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What's it part of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which one are you referring to? The Federal Supreme Council, the southeast coast, the northern coastline, or the Emirate of Dubai?"
+            },
+            {
+                "speaker": "user",
+                "text": "The northern coastline, that's the one."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The northern coastline is part of the Emirate of Dubai."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "target_relation": "PART_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What's it part of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which one are you referring to? The Federal Supreme Council, the southeast coast, the northern coastline, or the Emirate of Dubai?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Emirate of Dubai, for sure."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Emirate of Dubai is one of the seven emirates that form the United Arab Emirates."
+            }
+        ],
+        "prior_turns_count": 0
+    }
+]

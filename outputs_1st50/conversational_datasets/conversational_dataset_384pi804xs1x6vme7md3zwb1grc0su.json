@@ -1,0 +1,114 @@
+[
+    {
+        "story_id": "384pi804xs1x6vme7md3zwb1grc0su",
+        "target_relation": "EXHIBITED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did that comment exhibit?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what the comment \"Very urbane\" exhibited, or what Bonamy exhibited?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Bonamy"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Bonamy exhibited sentimentality"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "384pi804xs1x6vme7md3zwb1grc0su",
+        "target_relation": "EXHIBITED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did that comment exhibit?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what the comment \"Very urbane\" exhibited, or what Bonamy exhibited?"
+            },
+            {
+                "speaker": "user",
+                "text": "Very urbane, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Jacob exhibited shapeliness"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "384pi804xs1x6vme7md3zwb1grc0su",
+        "target_relation": "BELONGED_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was that an attribute of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what \"shapeliness\" was an attribute of, or what \"bark\" was an attribute of?"
+            },
+            {
+                "speaker": "user",
+                "text": "Shapeliness, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It belonged to Character"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "384pi804xs1x6vme7md3zwb1grc0su",
+        "target_relation": "BELONGED_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "From what did Bonamy derive no comfort?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He derived no comfort from the works of the classics."
+            },
+            {
+                "speaker": "user",
+                "text": "What trait does the narrator suggest Bonamy displayed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He showed sentimentality."
+            },
+            {
+                "speaker": "user",
+                "text": "What was that an attribute of?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what \"shapeliness\" was an attribute of, or what \"bark\" was an attribute of?"
+            },
+            {
+                "speaker": "user",
+                "text": "Bark"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Something belonged to plane trees"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

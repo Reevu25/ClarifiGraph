@@ -1,0 +1,242 @@
+{
+    "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj": {
+        "EARNED": {
+            "ambiguous": true,
+            "initial_question": "What did they make?",
+            "clarification_options": [
+                [
+                    "Meng Zhaoxiang's team",
+                    "@@start"
+                ],
+                [
+                    "Students' parents",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking what Meng Zhaoxiang's team earned or what students' parents earn?",
+            "user": {
+                "Meng Zhaoxiang's team": {
+                    "user_reply": "Meng Zhaoxiang's team",
+                    "ambiguous": false,
+                    "final_answer_text": "They earned 80 yuan",
+                    "FinalAnswer": [
+                        [
+                            "80 yuan",
+                            "EARNED"
+                        ]
+                    ]
+                },
+                "Students' parents": {
+                    "user_reply": "Students' parents, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "They earned money",
+                    "FinalAnswer": [
+                        [
+                            "Money",
+                            "EARNED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Into how many teams were the 800 students divided?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They were divided into 112 teams."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What did the 800 students learn about leading happy lives?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They learned that their parents work hard to earn the money needed to lead happy lives."
+                }
+            ]
+        },
+        "SOLD": {
+            "ambiguous": true,
+            "initial_question": "What could you buy from the students?",
+            "clarification_options": [
+                [
+                    "800 Students",
+                    "@@start"
+                ],
+                [
+                    "Huqi's Team",
+                    "AVOIDED"
+                ],
+                [
+                    "Wang Yongyi's team",
+                    "SOLD"
+                ],
+                [
+                    "Meng Zhaoxiang's team",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking what you could buy from the 800 Students, Huqi's Team, Wang Yongyi's team, or Meng Zhaoxiang's team?",
+            "user": {
+                "800 Students": {
+                    "user_reply": "800 Students",
+                    "ambiguous": false,
+                    "final_answer_text": "They sold newspapers, bottled water, environmentally friendly shopping bags and bamboo baskets",
+                    "FinalAnswer": [
+                        [
+                            "Newspapers",
+                            "SOLD"
+                        ],
+                        [
+                            "Bottled Water",
+                            "SOLD"
+                        ],
+                        [
+                            "Environmentally Friendly Shopping Bags",
+                            "SOLD"
+                        ],
+                        [
+                            "Bamboo Baskets",
+                            "SOLD"
+                        ]
+                    ]
+                },
+                "Huqi's Team": {
+                    "user_reply": "Huqi's Team for sure",
+                    "ambiguous": false,
+                    "final_answer_text": "They sold educational books",
+                    "FinalAnswer": [
+                        [
+                            "Educational Books",
+                            "SOLD"
+                        ]
+                    ]
+                },
+                "Wang Yongyi's team": {
+                    "user_reply": "It was Wang Yongyi's team",
+                    "ambiguous": false,
+                    "final_answer_text": "They sold ice cream and goods",
+                    "FinalAnswer": [
+                        [
+                            "Ice Cream",
+                            "SOLD"
+                        ],
+                        [
+                            "Goods",
+                            "SOLD"
+                        ]
+                    ]
+                },
+                "Meng Zhaoxiang's team": {
+                    "user_reply": "It was Meng Zhaoxiang's team",
+                    "ambiguous": false,
+                    "final_answer_text": "Cakes were sold",
+                    "FinalAnswer": [
+                        [
+                            "Cakes",
+                            "SOLD"
+                        ]
+                    ]
+                }
+            }
+        },
+        "LOCATED_AT": {
+            "ambiguous": true,
+            "initial_question": "Where did the team sell their goods?",
+            "clarification_options": [
+                [
+                    "Huqi's Team",
+                    "AVOIDED"
+                ],
+                [
+                    "Wang Yongyi's team",
+                    "LOCATED_AT"
+                ]
+            ],
+            "clarification_question": "Are you asking about Huqi's Team, who were at the Children Activity Centre, or Wang Yongyi's team, who were at the square?",
+            "user": {
+                "Huqi's Team": {
+                    "user_reply": "Huqi's Team",
+                    "ambiguous": false,
+                    "final_answer_text": "The team sold books at the Children Activity Centre",
+                    "FinalAnswer": [
+                        [
+                            "Children Activity Centre",
+                            "LOCATED_AT"
+                        ]
+                    ]
+                },
+                "Wang Yongyi's team": {
+                    "user_reply": "It was Wang Yongyi's team",
+                    "ambiguous": false,
+                    "final_answer_text": "It was located at a square",
+                    "FinalAnswer": [
+                        [
+                            "Square",
+                            "LOCATED_AT"
+                        ]
+                    ]
+                }
+            }
+        },
+        "MEMBER_OF": {
+            "ambiguous": true,
+            "initial_question": "Which team were you in?",
+            "clarification_options": [
+                [
+                    "Meng Zhaoxiang",
+                    "@@start"
+                ],
+                [
+                    "Wang Yongyi",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Were you asking if I was in Meng Zhaoxiang's team or Wang Yongyi's team?",
+            "user": {
+                "Meng Zhaoxiang": {
+                    "user_reply": "Meng Zhaoxiang",
+                    "ambiguous": false,
+                    "final_answer_text": "Meng Zhaoxiang's team is a member",
+                    "FinalAnswer": [
+                        [
+                            "Meng Zhaoxiang's team",
+                            "MEMBER_OF"
+                        ]
+                    ]
+                },
+                "Wang Yongyi": {
+                    "user_reply": "Wang Yongyi definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Wang Yongyi's team was a member",
+                    "FinalAnswer": [
+                        [
+                            "Wang Yongyi's team",
+                            "MEMBER_OF"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "How many teams were the 800 students divided into?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The 800 students were divided into 112 teams."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What kind of lives do the 800 students have?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They have happy lives."
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,47 @@
+root: 3azhrg4cu4ktme1zh7c2ro3poai308
+└── ANNOUNCED
+    └── ❓ Initial Q: "What announcement did officials make in the Coatesville arson case?"
+        └── ❓ Clarification: "Are you asking about the announcement from the Chester County Arson Task Force, or from Joseph Carroll?"
+            ├── 📜 Prior 1 Q: "In what town did the attempted arson occur?"
+            ├── 📜 Prior 1 A: "The attempted arson occurred in Thorndale."
+            ├── 📜 Prior 2 Q: "On what date did the attempted arson in Thorndale occur?"
+            ├── 📜 Prior 2 A: "The attempted arson in Thorndale occurred on January 25."
+            ├── 🗣️ Reply: "What the Chester County Arson Task Force announced."
+            │   └── ✅ FINAL: "The task force announced the arrest of Mark Gilliam."
+            └── 🗣️ Reply: "What Joseph Carroll announced."
+                └── ✅ FINAL: "Joseph Carroll announced the arraignment of Roger Leon Barlow."
+
+└── OCCURRED_IN
+    └── ❓ Initial Q: "So, where or when did it happen?"
+        └── ❓ Clarification: "Which one do you mean – the attempted arson, that fire spree, or the whole wave of suspected arsons?"
+            ├── 📜 Prior 1 Q: "Who did authorities arrest?"
+            ├── 📜 Prior 1 A: "Authorities arrested Mark Gilliam."
+            ├── 📜 Prior 2 Q: "What did the Chester County Arson Task Force announce?"
+            ├── 📜 Prior 2 A: "They announced an arrest."
+            ├── 🗣️ Reply: "I'm asking about the attempted arson."
+            │   └── ✅ FINAL: "That attempted arson happened in Thorndale."
+            ├── 🗣️ Reply: "The fire spree, for sure."
+            │   └── ✅ FINAL: "The fire spree tore through the neighborhood in late January."
+            └── 🗣️ Reply: "I meant the suspected arsons."
+                └── ✅ FINAL: "The series of arsons occurred in and around Coatesville."
+
+└── CHARGED_WITH
+    └── ❓ Initial Q: "What's the suspect charged with?"
+        └── ❓ Clarification: "Are you asking about Mark Gilliam's charges or Roger Leon Barlow's?"
+            ├── 📜 Prior 1 Q: "Where did the attempted arson take place?"
+            ├── 📜 Prior 1 A: "The attempted arson occurred in Thorndale."
+            ├── 📜 Prior 2 Q: "When did the attempted arson take place?"
+            ├── 📜 Prior 2 A: "The attempted arson occurred on January 25."
+            ├── 🗣️ Reply: "I was asking about Mark Gilliam."
+            │   └── ✅ FINAL: "Mark Gilliam is charged with attempted arson for the Thorndale incident."
+            └── 🗣️ Reply: "Roger Leon Barlow."
+                └── ✅ FINAL: "Roger Leon Barlow faces charges of related offenses and arson and related offenses."
+
+└── RESIDES_IN
+    └── ❓ Initial Q: "Where does the arson suspect live?"
+        └── ❓ Clarification: "Which suspect? Mark Gilliam or Roger Leon Barlow?"
+            ├── 🗣️ Reply: "I'm asking about Mark Gilliam."
+            │   └── ✅ FINAL: "He lives in West Chester."
+            └── 🗣️ Reply: "Roger Leon Barlow, actually."
+                └── ✅ FINAL: "Roger Leon Barlow lives in Downingtown."
+

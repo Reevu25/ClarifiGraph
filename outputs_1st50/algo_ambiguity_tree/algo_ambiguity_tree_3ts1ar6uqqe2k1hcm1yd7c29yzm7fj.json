@@ -1,0 +1,270 @@
+{
+    "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj": {
+        "EARNED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Meng Zhaoxiang's team",
+                    "@@start"
+                ],
+                [
+                    "Students' parents",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Meng Zhaoxiang's team": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Meng Zhaoxiang's team",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "80 yuan",
+                            "EARNED"
+                        ]
+                    ]
+                },
+                "Students' parents": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Students' parents",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Money",
+                            "EARNED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "SOLD": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "800 Students",
+                    "@@start"
+                ],
+                [
+                    "Huqi's Team",
+                    "AVOIDED"
+                ],
+                [
+                    "Wang Yongyi's team",
+                    "SOLD"
+                ],
+                [
+                    "Meng Zhaoxiang's team",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "800 Students": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "800 Students",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Newspapers",
+                            "SOLD"
+                        ],
+                        [
+                            "Bottled Water",
+                            "SOLD"
+                        ],
+                        [
+                            "Environmentally Friendly Shopping Bags",
+                            "SOLD"
+                        ],
+                        [
+                            "Bamboo Baskets",
+                            "SOLD"
+                        ]
+                    ]
+                },
+                "Huqi's Team": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Wang Yongyi's team",
+                            "##&first"
+                        ],
+                        [
+                            "Urban Management Officers",
+                            "AVOIDED"
+                        ],
+                        [
+                            "Huqi's Team",
+                            "ORDERED_TO_LEAVE"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Educational Books",
+                            "SOLD"
+                        ]
+                    ]
+                },
+                "Wang Yongyi's team": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Wang Yongyi's team",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Ice Cream",
+                            "SOLD"
+                        ],
+                        [
+                            "Goods",
+                            "SOLD"
+                        ]
+                    ]
+                },
+                "Meng Zhaoxiang's team": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Meng Zhaoxiang's team",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Cakes",
+                            "SOLD"
+                        ]
+                    ]
+                }
+            }
+        },
+        "LOCATED_AT": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Wang Yongyi's team",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Huqi's Team",
+                    "AVOIDED"
+                ],
+                [
+                    "Wang Yongyi's team",
+                    "LOCATED_AT"
+                ]
+            ],
+            "user": {
+                "Huqi's Team": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Wang Yongyi's team",
+                            "##&first"
+                        ],
+                        [
+                            "Urban Management Officers",
+                            "AVOIDED"
+                        ],
+                        [
+                            "Huqi's Team",
+                            "ORDERED_TO_LEAVE"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Children Activity Centre",
+                            "LOCATED_AT"
+                        ]
+                    ]
+                },
+                "Wang Yongyi's team": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Wang Yongyi's team",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Square",
+                            "LOCATED_AT"
+                        ]
+                    ]
+                }
+            }
+        },
+        "RECEIVED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "100 yuan",
+                    "RECEIVED"
+                ]
+            ]
+        },
+        "MEMBER_OF": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Meng Zhaoxiang",
+                    "@@start"
+                ],
+                [
+                    "Wang Yongyi",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Meng Zhaoxiang": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Meng Zhaoxiang",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Meng Zhaoxiang's team",
+                            "MEMBER_OF"
+                        ]
+                    ]
+                },
+                "Wang Yongyi": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Wang Yongyi",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Wang Yongyi's team",
+                            "MEMBER_OF"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+root: 3sb5n7y3o34ugqdncmjmaisyr0m0gh
+└── IGNORED
+    └── ❓ Initial Q: "What did the embassy in Washington ignore?"
+        └── ❓ Clarification: "Are you asking about the Dominican Republic Embassy ignoring telephone calls or the Venezuelan Embassy ignoring a request for comment?"
+            ├── 📜 Prior 1 Q: "What did Carlos Lage Davila fear Raul Castro would do?"
+            ├── 📜 Prior 1 A: "Carlos Lage Davila feared that Raul Castro would make concessions betraying the Cuban Revolution."
+            ├── 📜 Prior 2 Q: "What did a report claim Carlos Lage Davila participated in?"
+            ├── 📜 Prior 2 A: "He participated in a conspiracy to overthrow Raul Castro."
+            ├── 🗣️ Reply: "Dominican Republic Embassy for sure"
+            │   └── ✅ FINAL: "Telephone calls were ignored"
+            └── 🗣️ Reply: "Venezuelan Embassy"
+                └── ✅ FINAL: "The request for comment was ignored"
+
+└── SERVED_AS
+    └── ❓ Initial Q: "What was his position?"
+        └── ❓ Clarification: "Are you asking about Raul Castro's position, Carlos Lage Davila's position, Felipe Perez Roque's position, Robert Pastor's position, or Jorge G. Castaneda's position?"
+            ├── 🗣️ Reply: "It was Raul Castro"
+            │   └── ✅ FINAL: "He served as Communist leader"
+            ├── 🗣️ Reply: "Carlos Lage Davila definitely"
+            │   └── ✅ FINAL: "He served as Deputy Prime Minister"
+            ├── 🗣️ Reply: "It was Felipe Perez Roque"
+            │   └── ✅ FINAL: "He served as Foreign Minister"
+            ├── 🗣️ Reply: "It was Robert Pastor"
+            │   └── ✅ FINAL: "He served as Latin America National Security Adviser"
+            └── 🗣️ Reply: "Jorge G. Castaneda held that post"
+                └── ✅ FINAL: "He served as Mexican foreign minister"
+
+└── AUTHORED
+    └── ❓ Initial Q: "What was written about the alleged coup?"
+        └── ❓ Clarification: "Are you asking what was written by Robert Pastor or what was written by Jorge G. Castaneda?"
+            ├── 📜 Prior 1 Q: "What did Carlos Lage Davila fear Raul Castro would do according to the report?"
+            ├── 📜 Prior 1 A: "He feared that Raul Castro would make concessions betraying the Cuban Revolution."
+            ├── 📜 Prior 2 Q: "What was Carlos Lage Davila accused of in the Newsweek article?"
+            ├── 📜 Prior 2 A: "He was accused of being part of a conspiracy."
+            ├── 🗣️ Reply: "It was Robert Pastor"
+            │   └── ✅ FINAL: "A letter was authored"
+            └── 🗣️ Reply: "It was Jorge G. Castaneda"
+                └── ✅ FINAL: "The report and quote were authored"
+
+└── PARTICIPATED_IN
+    └── ❓ Initial Q: "What did the person accused of conspiring against Raul Castro participate in?"
+        └── ❓ Clarification: "Are you asking about Hugo Chavez or Lage as the external collaborator?"
+            ├── 🗣️ Reply: "Hugo Chavez was the one"
+            │   └── ✅ FINAL: "They participated in a conspiracy and endeavor"
+            └── 🗣️ Reply: "Lage, definitely"
+                └── ✅ FINAL: "They participated in the Endeavor"
+

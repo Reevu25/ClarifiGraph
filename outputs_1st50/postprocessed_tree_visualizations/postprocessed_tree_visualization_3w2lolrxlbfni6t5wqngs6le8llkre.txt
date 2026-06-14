@@ -1,0 +1,15 @@
+root: 3w2lolrxlbfni6t5wqngs6le8llkre
+└── LOCATED_IN
+    └── ❓ Initial Q: "What state has a USGS office?"
+        └── ❓ Clarification: "Oh, there are offices in Menlo Park, Lakewood, and the headquarters in Reston. Which one were you thinking of?"
+            ├── 📜 Prior 1 Q: "What government does the United States Geological Survey belong to?"
+            ├── 📜 Prior 1 A: "The United States Geological Survey belongs to the United States Government."
+            ├── 📜 Prior 2 Q: "Which department is the United States Geological Survey a part of?"
+            ├── 📜 Prior 2 A: "It is a bureau of the United States Department of the Interior."
+            ├── 🗣️ Reply: "I meant the Menlo Park office."
+            │   └── ✅ FINAL: "The Menlo Park office is in California."
+            ├── 🗣️ Reply: "The office in Lakewood, that's the one."
+            │   └── ✅ FINAL: "The Lakewood office is located in Colorado."
+            └── 🗣️ Reply: "Reston, the headquarters."
+                └── ✅ FINAL: "The headquarters of the USGS is in Reston, Virginia."
+

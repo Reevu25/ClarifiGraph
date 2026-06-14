@@ -1,0 +1,118 @@
+{
+    "384pi804xs1x6vme7md3zwb1grc0su": {
+        "EXHIBITED": {
+            "ambiguous": true,
+            "initial_question": "What did that comment exhibit?",
+            "clarification_options": [
+                [
+                    "Bonamy",
+                    "EXHIBITED"
+                ],
+                [
+                    "Very urbane",
+                    "THOUGHT_BITTERLY_ABOUT"
+                ]
+            ],
+            "clarification_question": "Are you asking about what the comment \"Very urbane\" exhibited, or what Bonamy exhibited?",
+            "user": {
+                "Bonamy": {
+                    "user_reply": "It was Bonamy",
+                    "ambiguous": false,
+                    "final_answer_text": "Bonamy exhibited sentimentality",
+                    "FinalAnswer": [
+                        [
+                            "Sentimentality",
+                            "EXHIBITED"
+                        ]
+                    ]
+                },
+                "Very urbane": {
+                    "user_reply": "Very urbane, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Jacob exhibited shapeliness",
+                    "FinalAnswer": [
+                        [
+                            "Shapeliness",
+                            "EXHIBITED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Who did the chair man approach?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The chair man approached Jacob."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What did the chair man come for?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The chair man came for pence."
+                }
+            ]
+        },
+        "BELONGED_TO": {
+            "ambiguous": true,
+            "initial_question": "What was that an attribute of?",
+            "clarification_options": [
+                [
+                    "Shapeliness",
+                    "@@start"
+                ],
+                [
+                    "Bark",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking what \"shapeliness\" was an attribute of, or what \"bark\" was an attribute of?",
+            "user": {
+                "Shapeliness": {
+                    "user_reply": "Shapeliness, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "It belonged to Character",
+                    "FinalAnswer": [
+                        [
+                            "Character",
+                            "BELONGED_TO"
+                        ]
+                    ]
+                },
+                "Bark": {
+                    "user_reply": "Bark",
+                    "ambiguous": false,
+                    "final_answer_text": "Something belonged to plane trees",
+                    "FinalAnswer": [
+                        [
+                            "Plane trees",
+                            "BELONGED_TO"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "From what did Bonamy derive no comfort?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He derived no comfort from the works of the classics."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What trait does the narrator suggest Bonamy displayed?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He showed sentimentality."
+                }
+            ]
+        }
+    }
+}

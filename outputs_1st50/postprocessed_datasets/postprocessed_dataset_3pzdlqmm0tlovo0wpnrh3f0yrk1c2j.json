@@ -1,0 +1,477 @@
+[
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "CLASSIFIED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "So what is that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what Unix is classified as, or The Open Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "Unix, for sure."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Unix is a family of multitasking, multiuser operating systems."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "CLASSIFIED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "So what is that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what Unix is classified as, or The Open Group?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Open Group, specifically."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Open Group is classified as an industry standards consortium."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "DEVELOPED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "AIX is a variant of which operating system?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "To whom did AT&T license Unix?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AT&T licensed Unix to outside parties."
+            },
+            {
+                "speaker": "user",
+                "text": "So which Unix variant did they actually develop?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean which Unix variant was created by Dennis Ritchie, IBM, Ken Thompson, Microsoft, Sun Microsystems, University of California, Berkeley, or Apple? Which developer are you asking about?"
+            },
+            {
+                "speaker": "user",
+                "text": "Dennis Ritchie, for sure."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Dennis Ritchie co-developed the original AT&T Unix alongside Ken Thompson and others at Bell Labs."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "DEVELOPED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "AIX is a variant of which operating system?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "To whom did AT&T license Unix?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AT&T licensed Unix to outside parties."
+            },
+            {
+                "speaker": "user",
+                "text": "So which Unix variant did they actually develop?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean which Unix variant was created by Dennis Ritchie, IBM, Ken Thompson, Microsoft, Sun Microsystems, University of California, Berkeley, or Apple? Which developer are you asking about?"
+            },
+            {
+                "speaker": "user",
+                "text": "IBM, actually — the one that made AIX."
+            },
+            {
+                "speaker": "assistant",
+                "text": "IBM developed AIX, its own variant of Unix."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "DEVELOPED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "AIX is a variant of which operating system?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "To whom did AT&T license Unix?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AT&T licensed Unix to outside parties."
+            },
+            {
+                "speaker": "user",
+                "text": "So which Unix variant did they actually develop?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean which Unix variant was created by Dennis Ritchie, IBM, Ken Thompson, Microsoft, Sun Microsystems, University of California, Berkeley, or Apple? Which developer are you asking about?"
+            },
+            {
+                "speaker": "user",
+                "text": "Ken Thompson, that's who I meant."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Ken Thompson was a key figure in developing the original AT&T Unix at Bell Labs."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "DEVELOPED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "AIX is a variant of which operating system?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "To whom did AT&T license Unix?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AT&T licensed Unix to outside parties."
+            },
+            {
+                "speaker": "user",
+                "text": "So which Unix variant did they actually develop?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean which Unix variant was created by Dennis Ritchie, IBM, Ken Thompson, Microsoft, Sun Microsystems, University of California, Berkeley, or Apple? Which developer are you asking about?"
+            },
+            {
+                "speaker": "user",
+                "text": "Microsoft — they created Xenix, right?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Microsoft developed Xenix, a Unix variant."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "DEVELOPED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "AIX is a variant of which operating system?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "To whom did AT&T license Unix?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AT&T licensed Unix to outside parties."
+            },
+            {
+                "speaker": "user",
+                "text": "So which Unix variant did they actually develop?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean which Unix variant was created by Dennis Ritchie, IBM, Ken Thompson, Microsoft, Sun Microsystems, University of California, Berkeley, or Apple? Which developer are you asking about?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sun Microsystems, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sun Microsystems created Solaris, a Unix-based operating system."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "DEVELOPED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "AIX is a variant of which operating system?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "To whom did AT&T license Unix?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AT&T licensed Unix to outside parties."
+            },
+            {
+                "speaker": "user",
+                "text": "So which Unix variant did they actually develop?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean which Unix variant was created by Dennis Ritchie, IBM, Ken Thompson, Microsoft, Sun Microsystems, University of California, Berkeley, or Apple? Which developer are you asking about?"
+            },
+            {
+                "speaker": "user",
+                "text": "The University of California, Berkeley — they did BSD."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The University of California, Berkeley developed the BSD variant of Unix."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "DEVELOPED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "AIX is a variant of which operating system?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "To whom did AT&T license Unix?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AT&T licensed Unix to outside parties."
+            },
+            {
+                "speaker": "user",
+                "text": "So which Unix variant did they actually develop?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean which Unix variant was created by Dennis Ritchie, IBM, Ken Thompson, Microsoft, Sun Microsystems, University of California, Berkeley, or Apple? Which developer are you asking about?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Apple I was thinking of."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Apple developed macOS, which is the Unix version with the largest installed base as of 2014."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "ABBREVIATED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What operating system family does AIX belong to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "To whom did AT&T license Unix?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AT&T licensed Unix to outside parties."
+            },
+            {
+                "speaker": "user",
+                "text": "What does that stand for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what SCO stands for, or what SUS stands for?"
+            },
+            {
+                "speaker": "user",
+                "text": "Santa Cruz Operation"
+            },
+            {
+                "speaker": "assistant",
+                "text": "SCO stands for Santa Cruz Operation."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "ABBREVIATED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What operating system family does AIX belong to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "To whom did AT&T license Unix?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AT&T licensed Unix to outside parties."
+            },
+            {
+                "speaker": "user",
+                "text": "What does that stand for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what SCO stands for, or what SUS stands for?"
+            },
+            {
+                "speaker": "user",
+                "text": "Single UNIX Specification"
+            },
+            {
+                "speaker": "assistant",
+                "text": "SUS stands for Single UNIX Specification."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "PERFORMS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "AIX is a variant of which operating system?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "What operating system did Apple develop?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Apple developed macOS."
+            },
+            {
+                "speaker": "user",
+                "text": "What do they actually accomplish in the Unix philosophy?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what the shell scripting and command language does, or what the simple tools do?"
+            },
+            {
+                "speaker": "user",
+                "text": "The shell scripting and command language part, that’s what I was wondering about."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Unix performs complex workflows"
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j",
+        "target_relation": "PERFORMS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "AIX is a variant of which operating system?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "AIX is a variant of Unix."
+            },
+            {
+                "speaker": "user",
+                "text": "What operating system did Apple develop?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Apple developed macOS."
+            },
+            {
+                "speaker": "user",
+                "text": "What do they actually accomplish in the Unix philosophy?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what the shell scripting and command language does, or what the simple tools do?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant the simple tools."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Each simple tool performs a limited, well-defined function"
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

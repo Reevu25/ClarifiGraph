@@ -1,0 +1,202 @@
+{
+    "34t446b1c0ehzexia0n3kr7jukuc08": {
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Northumberland",
+                    "LOCATED_IN"
+                ],
+                [
+                    "Tynemouth",
+                    "ANNEXED"
+                ],
+                [
+                    "Northumberland county council",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Northumberland": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Northumberland",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "North East England",
+                            "LOCATED_IN"
+                        ],
+                        [
+                            "England",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Tynemouth": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Northumberland",
+                            "##&first"
+                        ],
+                        [
+                            "Tynemouth",
+                            "ANNEXED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "North Tyneside",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Northumberland county council": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Northumberland county council",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Morpeth",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            }
+        },
+        "CLASSIFIED_AS": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Northumberland",
+                    "@@start"
+                ],
+                [
+                    "Dere Street",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Northumberland": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Northumberland",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "County",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                },
+                "Dere Street": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Dere Street",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Roman road",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "INCORPORATED_INTO": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Northumberland",
+                    "INCORPORATED_INTO"
+                ]
+            ]
+        },
+        "CONTAINS": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Northumberland",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "North Sea coastline",
+                    "BORDERS_EAST"
+                ],
+                [
+                    "Northumberland",
+                    "CONTAINS"
+                ]
+            ],
+            "user": {
+                "North Sea coastline": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Northumberland",
+                            "##&first"
+                        ],
+                        [
+                            "North Sea coastline",
+                            "BORDERS_EAST"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "long distance path",
+                            "CONTAINS"
+                        ]
+                    ]
+                },
+                "Northumberland": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Northumberland",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Alnwick Castle",
+                            "CONTAINS"
+                        ],
+                        [
+                            "Bamburgh Castle",
+                            "CONTAINS"
+                        ],
+                        [
+                            "Dunstanburgh Castle",
+                            "CONTAINS"
+                        ],
+                        [
+                            "Newcastle Castle",
+                            "CONTAINS"
+                        ],
+                        [
+                            "Warkworth Castle",
+                            "CONTAINS"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

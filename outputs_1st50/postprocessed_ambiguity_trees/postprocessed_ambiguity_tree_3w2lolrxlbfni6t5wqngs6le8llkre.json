@@ -1,0 +1,76 @@
+{
+    "3w2lolrxlbfni6t5wqngs6le8llkre": {
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "initial_question": "What state has a USGS office?",
+            "clarification_options": [
+                [
+                    "Menlo Park",
+                    "HAS_OFFICE_IN"
+                ],
+                [
+                    "Lakewood",
+                    "HAS_OFFICE_NEAR"
+                ],
+                [
+                    "Reston",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Oh, there are offices in Menlo Park, Lakewood, and the headquarters in Reston. Which one were you thinking of?",
+            "user": {
+                "Menlo Park": {
+                    "user_reply": "I meant the Menlo Park office.",
+                    "ambiguous": false,
+                    "final_answer_text": "The Menlo Park office is in California.",
+                    "FinalAnswer": [
+                        [
+                            "California",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Lakewood": {
+                    "user_reply": "The office in Lakewood, that's the one.",
+                    "ambiguous": false,
+                    "final_answer_text": "The Lakewood office is located in Colorado.",
+                    "FinalAnswer": [
+                        [
+                            "Colorado",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Reston": {
+                    "user_reply": "Reston, the headquarters.",
+                    "ambiguous": false,
+                    "final_answer_text": "The headquarters of the USGS is in Reston, Virginia.",
+                    "FinalAnswer": [
+                        [
+                            "Virginia",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What government does the United States Geological Survey belong to?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The United States Geological Survey belongs to the United States Government."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Which department is the United States Geological Survey a part of?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It is a bureau of the United States Department of the Interior."
+                }
+            ]
+        }
+    }
+}

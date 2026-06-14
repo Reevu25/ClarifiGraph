@@ -1,0 +1,57 @@
+[
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "KILLED",
+        "ambiguous": true,
+        "ambiguous_user_question": "Who was his victim?",
+        "clarification_question": "Are you asking about Muzaffar Jung's victim, or the third conspirator's victim?",
+        "branches": [
+            {
+                "reply": "I meant Muzaffar Jung's victim.",
+                "ambiguous": false,
+                "final_answer": "Muzaffar Jung killed two of the conspirators in his cavalry charge.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Against whom did the chiefs plot?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The chiefs plotted against Nazir Jung."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What is the title of Chapter 6?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chapter 6 is titled The Arrival Of Clive."
+                    }
+                ]
+            },
+            {
+                "reply": "The third conspirator's victim, yes.",
+                "ambiguous": false,
+                "final_answer": "Muzaffar Jung was killed while pursuing the third conspirator.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Against whom did the chiefs plot?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The chiefs plotted against Nazir Jung."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What is the title of Chapter 6?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chapter 6 is titled The Arrival Of Clive."
+                    }
+                ]
+            }
+        ]
+    }
+]

@@ -1,0 +1,58 @@
+{
+    "3amywka6ybmdmeg02ucbosbrw1yo6h": {
+        "PART_OF": {
+            "ambiguous": true,
+            "initial_question": "What's it part of?",
+            "clarification_options": [
+                [
+                    "Federal Supreme Council",
+                    "@@start"
+                ],
+                [
+                    "Northern Coastline",
+                    "LOCATED_ON"
+                ],
+                [
+                    "Emirate of Dubai",
+                    "CAPITAL_OF"
+                ]
+            ],
+            "clarification_question": "Which one are you referring to? The Federal Supreme Council, the northern coastline, or the Emirate of Dubai?",
+            "user": {
+                "Federal Supreme Council": {
+                    "user_reply": "I'm asking about the Federal Supreme Council.",
+                    "ambiguous": false,
+                    "final_answer_text": "The Federal Supreme Council is a key part of the United Arab Emirates.",
+                    "FinalAnswer": [
+                        [
+                            "United Arab Emirates",
+                            "PART_OF"
+                        ]
+                    ]
+                },
+                "Northern Coastline": {
+                    "user_reply": "The northern coastline, that's the one.",
+                    "ambiguous": false,
+                    "final_answer_text": "The northern coastline is part of the Emirate of Dubai.",
+                    "FinalAnswer": [
+                        [
+                            "Emirate of Dubai",
+                            "PART_OF"
+                        ]
+                    ]
+                },
+                "Emirate of Dubai": {
+                    "user_reply": "The Emirate of Dubai, for sure.",
+                    "ambiguous": false,
+                    "final_answer_text": "The Emirate of Dubai is one of the seven emirates that form the United Arab Emirates.",
+                    "FinalAnswer": [
+                        [
+                            "United Arab Emirates",
+                            "PART_OF"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

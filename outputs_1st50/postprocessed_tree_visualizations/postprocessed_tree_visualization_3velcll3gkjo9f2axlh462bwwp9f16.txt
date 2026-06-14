@@ -1,0 +1,21 @@
+root: 3velcll3gkjo9f2axlh462bwwp9f16
+└── ABBREVIATED_AS
+    └── ❓ Initial Q: "What's the abbreviation for that?"
+        └── ❓ Clarification: "Are you referring to the abbreviation for 'British Foreign and Commonwealth Office' or for 'Knight Commander'?"
+            ├── 🗣️ Reply: "I meant the British Foreign and Commonwealth Office."
+            │   └── ✅ FINAL: "The British Foreign and Commonwealth Office is abbreviated as FCO."
+            └── 🗣️ Reply: "Knight Commander, definitely."
+                └── ✅ FINAL: "Knight Commander is abbreviated as KCMG."
+
+└── APPOINTED_AS
+    └── ❓ Initial Q: "What exactly is a British Ambassador appointed as?"
+        └── ❓ Clarification: "Are you asking about the official position a British Ambassador holds, or about the specific honor Sir David Manning was appointed to?"
+            ├── 📜 Prior 1 Q: "How is the British Foreign and Commonwealth Office commonly abbreviated?"
+            ├── 📜 Prior 1 A: "It is abbreviated as FCO."
+            ├── 📜 Prior 2 Q: "For whom did George, Prince Regent serve as regent?"
+            ├── 📜 Prior 2 A: "He served as regent for King George III."
+            ├── 🗣️ Reply: "I was asking about the role of a British Ambassador"
+            │   └── ✅ FINAL: "British Ambassadors are commonly appointed as either a CMG or a KCMG."
+            └── 🗣️ Reply: "Sir David Manning, definitely"
+                └── ✅ FINAL: "Sir David Manning was appointed a CMG during his time at the Foreign Office."
+

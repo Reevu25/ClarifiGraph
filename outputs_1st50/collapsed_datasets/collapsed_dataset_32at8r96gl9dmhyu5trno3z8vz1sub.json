@@ -1,0 +1,113 @@
+[
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "PROVIDED",
+        "ambiguous": true,
+        "ambiguous_user_question": "What were people thanked for at Peter's party?",
+        "clarification_question": "Are you asking about Bill (who provided music), Martha (who also provided music), Peter (who provided the invitation), or Betty (who provided the cake)?",
+        "branches": [
+            {
+                "reply": "I was asking about Bill.",
+                "ambiguous": false,
+                "final_answer": "Bill provided music, playing his violin and singing with Martha.",
+                "prior_turns": []
+            },
+            {
+                "reply": "Martha, actually.",
+                "ambiguous": false,
+                "final_answer": "Martha provided music, singing alongside Bill.",
+                "prior_turns": []
+            },
+            {
+                "reply": "No, I meant Peter.",
+                "ambiguous": false,
+                "final_answer": "Peter provided the invitation to the party.",
+                "prior_turns": []
+            },
+            {
+                "reply": "Betty, the baker.",
+                "ambiguous": false,
+                "final_answer": "Betty provided the cake, which she baked herself.",
+                "prior_turns": []
+            }
+        ]
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "OWNED",
+        "ambiguous": true,
+        "ambiguous_user_question": "What did they have?",
+        "clarification_question": "Are you asking about the owner of the violin — that's Bill — or the owners of the house, like Jim Jackson and the Jacksons?",
+        "branches": [
+            {
+                "reply": "I meant Bill, the one with the violin.",
+                "ambiguous": false,
+                "final_answer": "Bill owned the violin he played at the party.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did Betty bring to Peter's party?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Betty brought Betty's Cake."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Betty bring to Peter's party?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "She brought Betty's Cake."
+                    }
+                ]
+            },
+            {
+                "reply": "Jim Jackson, one of the hosts.",
+                "ambiguous": false,
+                "final_answer": "Jim Jackson was one of the owners of the house.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did Betty bring to Peter's party?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Betty brought Betty's Cake."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Betty bring to Peter's party?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "She brought Betty's Cake."
+                    }
+                ]
+            },
+            {
+                "reply": "The Jacksons, the couple who owned the place.",
+                "ambiguous": false,
+                "final_answer": "The house was owned by the Jacksons.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did Betty bring to Peter's party?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Betty brought Betty's Cake."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Betty bring to Peter's party?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "She brought Betty's Cake."
+                    }
+                ]
+            }
+        ]
+    }
+]

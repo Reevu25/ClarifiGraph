@@ -1,0 +1,13 @@
+root: 39owyr0epkrlzldd9aodkpm63cryf0
+└── SPECIES
+    └── ❓ Initial Q: "What kind of bird is that?"
+        └── ❓ Clarification: "Are you asking about Whitetail the Marsh Hawk or Hooty the Owl as what Danny guards against?"
+            ├── 📜 Prior 1 Q: "What does Billy Mink hunt?"
+            ├── 📜 Prior 1 A: "Billy Mink hunts Danny Meadow Mouse."
+            ├── 📜 Prior 2 Q: "Which creatures pretend to be friends with Danny Meadow Mouse?"
+            ├── 📜 Prior 2 A: "Some of the furry-coated and feathered creatures that would eat Danny Meadow Mouse pretend to be his friends."
+            ├── 🗣️ Reply: "Whitetail the Marsh Hawk for sure"
+            │   └── ✅ FINAL: "The species is Marsh Hawk"
+            └── 🗣️ Reply: "He guards against Hooty the Owl"
+                └── ✅ FINAL: "The species is Owl"
+

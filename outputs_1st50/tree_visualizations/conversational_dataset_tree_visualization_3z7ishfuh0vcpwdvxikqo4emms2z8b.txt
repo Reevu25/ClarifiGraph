@@ -1,0 +1,27 @@
+root: 3z7ishfuh0vcpwdvxikqo4emms2z8b
+└── PRODUCED
+    └── ❓ Initial Q: "What was the production that brought Doctor Who back in 2005?"
+        └── ❓ Clarification: "Are you asking about the BBC, which produced the first series of the revival, or BBC Wales, which produced the overall Doctor Who revival?"
+            ├── 📜 Prior 1 Q: "What form did the 1996 backdoor pilot take?"
+            ├── 📜 Prior 1 A: "It was a television film."
+            ├── 📜 Prior 2 Q: "Where was the blue British police box a common sight?"
+            ├── 📜 Prior 2 A: "It was a common sight in Britain."
+            ├── 🗣️ Reply: "BBC, definitely"
+            │   └── ✅ FINAL: "Doctor Who's first series of the 21st century was produced"
+            └── 🗣️ Reply: "BBC Wales"
+                └── ✅ FINAL: "The Doctor Who revival was produced"
+
+└── AIRED_DURING
+    └── ❓ Initial Q: "When did that Doctor Who spin-off air?"
+        └── ❓ Clarification: "Are you asking whether Torchwood, The Sarah Jane Adventures, or K-9 aired after Doctor Who?"
+            ├── 📜 Prior 1 Q: "What famous British science-fiction television programme is made by the BBC?"
+            ├── 📜 Prior 1 A: "Doctor Who is made by the BBC."
+            ├── 📜 Prior 2 Q: "Which Doctor Who series did the BBC produce as the first of the 21st century?"
+            ├── 📜 Prior 2 A: "The BBC produced the first series of the 21st century."
+            ├── 🗣️ Reply: "Torchwood definitely"
+            │   └── ✅ FINAL: "Torchwood aired during 2006-2011"
+            ├── 🗣️ Reply: "The Sarah Jane Adventures, definitely"
+            │   └── ✅ FINAL: "The show aired during 2007 to 2011"
+            └── 🗣️ Reply: "K-9, definitely"
+                └── ✅ FINAL: "It aired during 2009-2010"
+

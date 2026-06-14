@@ -1,0 +1,181 @@
+{
+    "39u1bhvtdlru2nyqf90cbz5uli13t0": {
+        "PLAYED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Phil Mickelson",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Tiger Woods",
+                    "ARCH_RIVAL_OF"
+                ],
+                [
+                    "Phil Mickelson",
+                    "PLAYED"
+                ]
+            ],
+            "user": {
+                "Tiger Woods": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Phil Mickelson",
+                            "##&first"
+                        ],
+                        [
+                            "Tiger Woods",
+                            "ARCH_RIVAL_OF"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "First Four Holes",
+                            "PLAYED"
+                        ]
+                    ]
+                },
+                "Phil Mickelson": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Phil Mickelson",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Final Round",
+                            "PLAYED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "HOSTED_AT": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Tiger Woods",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "PGA Championship",
+                    "COMPETED_IN"
+                ],
+                [
+                    "Ryder Cup",
+                    "SEEKING_SELECTION_FOR"
+                ]
+            ],
+            "user": {
+                "PGA Championship": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Tiger Woods",
+                            "##&first"
+                        ],
+                        [
+                            "PGA Championship",
+                            "COMPETED_IN"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Whistling Straits",
+                            "HOSTED_AT"
+                        ]
+                    ]
+                },
+                "Ryder Cup": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Tiger Woods",
+                            "##&first"
+                        ],
+                        [
+                            "Ryder Cup",
+                            "SEEKING_SELECTION_FOR"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Celtic Manor",
+                            "HOSTED_AT"
+                        ]
+                    ]
+                }
+            }
+        },
+        "OCCURS_IN": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Tiger Woods",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Captain's Picks",
+                    "RELIES_ON"
+                ],
+                [
+                    "Ryder Cup",
+                    "SEEKING_SELECTION_FOR"
+                ]
+            ],
+            "user": {
+                "Captain's Picks": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Tiger Woods",
+                            "##&first"
+                        ],
+                        [
+                            "Corey Pavin",
+                            "RELIES_ON"
+                        ],
+                        [
+                            "Captain's Picks",
+                            "MAKES"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Two Weeks",
+                            "OCCURS_IN"
+                        ]
+                    ]
+                },
+                "Ryder Cup": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Tiger Woods",
+                            "##&first"
+                        ],
+                        [
+                            "Ryder Cup",
+                            "SEEKING_SELECTION_FOR"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "October",
+                            "OCCURS_IN"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "data": [
+    {
+      "id": "multihop_courthouse_story1",
+      "source": "synthetic_multihop",
+      "filename": "multihop_courthouse_story1",
+      "story": "Two men were arrested this week in connection with a string of break-ins across the county. Mark Gilliam, the first suspect, resides in West Chester, a small borough that sits in Chester County. The second man, Roger Barlow, lives in Downingtown, a town nestled in the Brandywine Valley. Because the charges against Mark Gilliam crossed state lines, his case did not stay in the local courthouse. Instead, his Initial Hearing was scheduled for the Federal District Court. That court is not a standalone building out in the countryside; it is housed in Center City, the dense downtown district that anchors Philadelphia. Reporters covering the case were sometimes confused about geography, since the hearing, the court, and the neighborhood around it were each located somewhere different. Roger Barlow, by contrast, never left the area where he lived, and his proceedings were handled close to home.",
+      "questions": [],
+      "answers": []
+    },
+    {
+      "id": "multihop_supplychain_story2",
+      "source": "synthetic_multihop",
+      "filename": "multihop_supplychain_story2",
+      "story": "An investigation into the consumer-electronics trade traced where several companies actually operate. Acme Robotics is based in Shenzhen, a manufacturing hub that lies in Guangdong. A rival firm, Beacon Devices, is based instead in Hanoi, which sits in the Red River Delta. Acme's supply chain was harder to map. The company does not make its own chips; those are supplied by TitanCore, a contractor registered at the Penang Foundry. The foundry itself is located in George Town, the historic port city, and George Town in turn sits on Penang Island, just off the Strait of Malacca. Analysts noted that asking simply 'where is the supplier located' was rarely a one-word answer, because the foundry, the city, and the island each pointed to a different place on the map.",
+      "questions": [],
+      "answers": []
+    }
+  ]
+}

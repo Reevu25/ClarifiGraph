@@ -1,0 +1,133 @@
+{
+    "34pgfrqonobxfi49dzxaeqtilddjwy": {
+        "EXPERIENCED": {
+            "ambiguous": true,
+            "initial_question": "What were all the kids experiencing in this chapter?",
+            "clarification_options": [
+                [
+                    "Boys",
+                    "@@start"
+                ],
+                [
+                    "Young Fry",
+                    "DENIED_MOURNING"
+                ],
+                [
+                    "Peter",
+                    "EXPERIENCED"
+                ]
+            ],
+            "clarification_question": "Do you mean the boys, the young fry, or Peter specifically?",
+            "user": {
+                "Boys": {
+                    "user_reply": "The boys, definitely.",
+                    "ambiguous": false,
+                    "final_answer_text": "We boys felt all choky.",
+                    "FinalAnswer": [
+                        [
+                            "Choky Feeling",
+                            "EXPERIENCED"
+                        ]
+                    ]
+                },
+                "Young Fry": {
+                    "user_reply": "I meant the young fry.",
+                    "ambiguous": false,
+                    "final_answer_text": "The young fry were all fairly miserable and sad.",
+                    "FinalAnswer": [
+                        [
+                            "Sadness",
+                            "EXPERIENCED"
+                        ]
+                    ]
+                },
+                "Peter": {
+                    "user_reply": "Peter, for sure.",
+                    "ambiguous": false,
+                    "final_answer_text": "Peter had been missing his Aunt Jane for two long years.",
+                    "FinalAnswer": [
+                        [
+                            "Two Year Absence",
+                            "EXPERIENCED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "When did Aunt Jane pass away?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Aunt Jane passed away two years ago."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What did Cecily do when the Story Girl caressed Pat?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Cecily began crying."
+                }
+            ]
+        },
+        "DISPLAYED": {
+            "ambiguous": true,
+            "initial_question": "What did he show when Aunt Jane was brought up in the conversation?",
+            "clarification_options": [
+                [
+                    "Peter",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Narrator",
+                    "DISPLAYED"
+                ]
+            ],
+            "clarification_question": "Are you asking about Peter's defiance, or the narrator's skepticism?",
+            "user": {
+                "Peter": {
+                    "user_reply": "Peter, of course",
+                    "ambiguous": false,
+                    "final_answer_text": "Peter displayed defiance when he claimed he was crying over Aunt Jane's death, even though she passed away two years ago.",
+                    "FinalAnswer": [
+                        [
+                            "Defiance",
+                            "DISPLAYED"
+                        ]
+                    ]
+                },
+                "Narrator": {
+                    "user_reply": "The narrator, for sure",
+                    "ambiguous": false,
+                    "final_answer_text": "The narrator showed clear skepticism when he questioned whether Peter was really still upset about Aunt Jane.",
+                    "FinalAnswer": [
+                        [
+                            "Skepticism",
+                            "DISPLAYED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "When did Aunt Jane pass away?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "She passed away two years ago."
+                },
+                {
+                    "speaker": "user",
+                    "text": "How did the boys feel about Pat's illness?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The boys felt a choky feeling."
+                }
+            ]
+        }
+    }
+}

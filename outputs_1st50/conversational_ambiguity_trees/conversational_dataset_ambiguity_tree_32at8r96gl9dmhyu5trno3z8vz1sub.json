@@ -1,0 +1,160 @@
+{
+    "32at8r96gl9dmhyu5trno3z8vz1sub": {
+        "PROVIDED": {
+            "ambiguous": true,
+            "initial_question": "What were you thanked for at the party?",
+            "clarification_options": [
+                [
+                    "Bill",
+                    "INVITED"
+                ],
+                [
+                    "Martha",
+                    "INVITED"
+                ],
+                [
+                    "Peter",
+                    "PROVIDED"
+                ],
+                [
+                    "Betty",
+                    "FRIENDS_WITH"
+                ]
+            ],
+            "clarification_question": "Are you asking if the real reason people invite others is that Bill provided music, Martha provided music, Peter provided the invitation, or Betty provided the cake?",
+            "user": {
+                "Bill": {
+                    "user_reply": "Bill was invited",
+                    "ambiguous": false,
+                    "final_answer_text": "Music was provided",
+                    "FinalAnswer": [
+                        [
+                            "Music",
+                            "PROVIDED"
+                        ]
+                    ]
+                },
+                "Martha": {
+                    "user_reply": "It was Martha",
+                    "ambiguous": false,
+                    "final_answer_text": "Music was provided",
+                    "FinalAnswer": [
+                        [
+                            "Music",
+                            "PROVIDED"
+                        ]
+                    ]
+                },
+                "Peter": {
+                    "user_reply": "It was Peter",
+                    "ambiguous": false,
+                    "final_answer_text": "Peter provided the invitation",
+                    "FinalAnswer": [
+                        [
+                            "Invitation",
+                            "PROVIDED"
+                        ]
+                    ]
+                },
+                "Betty": {
+                    "user_reply": "It was Betty",
+                    "ambiguous": false,
+                    "final_answer_text": "Betty's Cake was provided",
+                    "FinalAnswer": [
+                        [
+                            "Betty's Cake",
+                            "PROVIDED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "OWNED": {
+            "ambiguous": true,
+            "initial_question": "What did they have?",
+            "clarification_options": [
+                [
+                    "Bill",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Jim Jackson",
+                    "THANKED"
+                ],
+                [
+                    "Mary Jackson",
+                    "THANKED"
+                ],
+                [
+                    "Jacksons",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking who was the most persuasive: the owner of the violin (Bill) or the owners of the house (Jim Jackson, Mary Jackson, Jacksons)?",
+            "user": {
+                "Bill": {
+                    "user_reply": "It was Bill",
+                    "ambiguous": false,
+                    "final_answer_text": "A violin was owned",
+                    "FinalAnswer": [
+                        [
+                            "Violin",
+                            "OWNED"
+                        ]
+                    ]
+                },
+                "Jim Jackson": {
+                    "user_reply": "Jim Jackson",
+                    "ambiguous": false,
+                    "final_answer_text": "The house was owned",
+                    "FinalAnswer": [
+                        [
+                            "House",
+                            "OWNED"
+                        ]
+                    ]
+                },
+                "Mary Jackson": {
+                    "user_reply": "Mary Jackson",
+                    "ambiguous": false,
+                    "final_answer_text": "The Jacksons owned the house",
+                    "FinalAnswer": [
+                        [
+                            "House",
+                            "OWNED"
+                        ]
+                    ]
+                },
+                "Jacksons": {
+                    "user_reply": "It was Jacksons",
+                    "ambiguous": false,
+                    "final_answer_text": "The house was owned",
+                    "FinalAnswer": [
+                        [
+                            "House",
+                            "OWNED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What did Betty bring to Peter's party?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Betty brought Betty's Cake."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What did Betty bring to Peter's party?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "She brought Betty's Cake."
+                }
+            ]
+        }
+    }
+}

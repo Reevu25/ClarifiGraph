@@ -1,0 +1,114 @@
+[
+    {
+        "story_id": "3g2ul9a02de618o1l8v9d6pw52s76t",
+        "target_relation": "GATHERED_AT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did they meet?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Boys gathering or the Other Teachers gathering?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was the Boys"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They gathered at the Parade Ground"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3g2ul9a02de618o1l8v9d6pw52s76t",
+        "target_relation": "GATHERED_AT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did they meet?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Boys gathering or the Other Teachers gathering?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Other Teachers"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They gathered in the private office"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3g2ul9a02de618o1l8v9d6pw52s76t",
+        "target_relation": "SUFFERS_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is he suffering from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what Master Tubbs is suffering from or what Sam is suffering from?"
+            },
+            {
+                "speaker": "user",
+                "text": "Master Tubbs, naturally"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He suffers from a cold"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3g2ul9a02de618o1l8v9d6pw52s76t",
+        "target_relation": "SUFFERS_FROM",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "After his fit, who did a big boy help to his room?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "A big boy helped Jasper Grinder up to his room."
+            },
+            {
+                "speaker": "user",
+                "text": "Who helped Jasper Grinder up to his room?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "A big boy helped him."
+            },
+            {
+                "speaker": "user",
+                "text": "What is he suffering from?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about what Master Tubbs is suffering from or what Sam is suffering from?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sam"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sam suffers from a heavy cold"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

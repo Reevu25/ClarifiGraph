@@ -1,0 +1,149 @@
+{
+    "3g2ul9a02de618o1l8v9d6pw52s76t": {
+        "GATHERED_AT": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Boys",
+                    "@@start"
+                ],
+                [
+                    "Other Teachers",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Boys": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Boys",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Parade Ground",
+                            "GATHERED_AT"
+                        ]
+                    ]
+                },
+                "Other Teachers": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Other Teachers",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Private Office",
+                            "GATHERED_AT"
+                        ]
+                    ]
+                }
+            }
+        },
+        "LODGED_WITH": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Mrs. Stanhope",
+                    "LODGED_WITH"
+                ]
+            ]
+        },
+        "STOPPING_WITH": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Mrs. Stanhope",
+                    "STOPPING_WITH"
+                ]
+            ]
+        },
+        "SUFFERS_FROM": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Master Tubbs",
+                    "@@start"
+                ],
+                [
+                    "Sam",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Master Tubbs": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Master Tubbs",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Cold",
+                            "SUFFERS_FROM"
+                        ]
+                    ]
+                },
+                "Sam": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sam",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Heavy Cold",
+                            "SUFFERS_FROM"
+                        ]
+                    ]
+                }
+            }
+        },
+        "HURRIED_TOWARD": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Dick",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Hall",
+                    "HURRIED_TOWARD"
+                ]
+            ]
+        },
+        "HELPED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Jasper Grinder",
+                    "HELPED"
+                ]
+            ]
+        },
+        "ESCORTED": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Jasper Grinder",
+                    "ESCORTED"
+                ]
+            ]
+        }
+    }
+}

@@ -1,0 +1,122 @@
+{
+    "3yhh42uu5bfa2irondg2nax6ot4l0t": {
+        "MEMBER_OF": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "John Fitzgerald Kennedy",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "John Fitzgerald Kennedy",
+                    "MEMBER_OF"
+                ],
+                [
+                    "Richard Nixon",
+                    "DEFEATED"
+                ]
+            ],
+            "user": {
+                "John Fitzgerald Kennedy": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "John Fitzgerald Kennedy",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Democratic Party",
+                            "MEMBER_OF"
+                        ],
+                        [
+                            "Kennedy family",
+                            "MEMBER_OF"
+                        ]
+                    ]
+                },
+                "Richard Nixon": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "John Fitzgerald Kennedy",
+                            "##&first"
+                        ],
+                        [
+                            "Richard Nixon",
+                            "DEFEATED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Republican Party",
+                            "MEMBER_OF"
+                        ]
+                    ]
+                }
+            }
+        },
+        "SERVED_AS": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "John Fitzgerald Kennedy",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "John Fitzgerald Kennedy",
+                    "SERVED_AS"
+                ],
+                [
+                    "Richard Nixon",
+                    "DEFEATED"
+                ]
+            ],
+            "user": {
+                "John Fitzgerald Kennedy": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "John Fitzgerald Kennedy",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "35th President of the United States",
+                            "SERVED_AS"
+                        ],
+                        [
+                            "Junior Senator",
+                            "SERVED_AS"
+                        ]
+                    ]
+                },
+                "Richard Nixon": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "John Fitzgerald Kennedy",
+                            "##&first"
+                        ],
+                        [
+                            "Richard Nixon",
+                            "DEFEATED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Incumbent Vice President",
+                            "SERVED_AS"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

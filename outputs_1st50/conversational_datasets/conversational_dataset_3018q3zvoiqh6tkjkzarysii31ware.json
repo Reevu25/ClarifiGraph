@@ -1,0 +1,282 @@
+[
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does this cyber slang mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which of these cyber slang terms are you asking about: Antizen, Geili, Gelivable, Hengelivable, beixiaokang, beizisha, ungelivable, xiaokang, or zisha?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Antizen"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It means college graduates"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does this cyber slang mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which of these cyber slang terms are you asking about: Antizen, Geili, Gelivable, Hengelivable, beixiaokang, beizisha, ungelivable, xiaokang, or zisha?"
+            },
+            {
+                "speaker": "user",
+                "text": "Geili definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Geili means giving strength"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does this cyber slang mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which of these cyber slang terms are you asking about: Antizen, Geili, Gelivable, Hengelivable, beixiaokang, beizisha, ungelivable, xiaokang, or zisha?"
+            },
+            {
+                "speaker": "user",
+                "text": "Gelivable, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Gelivable means giving power or cool"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does this cyber slang mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which of these cyber slang terms are you asking about: Antizen, Geili, Gelivable, Hengelivable, beixiaokang, beizisha, ungelivable, xiaokang, or zisha?"
+            },
+            {
+                "speaker": "user",
+                "text": "Hengelivable definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It means very cool"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does this cyber slang mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which of these cyber slang terms are you asking about: Antizen, Geili, Gelivable, Hengelivable, beixiaokang, beizisha, ungelivable, xiaokang, or zisha?"
+            },
+            {
+                "speaker": "user",
+                "text": "beixiaokang for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "beixiaokang means presumed comfortable life"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does this cyber slang mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which of these cyber slang terms are you asking about: Antizen, Geili, Gelivable, Hengelivable, beixiaokang, beizisha, ungelivable, xiaokang, or zisha?"
+            },
+            {
+                "speaker": "user",
+                "text": "beizisha it is"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Beizisha means officially presumed suicide"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does this cyber slang mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which of these cyber slang terms are you asking about: Antizen, Geili, Gelivable, Hengelivable, beixiaokang, beizisha, ungelivable, xiaokang, or zisha?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was ungelivable"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Ungelivable means dull, not cool"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does this cyber slang mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which of these cyber slang terms are you asking about: Antizen, Geili, Gelivable, Hengelivable, beixiaokang, beizisha, ungelivable, xiaokang, or zisha?"
+            },
+            {
+                "speaker": "user",
+                "text": "xiaokang definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Xiaokang means fairly comfortable life"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "MEANS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does this cyber slang mean?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which of these cyber slang terms are you asking about: Antizen, Geili, Gelivable, Hengelivable, beixiaokang, beizisha, ungelivable, xiaokang, or zisha?"
+            },
+            {
+                "speaker": "user",
+                "text": "zisha, that one"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It means suicide"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "CONSISTS_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How is it constructed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how \"Geili\" is constructed or how \"Suan Ni Hen\" is constructed?"
+            },
+            {
+                "speaker": "user",
+                "text": "Geili, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It consists of Chinese characters"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "CONSISTS_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does the term Antizen refer to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Antizen refers to college graduates who earn poor salaries and live in small rented apartments."
+            },
+            {
+                "speaker": "user",
+                "text": "What character did Chinese netizens adopt to express a passive voice?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They adopted the character bei."
+            },
+            {
+                "speaker": "user",
+                "text": "How is it constructed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about how \"Geili\" is constructed or how \"Suan Ni Hen\" is constructed?"
+            },
+            {
+                "speaker": "user",
+                "text": "Suan Ni Hen"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It consists of three characters"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

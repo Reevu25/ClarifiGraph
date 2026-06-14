@@ -1,0 +1,190 @@
+{
+    "3a7y0r2p2ooc4i9zn4twg97pu6hjx7": {
+        "CREATED": {
+            "ambiguous": true,
+            "initial_question": "What would our world be missing without them?",
+            "clarification_options": [
+                [
+                    "Albert Einstein",
+                    "@@start"
+                ],
+                [
+                    "Auguste Rodin",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking whether our world would be missing the ideas of Albert Einstein or the art of Auguste Rodin?",
+            "user": {
+                "Albert Einstein": {
+                    "user_reply": "Albert Einstein, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "They created Ideas",
+                    "FinalAnswer": [
+                        [
+                            "Ideas",
+                            "CREATED"
+                        ]
+                    ]
+                },
+                "Auguste Rodin": {
+                    "user_reply": "It was Auguste Rodin",
+                    "ambiguous": false,
+                    "final_answer_text": "He created art",
+                    "FinalAnswer": [
+                        [
+                            "Art",
+                            "CREATED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What did Beethoven create?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He created music."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What would the world be missing without Beethoven?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The world would be missing Beethoven's music."
+                }
+            ]
+        },
+        "TAUGHT": {
+            "ambiguous": true,
+            "initial_question": "Who did the music teacher teach?",
+            "clarification_options": [
+                [
+                    "Beethoven's Music Teacher",
+                    "@@start"
+                ],
+                [
+                    "Music Teacher",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about Beethoven's music teacher or the music teacher who taught Enrico Caruso?",
+            "user": {
+                "Beethoven's Music Teacher": {
+                    "user_reply": "Definitely Beethoven's Music Teacher",
+                    "ambiguous": false,
+                    "final_answer_text": "Beethoven was taught music",
+                    "FinalAnswer": [
+                        [
+                            "Beethoven",
+                            "TAUGHT"
+                        ]
+                    ]
+                },
+                "Music Teacher": {
+                    "user_reply": "Definitely Beethoven's Music Teacher",
+                    "ambiguous": false,
+                    "final_answer_text": "Beethoven was taught music",
+                    "FinalAnswer": [
+                        [
+                            "Enrico Caruso",
+                            "TAUGHT"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What did Albert Einstein create?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He created ideas."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What did Albert Einstein's ideas influence?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Albert Einstein's ideas influenced the world."
+                }
+            ]
+        },
+        "CONSIDERED_STUPID": {
+            "ambiguous": true,
+            "initial_question": "In the story, who was called stupid or an idiot by a parent or teacher?",
+            "clarification_options": [
+                [
+                    "Auguste Rodin's Father",
+                    "@@start"
+                ],
+                [
+                    "Thomas Edison's Father",
+                    "@@start"
+                ],
+                [
+                    "Thomas Edison's Teachers",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking which parent or teacher called someone stupid or an idiot: Auguste Rodin's Father, Thomas Edison's Father, or Thomas Edison's Teachers?",
+            "user": {
+                "Auguste Rodin's Father": {
+                    "user_reply": "Auguste Rodin's Father",
+                    "ambiguous": false,
+                    "final_answer_text": "Auguste Rodin was considered stupid",
+                    "FinalAnswer": [
+                        [
+                            "Auguste Rodin",
+                            "CONSIDERED_STUPID"
+                        ]
+                    ]
+                },
+                "Thomas Edison's Father": {
+                    "user_reply": "Thomas Edison's Father, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Thomas Edison was considered stupid",
+                    "FinalAnswer": [
+                        [
+                            "Thomas Edison",
+                            "CONSIDERED_STUPID"
+                        ]
+                    ]
+                },
+                "Thomas Edison's Teachers": {
+                    "user_reply": "Thomas Edison's Teachers, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Thomas Edison was considered stupid",
+                    "FinalAnswer": [
+                        [
+                            "Thomas Edison",
+                            "CONSIDERED_STUPID"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What did Albert Einstein contribute to the world as mentioned in the story?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He contributed ideas."
+                },
+                {
+                    "speaker": "user",
+                    "text": "How did Albert Einstein influence the world?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "His ideas have influenced the world."
+                }
+            ]
+        }
+    }
+}

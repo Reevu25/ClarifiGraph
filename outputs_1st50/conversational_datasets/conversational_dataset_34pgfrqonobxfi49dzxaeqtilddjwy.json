@@ -1,0 +1,138 @@
+[
+    {
+        "story_id": "34pgfrqonobxfi49dzxaeqtilddjwy",
+        "target_relation": "EXPERIENCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was experienced in this chapter?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know what the Boys, the Young Fry, or Peter experienced in this chapter?"
+            },
+            {
+                "speaker": "user",
+                "text": "Boys, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "We boys experienced a choky feeling"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "34pgfrqonobxfi49dzxaeqtilddjwy",
+        "target_relation": "EXPERIENCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was experienced in this chapter?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know what the Boys, the Young Fry, or Peter experienced in this chapter?"
+            },
+            {
+                "speaker": "user",
+                "text": "Young Fry definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They experienced sadness"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "34pgfrqonobxfi49dzxaeqtilddjwy",
+        "target_relation": "EXPERIENCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was experienced in this chapter?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you want to know what the Boys, the Young Fry, or Peter experienced in this chapter?"
+            },
+            {
+                "speaker": "user",
+                "text": "Peter, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Peter had been experiencing a two year absence"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "34pgfrqonobxfi49dzxaeqtilddjwy",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did Aunt Jane pass away?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She passed away two years ago."
+            },
+            {
+                "speaker": "user",
+                "text": "How did the boys feel about Pat's illness?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The boys felt a choky feeling."
+            },
+            {
+                "speaker": "user",
+                "text": "What did he display when Aunt Jane was brought up?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Peter displayed defiance or the Narrator displayed skepticism?"
+            },
+            {
+                "speaker": "user",
+                "text": "Peter"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Peter displayed defiance"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "34pgfrqonobxfi49dzxaeqtilddjwy",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did he display when Aunt Jane was brought up?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Peter displayed defiance or the Narrator displayed skepticism?"
+            },
+            {
+                "speaker": "user",
+                "text": "Narrator, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Skepticism was displayed"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

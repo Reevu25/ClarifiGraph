@@ -1,0 +1,121 @@
+{
+    "39rp059mehtvsncjl5e6748ef2mbm2": {
+        "PERFORMED": {
+            "ambiguous": true,
+            "initial_question": "What song did they play?",
+            "clarification_options": [
+                [
+                    "Spirit",
+                    "@@start"
+                ],
+                [
+                    "Led Zeppelin",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the song performed by Spirit or the song performed by Led Zeppelin?",
+            "user": {
+                "Spirit": {
+                    "user_reply": "Spirit, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Taurus was performed",
+                    "FinalAnswer": [
+                        [
+                            "Taurus",
+                            "PERFORMED"
+                        ]
+                    ]
+                },
+                "Led Zeppelin": {
+                    "user_reply": "It was Led Zeppelin",
+                    "ambiguous": false,
+                    "final_answer_text": "Stairway to Heaven was performed",
+                    "FinalAnswer": [
+                        [
+                            "Stairway to Heaven",
+                            "PERFORMED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "CREATED": {
+            "ambiguous": true,
+            "initial_question": "What did the band create?",
+            "clarification_options": [
+                [
+                    "Spirit",
+                    "@@start"
+                ],
+                [
+                    "Led Zeppelin",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Do you mean what Spirit created or what Led Zeppelin created?",
+            "user": {
+                "Spirit": {
+                    "user_reply": "It was Spirit",
+                    "ambiguous": false,
+                    "final_answer_text": "Spirit's Song was created",
+                    "FinalAnswer": [
+                        [
+                            "Spirit's Song",
+                            "CREATED"
+                        ]
+                    ]
+                },
+                "Led Zeppelin": {
+                    "user_reply": "Led Zeppelin",
+                    "ambiguous": false,
+                    "final_answer_text": "Led Zeppelin Album Covers were created",
+                    "FinalAnswer": [
+                        [
+                            "Led Zeppelin Album Covers",
+                            "CREATED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "PLAYED_GUITAR_FOR": {
+            "ambiguous": true,
+            "initial_question": "What band did that guitarist play for?",
+            "clarification_options": [
+                [
+                    "Randy California",
+                    "@@start"
+                ],
+                [
+                    "Jimmy Page",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the band that Randy California played for, or the band that Jimmy Page played for?",
+            "user": {
+                "Randy California": {
+                    "user_reply": "It was Randy California",
+                    "ambiguous": false,
+                    "final_answer_text": "Randy California played guitar for Spirit",
+                    "FinalAnswer": [
+                        [
+                            "Spirit",
+                            "PLAYED_GUITAR_FOR"
+                        ]
+                    ]
+                },
+                "Jimmy Page": {
+                    "user_reply": "Jimmy Page",
+                    "ambiguous": false,
+                    "final_answer_text": "He played guitar for Led Zeppelin",
+                    "FinalAnswer": [
+                        [
+                            "Led Zeppelin",
+                            "PLAYED_GUITAR_FOR"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

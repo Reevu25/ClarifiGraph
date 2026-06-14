@@ -1,0 +1,193 @@
+{
+    "3pwwm24lhsymjlaj8bbc1t4f0hq82u": {
+        "SPOKE_TO": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Nares",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Ormsgill",
+                    "FAILS_TO_UNDERSTAND"
+                ],
+                [
+                    "Nares",
+                    "SPOKE_TO"
+                ]
+            ],
+            "user": {
+                "Ormsgill": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Nares",
+                            "##&first"
+                        ],
+                        [
+                            "Man With Rifle",
+                            "FAILS_TO_UNDERSTAND"
+                        ],
+                        [
+                            "Ormsgill",
+                            "SQUATTED_NEAR"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Nares",
+                            "SPOKE_TO"
+                        ]
+                    ]
+                },
+                "Nares": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Nares",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Ormsgill",
+                            "SPOKE_TO"
+                        ]
+                    ]
+                }
+            }
+        },
+        "ENCOUNTERED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Nares",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "The Man",
+                    "ENCOUNTERED"
+                ]
+            ]
+        },
+        "ENCOUNTERED_AT_TIME": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Nares",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "An hour earlier",
+                    "ENCOUNTERED_AT_TIME"
+                ]
+            ]
+        },
+        "VIEWED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Nares",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Vast morass",
+                    "VIEWED"
+                ]
+            ]
+        },
+        "FAILS_TO_UNDERSTAND": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Nares",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Man With Rifle",
+                    "FAILS_TO_UNDERSTAND"
+                ]
+            ]
+        },
+        "LOOKED_THROUGH": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Nares",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Scattered huts",
+                    "LOOKED_THROUGH"
+                ]
+            ]
+        },
+        "AUTHORED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Nares",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Next Question",
+                    "AUTHORED"
+                ]
+            ]
+        },
+        "ASKED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Nares",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Questions",
+                    "ASKED"
+                ]
+            ]
+        },
+        "LAY_IN": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Hot white sand",
+                    "LAY_IN"
+                ]
+            ]
+        },
+        "CONCERNED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "The Man",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "The Man's activities",
+                    "CONCERNED"
+                ]
+            ]
+        }
+    }
+}

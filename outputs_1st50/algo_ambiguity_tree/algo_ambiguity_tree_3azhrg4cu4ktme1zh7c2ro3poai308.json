@@ -1,0 +1,343 @@
+{
+    "3azhrg4cu4ktme1zh7c2ro3poai308": {
+        "ANNOUNCED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Chester County Arson Task Force",
+                    "@@start"
+                ],
+                [
+                    "Joseph Carroll",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Chester County Arson Task Force": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Chester County Arson Task Force",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Arrest",
+                            "ANNOUNCED"
+                        ]
+                    ]
+                },
+                "Joseph Carroll": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Joseph Carroll",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Arraignment",
+                            "ANNOUNCED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "West Chester",
+                    "RESIDES_IN"
+                ],
+                [
+                    "U.S. District Court",
+                    "SCHEDULED_FOR"
+                ],
+                [
+                    "Downingtown",
+                    "RESIDES_IN"
+                ]
+            ],
+            "user": {
+                "West Chester": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Mark Gilliam",
+                            "##&first"
+                        ],
+                        [
+                            "West Chester",
+                            "RESIDES_IN"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Pennsylvania",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "U.S. District Court": {
+                    "ambiguous": true,
+                    "currentPath": [
+                        [
+                            "Mark Gilliam",
+                            "##&first"
+                        ],
+                        [
+                            "Initial Appearance",
+                            "SCHEDULED_FOR"
+                        ],
+                        [
+                            "U.S. District Court",
+                            "LOCATED_AT"
+                        ]
+                    ],
+                    "clarificationOptions": [
+                        [
+                            "U.S. District Court",
+                            "LOCATED_IN"
+                        ],
+                        [
+                            "Philadelphia",
+                            "LOCATED_IN"
+                        ]
+                    ],
+                    "user": {
+                        "U.S. District Court": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Mark Gilliam",
+                                    "##&first"
+                                ],
+                                [
+                                    "Initial Appearance",
+                                    "SCHEDULED_FOR"
+                                ],
+                                [
+                                    "U.S. District Court",
+                                    "LOCATED_AT"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Philadelphia",
+                                    "LOCATED_IN"
+                                ]
+                            ]
+                        },
+                        "Philadelphia": {
+                            "ambiguous": false,
+                            "currentPath": [
+                                [
+                                    "Mark Gilliam",
+                                    "##&first"
+                                ],
+                                [
+                                    "Initial Appearance",
+                                    "SCHEDULED_FOR"
+                                ],
+                                [
+                                    "U.S. District Court",
+                                    "LOCATED_AT"
+                                ],
+                                [
+                                    "Philadelphia",
+                                    "LOCATED_IN"
+                                ]
+                            ],
+                            "FinalAnswer": [
+                                [
+                                    "Pennsylvania",
+                                    "LOCATED_IN"
+                                ]
+                            ]
+                        }
+                    }
+                },
+                "Downingtown": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Roger Leon Barlow",
+                            "##&first"
+                        ],
+                        [
+                            "Downingtown",
+                            "RESIDES_IN"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Pennsylvania",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            }
+        },
+        "OCCURRED_IN": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Attempted Arson",
+                    "@@start"
+                ],
+                [
+                    "Fire spree",
+                    "@@start"
+                ],
+                [
+                    "Suspected Arsons",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Attempted Arson": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Attempted Arson",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Thorndale",
+                            "OCCURRED_IN"
+                        ]
+                    ]
+                },
+                "Fire spree": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Fire spree",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Late January",
+                            "OCCURRED_IN"
+                        ]
+                    ]
+                },
+                "Suspected Arsons": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Suspected Arsons",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Coatesville",
+                            "OCCURRED_IN"
+                        ]
+                    ]
+                }
+            }
+        },
+        "CHARGED_WITH": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Mark Gilliam",
+                    "@@start"
+                ],
+                [
+                    "Roger Leon Barlow",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Mark Gilliam": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Mark Gilliam",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Attempted Arson",
+                            "CHARGED_WITH"
+                        ]
+                    ]
+                },
+                "Roger Leon Barlow": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Roger Leon Barlow",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Related Offenses",
+                            "CHARGED_WITH"
+                        ],
+                        [
+                            "Arson and related offenses",
+                            "CHARGED_WITH"
+                        ]
+                    ]
+                }
+            }
+        },
+        "RESIDES_IN": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Mark Gilliam",
+                    "@@start"
+                ],
+                [
+                    "Roger Leon Barlow",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Mark Gilliam": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Mark Gilliam",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "West Chester",
+                            "RESIDES_IN"
+                        ]
+                    ]
+                },
+                "Roger Leon Barlow": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Roger Leon Barlow",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Downingtown",
+                            "RESIDES_IN"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

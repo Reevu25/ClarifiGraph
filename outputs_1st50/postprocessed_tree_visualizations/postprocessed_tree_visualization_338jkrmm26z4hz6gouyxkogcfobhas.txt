@@ -1,0 +1,47 @@
+root: 338jkrmm26z4hz6gouyxkogcfobhas
+└── DESCRIBED_SITUATION
+    └── ❓ Initial Q: "So, what does she call this situation?"
+        └── ❓ Clarification: "Are you referring to what Elizabeth said about the situation, or what Helen said?"
+            ├── 🗣️ Reply: "I'm referring to Elizabeth."
+            │   └── ✅ FINAL: "Elizabeth calls it a failure in story-book justice."
+            └── 🗣️ Reply: "Helen, actually."
+                └── ✅ FINAL: "Helen says it's a puzzle."
+
+└── QUESTIONED
+    └── ❓ Initial Q: "What was she asking about, again?"
+        └── ❓ Clarification: "Do you mean Elizabeth, Anne, or Helen?"
+            ├── 📜 Prior 1 Q: "On what day did the delinquents act?"
+            ├── 📜 Prior 1 A: "They acted last Friday."
+            ├── 📜 Prior 2 Q: "How many delinquents were there last Friday?"
+            ├── 📜 Prior 2 A: "There were four."
+            ├── 🗣️ Reply: "Elizabeth, I meant."
+            │   └── ✅ FINAL: "Helen asked how Harriet could bear it."
+            ├── 🗣️ Reply: "Anne."
+            │   └── ✅ FINAL: "Anne questioned Elizabeth's certainty about Harriet."
+            └── 🗣️ Reply: "Helen, definitely."
+                └── ✅ FINAL: "Helen questioned Harriet's behavior, wondering how she could sit through it."
+
+└── MAINTAINED
+    └── ❓ Initial Q: "What did she manage to keep?"
+        └── ❓ Clarification: "Are you asking about Elizabeth holding on to her contentment, or about Anne preserving her reputation for wisdom?"
+            ├── 📜 Prior 1 Q: "When did the four delinquents get into the scrape?"
+            ├── 📜 Prior 1 A: "they got into the scrape last Friday"
+            ├── 📜 Prior 2 Q: "How many delinquents were there last Friday?"
+            ├── 📜 Prior 2 A: "There were four delinquents."
+            ├── 🗣️ Reply: "Elizabeth, the one who stayed content through it all."
+            │   └── ✅ FINAL: "Despite everything, Elizabeth maintained her contentment — even while watching Harriet."
+            └── 🗣️ Reply: "Anne, yes — I meant her reputation for wisdom."
+                └── ✅ FINAL: "Anne kept her reputation for wisdom; the others still considered her as sensible as ever."
+
+└── SPOKE_TO
+    └── ❓ Initial Q: "Who was speaking to whom?"
+        └── ❓ Clarification: "Do you mean Anne speaking to Elizabeth, or Elizabeth to Mrs. Hazleby?"
+            ├── 📜 Prior 1 Q: "When did the delinquents misbehave?"
+            ├── 📜 Prior 1 A: "They misbehaved last Friday."
+            ├── 📜 Prior 2 Q: "How many delinquents were there last Friday?"
+            ├── 📜 Prior 2 A: "There were four."
+            ├── 🗣️ Reply: "I was thinking of Anne"
+            │   └── ✅ FINAL: "Anne spoke to Elizabeth near the end, asking if she was sure that her uncle knew about her part in it."
+            └── 🗣️ Reply: "Elizabeth, definitely"
+                └── ✅ FINAL: "Elizabeth spoke directly to Mrs. Hazleby while they were all discussing last Friday's misbehavior."
+

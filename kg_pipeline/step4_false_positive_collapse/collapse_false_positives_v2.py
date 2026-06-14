@@ -144,6 +144,23 @@ def llm_call(model: Any, prompt: str, label: str = "") -> str:
     return gemini_llm_call(model, prompt, label=f"[{_LLM_CALL_COUNT}] {label}", verbose=True)
 
 
+def _parse_json_block(response_text: str) -> Optional[dict]:
+    """Extract a JSON object from an LLM response (fenced ```json block first,
+    then the first ``{...}`` span). Returns ``None`` if nothing parses."""
+    try:
+        fenced = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.IGNORECASE | re.DOTALL)
+        blocks = fenced.findall(response_text or "")
+        if blocks:
+            return json.loads(blocks[0])
+        start = (response_text or "").find("{")
+        end = (response_text or "").rfind("}")
+        if start != -1 and end != -1 and end > start:
+            return json.loads(response_text[start:end + 1])
+    except (json.JSONDecodeError, ValueError, TypeError):
+        return None
+    return None
+
+
 # ── False-positive detection prompt ──────────────────────────────────────────
 
 FALSE_POSITIVE_PROMPT = """You are an expert at detecting FALSE POSITIVE ambiguity in conversational clarification trees.
@@ -239,22 +256,184 @@ def check_false_positive(
         label=f"Check false-positive for '{relation_name}' — '{cq[:60]}...'",
     )
 
-    try:
-        fenced = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.IGNORECASE | re.DOTALL)
-        blocks = fenced.findall(response_text)
-        if blocks:
-            result = json.loads(blocks[0])
-        else:
-            start = response_text.find("{")
-            end = response_text.rfind("}")
-            if start != -1 and end != -1:
-                result = json.loads(response_text[start:end+1])
-            else:
-                raise ValueError("No JSON found")
+    result = _parse_json_block(response_text)
+    if isinstance(result, dict):
         return result
-    except (json.JSONDecodeError, ValueError):
-        print(f"      ⚠ Could not parse LLM response, treating as TRUE_AMBIGUITY", flush=True)
-        return {"verdict": "TRUE_AMBIGUITY", "reason": "Parse failure", "merged_answer": ""}
+    print(f"      ⚠ Could not parse LLM response, treating as TRUE_AMBIGUITY", flush=True)
+    return {"verdict": "TRUE_AMBIGUITY", "reason": "Parse failure", "merged_answer": ""}
+
+
+# ── Per-option spurious-option pruning ───────────────────────────────────────
+#
+# The false-positive check above only *merges* a whole node when its options are
+# the same thing at different spatial granularity. It cannot remove a single
+# spurious option while keeping a genuine ambiguity among the rest — yet that is
+# the common failure mode: a clarification option whose answer is actually about
+# a different entity (mislabel), duplicates another option, or names an entity
+# the story never has performing the asked relation (a navigation waypoint pulled
+# in by the graph walk). This pass audits each option individually and drops the
+# spurious ones, then rewrites the clarification question to name only survivors.
+
+SPURIOUS_OPTION_PROMPT = """You are auditing the options offered for an ambiguous question, to REMOVE options that are not genuine, story-grounded answers.
+
+## STORY
+{story}
+
+## THE ORIGINAL (AMBIGUOUS) QUESTION
+"{initial_question}"
+
+## CLARIFICATION THE SYSTEM ASKED
+"{clarification_question}"
+
+## OPTIONS — each with the answer that would be given if the user picked it
+{options_block}
+
+## YOUR TASK
+For EACH option, decide whether the NAMED ENTITY is a genuine, distinct answer to the question, grounded in the story.
+
+DROP an option (keep=false) ONLY when it is clearly spurious — any of:
+1. MISLABELLED — the answer is actually about a DIFFERENT entity than the option names (the named entity did not perform the action/relation being asked about).
+2. DUPLICATE — its answer means the same thing as another kept option's answer (same entity, same fact). Keep just one; drop the rest.
+3. NOT GROUNDED — the story does not support the named entity being an answer to THIS question; it was dragged in incidentally and does not itself satisfy the relation.
+
+KEEP an option (keep=true) when the named entity genuinely and distinctly satisfies the question in the story — even a different person, a related-but-distinct event, or an answer reached through several steps. Multi-step but genuine answers are valid and must be kept.
+
+RULES:
+- WHEN IN DOUBT, KEEP. Do not drop a genuine distinct answer just because it is surprising.
+- Never drop so many that fewer than 2 genuine options remain, UNLESS the options truly all collapse to one single answer.
+- If you drop any option, rewrite the clarification question so it names ONLY the kept options and reads naturally. If you drop none, return the question unchanged.
+
+Return ONLY this JSON:
+```json
+{{
+    "options": [
+        {{"option": "<entity exactly as written above>", "keep": true, "reason": "one short sentence"}}
+    ],
+    "rewritten_clarification_question": "..."
+}}
+```
+"""
+
+
+def _option_keys(options: Any) -> List[str]:
+    """Entity label of each option, tolerating ``[entity, rel]`` or bare strings."""
+    keys: List[str] = []
+    for opt in options if isinstance(options, list) else []:
+        if isinstance(opt, list) and opt:
+            keys.append(str(opt[0]))
+        elif isinstance(opt, str):
+            keys.append(opt)
+        else:
+            keys.append(str(opt))
+    return keys
+
+
+def _options_with_answers_block(node: Dict[str, Any]) -> str:
+    """One line per option pairing the entity with its branch's resolved answer,
+    so the judge sees each option and its answer together (not in two lists)."""
+    options = node.get("clarification_options", [])
+    user_branches = node.get("user", {}) if isinstance(node.get("user"), dict) else {}
+    lines: List[str] = []
+    for i, key in enumerate(_option_keys(options)):
+        branch = user_branches.get(key, {})
+        answer = branch.get("final_answer_text", "") if isinstance(branch, dict) else ""
+        lines.append(f'  {i+1}. Option "{key}" -> answer: {answer or "(no answer)"}')
+    return "\n".join(lines) if lines else "  (no options)"
+
+
+def _match_option_key(name: str, keys: List[str]) -> Optional[str]:
+    """Match an LLM-returned option name back to an actual option key (exact,
+    then case-insensitive). Returns ``None`` if no key matches."""
+    for k in keys:
+        if k == name:
+            return k
+    low = name.strip().lower()
+    for k in keys:
+        if k.strip().lower() == low:
+            return k
+    return None
+
+
+def prune_spurious_options(
+    model: Any,
+    story_text: str,
+    node: Dict[str, Any],
+    relation_name: str,
+) -> tuple:
+    """Audit a resolved ambiguous node's options and identify spurious ones.
+
+    Returns ``(kept_keys, rewritten_clarification_question)`` when at least one
+    option should be dropped, or ``(None, None)`` to keep everything as-is (also
+    the safe response on any parse/validation failure). ``kept_keys`` preserves
+    the original option order; ``rewritten_clarification_question`` may be
+    ``None`` if the LLM did not supply one.
+    """
+    options = node.get("clarification_options")
+    user_branches = node.get("user")
+    if not isinstance(options, list) or not isinstance(user_branches, dict) or len(options) < 2:
+        return None, None
+
+    prompt = SPURIOUS_OPTION_PROMPT.format(
+        story=story_text,
+        initial_question=node.get("initial_question", "") or "",
+        clarification_question=node.get("clarification_question", "") or "",
+        options_block=_options_with_answers_block(node),
+    )
+    response_text = llm_call(
+        model,
+        prompt,
+        label=f"Prune spurious options for '{relation_name}'",
+    )
+    result = _parse_json_block(response_text)
+    if not isinstance(result, dict):
+        print(f"      ⚠ Could not parse prune response — keeping all options", flush=True)
+        return None, None
+
+    decisions = result.get("options")
+    if not isinstance(decisions, list) or not decisions:
+        return None, None
+
+    option_keys = _option_keys(options)
+    drop: set = set()
+    for d in decisions:
+        if not isinstance(d, dict) or d.get("keep") is not False:
+            continue
+        match = _match_option_key(str(d.get("option", "")), option_keys)
+        if match is not None:
+            drop.add(match)
+
+    if not drop:
+        return None, None
+
+    kept = [k for k in option_keys if k not in drop]
+    # Guard against a pathological "drop everything" verdict.
+    if len(kept) == 0:
+        print(f"      ⚠ Prune would drop every option — ignoring, keeping all", flush=True)
+        return None, None
+
+    rewritten = result.get("rewritten_clarification_question")
+    rewritten = rewritten.strip() if isinstance(rewritten, str) and rewritten.strip() else None
+    return kept, rewritten
+
+
+def _collapse_to_single_answer(node: Dict[str, Any], survivor: Dict[str, Any]) -> Dict[str, Any]:
+    """Turn an ambiguous node into a plain answer carrying the single surviving
+    branch's answer (used when pruning leaves exactly one genuine option). Drops
+    the clarification scaffolding; preserves non-structural keys (initial_question,
+    user_reply, prior_turns, ...) so the rest of the pipeline keeps its metadata."""
+    collapsed: Dict[str, Any] = {}
+    for key, value in node.items():
+        if key in _STRUCTURAL_KEYS_DROPPED_ON_COLLAPSE:
+            continue
+        collapsed[key] = value
+    collapsed["ambiguous"] = False
+    if isinstance(survivor, dict):
+        collapsed["final_answer_text"] = survivor.get("final_answer_text", "") or ""
+        collapsed["FinalAnswer"] = _collect_all_final_answers(survivor)
+    else:
+        collapsed["final_answer_text"] = ""
+        collapsed["FinalAnswer"] = []
+    return collapsed
 
 
 def _collect_all_final_answers(node: Dict[str, Any]) -> List[list]:
@@ -342,6 +521,28 @@ def walk_and_collapse(
     print(f"      Clarification: \"{node.get('clarification_question', '')[:80]}\"", flush=True)
     print(f"      Options: {[opt[0] if isinstance(opt, list) else opt for opt in options]}", flush=True)
 
+    # Per-option prune: drop individual spurious options (mislabelled, duplicate,
+    # or not grounded in the story) before judging the node as a whole. This is
+    # what lets us remove e.g. a navigation-waypoint option while keeping the rest
+    # of a genuine ambiguity intact.
+    kept_keys, rewritten_cq = prune_spurious_options(model, story_text, node, relation_name)
+    if kept_keys is not None:
+        dropped = [k for k in user_branches.keys() if k not in kept_keys]
+        print(f"      ✂ Pruned {len(dropped)} spurious option(s): {dropped}", flush=True)
+
+        if len(kept_keys) == 1:
+            # Only one genuine answer survives — there is nothing left to clarify.
+            print(f"      ↓ One genuine option remains ('{kept_keys[0]}') — collapsing to a single answer", flush=True)
+            return _collapse_to_single_answer(node, user_branches.get(kept_keys[0], {}))
+
+        new_user = {k: user_branches[k] for k in kept_keys if k in user_branches}
+        new_options = [opt for opt in options if (opt[0] if isinstance(opt, list) and opt else opt) in kept_keys]
+        node = {**node, "user": new_user, "clarification_options": new_options}
+        if rewritten_cq:
+            node["clarification_question"] = rewritten_cq
+        user_branches = new_user
+        options = new_options
+
     result = check_false_positive(model, story_text, node, relation_name)
     verdict = result.get("verdict", "TRUE_AMBIGUITY")
     reason = result.get("reason", "")
@@ -373,6 +574,26 @@ def walk_and_collapse(
         return node
 
 
+def _append_prior_turns(lines: List[str], node: Dict[str, Any], content_prefix: str) -> None:
+    """Append a node's shared prior-context block (Step 2a) as Q/A pairs.
+
+    Prior turns are branch-independent and stored once on the relation root, so
+    this is called only at the root, not per branch.
+    """
+    prior_turns = node.get("prior_turns")
+    if not isinstance(prior_turns, list) or not prior_turns:
+        return
+    i = 0
+    pair_idx = 0
+    while i + 1 < len(prior_turns):
+        pair_idx += 1
+        q = prior_turns[i].get("text", "") if isinstance(prior_turns[i], dict) else ""
+        a = prior_turns[i + 1].get("text", "") if isinstance(prior_turns[i + 1], dict) else ""
+        lines.append(f'{content_prefix}├── 📜 Prior {pair_idx} Q: "{q}"')
+        lines.append(f'{content_prefix}├── 📜 Prior {pair_idx} A: "{a}"')
+        i += 2
+
+
 def generate_relation_viz(relation_name: str, node: Dict[str, Any]) -> str:
     lines: List[str] = []
 
@@ -386,6 +607,9 @@ def generate_relation_viz(relation_name: str, node: Dict[str, Any]) -> str:
             cq = n.get("clarification_question", "")
             if cq:
                 lines.append(f'{prefix}    └── 🔎 Clarification: "{cq}"')
+            # Prior context turns are branch-independent — render the single
+            # shared block once here, under the relation root, not per branch.
+            _append_prior_turns(lines, n, prefix + "        ")
             if "user" in n:
                 keys = list(n["user"].keys())
                 for i, key in enumerate(keys):
@@ -398,19 +622,6 @@ def generate_relation_viz(relation_name: str, node: Dict[str, Any]) -> str:
         user_reply = n.get("user_reply", "UNKNOWN")
         lines.append(f'{prefix}{connector}🗣️ Reply: "{user_reply}"')
         content_prefix = prefix + child_prefix
-
-        # Render prior context turns (Step 2a output) if this branch has them.
-        prior_turns = n.get("prior_turns")
-        if isinstance(prior_turns, list) and prior_turns:
-            i = 0
-            pair_idx = 0
-            while i + 1 < len(prior_turns):
-                pair_idx += 1
-                q = prior_turns[i].get("text", "") if isinstance(prior_turns[i], dict) else ""
-                a = prior_turns[i + 1].get("text", "") if isinstance(prior_turns[i + 1], dict) else ""
-                lines.append(f'{content_prefix}├── 📜 Prior {pair_idx} Q: "{q}"')
-                lines.append(f'{content_prefix}├── 📜 Prior {pair_idx} A: "{a}"')
-                i += 2
 
         if n.get("ambiguous"):
             cq = n.get("clarification_question", "N/A")
@@ -451,6 +662,12 @@ def tree_to_dialogues(
     if iq and not history:
         history = [{"speaker": "user", "text": iq}]
 
+    # Prior turns are a branch-independent shared block on the relation root.
+    # Splice them in front once, before the ambiguous segment.
+    prior_turns = node.get("prior_turns") or []
+    if isinstance(prior_turns, list) and prior_turns:
+        history = list(prior_turns) + list(history)
+
     cq = node.get("clarification_question", "")
     if cq:
         current = history + [{"speaker": "assistant", "text": cq}]
@@ -468,11 +685,9 @@ def tree_to_dialogues(
 
     for key, child in node.get("user", {}).items():
         reply = child.get("user_reply", key)
-        prior_turns = child.get("prior_turns") or []
-        # Prior turns belong BEFORE the ambiguous segment (initial Q,
-        # clarification, user reply, final answer). Splice them in front of
-        # the current dialogue so the dataset matches the viz layout.
-        child_history = list(prior_turns) + list(current) + [{"speaker": "user", "text": reply}]
+        # Prior turns (if any) were already spliced into `current` at the top of
+        # this call via `history`, so the dataset matches the viz layout.
+        child_history = list(current) + [{"speaker": "user", "text": reply}]
         dialogues.extend(tree_to_dialogues(story_id, relation_name, child, child_history))
 
     return dialogues
@@ -518,6 +733,14 @@ def build_nested_record(
     if not isinstance(node, dict) or not node.get("ambiguous"):
         return None
 
+    # Prior turns are a branch-independent shared block on the relation root.
+    # Attach the single block to each first-level branch so the flat training
+    # record stays self-contained per branch (Abg-CoQA-shaped). Deeper nested
+    # branches carry no prior turns (root-only).
+    root_prior = node.get("prior_turns") or []
+    if not isinstance(root_prior, list):
+        root_prior = []
+
     return {
         "story_id": story_id,
         "target_relation": relation_name,
@@ -525,24 +748,26 @@ def build_nested_record(
         "ambiguous_user_question": str(node.get("initial_question", "") or "").strip(),
         "clarification_question": str(node.get("clarification_question", "") or "").strip(),
         "branches": [
-            _build_branch(option_key, child_node)
+            _build_branch(option_key, child_node, root_prior)
             for option_key, child_node in (node.get("user") or {}).items()
         ],
     }
 
 
-def _build_branch(option_key: str, child_node: Dict[str, Any]) -> Dict[str, Any]:
+def _build_branch(
+    option_key: str,
+    child_node: Dict[str, Any],
+    prior_turns: Optional[List[Dict]] = None,
+) -> Dict[str, Any]:
+    prior_turns = prior_turns if isinstance(prior_turns, list) else []
     if not isinstance(child_node, dict):
         return {
             "reply": option_key,
             "ambiguous": False,
             "final_answer": "",
-            "prior_turns": [],
+            "prior_turns": prior_turns,
         }
     reply = str(child_node.get("user_reply", option_key) or option_key).strip()
-    prior_turns = child_node.get("prior_turns") or []
-    if not isinstance(prior_turns, list):
-        prior_turns = []
     if child_node.get("ambiguous"):
         return {
             "reply": reply,

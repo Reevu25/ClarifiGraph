@@ -1,0 +1,50 @@
+[
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "KILLED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who was his victim?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the victim of Muzaffar Jung or the victim of the Third Conspirator?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Muzaffar Jung"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Two conspirators were killed"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3r5f3lqfv2kfao0b4z9mlq4m150ozd",
+        "target_relation": "KILLED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who was his victim?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the victim of Muzaffar Jung or the victim of the Third Conspirator?"
+            },
+            {
+                "speaker": "user",
+                "text": "Third Conspirator definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Muzaffar Jung was killed"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

@@ -1,0 +1,21 @@
+root: 3g2ul9a02de618o1l8v9d6pw52s76t
+└── GATHERED_AT
+    └── ❓ Initial Q: "So where did they gather?"
+        └── ❓ Clarification: "Do you mean the boys, or the other teachers?"
+            ├── 🗣️ Reply: "The boys."
+            │   └── ✅ FINAL: "The boys gathered on the parade ground, snowballing each other."
+            └── 🗣️ Reply: "The other teachers."
+                └── ✅ FINAL: "The other teachers gathered in the private office for a long talk with the captain."
+
+└── SUFFERS_FROM
+    └── ❓ Initial Q: "What's he suffering from?"
+        └── ❓ Clarification: "Master Tubbs has a cold, and Sam is quite ill—who are you asking about?"
+            ├── 📜 Prior 1 Q: "After his fit, who did a big boy help to his room?"
+            ├── 📜 Prior 1 A: "A big boy helped Jasper Grinder up to his room."
+            ├── 📜 Prior 2 Q: "Who helped Jasper Grinder up to his room?"
+            ├── 📜 Prior 2 A: "A big boy helped him."
+            ├── 🗣️ Reply: "Master Tubbs, naturally"
+            │   └── ✅ FINAL: "Master Tubbs suffers from a cold."
+            └── 🗣️ Reply: "I meant Sam."
+                └── ✅ FINAL: "Sam suffers from a heavy cold."
+

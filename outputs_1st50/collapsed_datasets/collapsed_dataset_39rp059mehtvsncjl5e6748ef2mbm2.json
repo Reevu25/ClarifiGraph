@@ -1,0 +1,65 @@
+[
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "PERFORMED",
+        "ambiguous": true,
+        "ambiguous_user_question": "What song did they perform?",
+        "clarification_question": "Do you mean the song Spirit performed, or the one Led Zeppelin performed?",
+        "branches": [
+            {
+                "reply": "Spirit, definitely.",
+                "ambiguous": false,
+                "final_answer": "Spirit performed \"Taurus\", the song that's at the center of the copyright lawsuit against Led Zeppelin.",
+                "prior_turns": []
+            },
+            {
+                "reply": "Led Zeppelin, that's who I was talking about.",
+                "ambiguous": false,
+                "final_answer": "Led Zeppelin performed \"Stairway to Heaven\", which the lawsuit alleges was copied from Spirit's \"Taurus\".",
+                "prior_turns": []
+            }
+        ]
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "CREATED",
+        "ambiguous": true,
+        "ambiguous_user_question": "So what did the band actually create?",
+        "clarification_question": "Wait, are we talking about what Spirit came up with, or what Led Zeppelin produced?",
+        "branches": [
+            {
+                "reply": "I meant Spirit.",
+                "ambiguous": false,
+                "final_answer": "Spirit created the instrumental track \"Taurus,\" which is the song at the heart of the copyright suit.",
+                "prior_turns": []
+            },
+            {
+                "reply": "Led Zeppelin.",
+                "ambiguous": false,
+                "final_answer": "Led Zeppelin designed their album covers with a distinctive typeface that became iconic, and the lawsuit filing even mimics that look.",
+                "prior_turns": []
+            }
+        ]
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "PLAYED_GUITAR_FOR",
+        "ambiguous": true,
+        "ambiguous_user_question": "Which band did that guitarist play for?",
+        "clarification_question": "Are you asking about Randy California's group, or Jimmy Page's?",
+        "branches": [
+            {
+                "reply": "Randy California, the Spirit guitarist.",
+                "ambiguous": false,
+                "final_answer": "Randy California played guitar for the band Spirit.",
+                "prior_turns": []
+            },
+            {
+                "reply": "Jimmy Page.",
+                "ambiguous": false,
+                "final_answer": "Jimmy Page played guitar for Led Zeppelin.",
+                "prior_turns": []
+            }
+        ]
+    }
+]

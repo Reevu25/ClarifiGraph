@@ -1,0 +1,234 @@
+[
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "DESCRIBED_SITUATION",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does she call the situation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what Elizabeth called the situation, or what Helen called the situation?"
+            },
+            {
+                "speaker": "user",
+                "text": "Elizabeth, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is a failure"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "DESCRIBED_SITUATION",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What does she call the situation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what Elizabeth called the situation, or what Helen called the situation?"
+            },
+            {
+                "speaker": "user",
+                "text": "Helen definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The described situation is a puzzle"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did she ask?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what Elizabeth asked, what Anne asked, or what Helen asked?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Elizabeth"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Helen questioned Harriet's endurance"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "On what day did the delinquents act?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They acted last Friday."
+            },
+            {
+                "speaker": "user",
+                "text": "How many delinquents were there last Friday?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "There were four."
+            },
+            {
+                "speaker": "user",
+                "text": "What did she ask?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what Elizabeth asked, what Anne asked, or what Helen asked?"
+            },
+            {
+                "speaker": "user",
+                "text": "Anne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Elizabeth's certainty is questioned"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did she ask?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what Elizabeth asked, what Anne asked, or what Helen asked?"
+            },
+            {
+                "speaker": "user",
+                "text": "Helen, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Harriet's behavior was questioned"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "MAINTAINED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did she retain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Elizabeth was the one who maintained contentment, or whether Anne was the one who maintained her reputation for wisdom?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Elizabeth"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Contentment was maintained"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "MAINTAINED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did she retain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether Elizabeth was the one who maintained contentment, or whether Anne was the one who maintained her reputation for wisdom?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Anne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Anne maintained her reputation for wisdom"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who was speaking to whom?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Anne speaking to Elizabeth, or Elizabeth speaking to Mrs. Hazleby?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Anne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Elizabeth was spoken to"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who was speaking to whom?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Anne speaking to Elizabeth, or Elizabeth speaking to Mrs. Hazleby?"
+            },
+            {
+                "speaker": "user",
+                "text": "Elizabeth, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Mrs. Hazleby was spoken to"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

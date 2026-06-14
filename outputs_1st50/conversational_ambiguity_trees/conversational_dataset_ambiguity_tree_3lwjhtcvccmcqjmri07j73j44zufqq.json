@@ -1,0 +1,175 @@
+{
+    "3lwjhtcvccmcqjmri07j73j44zufqq": {
+        "REPRESENTS": {
+            "ambiguous": true,
+            "initial_question": "What do they represent?",
+            "clarification_options": [
+                [
+                    "Athletes",
+                    "@@start"
+                ],
+                [
+                    "Wojdan Shaherkani",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking what Athletes represent, or what Wojdan Shaherkani represents?",
+            "user": {
+                "Athletes": {
+                    "user_reply": "It was Athletes",
+                    "ambiguous": false,
+                    "final_answer_text": "The exhibition represents countries",
+                    "FinalAnswer": [
+                        [
+                            "Countries",
+                            "REPRESENTS"
+                        ]
+                    ]
+                },
+                "Wojdan Shaherkani": {
+                    "user_reply": "It was Wojdan Shaherkani",
+                    "ambiguous": false,
+                    "final_answer_text": "She represents Saudi Arabia",
+                    "FinalAnswer": [
+                        [
+                            "Saudi Arabia",
+                            "REPRESENTS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What does Brigitte Lacombe believe in?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Brigitte Lacombe believes in inclusion."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What did Brigitte Lacombe take for the 'Hey-Ya' exhibition?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "She took all the photographs."
+                }
+            ]
+        },
+        "ORIGINATE_FROM": {
+            "ambiguous": true,
+            "initial_question": "Where are the female athletes from?",
+            "clarification_options": [
+                [
+                    "Female athletes",
+                    "@@start"
+                ],
+                [
+                    "Saudi Athletes",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about Female athletes or Saudi Athletes?",
+            "user": {
+                "Female athletes": {
+                    "user_reply": "Female athletes, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "They originate from the Arab world",
+                    "FinalAnswer": [
+                        [
+                            "Arab world",
+                            "ORIGINATE_FROM"
+                        ]
+                    ]
+                },
+                "Saudi Athletes": {
+                    "user_reply": "Saudi Athletes definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "She originates from Saudi Arabia",
+                    "FinalAnswer": [
+                        [
+                            "Saudi Arabia",
+                            "ORIGINATE_FROM"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What do the athletes represent in the Olympic Games?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They represent countries."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What does Brigitte Lacombe believe is about to turn the corner for women?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "She believes in inclusion."
+                }
+            ]
+        },
+        "PARTICIPATED_IN": {
+            "ambiguous": true,
+            "initial_question": "What were the athletes involved in?",
+            "clarification_options": [
+                [
+                    "Wojdan Shaherkani",
+                    "@@start"
+                ],
+                [
+                    "Young athletes",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about what Wojdan Shaherkani was involved in, or what the young athletes were involved in?",
+            "user": {
+                "Wojdan Shaherkani": {
+                    "user_reply": "Wojdan Shaherkani",
+                    "ambiguous": false,
+                    "final_answer_text": "She participated in the Olympic judo competition",
+                    "FinalAnswer": [
+                        [
+                            "Olympic judo competition",
+                            "PARTICIPATED_IN"
+                        ]
+                    ]
+                },
+                "Young athletes": {
+                    "user_reply": "Young athletes",
+                    "ambiguous": false,
+                    "final_answer_text": "She participated in the Project",
+                    "FinalAnswer": [
+                        [
+                            "Project",
+                            "PARTICIPATED_IN"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Which countries are sending female athletes to the Olympic Games for the first time in London 2012?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Saudi Arabia, Qatar, and Brunei are sending female athletes for the first time."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What does Brigitte Lacombe think is essential for advancing women's sports?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "She believes in inclusion."
+                }
+            ]
+        }
+    }
+}

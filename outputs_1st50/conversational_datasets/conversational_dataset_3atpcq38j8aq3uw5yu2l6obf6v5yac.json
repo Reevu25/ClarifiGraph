@@ -1,0 +1,114 @@
+[
+    {
+        "story_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac",
+        "target_relation": "CONVEYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What sentiment was expressed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Note that conveyed the unexpected news, or the Sound that conveyed Louis's reaction?"
+            },
+            {
+                "speaker": "user",
+                "text": "Note"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The note conveyed anxiety and distress"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac",
+        "target_relation": "CONVEYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What sentiment was expressed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Note that conveyed the unexpected news, or the Sound that conveyed Louis's reaction?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sound definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The note conveyed consternation and amusement"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac",
+        "target_relation": "WROTE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which season did the breakfast occur?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The breakfast occurred in summer."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the title of Chapter XI?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The title of Chapter XI is Aunt Catharine's Home."
+            },
+            {
+                "speaker": "user",
+                "text": "What piece of writing does this chapter include?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the piece of writing by E. A. Poe or by James?"
+            },
+            {
+                "speaker": "user",
+                "text": "E. A. Poe"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He wrote a poem"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac",
+        "target_relation": "WROTE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What piece of writing does this chapter include?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the piece of writing by E. A. Poe or by James?"
+            },
+            {
+                "speaker": "user",
+                "text": "James wrote the note"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He wrote a note and a letter"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

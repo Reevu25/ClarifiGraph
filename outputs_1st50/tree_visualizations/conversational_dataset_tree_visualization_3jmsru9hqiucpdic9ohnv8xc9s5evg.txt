@@ -1,0 +1,37 @@
+root: 3jmsru9hqiucpdic9ohnv8xc9s5evg
+└── WORKED_AS
+    └── ❓ Initial Q: "Who is he?"
+        └── ❓ Clarification: "Are you asking about Lillo Brancato Jr., who worked as an actor, or Daniel Enchautegui, who worked as Daniel Enchautegui?"
+            ├── 📜 Prior 1 Q: "Whose lawyer is Joseph Tacopina?"
+            ├── 📜 Prior 1 A: "Joseph Tacopina is the attorney for Lillo Brancato Jr."
+            ├── 📜 Prior 2 Q: "Who did the jury find guilty?"
+            ├── 📜 Prior 2 A: "The jury found Steven Armento guilty."
+            ├── 🗣️ Reply: "Lillo Brancato Jr. worked as an actor"
+            │   └── ✅ FINAL: "He worked as an actor"
+            └── 🗣️ Reply: "Daniel Enchautegui"
+                └── ✅ FINAL: "Daniel Enchautegui worked as a police officer"
+
+└── ACTED_IN
+    └── ❓ Initial Q: "What did he appear in?"
+        └── ❓ Clarification: "Are you asking about what Lillo Brancato Jr. appeared in or what Robert De Niro appeared in?"
+            ├── 📜 Prior 1 Q: "Whose attorney was Joseph Tacopina?"
+            ├── 📜 Prior 1 A: "He was Lillo Brancato Jr.'s attorney."
+            ├── 📜 Prior 2 Q: "Who did the jury convict for the killing of Officer Enchautegui?"
+            ├── 📜 Prior 2 A: "The jury convicted Steven Armento."
+            ├── 🗣️ Reply: "It was Lillo Brancato Jr"
+            │   └── ✅ FINAL: "He acted in The Sopranos and A Bronx Tale"
+            └── 🗣️ Reply: "It was Robert De Niro"
+                └── ✅ FINAL: "He acted in A Bronx Tale"
+
+└── DENIED
+    └── ❓ Initial Q: "What was denied?"
+        └── ❓ Clarification: "Are you asking about something denied by Lillo Brancato Jr. or something denied by a life sentence?"
+            ├── 📜 Prior 1 Q: "Who is Joseph Tacopina the attorney for?"
+            ├── 📜 Prior 1 A: "He is Lillo Brancato Jr.'s attorney."
+            ├── 📜 Prior 2 Q: "What did the jury decide in Steven Armento's case?"
+            ├── 📜 Prior 2 A: "The jury convicted Steven Armento."
+            ├── 🗣️ Reply: "Lillo Brancato Jr."
+            │   └── ✅ FINAL: "He denied a break-in"
+            └── 🗣️ Reply: "Life Sentence definitely"
+                └── ✅ FINAL: "Parole was denied"
+

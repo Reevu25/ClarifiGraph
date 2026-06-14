@@ -1,0 +1,137 @@
+{
+    "3velcll3gkjo9f2axlh462bwwp9f16": {
+        "ABBREVIATED_AS": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Sir David Manning",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "British Foreign and Commonwealth Office",
+                    "WORKED_FOR"
+                ],
+                [
+                    "Knight Commander",
+                    "PROMOTED_TO"
+                ]
+            ],
+            "user": {
+                "British Foreign and Commonwealth Office": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sir David Manning",
+                            "##&first"
+                        ],
+                        [
+                            "British Foreign and Commonwealth Office",
+                            "WORKED_FOR"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "FCO",
+                            "ABBREVIATED_AS"
+                        ]
+                    ]
+                },
+                "Knight Commander": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sir David Manning",
+                            "##&first"
+                        ],
+                        [
+                            "Knight Commander",
+                            "PROMOTED_TO"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "KCMG",
+                            "ABBREVIATED_AS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "APPOINTED_AS": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Sir David Manning",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "British Ambassador",
+                    "SERVED_AS"
+                ],
+                [
+                    "Sir David Manning",
+                    "APPOINTED_AS"
+                ]
+            ],
+            "user": {
+                "British Ambassador": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sir David Manning",
+                            "##&first"
+                        ],
+                        [
+                            "British Ambassador",
+                            "SERVED_AS"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "CMG",
+                            "APPOINTED_AS"
+                        ],
+                        [
+                            "KCMG",
+                            "APPOINTED_AS"
+                        ]
+                    ]
+                },
+                "Sir David Manning": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sir David Manning",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "CMG",
+                            "APPOINTED_AS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "HOLDS_TITLE": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Order of Saint Michael and Saint George",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "military saint",
+                    "HOLDS_TITLE"
+                ]
+            ]
+        }
+    }
+}

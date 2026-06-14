@@ -1,0 +1,268 @@
+{
+    "37kgen7nj3q3hka6wqozjs7y13vpp0": {
+        "DERIVED_FROM": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Latin translatio",
+                    "@@start"
+                ],
+                [
+                    "English word translation",
+                    "@@start"
+                ],
+                [
+                    "Romance translation equivalents",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Latin translatio": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Latin translatio",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "trans-",
+                            "DERIVED_FROM"
+                        ],
+                        [
+                            "fero",
+                            "DERIVED_FROM"
+                        ]
+                    ]
+                },
+                "English word translation": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "English word translation",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Latin translatio",
+                            "DERIVED_FROM"
+                        ]
+                    ]
+                },
+                "Romance translation equivalents": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Romance translation equivalents",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Latin translatio",
+                            "DERIVED_FROM"
+                        ],
+                        [
+                            "Latin traducere",
+                            "DERIVED_FROM"
+                        ]
+                    ]
+                }
+            }
+        },
+        "MEANS": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "vertaling",
+                    "@@start"
+                ],
+                [
+                    "Latin traducere",
+                    "MEANS"
+                ],
+                [
+                    "Latin translatio",
+                    "ALTERNATIVE_TO"
+                ]
+            ],
+            "user": {
+                "vertaling": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "vertaling",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "re-language-ing",
+                            "MEANS"
+                        ]
+                    ]
+                },
+                "Latin traducere": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Latin traducere",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "to lead across",
+                            "MEANS"
+                        ],
+                        [
+                            "to bring across",
+                            "MEANS"
+                        ]
+                    ]
+                },
+                "Latin translatio": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Latin traducere",
+                            "##&first"
+                        ],
+                        [
+                            "Latin translatio",
+                            "ALTERNATIVE_TO"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "a carrying across",
+                            "MEANS"
+                        ],
+                        [
+                            "a bringing across",
+                            "MEANS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "USE_CALQUES_OF": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Latin traducere",
+                    "USE_CALQUES_OF"
+                ],
+                [
+                    "Latin translatio",
+                    "USE_CALQUES_OF"
+                ]
+            ]
+        },
+        "USES": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Dutch language",
+                    "@@start"
+                ],
+                [
+                    "Translators",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Dutch language": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Dutch language",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "vertaling",
+                            "USES"
+                        ]
+                    ]
+                },
+                "Translators": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Translators",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Paraphrastic Equivalents",
+                            "USES"
+                        ],
+                        [
+                            "Literal Equivalents",
+                            "USES"
+                        ]
+                    ]
+                }
+            }
+        },
+        "OPERATED_IN": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Adapters",
+                    "@@start"
+                ],
+                [
+                    "Extreme Metaphrasers",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Adapters": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Adapters",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Pre-Classical Rome",
+                            "OPERATED_IN"
+                        ],
+                        [
+                            "18th Century",
+                            "OPERATED_IN"
+                        ]
+                    ]
+                },
+                "Extreme Metaphrasers": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Extreme Metaphrasers",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Early Christian Period",
+                            "OPERATED_IN"
+                        ],
+                        [
+                            "Middle Ages",
+                            "OPERATED_IN"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

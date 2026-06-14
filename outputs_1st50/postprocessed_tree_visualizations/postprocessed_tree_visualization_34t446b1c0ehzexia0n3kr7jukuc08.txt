@@ -1,0 +1,35 @@
+root: 34t446b1c0ehzexia0n3kr7jukuc08
+└── LOCATED_IN
+    └── ❓ Initial Q: "Where's that?"
+        └── ❓ Clarification: "Sorry, do you mean where Northumberland is, where Tynemouth is, or where the county council is based?"
+            ├── 📜 Prior 1 Q: "What type of road is Dere Street?"
+            ├── 📜 Prior 1 A: "Dere Street is a Roman road."
+            ├── 📜 Prior 2 Q: "Where does Dere Street end?"
+            ├── 📜 Prior 2 A: "Dere Street ends at Trimontium."
+            ├── 🗣️ Reply: "Northumberland, definitely"
+            │   └── ✅ FINAL: "Northumberland is located in North East England, England."
+            ├── 🗣️ Reply: "Tynemouth, please"
+            │   └── ✅ FINAL: "Tynemouth is located in North Tyneside."
+            └── 🗣️ Reply: "The county council, I meant"
+                └── ✅ FINAL: "The Northumberland county council is based in Morpeth."
+
+└── CLASSIFIED_AS
+    └── ❓ Initial Q: "What's that?"
+        └── ❓ Clarification: "Which one do you mean – Northumberland or Dere Street?"
+            ├── 🗣️ Reply: "Northumberland"
+            │   └── ✅ FINAL: "Northumberland is classified as a county."
+            └── 🗣️ Reply: "Dere Street"
+                └── ✅ FINAL: "Dere Street is classified as a Roman road."
+
+└── CONTAINS
+    └── ❓ Initial Q: "What does it contain?"
+        └── ❓ Clarification: "Just to be clear—are you asking about what's along the North Sea coastline, or what's inside Northumberland on its eastern side?"
+            ├── 📜 Prior 1 Q: "What kind of road is Dere Street?"
+            ├── 📜 Prior 1 A: "It is a Roman road."
+            ├── 📜 Prior 2 Q: "Where does Dere Street end?"
+            ├── 📜 Prior 2 A: "Dere Street ends at Trimontium."
+            ├── 🗣️ Reply: "The coastline, for sure."
+            │   └── ✅ FINAL: "There's a long-distance walking path that follows the North Sea coast."
+            └── 🗣️ Reply: "I meant Northumberland itself."
+                └── ✅ FINAL: "Northumberland is home to several historic castles, like Alnwick, Bamburgh, Dunstanburgh, Newcastle, and Warkworth."
+

@@ -1,0 +1,43 @@
+root: 3pzdlqmm0tlovo0wpnrh3f0yrk1c2j
+├── CLASSIFIED_AS
+    └── ❓ Initial Q: "So what is that?"
+        └── 🔎 Clarification: "Do you mean what Unix is classified as, or The Open Group?"
+            ├── 🗣️ Reply: "Unix, for sure."
+            │   └── ✅ FINAL: "Unix is a family of multitasking, multiuser operating systems."
+            └── 🗣️ Reply: "The Open Group, specifically."
+                └── ✅ FINAL: "The Open Group is classified as an industry standards consortium."
+
+├── DEVELOPED
+    └── ❓ Initial Q: "So which Unix variant did they actually develop?"
+        └── 🔎 Clarification: "Do you mean which Unix variant was created by Dennis Ritchie, IBM, Ken Thompson, Microsoft, Sun Microsystems, University of California, Berkeley, or Apple? Which developer are you asking about?"
+            ├── 📜 Prior 1 Q: "AIX is a variant of which operating system?"
+            ├── 📜 Prior 1 A: "AIX is a variant of Unix."
+            ├── 📜 Prior 2 Q: "To whom did AT&T license Unix?"
+            ├── 📜 Prior 2 A: "AT&T licensed Unix to outside parties."
+            ├── 🗣️ Reply: "Dennis Ritchie, for sure."
+            │   └── ✅ FINAL: "Dennis Ritchie co-developed the original AT&T Unix alongside Ken Thompson and others at Bell Labs."
+            ├── 🗣️ Reply: "IBM, actually — the one that made AIX."
+            │   └── ✅ FINAL: "IBM developed AIX, its own variant of Unix."
+            ├── 🗣️ Reply: "Ken Thompson, that's who I meant."
+            │   └── ✅ FINAL: "Ken Thompson was a key figure in developing the original AT&T Unix at Bell Labs."
+            ├── 🗣️ Reply: "Microsoft — they created Xenix, right?"
+            │   └── ✅ FINAL: "Microsoft developed Xenix, a Unix variant."
+            ├── 🗣️ Reply: "Sun Microsystems, definitely."
+            │   └── ✅ FINAL: "Sun Microsystems created Solaris, a Unix-based operating system."
+            ├── 🗣️ Reply: "The University of California, Berkeley — they did BSD."
+            │   └── ✅ FINAL: "The University of California, Berkeley developed the BSD variant of Unix."
+            └── 🗣️ Reply: "It was Apple I was thinking of."
+                └── ✅ FINAL: "Apple developed macOS, which is the Unix version with the largest installed base as of 2014."
+
+├── ABBREVIATED_AS
+    └── ❓ Initial Q: "What does that stand for?"
+        └── 🔎 Clarification: "Are you asking what SCO stands for, or what SUS stands for?"
+            ├── 📜 Prior 1 Q: "What operating system family does AIX belong to?"
+            ├── 📜 Prior 1 A: "AIX is a variant of Unix."
+            ├── 📜 Prior 2 Q: "To whom did AT&T license Unix?"
+            ├── 📜 Prior 2 A: "AT&T licensed Unix to outside parties."
+            ├── 🗣️ Reply: "Santa Cruz Operation"
+            │   └── ✅ FINAL: "SCO stands for Santa Cruz Operation."
+            └── 🗣️ Reply: "Single UNIX Specification"
+                └── ✅ FINAL: "SUS stands for Single UNIX Specification."
+

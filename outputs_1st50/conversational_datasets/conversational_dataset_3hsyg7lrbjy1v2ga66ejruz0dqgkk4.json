@@ -1,0 +1,50 @@
+[
+    {
+        "story_id": "3hsyg7lrbjy1v2ga66ejruz0dqgkk4",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is that city?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the location of Antioch or Antakya?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Antioch"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was located in the eastern Mediterranean area"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3hsyg7lrbjy1v2ga66ejruz0dqgkk4",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where is that city?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the location of Antioch or Antakya?"
+            },
+            {
+                "speaker": "user",
+                "text": "Antakya, absolutely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Antioch is located in Turkey"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

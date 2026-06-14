@@ -1,0 +1,296 @@
+[
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "EARNED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Into how many teams were the 800 students divided?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They were divided into 112 teams."
+            },
+            {
+                "speaker": "user",
+                "text": "What did the 800 students learn about leading happy lives?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They learned that their parents work hard to earn the money needed to lead happy lives."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they make?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the money Meng Zhaoxiang's team earned selling cakes, or what the students' parents earn to support them?"
+            },
+            {
+                "speaker": "user",
+                "text": "Meng Zhaoxiang's team"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Meng Zhaoxiang's team spent 39.5 yuan on ingredients and got back 80 yuan from selling cakes, so they earned 80 yuan."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "EARNED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Into how many teams were the 800 students divided?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They were divided into 112 teams."
+            },
+            {
+                "speaker": "user",
+                "text": "What did the 800 students learn about leading happy lives?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They learned that their parents work hard to earn the money needed to lead happy lives."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they make?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the money Meng Zhaoxiang's team earned selling cakes, or what the students' parents earn to support them?"
+            },
+            {
+                "speaker": "user",
+                "text": "Students' parents, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The students realized that their parents work hard to earn the money needed to lead happy lives."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "SOLD",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What could you buy from the students?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the whole group of 800 students, or specifically Huqi's team, Wang Yongyi's team, or Meng Zhaoxiang's team?"
+            },
+            {
+                "speaker": "user",
+                "text": "The whole 800 students."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The 800 students sold newspapers, bottled water, environmentally friendly shopping bags, and bamboo baskets."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "SOLD",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What could you buy from the students?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the whole group of 800 students, or specifically Huqi's team, Wang Yongyi's team, or Meng Zhaoxiang's team?"
+            },
+            {
+                "speaker": "user",
+                "text": "I'm asking about Huqi's team, actually."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Huqi's team sold educational books, hoping parents would buy them for their kids."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "SOLD",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What could you buy from the students?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the whole group of 800 students, or specifically Huqi's team, Wang Yongyi's team, or Meng Zhaoxiang's team?"
+            },
+            {
+                "speaker": "user",
+                "text": "Definitely Wang Yongyi's team."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Wang Yongyi's team sold ice cream and other goods, and once they put up a Project Hope sign, more people came."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "SOLD",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What could you buy from the students?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the whole group of 800 students, or specifically Huqi's team, Wang Yongyi's team, or Meng Zhaoxiang's team?"
+            },
+            {
+                "speaker": "user",
+                "text": "Meng Zhaoxiang's crew, that's the one."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Meng Zhaoxiang's team sold cakes and managed to sell everything in just four hours."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "LOCATED_AT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did the team sell their stuff?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Huqi's team, at the Children Activity Centre, or Wang Yongyi's team, at the square?"
+            },
+            {
+                "speaker": "user",
+                "text": "Huqi's team"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Huqi's team sold educational books right in front of the Children Activity Centre."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "LOCATED_AT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did the team sell their stuff?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Huqi's team, at the Children Activity Centre, or Wang Yongyi's team, at the square?"
+            },
+            {
+                "speaker": "user",
+                "text": "Wang Yongyi's team"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Wang Yongyi's team was selling ice cream in a square."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "MEMBER_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How many teams were the 800 students divided into?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The 800 students were divided into 112 teams."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of lives do the 800 students have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They have happy lives."
+            },
+            {
+                "speaker": "user",
+                "text": "Which team were you in?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Wait, do you mean Meng Zhaoxiang's team, or Wang Yongyi's team?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was in Meng Zhaoxiang's team."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Meng Zhaoxiang's team sold all their cakes in four hours, spending 39.5 yuan and earning 80 yuan."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "MEMBER_OF",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How many teams were the 800 students divided into?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The 800 students were divided into 112 teams."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of lives do the 800 students have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They have happy lives."
+            },
+            {
+                "speaker": "user",
+                "text": "Which team were you in?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Wait, do you mean Meng Zhaoxiang's team, or Wang Yongyi's team?"
+            },
+            {
+                "speaker": "user",
+                "text": "Definitely Wang Yongyi's group."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Wang Yongyi's team sold ice cream and raised money for Project Hope, even getting a 100-yuan donation from a foreigner."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

@@ -1,0 +1,108 @@
+{
+    "384pi804xs1x6vme7md3zwb1grc0su": {
+        "EXHIBITED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Bonamy",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Bonamy",
+                    "EXHIBITED"
+                ],
+                [
+                    "Very urbane",
+                    "THOUGHT_BITTERLY_ABOUT"
+                ]
+            ],
+            "user": {
+                "Bonamy": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Bonamy",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Sentimentality",
+                            "EXHIBITED"
+                        ]
+                    ]
+                },
+                "Very urbane": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Bonamy",
+                            "##&first"
+                        ],
+                        [
+                            "Jacob",
+                            "THOUGHT_BITTERLY_ABOUT"
+                        ],
+                        [
+                            "Very urbane",
+                            "UTTERED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Shapeliness",
+                            "EXHIBITED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "BELONGED_TO": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Shapeliness",
+                    "@@start"
+                ],
+                [
+                    "Bark",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Shapeliness": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Shapeliness",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Character",
+                            "BELONGED_TO"
+                        ]
+                    ]
+                },
+                "Bark": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Bark",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Plane trees",
+                            "BELONGED_TO"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,126 @@
+{
+    "3yhh42uu5bfa2irondg2nax6ot4l0t": {
+        "MEMBER_OF": {
+            "ambiguous": true,
+            "initial_question": "So what was he a member of, anyway?",
+            "clarification_options": [
+                [
+                    "John Fitzgerald Kennedy",
+                    "MEMBER_OF"
+                ],
+                [
+                    "Richard Nixon",
+                    "DEFEATED"
+                ]
+            ],
+            "clarification_question": "To clarify, are you asking about John Fitzgerald Kennedy's memberships, or Richard Nixon's?",
+            "user": {
+                "John Fitzgerald Kennedy": {
+                    "user_reply": "John Fitzgerald Kennedy, definitely — that's who I had in mind.",
+                    "ambiguous": false,
+                    "final_answer_text": "John F. Kennedy was a member of the Democratic Party and part of the Kennedy family.",
+                    "FinalAnswer": [
+                        [
+                            "Democratic Party",
+                            "MEMBER_OF"
+                        ],
+                        [
+                            "Kennedy family",
+                            "MEMBER_OF"
+                        ]
+                    ]
+                },
+                "Richard Nixon": {
+                    "user_reply": "I was actually asking about Richard Nixon.",
+                    "ambiguous": false,
+                    "final_answer_text": "Richard Nixon was a member of the Republican Party.",
+                    "FinalAnswer": [
+                        [
+                            "Republican Party",
+                            "MEMBER_OF"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "In which state is Brookline located?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Brookline is in Massachusetts."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Which Pulitzer Prize did Profiles in Courage win?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Profiles in Courage won the Pulitzer Prize for Biography."
+                }
+            ]
+        },
+        "SERVED_AS": {
+            "ambiguous": true,
+            "initial_question": "What political office did he serve in?",
+            "clarification_options": [
+                [
+                    "John Fitzgerald Kennedy",
+                    "SERVED_AS"
+                ],
+                [
+                    "Richard Nixon",
+                    "DEFEATED"
+                ]
+            ],
+            "clarification_question": "Do you mean the political offices that John Fitzgerald Kennedy served in, or the one that Richard Nixon served in?",
+            "user": {
+                "John Fitzgerald Kennedy": {
+                    "user_reply": "I meant John Fitzgerald Kennedy.",
+                    "ambiguous": false,
+                    "final_answer_text": "He served as the junior senator from Massachusetts and the 35th President of the United States.",
+                    "FinalAnswer": [
+                        [
+                            "35th President of the United States",
+                            "SERVED_AS"
+                        ],
+                        [
+                            "Junior Senator",
+                            "SERVED_AS"
+                        ]
+                    ]
+                },
+                "Richard Nixon": {
+                    "user_reply": "Actually, I was thinking of Richard Nixon.",
+                    "ambiguous": false,
+                    "final_answer_text": "He was the incumbent vice president at the time.",
+                    "FinalAnswer": [
+                        [
+                            "Incumbent Vice President",
+                            "SERVED_AS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "In which state is Brookline?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Brookline is in Massachusetts."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What prestigious award was given to Profiles in Courage?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Profiles in Courage received the Pulitzer Prize for Biography."
+                }
+            ]
+        }
+    }
+}

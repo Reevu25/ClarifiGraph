@@ -1,0 +1,37 @@
+root: 39u1bhvtdlru2nyqf90cbz5uli13t0
+├── PLAYED
+    └── ❓ Initial Q: "What was his best stretch of the tournament?"
+        └── 🔎 Clarification: "Are you asking about Tiger Woods's first four holes, or Phil Mickelson's final round?"
+            ├── 📜 Prior 1 Q: "When are the captain's picks?"
+            ├── 📜 Prior 1 A: "The captain's picks are in two weeks."
+            ├── 📜 Prior 2 Q: "Which team does Corey Pavin captain?"
+            ├── 📜 Prior 2 A: "Corey Pavin captains the United States Team."
+            ├── 🗣️ Reply: "Tiger Woods, for sure."
+            │   └── ✅ FINAL: "Tiger Woods played the first four holes, where he didn't miss a single shot."
+            └── 🗣️ Reply: "I meant Phil Mickelson."
+                └── ✅ FINAL: "Phil Mickelson shot a final‑round 67 to finish tied for 12th."
+
+├── HOSTED_AT
+    └── ❓ Initial Q: "So where's the golf tournament being held, exactly?"
+        └── 🔎 Clarification: "Do you mean the PGA Championship, held at Whistling Straits, or the Ryder Cup, held at Celtic Manor?"
+            ├── 📜 Prior 1 Q: "Which team does Corey Pavin captain?"
+            ├── 📜 Prior 1 A: "He captains the United States Team."
+            ├── 📜 Prior 2 Q: "Who does Corey Pavin text a lot?"
+            ├── 📜 Prior 2 A: "Corey Pavin frequently texts Tiger Woods."
+            ├── 🗣️ Reply: "PGA Championship, for sure."
+            │   └── ✅ FINAL: "The PGA Championship was played at Whistling Straits."
+            └── 🗣️ Reply: "Actually, I was thinking of the Ryder Cup."
+                └── ✅ FINAL: "The Ryder Cup is being held at Celtic Manor this year."
+
+├── OCCURS_IN
+    └── ❓ Initial Q: "When does that happen?"
+        └── 🔎 Clarification: "Do you mean the captain's picks in a couple weeks, or the Ryder Cup in October?"
+            ├── 📜 Prior 1 Q: "Which team does Corey Pavin captain?"
+            ├── 📜 Prior 1 A: "He captains the United States Team."
+            ├── 📜 Prior 2 Q: "Who does Corey Pavin text a lot?"
+            ├── 📜 Prior 2 A: "He frequently texts Tiger Woods."
+            ├── 🗣️ Reply: "The captain's picks, definitely"
+            │   └── ✅ FINAL: "Two weeks, I think."
+            └── 🗣️ Reply: "Ryder Cup for sure"
+                └── ✅ FINAL: "The Ryder Cup takes place in October."
+

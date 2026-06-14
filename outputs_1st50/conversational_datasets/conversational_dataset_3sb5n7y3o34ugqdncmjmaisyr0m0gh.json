@@ -1,0 +1,282 @@
+[
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "IGNORED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did the embassy in Washington ignore?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Dominican Republic Embassy ignoring telephone calls or the Venezuelan Embassy ignoring a request for comment?"
+            },
+            {
+                "speaker": "user",
+                "text": "Dominican Republic Embassy for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Telephone calls were ignored"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "IGNORED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Carlos Lage Davila fear Raul Castro would do?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Carlos Lage Davila feared that Raul Castro would make concessions betraying the Cuban Revolution."
+            },
+            {
+                "speaker": "user",
+                "text": "What did a report claim Carlos Lage Davila participated in?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He participated in a conspiracy to overthrow Raul Castro."
+            },
+            {
+                "speaker": "user",
+                "text": "What did the embassy in Washington ignore?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Dominican Republic Embassy ignoring telephone calls or the Venezuelan Embassy ignoring a request for comment?"
+            },
+            {
+                "speaker": "user",
+                "text": "Venezuelan Embassy"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The request for comment was ignored"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "SERVED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was his position?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Raul Castro's position, Carlos Lage Davila's position, Felipe Perez Roque's position, Robert Pastor's position, or Jorge G. Castaneda's position?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Raul Castro"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He served as Communist leader"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "SERVED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was his position?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Raul Castro's position, Carlos Lage Davila's position, Felipe Perez Roque's position, Robert Pastor's position, or Jorge G. Castaneda's position?"
+            },
+            {
+                "speaker": "user",
+                "text": "Carlos Lage Davila definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He served as Deputy Prime Minister"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "SERVED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was his position?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Raul Castro's position, Carlos Lage Davila's position, Felipe Perez Roque's position, Robert Pastor's position, or Jorge G. Castaneda's position?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Felipe Perez Roque"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He served as Foreign Minister"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "SERVED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was his position?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Raul Castro's position, Carlos Lage Davila's position, Felipe Perez Roque's position, Robert Pastor's position, or Jorge G. Castaneda's position?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Robert Pastor"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He served as Latin America National Security Adviser"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "SERVED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was his position?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Raul Castro's position, Carlos Lage Davila's position, Felipe Perez Roque's position, Robert Pastor's position, or Jorge G. Castaneda's position?"
+            },
+            {
+                "speaker": "user",
+                "text": "Jorge G. Castaneda held that post"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He served as Mexican foreign minister"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "AUTHORED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was written about the alleged coup?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what was written by Robert Pastor or what was written by Jorge G. Castaneda?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Robert Pastor"
+            },
+            {
+                "speaker": "assistant",
+                "text": "A letter was authored"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "AUTHORED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was written about the alleged coup?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking what was written by Robert Pastor or what was written by Jorge G. Castaneda?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Jorge G. Castaneda"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The report and quote were authored"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "PARTICIPATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did the person accused of conspiring against Raul Castro participate in?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Hugo Chavez or Lage as the external collaborator?"
+            },
+            {
+                "speaker": "user",
+                "text": "Hugo Chavez was the one"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They participated in a conspiracy and endeavor"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3sb5n7y3o34ugqdncmjmaisyr0m0gh",
+        "target_relation": "PARTICIPATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did the person accused of conspiring against Raul Castro participate in?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Hugo Chavez or Lage as the external collaborator?"
+            },
+            {
+                "speaker": "user",
+                "text": "Lage, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They participated in the Endeavor"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

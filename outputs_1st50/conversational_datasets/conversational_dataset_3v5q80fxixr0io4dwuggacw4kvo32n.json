@@ -1,0 +1,66 @@
+[
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind of look did he have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Tom Rover displaying a serious look, or Sam Rover displaying an anxious look?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tom Rover definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tom displayed a serious look"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3v5q80fxixr0io4dwuggacw4kvo32n",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In the story, is climbing up or climbing down a steep mountainside more difficult?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Climbing up is more difficult than climbing down."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of weather did the day feature before the sky became overcast?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The day featured clear sunshiny weather."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of look did he have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Tom Rover displaying a serious look, or Sam Rover displaying an anxious look?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sam Rover"
+            },
+            {
+                "speaker": "assistant",
+                "text": "An anxious look was displayed"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

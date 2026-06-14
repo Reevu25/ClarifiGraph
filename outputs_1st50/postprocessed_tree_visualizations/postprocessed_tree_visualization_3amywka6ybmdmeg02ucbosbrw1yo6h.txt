@@ -1,0 +1,25 @@
+root: 3amywka6ybmdmeg02ucbosbrw1yo6h
+└── REVENUE_FROM
+    └── ❓ Initial Q: "What is the main source of revenue for Dubai?"
+        └── ❓ Clarification: "Are you asking about Dubai itself, or specifically the economy of Dubai?"
+            ├── 📜 Prior 1 Q: "In which council does Abu Dhabi have veto power?"
+            ├── 📜 Prior 1 A: "Abu Dhabi has veto power in the Federal Supreme Council."
+            ├── 📜 Prior 2 Q: "What is the Burj Khalifa?"
+            ├── 📜 Prior 2 A: "The Burj Khalifa is the world's tallest building."
+            ├── 🗣️ Reply: "Dubai"
+            │   └── ✅ FINAL: "Oil contributed to Dubai's revenue after its discovery in 1966, though it was never the primary source."
+            └── 🗣️ Reply: "Economy of Dubai definitely"
+                └── ✅ FINAL: "Dubai's economy today is powered by tourism, aviation, real estate, and financial services."
+
+└── PART_OF
+    └── ❓ Initial Q: "What's it part of?"
+        └── ❓ Clarification: "Which one are you referring to? The Federal Supreme Council, the southeast coast, the northern coastline, or the Emirate of Dubai?"
+            ├── 🗣️ Reply: "I'm asking about the Federal Supreme Council."
+            │   └── ✅ FINAL: "The Federal Supreme Council is a key part of the United Arab Emirates."
+            ├── 🗣️ Reply: "Oh, I meant the southeast coast."
+            │   └── ✅ FINAL: "Dubai's southeast coast lies along the Persian Gulf."
+            ├── 🗣️ Reply: "The northern coastline, that's the one."
+            │   └── ✅ FINAL: "The northern coastline is part of the Emirate of Dubai."
+            └── 🗣️ Reply: "The Emirate of Dubai, for sure."
+                └── ✅ FINAL: "The Emirate of Dubai is one of the seven emirates that form the United Arab Emirates."
+

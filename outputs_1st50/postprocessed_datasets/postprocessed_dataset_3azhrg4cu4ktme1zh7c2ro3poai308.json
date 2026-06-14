@@ -1,0 +1,321 @@
+[
+    {
+        "story_id": "3azhrg4cu4ktme1zh7c2ro3poai308",
+        "target_relation": "ANNOUNCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In what town did the attempted arson occur?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The attempted arson occurred in Thorndale."
+            },
+            {
+                "speaker": "user",
+                "text": "On what date did the attempted arson in Thorndale occur?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The attempted arson in Thorndale occurred on January 25."
+            },
+            {
+                "speaker": "user",
+                "text": "What announcement did officials make in the Coatesville arson case?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the announcement from the Chester County Arson Task Force, or from Joseph Carroll?"
+            },
+            {
+                "speaker": "user",
+                "text": "What the Chester County Arson Task Force announced."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The task force announced the arrest of Mark Gilliam."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3azhrg4cu4ktme1zh7c2ro3poai308",
+        "target_relation": "ANNOUNCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In what town did the attempted arson occur?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The attempted arson occurred in Thorndale."
+            },
+            {
+                "speaker": "user",
+                "text": "On what date did the attempted arson in Thorndale occur?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The attempted arson in Thorndale occurred on January 25."
+            },
+            {
+                "speaker": "user",
+                "text": "What announcement did officials make in the Coatesville arson case?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the announcement from the Chester County Arson Task Force, or from Joseph Carroll?"
+            },
+            {
+                "speaker": "user",
+                "text": "What Joseph Carroll announced."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Joseph Carroll announced the arraignment of Roger Leon Barlow."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3azhrg4cu4ktme1zh7c2ro3poai308",
+        "target_relation": "OCCURRED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did authorities arrest?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Authorities arrested Mark Gilliam."
+            },
+            {
+                "speaker": "user",
+                "text": "What did the Chester County Arson Task Force announce?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They announced an arrest."
+            },
+            {
+                "speaker": "user",
+                "text": "So, where or when did it happen?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which one do you mean – the attempted arson, that fire spree, or the whole wave of suspected arsons?"
+            },
+            {
+                "speaker": "user",
+                "text": "I'm asking about the attempted arson."
+            },
+            {
+                "speaker": "assistant",
+                "text": "That attempted arson happened in Thorndale."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3azhrg4cu4ktme1zh7c2ro3poai308",
+        "target_relation": "OCCURRED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did authorities arrest?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Authorities arrested Mark Gilliam."
+            },
+            {
+                "speaker": "user",
+                "text": "What did the Chester County Arson Task Force announce?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They announced an arrest."
+            },
+            {
+                "speaker": "user",
+                "text": "So, where or when did it happen?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which one do you mean – the attempted arson, that fire spree, or the whole wave of suspected arsons?"
+            },
+            {
+                "speaker": "user",
+                "text": "The fire spree, for sure."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The fire spree tore through the neighborhood in late January."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3azhrg4cu4ktme1zh7c2ro3poai308",
+        "target_relation": "OCCURRED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Who did authorities arrest?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Authorities arrested Mark Gilliam."
+            },
+            {
+                "speaker": "user",
+                "text": "What did the Chester County Arson Task Force announce?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They announced an arrest."
+            },
+            {
+                "speaker": "user",
+                "text": "So, where or when did it happen?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which one do you mean – the attempted arson, that fire spree, or the whole wave of suspected arsons?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant the suspected arsons."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The series of arsons occurred in and around Coatesville."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3azhrg4cu4ktme1zh7c2ro3poai308",
+        "target_relation": "CHARGED_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did the attempted arson take place?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The attempted arson occurred in Thorndale."
+            },
+            {
+                "speaker": "user",
+                "text": "When did the attempted arson take place?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The attempted arson occurred on January 25."
+            },
+            {
+                "speaker": "user",
+                "text": "What's the suspect charged with?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Mark Gilliam's charges or Roger Leon Barlow's?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was asking about Mark Gilliam."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Mark Gilliam is charged with attempted arson for the Thorndale incident."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3azhrg4cu4ktme1zh7c2ro3poai308",
+        "target_relation": "CHARGED_WITH",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where did the attempted arson take place?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The attempted arson occurred in Thorndale."
+            },
+            {
+                "speaker": "user",
+                "text": "When did the attempted arson take place?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The attempted arson occurred on January 25."
+            },
+            {
+                "speaker": "user",
+                "text": "What's the suspect charged with?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Mark Gilliam's charges or Roger Leon Barlow's?"
+            },
+            {
+                "speaker": "user",
+                "text": "Roger Leon Barlow."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Roger Leon Barlow faces charges of related offenses and arson and related offenses."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3azhrg4cu4ktme1zh7c2ro3poai308",
+        "target_relation": "RESIDES_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where does the arson suspect live?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which suspect? Mark Gilliam or Roger Leon Barlow?"
+            },
+            {
+                "speaker": "user",
+                "text": "I'm asking about Mark Gilliam."
+            },
+            {
+                "speaker": "assistant",
+                "text": "He lives in West Chester."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3azhrg4cu4ktme1zh7c2ro3poai308",
+        "target_relation": "RESIDES_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Where does the arson suspect live?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which suspect? Mark Gilliam or Roger Leon Barlow?"
+            },
+            {
+                "speaker": "user",
+                "text": "Roger Leon Barlow, actually."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Roger Leon Barlow lives in Downingtown."
+            }
+        ],
+        "prior_turns_count": 0
+    }
+]

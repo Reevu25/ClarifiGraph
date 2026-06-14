@@ -1,0 +1,25 @@
+root: 3kms4qqvk2qqfgow5vnmbh7v4klfky
+└── RECEIVED
+    └── ❓ Initial Q: "How many votes did the prime ministerial candidate receive?"
+        └── ❓ Clarification: "Are you asking about Baburam Bhattarai or Ram Chandra Poudel?"
+            ├── 📜 Prior 1 Q: "Whom did Pushpa Kamal Dahal dismiss?"
+            ├── 📜 Prior 1 A: "He dismissed the Army Chief."
+            ├── 📜 Prior 2 Q: "Who did Pushpa Kamal Dahal have a dispute with that led to his resignation?"
+            ├── 📜 Prior 2 A: "He had a dispute with the President."
+            ├── 🗣️ Reply: "Baburam Bhattarai"
+            │   └── ✅ FINAL: "340 votes were received"
+            └── 🗣️ Reply: "Ram Chandra Poudel, definitely"
+                └── ✅ FINAL: "235 votes were received"
+
+└── LOCATED_IN
+    └── ❓ Initial Q: "Where is that located?"
+        └── ❓ Clarification: "Are you asking where Kathmandu is located or where the Madhesi front is located?"
+            ├── 📜 Prior 1 Q: "What new role did Baburam Bhattarai assume on Sunday?"
+            ├── 📜 Prior 1 A: "Baburam Bhattarai became the new Prime Minister of Nepal."
+            ├── 📜 Prior 2 Q: "What position did Baburam Bhattarai assume in the Nepalese government?"
+            ├── 📜 Prior 2 A: "He assumed the position of Prime Minister."
+            ├── 🗣️ Reply: "It was Kathmandu"
+            │   └── ✅ FINAL: "It is located in Nepal"
+            └── 🗣️ Reply: "Madhesi front"
+                └── ✅ FINAL: "It is located in Southern Nepal"
+

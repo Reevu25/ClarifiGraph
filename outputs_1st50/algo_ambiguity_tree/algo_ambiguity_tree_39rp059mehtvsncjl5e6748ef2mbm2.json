@@ -1,0 +1,184 @@
+{
+    "39rp059mehtvsncjl5e6748ef2mbm2": {
+        "PERFORMED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Spirit",
+                    "@@start"
+                ],
+                [
+                    "Led Zeppelin",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Spirit": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Spirit",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Taurus",
+                            "PERFORMED"
+                        ]
+                    ]
+                },
+                "Led Zeppelin": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Led Zeppelin",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Stairway to Heaven",
+                            "PERFORMED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "CREATED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Spirit",
+                    "@@start"
+                ],
+                [
+                    "Led Zeppelin",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Spirit": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Spirit",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Spirit's Song",
+                            "CREATED"
+                        ]
+                    ]
+                },
+                "Led Zeppelin": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Led Zeppelin",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Led Zeppelin Album Covers",
+                            "CREATED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "PLAYED_GUITAR_FOR": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Randy California",
+                    "@@start"
+                ],
+                [
+                    "Jimmy Page",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Randy California": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Randy California",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Spirit",
+                            "PLAYED_GUITAR_FOR"
+                        ]
+                    ]
+                },
+                "Jimmy Page": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Jimmy Page",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Led Zeppelin",
+                            "PLAYED_GUITAR_FOR"
+                        ]
+                    ]
+                }
+            }
+        },
+        "RESEMBLES": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Filing section headings typeface",
+                    "@@start"
+                ],
+                [
+                    "Section Headings Of Filing",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Filing section headings typeface": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Filing section headings typeface",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Led Zeppelin album covers typeface",
+                            "RESEMBLES"
+                        ]
+                    ]
+                },
+                "Section Headings Of Filing": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Section Headings Of Filing",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Led Zeppelin Album Covers",
+                            "RESEMBLES"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

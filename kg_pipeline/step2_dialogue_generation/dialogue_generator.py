@@ -11,8 +11,9 @@ generate complete conversational disambiguation datasets.
 
 import json
 import random
+import re
 from copy import deepcopy
-from typing import Any, Callable, Dict, Iterable, List, Optional
+from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
 from ...config import DEFAULT_GEMINI_FLASH_MODEL
 from ...shared.env_utils_v2 import (
@@ -150,6 +151,51 @@ Output rules:
 - Output ONLY the question text.
 - Exactly ONE sentence.
 - English only.
+"""
+
+    # Answer-aware variant of the initial-question prompt. The plain
+    # INITIAL_QUESTION_TEMPLATE only sees the relation name, so it invents a
+    # unifying theme blind to what each branch actually resolves to — producing
+    # questions that name entities absent from the story ("that building"),
+    # describe only one branch, or whose answer is unrelated to the branches.
+    # This variant is given every branch as "subject -> answer" so the question
+    # is constrained to be one that EACH branch genuinely answers, grounded only
+    # in story entities. It also judges whether the branches are genuinely
+    # distinguishable (different real answers) — when they all collapse to the
+    # same answer there is no real ambiguity to ask about.
+    INITIAL_QUESTION_AWARE_TEMPLATE = """
+You are a dataset generation system. Output ONLY one JSON object.
+
+Context (story):
+{story}
+
+The user is about to ask one opening question. Depending on which entity they
+mean, the question resolves to a different answer. Here is each candidate
+(its subject and the answer that branch resolves to) for the relation "{rel}":
+{branches}
+
+Task:
+Write the SINGLE opening question the user most naturally asks, such that:
+- EACH candidate above is a valid answer to it (the question fits every branch,
+  it does not describe only one of them).
+- It is GROUNDED in the story: do NOT invent any object, place, person, or thing
+  that is not actually in the story. If no entity of a needed type exists in the
+  story, do not pretend one does.
+- It stays ambiguous about WHICH candidate is meant: do NOT name a specific
+  subject or reveal a specific answer.
+- It reads as one short, natural question. Do NOT use the raw relation name
+  "{rel}". Do NOT start with "I".
+
+Also judge: are the candidates' answers genuinely DIFFERENT from each other, so
+that the question is truly ambiguous? If every candidate resolves to essentially
+the SAME answer, it is NOT genuinely ambiguous.
+
+Return ONLY this JSON (no code fences, no commentary):
+{{
+  "question": "<the opening question, ending with exactly one '?', no quotes inside>",
+  "genuinely_ambiguous": true or false,
+  "reason": "<one short sentence>"
+}}
 """
 
     CLARIFICATION_QUESTION_TEMPLATE = """
@@ -326,6 +372,100 @@ Output rules:
             label=f"Initial question for relation '{relation}'",
         )
 
+    def _branch_answer_summary(self, node: Dict[str, Any]) -> List[Tuple[str, List[str]]]:
+        """For an ambiguous node, return ``(subject, [resolved answers])`` per branch.
+
+        The subject is the branch key (after Step 1's relabel this is the entity
+        that owns the answer); the answers are the target-relation objects the
+        branch resolves to (via :meth:`_resolved_objects`). Used to make the
+        initial question answer-aware so it can't drift away from what the
+        branches actually answer.
+        """
+        summary: List[Tuple[str, List[str]]] = []
+        for option_key, child in (node.get("user") or {}).items():
+            summary.append((str(option_key), self._resolved_objects(child)))
+        return summary
+
+    @staticmethod
+    def _validate_initial_question(text: Any) -> Optional[str]:
+        """Accept the model's question only if it meets the downstream contract:
+        a single non-empty line ending in exactly one '?', no quotes. Returns the
+        cleaned question, or ``None`` if it should be rejected (caller falls back).
+        """
+        if not isinstance(text, str):
+            return None
+        q = " ".join(text.strip().split())
+        if not q or q.count("?") != 1 or not q.endswith("?"):
+            return None
+        if '"' in q or "'" in q:
+            return None
+        return q
+
+    def llm_initial_question_aware(
+        self,
+        relation: str,
+        node: Dict[str, Any],
+    ) -> Tuple[str, bool, str]:
+        """Generate an answer-aware initial question for an ambiguous root node.
+
+        Returns ``(question, genuinely_ambiguous, reason)``. Falls back to the
+        relation-only :meth:`llm_initial_question` (and ``genuinely_ambiguous=True``)
+        on any parse/validation failure, so a flaky JSON response never blocks
+        dialogue generation.
+        """
+        branches = self._branch_answer_summary(node)
+        if len(branches) < 2:
+            # Not a real fork — nothing to be answer-aware about.
+            return self.llm_initial_question(relation), True, ""
+
+        rel_readable = ("entity" if relation == "@@start" else relation).replace("_", " ").lower()
+        branch_lines = "\n".join(
+            f'- subject "{subject}" -> answer: {", ".join(answers) if answers else "(unresolved)"}'
+            for subject, answers in branches
+        )
+        self.llm_call_count += 1
+        prompt = self.INITIAL_QUESTION_AWARE_TEMPLATE.format(
+            story=self.story_text, rel=rel_readable, branches=branch_lines,
+        )
+        raw = gemini_llm_call(
+            self.model,
+            prompt,
+            label=f"[{self.llm_call_count}] Answer-aware initial question for '{relation}'",
+            verbose=self.verbose,
+        )
+        parsed = self._parse_json_object(raw)
+        if isinstance(parsed, dict):
+            question = self._validate_initial_question(parsed.get("question"))
+            if question is not None:
+                genuinely = parsed.get("genuinely_ambiguous")
+                # Default to ambiguous unless the model explicitly says otherwise.
+                genuinely_ambiguous = False if genuinely is False else True
+                reason = str(parsed.get("reason", "") or "")
+                return question, genuinely_ambiguous, reason
+
+        self._log(
+            f"[QuestionBank] answer-aware generation for '{relation}' did not parse — "
+            f"falling back to relation-only question"
+        )
+        return self.llm_initial_question(relation), True, ""
+
+    @staticmethod
+    def _parse_json_object(text: str) -> Optional[dict]:
+        """Extract a JSON object from an LLM response (fenced block first, then the
+        first ``{...}`` span). Returns ``None`` if nothing parses."""
+        try:
+            fenced = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.IGNORECASE | re.DOTALL)
+            blocks = fenced.findall(text or "")
+            if blocks:
+                return json.loads(blocks[0])
+            start = (text or "").find("{")
+            end = (text or "").rfind("}")
+            if start != -1 and end != -1 and end > start:
+                return json.loads(text[start:end + 1])
+        except (json.JSONDecodeError, ValueError, TypeError):
+            return None
+        return None
+
     @staticmethod
     def _resolved_objects(node: Dict[str, Any]) -> List[str]:
         """Collect the resolved answer values (target-relation objects) under a branch.
@@ -398,14 +538,44 @@ Output rules:
             label=f"Clarification question for relation '{relation}'",
         )
 
-    def build_question_bank_llm(self, relations: Iterable[str]) -> QuestionBank:
+    def build_question_bank_llm(
+        self,
+        relations: Iterable[str],
+        story_relations: Optional[Dict[str, Any]] = None,
+    ) -> QuestionBank:
+        """Build the per-relation question bank.
+
+        When ``story_relations`` (the top-level ``{relation: root_node}`` map) is
+        provided, the initial question for each ambiguous top-level relation is
+        generated *answer-aware* — constrained to a question every branch can
+        answer and grounded in the story — instead of from the relation name
+        alone. Relations whose branches all collapse to the same answer (no real
+        ambiguity) are recorded in ``self.flagged_unambiguous_relations`` so the
+        caller can drop them. Inner-edge relations (not top-level) keep the
+        relation-only generation; their initial question is never used as a
+        dialogue's opening turn.
+        """
         question_bank: QuestionBank = {}
         relation_list = list(relations)
+        story_relations = story_relations or {}
+        self.flagged_unambiguous_relations = set()
         self._log(f"Building question bank for {len(relation_list)} relations")
 
         for index, relation in enumerate(relation_list, start=1):
             self._log(f"[QuestionBank] ({index}/{len(relation_list)}) relation '{relation}'")
-            initial_question = self.llm_initial_question(relation)
+            root_node = story_relations.get(relation)
+            if isinstance(root_node, dict) and root_node.get("ambiguous") is True:
+                initial_question, genuinely_ambiguous, reason = self.llm_initial_question_aware(
+                    relation, root_node,
+                )
+                if not genuinely_ambiguous:
+                    self.flagged_unambiguous_relations.add(relation)
+                    self._log(
+                        f"[QuestionBank] '{relation}' flagged NOT genuinely ambiguous "
+                        f"(all branches resolve to the same answer) — {reason}"
+                    )
+            else:
+                initial_question = self.llm_initial_question(relation)
             initial_questions = [initial_question]
 
             def make_clarification_fn(rel: str, initial_q: str) -> Callable[..., str]:
@@ -805,7 +975,22 @@ def run_story_pipeline(
         llm_client=llm_client,
     )
     log("Starting question bank generation")
-    question_bank = helper.build_question_bank_llm(relations)
+    story_relations = story_ambiguity_tree.get(story_id, {})
+    question_bank = helper.build_question_bank_llm(relations, story_relations=story_relations)
+
+    # Drop relations the answer-aware pass judged not genuinely ambiguous (every
+    # branch resolves to the same answer) before generating any dialogue, so they
+    # never reach the dataset/tree/viz. Edits the per-story map in place.
+    flagged = getattr(helper, "flagged_unambiguous_relations", set())
+    flagged_present = [rel for rel in flagged if rel in story_relations]
+    for rel in flagged_present:
+        del story_relations[rel]
+    if flagged_present:
+        log(
+            f"Dropping {len(flagged_present)} not-genuinely-ambiguous relation(s) "
+            f"(same answer across all branches): {flagged_present}"
+        )
+
     log("Question bank ready; generating dialogues")
     all_dialogues = helper.generate_full_dataset(story_ambiguity_tree, question_bank)
     log(f"Generated {len(all_dialogues)} dialogues; building ordered tree")
@@ -817,4 +1002,5 @@ def run_story_pipeline(
         "relations": relations,
         "dialogues": all_dialogues,
         "ordered_tree": ordered_tree,
+        "flagged_unambiguous": sorted(flagged_present),
     }

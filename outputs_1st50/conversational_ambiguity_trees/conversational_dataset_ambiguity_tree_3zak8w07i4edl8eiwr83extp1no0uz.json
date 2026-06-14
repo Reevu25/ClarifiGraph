@@ -1,0 +1,456 @@
+{
+    "3zak8w07i4edl8eiwr83extp1no0uz": {
+        "LAUNCHED": {
+            "ambiguous": true,
+            "initial_question": "What was the military campaign launched by the British?",
+            "clarification_options": [
+                [
+                    "Great Britain",
+                    "@@start"
+                ],
+                [
+                    "Sir William Howe",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the campaign launched by Great Britain or the one launched by Sir William Howe?",
+            "user": {
+                "Great Britain": {
+                    "user_reply": "Great Britain",
+                    "ambiguous": false,
+                    "final_answer_text": "The Invasion of 1777 was launched",
+                    "FinalAnswer": [
+                        [
+                            "Invasion of 1777",
+                            "LAUNCHED"
+                        ]
+                    ]
+                },
+                "Sir William Howe": {
+                    "user_reply": "Sir William Howe",
+                    "ambiguous": false,
+                    "final_answer_text": "The British counter-offensive was launched",
+                    "FinalAnswer": [
+                        [
+                            "British Counter-Offensive",
+                            "LAUNCHED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "How did the American invasion of Quebec during the Revolutionary War end?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It ended in failure."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What kind of war was the American Revolutionary War?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It was a global war."
+                }
+            ]
+        },
+        "TARGETED": {
+            "ambiguous": true,
+            "initial_question": "What did the British target?",
+            "clarification_options": [
+                [
+                    "Punitive measures",
+                    "@@start"
+                ],
+                [
+                    "Philadelphia Campaign",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the punitive measures that targeted Massachusetts colony, or the Philadelphia campaign that targeted Philadelphia?",
+            "user": {
+                "Punitive measures": {
+                    "user_reply": "It was Punitive measures",
+                    "ambiguous": false,
+                    "final_answer_text": "Massachusetts colony was targeted",
+                    "FinalAnswer": [
+                        [
+                            "Massachusetts colony",
+                            "TARGETED"
+                        ]
+                    ]
+                },
+                "Philadelphia Campaign": {
+                    "user_reply": "Philadelphia Campaign",
+                    "ambiguous": false,
+                    "final_answer_text": "Philadelphia was targeted",
+                    "FinalAnswer": [
+                        [
+                            "Philadelphia",
+                            "TARGETED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What was the outcome of the American attempt to invade Quebec during the Revolutionary War?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It was a failure."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What kind of war was the American Revolutionary War?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It was a global war."
+                }
+            ]
+        },
+        "ESTABLISHED": {
+            "ambiguous": true,
+            "initial_question": "What was established to coordinate resistance against British authority?",
+            "clarification_options": [
+                [
+                    "Massachusetts colonists",
+                    "@@start"
+                ],
+                [
+                    "Twelve colonies",
+                    "ESTABLISHED"
+                ],
+                [
+                    "Continental Congress",
+                    "ESTABLISHED"
+                ]
+            ],
+            "clarification_question": "Are you asking which of these established a body to coordinate resistance: Massachusetts colonists, Twelve colonies, or Continental Congress?",
+            "user": {
+                "Massachusetts colonists": {
+                    "user_reply": "It was Massachusetts colonists",
+                    "ambiguous": false,
+                    "final_answer_text": "A shadow government was established",
+                    "FinalAnswer": [
+                        [
+                            "Shadow government",
+                            "ESTABLISHED"
+                        ]
+                    ]
+                },
+                "Twelve colonies": {
+                    "user_reply": "Twelve colonies",
+                    "ambiguous": false,
+                    "final_answer_text": "The Continental Congress was established",
+                    "FinalAnswer": [
+                        [
+                            "Continental Congress",
+                            "ESTABLISHED"
+                        ]
+                    ]
+                },
+                "Continental Congress": {
+                    "user_reply": "Continental Congress",
+                    "ambiguous": false,
+                    "final_answer_text": "Committees and Conventions were established",
+                    "FinalAnswer": [
+                        [
+                            "Committees",
+                            "ESTABLISHED"
+                        ],
+                        [
+                            "Conventions",
+                            "ESTABLISHED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What was the outcome of the American invasion attempt?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It ended in failure."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What kind of war was the American Revolutionary War?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It was a global war."
+                }
+            ]
+        },
+        "ISSUED": {
+            "ambiguous": true,
+            "initial_question": "What document was produced as a result of the colonial protests?",
+            "clarification_options": [
+                [
+                    "Massachusetts colonists",
+                    "@@start"
+                ],
+                [
+                    "Continental Congress",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the document issued by the Massachusetts colonists or the one issued by the Continental Congress?",
+            "user": {
+                "Massachusetts colonists": {
+                    "user_reply": "Massachusetts colonists issued it",
+                    "ambiguous": false,
+                    "final_answer_text": "The Suffolk Resolves were issued",
+                    "FinalAnswer": [
+                        [
+                            "Suffolk Resolves",
+                            "ISSUED"
+                        ]
+                    ]
+                },
+                "Continental Congress": {
+                    "user_reply": "Continental Congress, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "The Declaration of Independence was issued",
+                    "FinalAnswer": [
+                        [
+                            "Declaration of Independence",
+                            "ISSUED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What was the result of the American invasion attempt?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The American invasion attempt ended in failure."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What type of war was the American Revolutionary War?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It was a global war."
+                }
+            ]
+        },
+        "OCCURRED_ON": {
+            "ambiguous": true,
+            "initial_question": "When did this event of the American Revolution happen?",
+            "clarification_options": [
+                [
+                    "British Evacuation",
+                    "@@start"
+                ],
+                [
+                    "British Disarmament Attempt",
+                    "@@start"
+                ],
+                [
+                    "Defeat at Saratoga",
+                    "@@start"
+                ],
+                [
+                    "Independence Vote",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the British Evacuation, the British Disarmament Attempt, the Defeat at Saratoga, or the Independence Vote?",
+            "user": {
+                "British Evacuation": {
+                    "user_reply": "British Evacuation, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "The British evacuation of Boston occurred on March 1776",
+                    "FinalAnswer": [
+                        [
+                            "March 1776",
+                            "OCCURRED_ON"
+                        ]
+                    ]
+                },
+                "British Disarmament Attempt": {
+                    "user_reply": "It was British Disarmament Attempt",
+                    "ambiguous": false,
+                    "final_answer_text": "It occurred in April 1775",
+                    "FinalAnswer": [
+                        [
+                            "April 1775",
+                            "OCCURRED_ON"
+                        ]
+                    ]
+                },
+                "Defeat at Saratoga": {
+                    "user_reply": "Defeat at Saratoga",
+                    "ambiguous": false,
+                    "final_answer_text": "It occurred on October 1777",
+                    "FinalAnswer": [
+                        [
+                            "October 1777",
+                            "OCCURRED_ON"
+                        ]
+                    ]
+                },
+                "Independence Vote": {
+                    "user_reply": "Independence Vote",
+                    "ambiguous": false,
+                    "final_answer_text": "The vote for independence occurred on July 2, 1776",
+                    "FinalAnswer": [
+                        [
+                            "July 2, 1776",
+                            "OCCURRED_ON"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "How did the American attempt to invade Quebec end?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It ended in failure."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What type of war was the American Revolutionary War?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The American Revolutionary War was a global war."
+                }
+            ]
+        },
+        "OCCURRED_AT": {
+            "ambiguous": true,
+            "initial_question": "Where did a military confrontation between the British and the colonists take place?",
+            "clarification_options": [
+                [
+                    "American Victories",
+                    "@@start"
+                ],
+                [
+                    "British Disarmament Attempt",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the American Victories or the British Disarmament Attempt?",
+            "user": {
+                "American Victories": {
+                    "user_reply": "American Victories, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Victories occurred at Trenton and Princeton",
+                    "FinalAnswer": [
+                        [
+                            "Trenton",
+                            "OCCURRED_AT"
+                        ],
+                        [
+                            "Princeton",
+                            "OCCURRED_AT"
+                        ]
+                    ]
+                },
+                "British Disarmament Attempt": {
+                    "user_reply": "It was British Disarmament Attempt",
+                    "ambiguous": false,
+                    "final_answer_text": "The conflict occurred at Concord",
+                    "FinalAnswer": [
+                        [
+                            "Concord",
+                            "OCCURRED_AT"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What was the outcome of the American attempt to invade Quebec?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It was a failure."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What kind of war was the American Revolutionary War?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It was a global war."
+                }
+            ]
+        },
+        "LED": {
+            "ambiguous": true,
+            "initial_question": "What British military operation took place in 1777?",
+            "clarification_options": [
+                [
+                    "John Burgoyne",
+                    "@@start"
+                ],
+                [
+                    "Sir William Howe",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the British military operation led by John Burgoyne or the one led by Sir William Howe?",
+            "user": {
+                "John Burgoyne": {
+                    "user_reply": "John Burgoyne was the commander",
+                    "ambiguous": false,
+                    "final_answer_text": "It led to the Invasion of 1777",
+                    "FinalAnswer": [
+                        [
+                            "Invasion of 1777",
+                            "LED"
+                        ]
+                    ]
+                },
+                "Sir William Howe": {
+                    "user_reply": "It was Sir William Howe",
+                    "ambiguous": false,
+                    "final_answer_text": "It led to the Philadelphia Campaign",
+                    "FinalAnswer": [
+                        [
+                            "Philadelphia Campaign",
+                            "LED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What was the result of the American attempt to invade Quebec?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It ended in failure."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What type of war was the American Revolutionary War?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It was a global war."
+                }
+            ]
+        }
+    }
+}

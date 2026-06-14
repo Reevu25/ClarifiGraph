@@ -1,0 +1,25 @@
+root: 3hwrjooet52wxl18ftcikld5ao4sei
+├── LOCATED_IN
+    └── ❓ Initial Q: "Where is that?"
+        └── 🔎 Clarification: "Are you asking about the city of Rio de Janeiro, the metropolitan area, the state, or the UNESCO site "Carioca Landscapes between the Mountain and the Sea"?"
+            ├── 🗣️ Reply: "The city of Rio de Janeiro."
+            │   └── ✅ FINAL: "The city of Rio de Janeiro is located in Brazil, in the Americas."
+            ├── 🗣️ Reply: "The metropolitan area, definitely."
+            │   └── ✅ FINAL: "The Rio de Janeiro metropolitan area lies in Brazil, within the Americas."
+            ├── 🗣️ Reply: "I was talking about the state."
+            │   └── ✅ FINAL: "The State of Rio de Janeiro is located in Brazil."
+            └── 🗣️ Reply: "The World Heritage Site, "Carioca Landscapes between the Mountain and the Sea"."
+                └── ✅ FINAL: "The UNESCO site is situated in the city of Rio de Janeiro, Brazil."
+
+├── TRANSFERRED_TO
+    └── ❓ Initial Q: "Where did it move to?"
+        └── 🔎 Clarification: "Are you asking about where the capital of Brazil moved to, or where the Portuguese Royal Court relocated to?"
+            ├── 📜 Prior 1 Q: "In 1815, Brazil was raised to a kingdom within which union?"
+            ├── 📜 Prior 1 A: "Brazil became a kingdom within the United Kingdom of Portugal, Brazil, and Algarves."
+            ├── 📜 Prior 2 Q: "Which empire did the Captaincy of Rio de Janeiro belong to?"
+            ├── 📜 Prior 2 A: "The Captaincy of Rio de Janeiro belonged to the Portuguese Empire."
+            ├── 🗣️ Reply: "The capital, definitely."
+            │   └── ✅ FINAL: "The capital moved to Brasília in 1960."
+            └── 🗣️ Reply: "The Portuguese Royal Court."
+                └── ✅ FINAL: "The Portuguese Royal Court transferred to Brazil, establishing Rio de Janeiro as its new seat."
+

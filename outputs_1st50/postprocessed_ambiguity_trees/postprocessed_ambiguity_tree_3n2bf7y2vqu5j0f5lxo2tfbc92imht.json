@@ -1,0 +1,179 @@
+{
+    "3n2bf7y2vqu5j0f5lxo2tfbc92imht": {
+        "SLEEP_FOR": {
+            "ambiguous": true,
+            "initial_question": "How much sleep does the average person get?",
+            "clarification_options": [
+                [
+                    "Americans",
+                    "@@start"
+                ],
+                [
+                    "People Over Fifty",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Do you mean the average for Americans, or for people over fifty?",
+            "user": {
+                "Americans": {
+                    "user_reply": "Americans, I guess.",
+                    "ambiguous": false,
+                    "final_answer_text": "Most Americans sleep an average of seven to eight hours a night.",
+                    "FinalAnswer": [
+                        [
+                            "Seven To Eight Hours",
+                            "SLEEP_FOR"
+                        ]
+                    ]
+                },
+                "People Over Fifty": {
+                    "user_reply": "The over‑fifty group.",
+                    "ambiguous": false,
+                    "final_answer_text": "After the age of fifty, the average sleep time goes down to 6.5 hours a night.",
+                    "FinalAnswer": [
+                        [
+                            "6.5 Hours",
+                            "SLEEP_FOR"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Between how many beds did Benjamin Franklin move to fall asleep?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He moved between four beds."
+                },
+                {
+                    "speaker": "user",
+                    "text": "How many beds did Benjamin Franklin have?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He had four beds."
+                }
+            ]
+        },
+        "WORKED_AS": {
+            "ambiguous": true,
+            "initial_question": "What did he do for a living?",
+            "clarification_options": [
+                [
+                    "Benjamin Franklin",
+                    "@@start"
+                ],
+                [
+                    "Mark Twain",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Do you mean Benjamin Franklin or Mark Twain?",
+            "user": {
+                "Benjamin Franklin": {
+                    "user_reply": "I was asking about Benjamin Franklin.",
+                    "ambiguous": false,
+                    "final_answer_text": "Benjamin Franklin was a statesman and inventor.",
+                    "FinalAnswer": [
+                        [
+                            "Statesman",
+                            "WORKED_AS"
+                        ],
+                        [
+                            "Inventor",
+                            "WORKED_AS"
+                        ]
+                    ]
+                },
+                "Mark Twain": {
+                    "user_reply": "Mark Twain, I think.",
+                    "ambiguous": false,
+                    "final_answer_text": "Mark Twain worked as a writer.",
+                    "FinalAnswer": [
+                        [
+                            "Writer",
+                            "WORKED_AS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What sleep issue do many Americans experience?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Many Americans experience insomnia."
+                },
+                {
+                    "speaker": "user",
+                    "text": "How many hours of sleep do most Americans get on average?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Most Americans sleep an average of seven to eight hours a night."
+                }
+            ]
+        },
+        "OWNED": {
+            "ambiguous": true,
+            "initial_question": "How many beds did that famous insomniac have?",
+            "clarification_options": [
+                [
+                    "Benjamin Franklin",
+                    "@@start"
+                ],
+                [
+                    "King Louis XIV",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Do you mean Benjamin Franklin or King Louis XIV?",
+            "user": {
+                "Benjamin Franklin": {
+                    "user_reply": "Benjamin Franklin, for sure.",
+                    "ambiguous": false,
+                    "final_answer_text": "Benjamin Franklin owned four beds, and he moved from one to another to help himself fall asleep.",
+                    "FinalAnswer": [
+                        [
+                            "Four Beds",
+                            "OWNED"
+                        ]
+                    ]
+                },
+                "King Louis XIV": {
+                    "user_reply": "King Louis XIV, the French king.",
+                    "ambiguous": false,
+                    "final_answer_text": "King Louis XIV owned 13 beds, hoping he could fall asleep in at least one of them.",
+                    "FinalAnswer": [
+                        [
+                            "13 Beds",
+                            "OWNED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What sleep problem do many Americans experience?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Many Americans experience insomnia."
+                },
+                {
+                    "speaker": "user",
+                    "text": "How many hours do most Americans sleep per night on average?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Most Americans sleep seven to eight hours a night."
+                }
+            ]
+        }
+    }
+}

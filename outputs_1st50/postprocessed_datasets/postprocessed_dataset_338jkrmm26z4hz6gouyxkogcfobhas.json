@@ -1,0 +1,321 @@
+[
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "DESCRIBED_SITUATION",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "So, what does she call this situation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you referring to what Elizabeth said about the situation, or what Helen said?"
+            },
+            {
+                "speaker": "user",
+                "text": "I'm referring to Elizabeth."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Elizabeth calls it a failure in story-book justice."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "DESCRIBED_SITUATION",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "So, what does she call this situation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you referring to what Elizabeth said about the situation, or what Helen said?"
+            },
+            {
+                "speaker": "user",
+                "text": "Helen, actually."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Helen says it's a puzzle."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "On what day did the delinquents act?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They acted last Friday."
+            },
+            {
+                "speaker": "user",
+                "text": "How many delinquents were there last Friday?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "There were four."
+            },
+            {
+                "speaker": "user",
+                "text": "What was she asking about, again?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Elizabeth, Anne, or Helen?"
+            },
+            {
+                "speaker": "user",
+                "text": "Elizabeth, I meant."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Helen asked how Harriet could bear it."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "On what day did the delinquents act?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They acted last Friday."
+            },
+            {
+                "speaker": "user",
+                "text": "How many delinquents were there last Friday?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "There were four."
+            },
+            {
+                "speaker": "user",
+                "text": "What was she asking about, again?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Elizabeth, Anne, or Helen?"
+            },
+            {
+                "speaker": "user",
+                "text": "Anne."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Anne questioned Elizabeth's certainty about Harriet."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "QUESTIONED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "On what day did the delinquents act?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They acted last Friday."
+            },
+            {
+                "speaker": "user",
+                "text": "How many delinquents were there last Friday?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "There were four."
+            },
+            {
+                "speaker": "user",
+                "text": "What was she asking about, again?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Elizabeth, Anne, or Helen?"
+            },
+            {
+                "speaker": "user",
+                "text": "Helen, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Helen questioned Harriet's behavior, wondering how she could sit through it."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "MAINTAINED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did the four delinquents get into the scrape?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "they got into the scrape last Friday"
+            },
+            {
+                "speaker": "user",
+                "text": "How many delinquents were there last Friday?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "There were four delinquents."
+            },
+            {
+                "speaker": "user",
+                "text": "What did she manage to keep?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Elizabeth holding on to her contentment, or about Anne preserving her reputation for wisdom?"
+            },
+            {
+                "speaker": "user",
+                "text": "Elizabeth, the one who stayed content through it all."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Despite everything, Elizabeth maintained her contentment — even while watching Harriet."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "MAINTAINED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did the four delinquents get into the scrape?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "they got into the scrape last Friday"
+            },
+            {
+                "speaker": "user",
+                "text": "How many delinquents were there last Friday?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "There were four delinquents."
+            },
+            {
+                "speaker": "user",
+                "text": "What did she manage to keep?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Elizabeth holding on to her contentment, or about Anne preserving her reputation for wisdom?"
+            },
+            {
+                "speaker": "user",
+                "text": "Anne, yes — I meant her reputation for wisdom."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Anne kept her reputation for wisdom; the others still considered her as sensible as ever."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did the delinquents misbehave?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They misbehaved last Friday."
+            },
+            {
+                "speaker": "user",
+                "text": "How many delinquents were there last Friday?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "There were four."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was speaking to whom?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Anne speaking to Elizabeth, or Elizabeth to Mrs. Hazleby?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was thinking of Anne"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Anne spoke to Elizabeth near the end, asking if she was sure that her uncle knew about her part in it."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "338jkrmm26z4hz6gouyxkogcfobhas",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did the delinquents misbehave?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They misbehaved last Friday."
+            },
+            {
+                "speaker": "user",
+                "text": "How many delinquents were there last Friday?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "There were four."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was speaking to whom?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Anne speaking to Elizabeth, or Elizabeth to Mrs. Hazleby?"
+            },
+            {
+                "speaker": "user",
+                "text": "Elizabeth, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Elizabeth spoke directly to Mrs. Hazleby while they were all discussing last Friday's misbehavior."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

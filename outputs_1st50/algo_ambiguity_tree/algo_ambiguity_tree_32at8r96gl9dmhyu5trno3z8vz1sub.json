@@ -1,0 +1,234 @@
+{
+    "32at8r96gl9dmhyu5trno3z8vz1sub": {
+        "PROVIDED": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Peter",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Bill",
+                    "INVITED"
+                ],
+                [
+                    "Martha",
+                    "INVITED"
+                ],
+                [
+                    "Peter",
+                    "PROVIDED"
+                ],
+                [
+                    "Betty",
+                    "FRIENDS_WITH"
+                ]
+            ],
+            "user": {
+                "Bill": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Peter",
+                            "##&first"
+                        ],
+                        [
+                            "Bill",
+                            "INVITED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Music",
+                            "PROVIDED"
+                        ]
+                    ]
+                },
+                "Martha": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Peter",
+                            "##&first"
+                        ],
+                        [
+                            "Martha",
+                            "INVITED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Music",
+                            "PROVIDED"
+                        ]
+                    ]
+                },
+                "Peter": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Peter",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Invitation",
+                            "PROVIDED"
+                        ]
+                    ]
+                },
+                "Betty": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Peter",
+                            "##&first"
+                        ],
+                        [
+                            "Betty",
+                            "FRIENDS_WITH"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Betty's Cake",
+                            "PROVIDED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "ACCEPTED": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Bill",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Invitation",
+                    "ACCEPTED"
+                ]
+            ]
+        },
+        "OWNED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Bill",
+                    "SPOKE_TO"
+                ],
+                [
+                    "Jim Jackson",
+                    "THANKED"
+                ],
+                [
+                    "Mary Jackson",
+                    "THANKED"
+                ],
+                [
+                    "Jacksons",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Bill": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Guests",
+                            "##&first"
+                        ],
+                        [
+                            "Peter",
+                            "SPOKE_TO"
+                        ],
+                        [
+                            "Bill",
+                            "INVITED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Violin",
+                            "OWNED"
+                        ]
+                    ]
+                },
+                "Jim Jackson": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Guests",
+                            "##&first"
+                        ],
+                        [
+                            "Jim Jackson",
+                            "THANKED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "House",
+                            "OWNED"
+                        ]
+                    ]
+                },
+                "Mary Jackson": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Guests",
+                            "##&first"
+                        ],
+                        [
+                            "Mary Jackson",
+                            "THANKED"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "House",
+                            "OWNED"
+                        ]
+                    ]
+                },
+                "Jacksons": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Jacksons",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "House",
+                            "OWNED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "AGREED_TO": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Guests",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Hosting",
+                    "AGREED_TO"
+                ]
+            ]
+        }
+    }
+}

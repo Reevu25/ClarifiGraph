@@ -1,0 +1,197 @@
+[
+    {
+        "story_id": "34pgfrqonobxfi49dzxaeqtilddjwy",
+        "target_relation": "EXPERIENCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did Aunt Jane pass away?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Aunt Jane passed away two years ago."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Cecily do when the Story Girl caressed Pat?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Cecily began crying."
+            },
+            {
+                "speaker": "user",
+                "text": "What were all the kids experiencing in this chapter?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the boys, the young fry, or Peter specifically?"
+            },
+            {
+                "speaker": "user",
+                "text": "The boys, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "We boys felt all choky."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "34pgfrqonobxfi49dzxaeqtilddjwy",
+        "target_relation": "EXPERIENCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did Aunt Jane pass away?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Aunt Jane passed away two years ago."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Cecily do when the Story Girl caressed Pat?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Cecily began crying."
+            },
+            {
+                "speaker": "user",
+                "text": "What were all the kids experiencing in this chapter?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the boys, the young fry, or Peter specifically?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant the young fry."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The young fry were all fairly miserable and sad."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "34pgfrqonobxfi49dzxaeqtilddjwy",
+        "target_relation": "EXPERIENCED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did Aunt Jane pass away?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Aunt Jane passed away two years ago."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Cecily do when the Story Girl caressed Pat?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Cecily began crying."
+            },
+            {
+                "speaker": "user",
+                "text": "What were all the kids experiencing in this chapter?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the boys, the young fry, or Peter specifically?"
+            },
+            {
+                "speaker": "user",
+                "text": "Peter, for sure."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Peter had been missing his Aunt Jane for two long years."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "34pgfrqonobxfi49dzxaeqtilddjwy",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did Aunt Jane pass away?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She passed away two years ago."
+            },
+            {
+                "speaker": "user",
+                "text": "How did the boys feel about Pat's illness?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The boys felt a choky feeling."
+            },
+            {
+                "speaker": "user",
+                "text": "What did he show when Aunt Jane was brought up in the conversation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Peter's defiance, or the narrator's skepticism?"
+            },
+            {
+                "speaker": "user",
+                "text": "Peter, of course"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Peter displayed defiance when he claimed he was crying over Aunt Jane's death, even though she passed away two years ago."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "34pgfrqonobxfi49dzxaeqtilddjwy",
+        "target_relation": "DISPLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did Aunt Jane pass away?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She passed away two years ago."
+            },
+            {
+                "speaker": "user",
+                "text": "How did the boys feel about Pat's illness?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The boys felt a choky feeling."
+            },
+            {
+                "speaker": "user",
+                "text": "What did he show when Aunt Jane was brought up in the conversation?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Peter's defiance, or the narrator's skepticism?"
+            },
+            {
+                "speaker": "user",
+                "text": "The narrator, for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The narrator showed clear skepticism when he questioned whether Peter was really still upset about Aunt Jane."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

@@ -1,0 +1,104 @@
+{
+    "37trt2x24qr5rf6yi81ercgxb2ybjt": {
+        "UNDERGO": {
+            "ambiguous": true,
+            "initial_question": "What process is he going through?",
+            "clarification_options": [
+                [
+                    "Minh",
+                    "@@start"
+                ],
+                [
+                    "Person",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you wondering what process Minh himself is undergoing, or what process any person goes through?",
+            "user": {
+                "Minh": {
+                    "user_reply": "I mean Minh, specifically.",
+                    "ambiguous": false,
+                    "final_answer_text": "Minh is going through both socialization and re-socialization, since he is adapting to a new way of life in America.",
+                    "FinalAnswer": [
+                        [
+                            "Re-socialization",
+                            "UNDERGO"
+                        ],
+                        [
+                            "Socialization",
+                            "UNDERGO"
+                        ]
+                    ]
+                },
+                "Person": {
+                    "user_reply": "I was asking about a generic person, not Minh in particular.",
+                    "ambiguous": false,
+                    "final_answer_text": "Every person undergoes socialization, and Minh is going through that same process right now.",
+                    "FinalAnswer": [
+                        [
+                            "Socialization",
+                            "UNDERGO"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Where was the box of cereal in the supermarket?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "It was on a high shelf."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Why don't the elderly couple's children help them buy food?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Because they have their own lives."
+                }
+            ]
+        },
+        "REQUIRES": {
+            "ambiguous": true,
+            "initial_question": "What does it take?",
+            "clarification_options": [
+                [
+                    "Re-socialization",
+                    "UNDERGO"
+                ],
+                [
+                    "Minh",
+                    "REQUIRES"
+                ]
+            ],
+            "clarification_question": "Are you asking about the long process of re-socialization, or about Minh needing more time to learn?",
+            "user": {
+                "Re-socialization": {
+                    "user_reply": "The re-socialization process, definitely.",
+                    "ambiguous": false,
+                    "final_answer_text": "Re-socialization is a process that takes many years.",
+                    "FinalAnswer": [
+                        [
+                            "Many Years",
+                            "REQUIRES"
+                        ]
+                    ]
+                },
+                "Minh": {
+                    "user_reply": "I was asking about Minh.",
+                    "ambiguous": false,
+                    "final_answer_text": "Minh requires further learning.",
+                    "FinalAnswer": [
+                        [
+                            "Further Learning",
+                            "REQUIRES"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

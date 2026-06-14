@@ -1,0 +1,167 @@
+[
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "WORKED_AS",
+        "ambiguous": true,
+        "ambiguous_user_question": "Who's he?",
+        "clarification_question": "Do you mean Lillo Brancato Jr., who worked as an actor, or Daniel Enchautegui, who worked as a police officer?",
+        "branches": [
+            {
+                "reply": "Lillo Brancato Jr., the actor.",
+                "ambiguous": false,
+                "final_answer": "Lillo Brancato Jr. worked as an actor.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Whose lawyer is Joseph Tacopina?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Joseph Tacopina is the attorney for Lillo Brancato Jr."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Who did the jury find guilty?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The jury found Steven Armento guilty."
+                    }
+                ]
+            },
+            {
+                "reply": "Daniel Enchautegui.",
+                "ambiguous": false,
+                "final_answer": "Daniel Enchautegui worked as a police officer.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Whose lawyer is Joseph Tacopina?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Joseph Tacopina is the attorney for Lillo Brancato Jr."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Who did the jury find guilty?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The jury found Steven Armento guilty."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "ACTED_IN",
+        "ambiguous": true,
+        "ambiguous_user_question": "What was he in?",
+        "clarification_question": "Are you asking about the movies and shows Lillo Brancato Jr. appeared in, or the actor who starred alongside Robert De Niro?",
+        "branches": [
+            {
+                "reply": "I meant Lillo Brancato Jr.",
+                "ambiguous": false,
+                "final_answer": "Lillo Brancato Jr. appeared in the TV series The Sopranos and the movie A Bronx Tale.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Whose attorney was Joseph Tacopina?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He was Lillo Brancato Jr.'s attorney."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Who did the jury convict for the killing of Officer Enchautegui?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The jury convicted Steven Armento."
+                    }
+                ]
+            },
+            {
+                "reply": "Robert De Niro, actually.",
+                "ambiguous": false,
+                "final_answer": "Robert De Niro starred in the film A Bronx Tale.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Whose attorney was Joseph Tacopina?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He was Lillo Brancato Jr.'s attorney."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "Who did the jury convict for the killing of Officer Enchautegui?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The jury convicted Steven Armento."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3jmsru9hqiucpdic9ohnv8xc9s5evg",
+        "target_relation": "DENIED",
+        "ambiguous": true,
+        "ambiguous_user_question": "What was denied?",
+        "clarification_question": "Are you asking about what Lillo Brancato Jr. denied, or what was denied by the life sentence?",
+        "branches": [
+            {
+                "reply": "I’m asking about Lillo Brancato Jr.",
+                "ambiguous": false,
+                "final_answer": "Lillo Brancato Jr. denied there was a break-in, testifying he had permission to enter the home and take painkillers.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who is Joseph Tacopina the attorney for?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He is Lillo Brancato Jr.'s attorney."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did the jury decide in Steven Armento's case?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The jury convicted Steven Armento."
+                    }
+                ]
+            },
+            {
+                "reply": "Definitely the life sentence part.",
+                "ambiguous": false,
+                "final_answer": "Steven Armento was sentenced to life in prison without the possibility of parole, so parole was denied.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Who is Joseph Tacopina the attorney for?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He is Lillo Brancato Jr.'s attorney."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did the jury decide in Steven Armento's case?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The jury convicted Steven Armento."
+                    }
+                ]
+            }
+        ]
+    }
+]

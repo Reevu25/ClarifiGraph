@@ -1,0 +1,226 @@
+[
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "PROVIDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What were you thanked for at the party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking if the real reason people invite others is that Bill provided music, Martha provided music, Peter provided the invitation, or Betty provided the cake?"
+            },
+            {
+                "speaker": "user",
+                "text": "Bill was invited"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Music was provided"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "PROVIDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What were you thanked for at the party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking if the real reason people invite others is that Bill provided music, Martha provided music, Peter provided the invitation, or Betty provided the cake?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Martha"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Music was provided"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "PROVIDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What were you thanked for at the party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking if the real reason people invite others is that Bill provided music, Martha provided music, Peter provided the invitation, or Betty provided the cake?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Peter"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Peter provided the invitation"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "PROVIDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What were you thanked for at the party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking if the real reason people invite others is that Bill provided music, Martha provided music, Peter provided the invitation, or Betty provided the cake?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Betty"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Betty's Cake was provided"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "OWNED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did they have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking who was the most persuasive: the owner of the violin (Bill) or the owners of the house (Jim Jackson, Mary Jackson, Jacksons)?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Bill"
+            },
+            {
+                "speaker": "assistant",
+                "text": "A violin was owned"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "OWNED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Betty brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking who was the most persuasive: the owner of the violin (Bill) or the owners of the house (Jim Jackson, Mary Jackson, Jacksons)?"
+            },
+            {
+                "speaker": "user",
+                "text": "Jim Jackson"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The house was owned"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "OWNED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Betty brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking who was the most persuasive: the owner of the violin (Bill) or the owners of the house (Jim Jackson, Mary Jackson, Jacksons)?"
+            },
+            {
+                "speaker": "user",
+                "text": "Mary Jackson"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Jacksons owned the house"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "OWNED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did they have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking who was the most persuasive: the owner of the violin (Bill) or the owners of the house (Jim Jackson, Mary Jackson, Jacksons)?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Jacksons"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The house was owned"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

@@ -1,0 +1,146 @@
+[
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "PERFORMED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What song did they play?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the song performed by Spirit or the song performed by Led Zeppelin?"
+            },
+            {
+                "speaker": "user",
+                "text": "Spirit, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Taurus was performed"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "PERFORMED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What song did they play?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the song performed by Spirit or the song performed by Led Zeppelin?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Led Zeppelin"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Stairway to Heaven was performed"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "CREATED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did the band create?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what Spirit created or what Led Zeppelin created?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Spirit"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Spirit's Song was created"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "CREATED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did the band create?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what Spirit created or what Led Zeppelin created?"
+            },
+            {
+                "speaker": "user",
+                "text": "Led Zeppelin"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Led Zeppelin Album Covers were created"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "PLAYED_GUITAR_FOR",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What band did that guitarist play for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the band that Randy California played for, or the band that Jimmy Page played for?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Randy California"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Randy California played guitar for Spirit"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "PLAYED_GUITAR_FOR",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What band did that guitarist play for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the band that Randy California played for, or the band that Jimmy Page played for?"
+            },
+            {
+                "speaker": "user",
+                "text": "Jimmy Page"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He played guitar for Led Zeppelin"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

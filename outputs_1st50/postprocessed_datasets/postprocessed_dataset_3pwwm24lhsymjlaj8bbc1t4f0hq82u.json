@@ -1,0 +1,80 @@
+[
+    {
+        "story_id": "3pwwm24lhsymjlaj8bbc1t4f0hq82u",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind of face did the man with the rifle have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He had a heavy expressionless face."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of build did the man with the rifle have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He had a muscular build."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was he talking to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Ormsgill speaking to Nares, or Nares speaking to Ormsgill?"
+            },
+            {
+                "speaker": "user",
+                "text": "Ormsgill, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Ormsgill spoke to Nares"
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3pwwm24lhsymjlaj8bbc1t4f0hq82u",
+        "target_relation": "SPOKE_TO",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What kind of face did the man with the rifle have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He had a heavy expressionless face."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of build did the man with the rifle have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He had a muscular build."
+            },
+            {
+                "speaker": "user",
+                "text": "Who was he talking to?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean Ormsgill speaking to Nares, or Nares speaking to Ormsgill?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant Nares"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Nares spoke to Ormsgill"
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

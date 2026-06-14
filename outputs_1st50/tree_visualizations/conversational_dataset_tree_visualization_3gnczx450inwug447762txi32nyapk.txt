@@ -1,0 +1,15 @@
+root: 3gnczx450inwug447762txi32nyapk
+└── LOCATED_IN
+    └── ❓ Initial Q: "Which country is that in?"
+        └── ❓ Clarification: "Are you asking which country Seoul, the University of Vienna, or the University of Jena is in?"
+            ├── 📜 Prior 1 Q: "What did Dr. Angela Stoeger-Horwath think about the YouTube video of Koshik?"
+            ├── 📜 Prior 1 A: "She wasn't sure if the YouTube video was real or fake."
+            ├── 📜 Prior 2 Q: "To whom did Dr. Angela Stoeger-Horwath play the recordings of Koshik?"
+            ├── 📜 Prior 2 A: "She played them for native Korean speakers."
+            ├── 🗣️ Reply: "It was Seoul"
+            │   └── ✅ FINAL: "It is located in South Korea"
+            ├── 🗣️ Reply: "University of Vienna, definitely"
+            │   └── ✅ FINAL: "It is located in Austria"
+            └── 🗣️ Reply: "It was University of Jena"
+                └── ✅ FINAL: "The University of Jena is located in Germany"
+

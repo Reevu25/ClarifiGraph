@@ -1,0 +1,25 @@
+root: 39rp059mehtvsncjl5e6748eftabm8
+└── PART_OF
+    └── ❓ Initial Q: "What larger whole does this belong to?"
+        └── ❓ Clarification: "Are you asking what larger whole the Western region belongs to, or what larger whole the named ranges belong to?"
+            ├── 📜 Prior 1 Q: "What is Maiasaura designated as in Montana?"
+            ├── 📜 Prior 1 A: "Maiasaura is the Montana state fossil."
+            ├── 📜 Prior 2 Q: "What is a nickname for the state of Montana?"
+            ├── 📜 Prior 2 A: "Big Sky Country is a nickname for Montana."
+            ├── 🗣️ Reply: "It was Western region"
+            │   └── ✅ FINAL: "Montana is part of the United States"
+            └── 🗣️ Reply: "named ranges"
+                └── ✅ FINAL: "They are part of the Rocky Mountains"
+
+└── DESIGNATED_AS
+    └── ❓ Initial Q: "What was it designated as?"
+        └── ❓ Clarification: "Are you asking whether Montana schoolchildren voted to designate the ponderosa pine or the western meadowlark?"
+            ├── 📜 Prior 1 Q: "What did Montana schoolchildren select?"
+            ├── 📜 Prior 1 A: "Montana schoolchildren selected several Montana state symbols."
+            ├── 📜 Prior 2 Q: "When did Montana schoolchildren vote on the state tree?"
+            ├── 📜 Prior 2 A: "Montana schoolchildren selected the state tree in a 1908 referendum."
+            ├── 🗣️ Reply: "ponderosa pine, definitely"
+            │   └── ✅ FINAL: "The Montana state tree was designated"
+            └── 🗣️ Reply: "western meadowlark"
+                └── ✅ FINAL: "It was designated as the Montana state bird"
+

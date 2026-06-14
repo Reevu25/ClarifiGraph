@@ -1,0 +1,100 @@
+{
+    "338jkrmm26z4hz6gouyxkogcfobhas": {
+        "DESCRIBED_SITUATION": {
+            "ambiguous": true,
+            "initial_question": "So, what does she call this situation?",
+            "clarification_options": [
+                [
+                    "Elizabeth",
+                    "DESCRIBED_SITUATION"
+                ],
+                [
+                    "Helen",
+                    "QUESTIONED"
+                ]
+            ],
+            "clarification_question": "Are you referring to what Elizabeth said about the situation, or what Helen said?",
+            "user": {
+                "Elizabeth": {
+                    "user_reply": "I'm referring to Elizabeth.",
+                    "ambiguous": false,
+                    "final_answer_text": "Elizabeth calls it a failure in story-book justice.",
+                    "FinalAnswer": [
+                        [
+                            "Failure",
+                            "DESCRIBED_SITUATION"
+                        ]
+                    ]
+                },
+                "Helen": {
+                    "user_reply": "Helen, actually.",
+                    "ambiguous": false,
+                    "final_answer_text": "Helen says it's a puzzle.",
+                    "FinalAnswer": [
+                        [
+                            "Puzzle",
+                            "DESCRIBED_SITUATION"
+                        ]
+                    ]
+                }
+            }
+        },
+        "QUESTIONED": {
+            "ambiguous": true,
+            "initial_question": "What was she asking about, again?",
+            "clarification_options": [
+                [
+                    "Anne",
+                    "WALKED_WITH"
+                ],
+                [
+                    "Helen",
+                    "QUESTIONED"
+                ]
+            ],
+            "clarification_question": "Do you mean Anne, or Helen?",
+            "user": {
+                "Anne": {
+                    "user_reply": "Anne.",
+                    "ambiguous": false,
+                    "final_answer_text": "Anne questioned Elizabeth's certainty about Harriet.",
+                    "FinalAnswer": [
+                        [
+                            "Elizabeth's certainty",
+                            "QUESTIONED"
+                        ]
+                    ]
+                },
+                "Helen": {
+                    "user_reply": "Helen, definitely.",
+                    "ambiguous": false,
+                    "final_answer_text": "Helen questioned Harriet's behavior, wondering how she could sit through it.",
+                    "FinalAnswer": [
+                        [
+                            "Harriet's behavior",
+                            "QUESTIONED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "On what day did the delinquents act?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They acted last Friday."
+                },
+                {
+                    "speaker": "user",
+                    "text": "How many delinquents were there last Friday?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "There were four."
+                }
+            ]
+        }
+    }
+}

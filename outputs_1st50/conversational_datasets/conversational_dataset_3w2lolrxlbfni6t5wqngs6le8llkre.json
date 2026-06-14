@@ -1,0 +1,74 @@
+[
+    {
+        "story_id": "3w2lolrxlbfni6t5wqngs6le8llkre",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which state does the USGS have an office?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about offices in Menlo Park, Lakewood, or Reston?"
+            },
+            {
+                "speaker": "user",
+                "text": "Menlo Park, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "An office of the USGS is located in California"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3w2lolrxlbfni6t5wqngs6le8llkre",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which state does the USGS have an office?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about offices in Menlo Park, Lakewood, or Reston?"
+            },
+            {
+                "speaker": "user",
+                "text": "Lakewood, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The USGS has an office in Colorado"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3w2lolrxlbfni6t5wqngs6le8llkre",
+        "target_relation": "LOCATED_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which state does the USGS have an office?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about offices in Menlo Park, Lakewood, or Reston?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Reston"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The USGS is located in Virginia"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

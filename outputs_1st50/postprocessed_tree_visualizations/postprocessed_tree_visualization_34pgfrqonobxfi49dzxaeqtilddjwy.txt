@@ -1,0 +1,27 @@
+root: 34pgfrqonobxfi49dzxaeqtilddjwy
+└── EXPERIENCED
+    └── ❓ Initial Q: "What were all the kids experiencing in this chapter?"
+        └── ❓ Clarification: "Do you mean the boys, the young fry, or Peter specifically?"
+            ├── 📜 Prior 1 Q: "When did Aunt Jane pass away?"
+            ├── 📜 Prior 1 A: "Aunt Jane passed away two years ago."
+            ├── 📜 Prior 2 Q: "What did Cecily do when the Story Girl caressed Pat?"
+            ├── 📜 Prior 2 A: "Cecily began crying."
+            ├── 🗣️ Reply: "The boys, definitely."
+            │   └── ✅ FINAL: "We boys felt all choky."
+            ├── 🗣️ Reply: "I meant the young fry."
+            │   └── ✅ FINAL: "The young fry were all fairly miserable and sad."
+            └── 🗣️ Reply: "Peter, for sure."
+                └── ✅ FINAL: "Peter had been missing his Aunt Jane for two long years."
+
+└── DISPLAYED
+    └── ❓ Initial Q: "What did he show when Aunt Jane was brought up in the conversation?"
+        └── ❓ Clarification: "Are you asking about Peter's defiance, or the narrator's skepticism?"
+            ├── 📜 Prior 1 Q: "When did Aunt Jane pass away?"
+            ├── 📜 Prior 1 A: "She passed away two years ago."
+            ├── 📜 Prior 2 Q: "How did the boys feel about Pat's illness?"
+            ├── 📜 Prior 2 A: "The boys felt a choky feeling."
+            ├── 🗣️ Reply: "Peter, of course"
+            │   └── ✅ FINAL: "Peter displayed defiance when he claimed he was crying over Aunt Jane's death, even though she passed away two years ago."
+            └── 🗣️ Reply: "The narrator, for sure"
+                └── ✅ FINAL: "The narrator showed clear skepticism when he questioned whether Peter was really still upset about Aunt Jane."
+

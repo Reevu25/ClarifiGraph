@@ -1,0 +1,11 @@
+root: 3amywka6ybmdmeg02ucbosbrw1yo6h
+├── PART_OF
+    └── ❓ Initial Q: "What's it part of?"
+        └── 🔎 Clarification: "Which one are you referring to? The Federal Supreme Council, the northern coastline, or the Emirate of Dubai?"
+            ├── 🗣️ Reply: "I'm asking about the Federal Supreme Council."
+            │   └── ✅ FINAL: "The Federal Supreme Council is a key part of the United Arab Emirates."
+            ├── 🗣️ Reply: "The northern coastline, that's the one."
+            │   └── ✅ FINAL: "The northern coastline is part of the Emirate of Dubai."
+            └── 🗣️ Reply: "The Emirate of Dubai, for sure."
+                └── ✅ FINAL: "The Emirate of Dubai is one of the seven emirates that form the United Arab Emirates."
+

@@ -1,0 +1,236 @@
+[
+    {
+        "story_id": "39u1bhvtdlru2nyqf90cbz5uli13t0",
+        "target_relation": "PLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When are the captain's picks?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The captain's picks are in two weeks."
+            },
+            {
+                "speaker": "user",
+                "text": "Which team does Corey Pavin captain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Corey Pavin captains the United States Team."
+            },
+            {
+                "speaker": "user",
+                "text": "What was his best stretch of the tournament?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Tiger Woods's first four holes, or Phil Mickelson's final round?"
+            },
+            {
+                "speaker": "user",
+                "text": "Tiger Woods, for sure."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Tiger Woods played the first four holes, where he didn't miss a single shot."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "39u1bhvtdlru2nyqf90cbz5uli13t0",
+        "target_relation": "PLAYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When are the captain's picks?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The captain's picks are in two weeks."
+            },
+            {
+                "speaker": "user",
+                "text": "Which team does Corey Pavin captain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Corey Pavin captains the United States Team."
+            },
+            {
+                "speaker": "user",
+                "text": "What was his best stretch of the tournament?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Tiger Woods's first four holes, or Phil Mickelson's final round?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant Phil Mickelson."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Phil Mickelson shot a final‑round 67 to finish tied for 12th."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "39u1bhvtdlru2nyqf90cbz5uli13t0",
+        "target_relation": "HOSTED_AT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which team does Corey Pavin captain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He captains the United States Team."
+            },
+            {
+                "speaker": "user",
+                "text": "Who does Corey Pavin text a lot?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Corey Pavin frequently texts Tiger Woods."
+            },
+            {
+                "speaker": "user",
+                "text": "So where's the golf tournament being held, exactly?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the PGA Championship, held at Whistling Straits, or the Ryder Cup, held at Celtic Manor?"
+            },
+            {
+                "speaker": "user",
+                "text": "PGA Championship, for sure."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The PGA Championship was played at Whistling Straits."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "39u1bhvtdlru2nyqf90cbz5uli13t0",
+        "target_relation": "HOSTED_AT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which team does Corey Pavin captain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He captains the United States Team."
+            },
+            {
+                "speaker": "user",
+                "text": "Who does Corey Pavin text a lot?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Corey Pavin frequently texts Tiger Woods."
+            },
+            {
+                "speaker": "user",
+                "text": "So where's the golf tournament being held, exactly?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the PGA Championship, held at Whistling Straits, or the Ryder Cup, held at Celtic Manor?"
+            },
+            {
+                "speaker": "user",
+                "text": "Actually, I was thinking of the Ryder Cup."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Ryder Cup is being held at Celtic Manor this year."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "39u1bhvtdlru2nyqf90cbz5uli13t0",
+        "target_relation": "OCCURS_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which team does Corey Pavin captain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He captains the United States Team."
+            },
+            {
+                "speaker": "user",
+                "text": "Who does Corey Pavin text a lot?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He frequently texts Tiger Woods."
+            },
+            {
+                "speaker": "user",
+                "text": "When does that happen?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the captain's picks in a couple weeks, or the Ryder Cup in October?"
+            },
+            {
+                "speaker": "user",
+                "text": "The captain's picks, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Two weeks, I think."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "39u1bhvtdlru2nyqf90cbz5uli13t0",
+        "target_relation": "OCCURS_IN",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which team does Corey Pavin captain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He captains the United States Team."
+            },
+            {
+                "speaker": "user",
+                "text": "Who does Corey Pavin text a lot?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He frequently texts Tiger Woods."
+            },
+            {
+                "speaker": "user",
+                "text": "When does that happen?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the captain's picks in a couple weeks, or the Ryder Cup in October?"
+            },
+            {
+                "speaker": "user",
+                "text": "Ryder Cup for sure"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Ryder Cup takes place in October."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

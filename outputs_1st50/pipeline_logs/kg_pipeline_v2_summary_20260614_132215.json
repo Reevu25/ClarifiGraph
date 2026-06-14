@@ -1,0 +1,230 @@
+{
+    "3a7y0r2p2ooc4i9zn4twg97pu6hjx7": {
+        "story_id": "3a7y0r2p2ooc4i9zn4twg97pu6hjx7",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "prior_turns": {
+            "relations": {
+                "CREATED": {
+                    "reason": "no_branch_source_or_empty",
+                    "k_prime": 0,
+                    "status": "degraded"
+                },
+                "TAUGHT": {
+                    "reason": "ok",
+                    "k_prime": 2,
+                    "status": "kept"
+                },
+                "CONSIDERED_STUPID": {
+                    "reason": "ok",
+                    "k_prime": 2,
+                    "status": "kept"
+                }
+            },
+            "requested_k": 2,
+            "kept": 2,
+            "degraded": 1
+        },
+        "elapsed_seconds": 348.5
+    },
+    "3amywka6ybmdmeg02ucbosbrw1yo6h": {
+        "story_id": "3amywka6ybmdmeg02ucbosbrw1yo6h",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "prior_turns": {
+            "relations": {
+                "REVENUE_FROM": {
+                    "reason": "ok",
+                    "k_prime": 2,
+                    "status": "kept"
+                },
+                "PART_OF": {
+                    "reason": "judge_resolved",
+                    "k_prime": 0,
+                    "status": "degraded"
+                }
+            },
+            "requested_k": 2,
+            "kept": 1,
+            "degraded": 1
+        },
+        "elapsed_seconds": 320.1
+    },
+    "3atpcq38j8aq3uw5yu2l6obf6v5yac": {
+        "story_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "prior_turns": {
+            "relations": {
+                "CONVEYED": {
+                    "reason": "judge_resolved",
+                    "k_prime": 0,
+                    "status": "degraded"
+                },
+                "WROTE": {
+                    "reason": "ok",
+                    "k_prime": 2,
+                    "status": "kept"
+                }
+            },
+            "requested_k": 2,
+            "kept": 1,
+            "degraded": 1
+        },
+        "elapsed_seconds": 248.7
+    },
+    "3atthhxxwaog97pt5m8w48sphziix0": {
+        "story_id": "3atthhxxwaog97pt5m8w48sphziix0",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "prior_turns": {
+            "relations": {
+                "COUNTRY_OF_ORIGIN": {
+                    "reason": "ok",
+                    "k_prime": 2,
+                    "status": "kept"
+                },
+                "BUSINESS_TYPE": {
+                    "reason": "name_leak:Universal Music Group",
+                    "k_prime": 0,
+                    "status": "degraded"
+                },
+                "BEGAN_IN": {
+                    "reason": "no_branch_source_or_empty",
+                    "k_prime": 0,
+                    "status": "degraded"
+                },
+                "TRACES_ANCESTRY_TO": {
+                    "reason": "no_branch_source_or_empty",
+                    "k_prime": 0,
+                    "status": "degraded"
+                }
+            },
+            "requested_k": 2,
+            "kept": 1,
+            "degraded": 3
+        },
+        "elapsed_seconds": 487.1
+    },
+    "3azhrg4cu4ktme1zh7c2ro3poai308": {
+        "story_id": "3azhrg4cu4ktme1zh7c2ro3poai308",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "prior_turns": {
+            "relations": {
+                "ANNOUNCED": {
+                    "reason": "ok",
+                    "k_prime": 2,
+                    "status": "kept"
+                },
+                "LOCATED_IN": {
+                    "reason": "ok",
+                    "status": "dropped",
+                    "k_prime": 0
+                },
+                "OCCURRED_IN": {
+                    "reason": "ok",
+                    "k_prime": 2,
+                    "status": "kept"
+                },
+                "CHARGED_WITH": {
+                    "reason": "ok",
+                    "k_prime": 2,
+                    "status": "kept"
+                },
+                "RESIDES_IN": {
+                    "reason": "judge_resolved",
+                    "k_prime": 0,
+                    "status": "degraded"
+                }
+            },
+            "requested_k": 2,
+            "kept": 3,
+            "degraded": 1
+        },
+        "elapsed_seconds": 490.0
+    },
+    "3efe17qcrc58hvsa5uko5oai28hshr": {
+        "story_id": "3efe17qcrc58hvsa5uko5oai28hshr",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "prior_turns": {
+            "relations": {
+                "TRAVELED_THROUGH": {
+                    "reason": "no_branch_source_or_empty",
+                    "k_prime": 0,
+                    "status": "degraded"
+                }
+            },
+            "requested_k": 2,
+            "kept": 0,
+            "degraded": 1
+        },
+        "elapsed_seconds": 193.3
+    },
+    "3g2ul9a02de618o1l8v9d6pw52s76t": {
+        "story_id": "3g2ul9a02de618o1l8v9d6pw52s76t",
+        "steps": {
+            "extract_story": "ok",
+            "step1": "ok",
+            "step2": "ok",
+            "step3": "ok",
+            "step4": "ok"
+        },
+        "success": true,
+        "prior_turns": {
+            "relations": {
+                "GATHERED_AT": {
+                    "reason": "name_leak:Boys",
+                    "k_prime": 0,
+                    "status": "degraded"
+                },
+                "SUFFERS_FROM": {
+                    "reason": "ok",
+                    "k_prime": 2,
+                    "status": "kept"
+                }
+            },
+            "requested_k": 2,
+            "kept": 1,
+            "degraded": 1
+        },
+        "elapsed_seconds": 210.1
+    }
+}

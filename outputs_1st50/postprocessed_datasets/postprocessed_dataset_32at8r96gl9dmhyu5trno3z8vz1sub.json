@@ -1,0 +1,250 @@
+[
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "PROVIDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What were people thanked for at Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Bill (who provided music), Martha (who also provided music), Peter (who provided the invitation), or Betty (who provided the cake)?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was asking about Bill."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Bill provided music, playing his violin and singing with Martha."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "PROVIDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What were people thanked for at Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Bill (who provided music), Martha (who also provided music), Peter (who provided the invitation), or Betty (who provided the cake)?"
+            },
+            {
+                "speaker": "user",
+                "text": "Martha, actually."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Martha provided music, singing alongside Bill."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "PROVIDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What were people thanked for at Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Bill (who provided music), Martha (who also provided music), Peter (who provided the invitation), or Betty (who provided the cake)?"
+            },
+            {
+                "speaker": "user",
+                "text": "No, I meant Peter."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Peter provided the invitation to the party."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "PROVIDED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What were people thanked for at Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Bill (who provided music), Martha (who also provided music), Peter (who provided the invitation), or Betty (who provided the cake)?"
+            },
+            {
+                "speaker": "user",
+                "text": "Betty, the baker."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Betty provided the cake, which she baked herself."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "OWNED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Betty brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the owner of the violin — that's Bill — or the owners of the house, like Jim Jackson, Mary Jackson, and the Jacksons?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant Bill, the one with the violin."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Bill owned the violin he played at the party."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "OWNED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Betty brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the owner of the violin — that's Bill — or the owners of the house, like Jim Jackson, Mary Jackson, and the Jacksons?"
+            },
+            {
+                "speaker": "user",
+                "text": "Jim Jackson, one of the hosts."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Jim Jackson was one of the owners of the house."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "OWNED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Betty brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the owner of the violin — that's Bill — or the owners of the house, like Jim Jackson, Mary Jackson, and the Jacksons?"
+            },
+            {
+                "speaker": "user",
+                "text": "Mary Jackson, exactly."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Jacksons owned the house."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "32at8r96gl9dmhyu5trno3z8vz1sub",
+        "target_relation": "OWNED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Betty brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did Betty bring to Peter's party?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "She brought Betty's Cake."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they have?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the owner of the violin — that's Bill — or the owners of the house, like Jim Jackson, Mary Jackson, and the Jacksons?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Jacksons, the couple who owned the place."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The house was owned by the Jacksons."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

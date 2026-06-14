@@ -1,0 +1,434 @@
+[
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "RULED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was his domain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the domain of Emperor Wu or Wang Mang?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Emperor Wu"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Chinese Court ruled"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "RULED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was his domain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the domain of Emperor Wu or Wang Mang?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Wang Mang"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Xin dynasty ruled"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "DEVELOPED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "From which social class did appointed ministers largely come in the Han dynasty?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They largely came from the scholarly gentry class."
+            },
+            {
+                "speaker": "user",
+                "text": "What areas did the Han central government directly control?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Han central government directly controlled commanderies."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they introduce?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether the Qin dynasty developed commanderies, or Later Scholars developed cosmology, or Dong Zhongshu developed cosmology?"
+            },
+            {
+                "speaker": "user",
+                "text": "Qin dynasty"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Han dynasty developed commanderies"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "DEVELOPED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "From which social class did appointed ministers largely come in the Han dynasty?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They largely came from the scholarly gentry class."
+            },
+            {
+                "speaker": "user",
+                "text": "What areas did the Han central government directly control?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Han central government directly controlled commanderies."
+            },
+            {
+                "speaker": "user",
+                "text": "What did they introduce?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether the Qin dynasty developed commanderies, or Later Scholars developed cosmology, or Dong Zhongshu developed cosmology?"
+            },
+            {
+                "speaker": "user",
+                "text": "Later Scholars"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Cosmology was developed"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "DEVELOPED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What did they introduce?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking whether the Qin dynasty developed commanderies, or Later Scholars developed cosmology, or Dong Zhongshu developed cosmology?"
+            },
+            {
+                "speaker": "user",
+                "text": "Dong Zhongshu, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Han developed cosmology"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "CLASSIFIED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what the Han period, commanderies, Dong Zhongshu, or the sponsorship of Confucianism is classified as?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Commanderies"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The commanderies were classified as an innovation"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "CLASSIFIED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what the Han period, commanderies, Dong Zhongshu, or the sponsorship of Confucianism is classified as?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Dong Zhongshu"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They are classified as later scholars"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "CLASSIFIED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what the Han period, commanderies, Dong Zhongshu, or the sponsorship of Confucianism is classified as?"
+            },
+            {
+                "speaker": "user",
+                "text": "Han period, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Han period is classified as a golden age"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "CLASSIFIED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is it?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean what the Han period, commanderies, Dong Zhongshu, or the sponsorship of Confucianism is classified as?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Sponsorship of Confucianism"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The sponsorship of Confucianism was classified as a policy"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "EXISTED_DURING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did it exist?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Qin dynasty, the Three Kingdoms period, the Western Han, the Eastern Han, or the Xin dynasty?"
+            },
+            {
+                "speaker": "user",
+                "text": "Qin dynasty"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It existed during 221–207 BC"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "EXISTED_DURING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did it exist?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Qin dynasty, the Three Kingdoms period, the Western Han, the Eastern Han, or the Xin dynasty?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Three Kingdoms period"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It existed during 220–280 AD"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "EXISTED_DURING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did it exist?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Qin dynasty, the Three Kingdoms period, the Western Han, the Eastern Han, or the Xin dynasty?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Western Han"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It existed during 206 BC – 9 AD"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "EXISTED_DURING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did it exist?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Qin dynasty, the Three Kingdoms period, the Western Han, the Eastern Han, or the Xin dynasty?"
+            },
+            {
+                "speaker": "user",
+                "text": "Eastern Han definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Eastern Han existed during 25–220 AD"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "EXISTED_DURING",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "When did it exist?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the Qin dynasty, the Three Kingdoms period, the Western Han, the Eastern Han, or the Xin dynasty?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was Xin dynasty"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It existed during 9–23 AD"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "REFERRED_TO_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How do people come to be known by a certain name?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking how China's majority ethnic group came to be known as the Han people, or how Chinese script came to be known as Han characters?"
+            },
+            {
+                "speaker": "user",
+                "text": "China's majority ethnic group is the answer"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They are referred to as the Han people"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3strjbfxowr0yl6x0fsbslmwwwctka",
+        "target_relation": "REFERRED_TO_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "From which social class did appointed ministers of the Han dynasty largely come?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "They came largely from the scholarly gentry class."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of administrative divisions did the Han central government directly control?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The central government directly controlled the commanderies."
+            },
+            {
+                "speaker": "user",
+                "text": "How do people come to be known by a certain name?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking how China's majority ethnic group came to be known as the Han people, or how Chinese script came to be known as Han characters?"
+            },
+            {
+                "speaker": "user",
+                "text": "Chinese script"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Chinese script is referred to as Han characters"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 2
+    }
+]

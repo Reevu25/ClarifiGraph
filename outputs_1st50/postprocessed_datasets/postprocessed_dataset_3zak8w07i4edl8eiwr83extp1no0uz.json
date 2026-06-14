@@ -1,0 +1,665 @@
+[
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "LAUNCHED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How did the American invasion of Quebec during the Revolutionary War end?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What military campaign did the British launch?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the campaign launched by Great Britain as a whole, or the one commanded by Sir William Howe?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant Great Britain."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Invasion of 1777, led by Burgoyne, was launched by Great Britain in an attempt to isolate New England."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "LAUNCHED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How did the American invasion of Quebec during the Revolutionary War end?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What military campaign did the British launch?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the campaign launched by Great Britain as a whole, or the one commanded by Sir William Howe?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sir William Howe"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Sir William Howe launched the British counter-offensive that captured New York City."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "TARGETED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the outcome of the American attempt to invade Quebec during the Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What exactly did the British target?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the punitive measures aimed at Massachusetts, or the separate campaign that targeted Philadelphia?"
+            },
+            {
+                "speaker": "user",
+                "text": "The punitive measures, those are what I meant."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The British passed punitive measures targeting the Massachusetts colony, such as closing Boston Harbor."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "TARGETED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the outcome of the American attempt to invade Quebec during the Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What exactly did the British target?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the punitive measures aimed at Massachusetts, or the separate campaign that targeted Philadelphia?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Philadelphia campaign."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Philadelphia was targeted by Howe's separate campaign in 1777."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "ESTABLISHED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the outcome of the American invasion attempt?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What organization was created to coordinate colonial resistance against Britain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Wait, are you asking about the Massachusetts colonists, the twelve colonies as a group, or the Continental Congress itself?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was referring to the Massachusetts colonists."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Massachusetts colonists established a shadow government."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "ESTABLISHED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the outcome of the American invasion attempt?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What organization was created to coordinate colonial resistance against Britain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Wait, are you asking about the Massachusetts colonists, the twelve colonies as a group, or the Continental Congress itself?"
+            },
+            {
+                "speaker": "user",
+                "text": "The twelve colonies, I meant."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The twelve colonies established the Continental Congress."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "ESTABLISHED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the outcome of the American invasion attempt?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What organization was created to coordinate colonial resistance against Britain?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Wait, are you asking about the Massachusetts colonists, the twelve colonies as a group, or the Continental Congress itself?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Continental Congress, actually."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Continental Congress established committees and conventions."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "ISSUED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the result of the American invasion attempt?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The American invasion attempt ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What document came out of the colonial protests?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the document issued by the Massachusetts colonists, or the one from the Continental Congress?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Massachusetts colonists."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Suffolk Resolves were issued by the Massachusetts colonists, establishing a shadow government that challenged British authority."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "ISSUED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the result of the American invasion attempt?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The American invasion attempt ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What document came out of the colonial protests?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the document issued by the Massachusetts colonists, or the one from the Continental Congress?"
+            },
+            {
+                "speaker": "user",
+                "text": "The Continental Congress, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Declaration of Independence was issued by the Continental Congress on July 4, 1776, formally declaring independence from Great Britain."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "OCCURRED_ON",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How did the American attempt to invade Quebec end?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The American Revolutionary War was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "When did that event happen in the American Revolution?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which event are you referring to? The British evacuation, the disarmament attempt, the defeat at Saratoga, or the independence vote?"
+            },
+            {
+                "speaker": "user",
+                "text": "The British evacuation, for sure."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The British evacuated Boston in March 1776."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "OCCURRED_ON",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How did the American attempt to invade Quebec end?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The American Revolutionary War was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "When did that event happen in the American Revolution?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which event are you referring to? The British evacuation, the disarmament attempt, the defeat at Saratoga, or the independence vote?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant the British disarming the militia."
+            },
+            {
+                "speaker": "assistant",
+                "text": "That took place in April 1775, when British troops marched to Concord to seize militia supplies."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "OCCURRED_ON",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How did the American attempt to invade Quebec end?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The American Revolutionary War was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "When did that event happen in the American Revolution?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which event are you referring to? The British evacuation, the disarmament attempt, the defeat at Saratoga, or the independence vote?"
+            },
+            {
+                "speaker": "user",
+                "text": "The defeat at Saratoga."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Burgoyne's defeat at Saratoga happened in October 1777."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "OCCURRED_ON",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "How did the American attempt to invade Quebec end?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The American Revolutionary War was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "When did that event happen in the American Revolution?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Which event are you referring to? The British evacuation, the disarmament attempt, the defeat at Saratoga, or the independence vote?"
+            },
+            {
+                "speaker": "user",
+                "text": "The independence vote."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The Continental Congress voted for independence on July 2, 1776."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "OCCURRED_AT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the outcome of the American attempt to invade Quebec?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "Where did the British and colonists fight each other?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the American Victories, or the British Disarmament Attempt?"
+            },
+            {
+                "speaker": "user",
+                "text": "The American victories, the ones that restored morale."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Those victories took place at Trenton and Princeton."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "OCCURRED_AT",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the outcome of the American attempt to invade Quebec?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What kind of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "Where did the British and colonists fight each other?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the American Victories, or the British Disarmament Attempt?"
+            },
+            {
+                "speaker": "user",
+                "text": "No, I meant the British attempt to disarm the militia."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The fighting broke out at Concord when the British tried to seize arms."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "LED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the result of the American attempt to invade Quebec?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What British military operation happened in 1777?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the operation led by John Burgoyne or the one led by Sir William Howe?"
+            },
+            {
+                "speaker": "user",
+                "text": "John Burgoyne's campaign, the one from Quebec."
+            },
+            {
+                "speaker": "assistant",
+                "text": "That was the Invasion of 1777, Burgoyne's campaign from Quebec."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3zak8w07i4edl8eiwr83extp1no0uz",
+        "target_relation": "LED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What was the result of the American attempt to invade Quebec?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It ended in failure."
+            },
+            {
+                "speaker": "user",
+                "text": "What type of war was the American Revolutionary War?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It was a global war."
+            },
+            {
+                "speaker": "user",
+                "text": "What British military operation happened in 1777?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the operation led by John Burgoyne or the one led by Sir William Howe?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sir William Howe's Philadelphia campaign."
+            },
+            {
+                "speaker": "assistant",
+                "text": "That was the Philadelphia Campaign, led by Howe in 1777."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

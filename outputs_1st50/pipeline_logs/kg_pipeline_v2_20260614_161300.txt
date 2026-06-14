@@ -1,0 +1,368 @@
+======================================================================
+  KG PIPELINE v2 STARTED
+  Time      : 2026-06-14 16:13:00
+  Graph     : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\coqa_kg_models\coqa_abg_kg_final_first50.json
+  Log       : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\outputs\pipeline_logs\kg_pipeline_v2_20260614_161300.txt
+======================================================================
+
+Stories to process (10): ['3strjbfxowr0yl6x0fsbslmwwwctka', '3ts1ar6uqqe2k1hcm1yd7c29yzm7fj', '3v5q80fxixr0io4dwuggacw4kvo32n', '3velcll3gkjo9f2axlh462bwwp9f16', '3w2lolrxlbfni6t5wqngs6le8llkre', '3yhh42uu5bfa2irondg2nax6ot4l0t', '3z7ishfuh0vcpwdvxikqo4emms2z8b', '3z9wi9eozzoatcf20lbme2j8k6ahko', '3zak8w07i4edl8eiwr83extp1no0uz', '3zgvpd4g6thvng5j0gvlf0a9z1zzt3']
+
+[Setup] Resolving LLM backend configuration
+[Setup] Gemini unavailable: Gemini API key not found. Provide 'gemini_api_key' directly, set GEMINI_API_KEY in environment, or define keys in .env as GEMINI_API_KEY_1, GEMINI_API_KEY_2, ... or GEMINI_API_KEYS={...}. Searched: C:\Users\reevu\Documents\Ambiguity_git\.env, C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\.env
+[Setup] GROQ fallback disabled: GROQ API key not found. Provide --groq-api-key, set GROQ_API_KEY, or define keys in .env as GROQ_API_KEY_1, GROQ_API_KEY_2, ... or GROQ_API_KEYS={...}. Searched: C:\Users\reevu\Documents\Ambiguity_git\.env, C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\.env
+[Setup] OpenRouter keys  : 1
+[Setup] OpenRouter models: ['deepseek/deepseek-v4-pro', 'nvidia/nemotron-3-super-120b-a12b:free', 'deepseek/deepseek-v4-flash:free']
+[Setup] OpenRouter provider pinned → ['deepseek'] (Gemini/GROQ skipped)
+[Setup] Configuring Step 2 client  : gemini-3-flash-preview
+[Setup] Configuring Step 3/4 client: gemini-3.1-pro-preview
+
+----------------------------------------------------------------------
+  STORY 1/10  ->  ID: 3strjbfxowr0yl6x0fsbslmwwwctka
+----------------------------------------------------------------------
+
+  [0/5] SKIPPED (story text already extracted for story 3strjbfxowr0yl6x0fsbslmwwwctka)
+
+  [1/5] Step 1: Ambiguity detection for story 3strjbfxowr0yl6x0fsbslmwwwctka
+    Running Step 1 (ambiguity detection) for story 3strjbfxowr0yl6x0fsbslmwwwctka
+    [OK] Step 1 done — 5 ambiguous relation(s) → algo_ambiguity_tree_3strjbfxowr0yl6x0fsbslmwwwctka.json
+
+  [2/5] Step 2: Dialogue generation for story 3strjbfxowr0yl6x0fsbslmwwwctka (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3strjbfxowr0yl6x0fsbslmwwwctka
+      [Step 2a] 'RULED': K′=2 shared context edge(s)
+      [Step 2a] 'DEVELOPED': K′=2 shared context edge(s)
+      [Step 2a] 'CLASSIFIED_AS': K′=2 shared context edge(s)
+      [Step 2a] 'EXISTED_DURING': K′=2 shared context edge(s)
+      [Step 2a] 'EXISTED_DURING': prior turns named competing subject 'Xin dynasty' — sanity check failed, degrading to K=0
+      [Step 2a] 'REFERRED_TO_AS': K′=2 shared context edge(s)
+    [OK] Step 2a done — prior turns generated for 5 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3strjbfxowr0yl6x0fsbslmwwwctka
+    [Step 2b] prior-turn outcomes — kept K≥1: 2, degraded to K=0: 3 (requested K=2)
+    [OK] Step 2b done — 16 dialogues generated (K=2)
+
+  [3/5] Step 3: Post-processing for story 3strjbfxowr0yl6x0fsbslmwwwctka
+    Running Step 3 (post-processing) for story 3strjbfxowr0yl6x0fsbslmwwwctka
+      [1/5] Post-processing relation: RULED
+      [2/5] Post-processing relation: DEVELOPED
+      [3/5] Post-processing relation: CLASSIFIED_AS
+      [4/5] Post-processing relation: EXISTED_DURING
+      [5/5] Post-processing relation: REFERRED_TO_AS
+    [OK] Step 3 done — 16 dialogues after post-processing
+
+  [4/5] Step 4: False-positive collapse for story 3strjbfxowr0yl6x0fsbslmwwwctka
+    Running Step 4 (false-positive collapse) for story 3strjbfxowr0yl6x0fsbslmwwwctka
+    [OK] Step 4 done — 0 node(s) collapsed
+
+  [OK] — story 3strjbfxowr0yl6x0fsbslmwwwctka finished in 648.5s
+
+----------------------------------------------------------------------
+  STORY 2/10  ->  ID: 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj
+----------------------------------------------------------------------
+
+  [0/5] Extracting story text for story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj
+    [OK] Story text saved
+
+  [1/5] Step 1: Ambiguity detection for story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj
+    Running Step 1 (ambiguity detection) for story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj
+    [OK] Step 1 done — 5 ambiguous relation(s) → algo_ambiguity_tree_3ts1ar6uqqe2k1hcm1yd7c29yzm7fj.json
+
+  [2/5] Step 2: Dialogue generation for story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj
+      [Step 2a] 'EARNED': K′=2 shared context edge(s)
+      [Step 2a] 'SOLD': K′=2 shared context edge(s)
+      [Step 2a] 'SOLD': prior turns named competing subject 'Wang Yongyi's team' — sanity check failed, degrading to K=0
+      [Step 2a] 'LOCATED_AT': K′=2 shared context edge(s)
+      [Step 2a] 'MEMBER_OF': K′=2 shared context edge(s)
+    [OK] Step 2a done — prior turns generated for 4 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj
+    [TRIM] Dropping 1 non-ambiguous relation(s) with no clarification value: ['RECEIVED']
+    [Step 2b] relation 'LOCATED_AT': prior turns contextually resolve the ambiguity (Prior turns explicitly mention Wang Yongyi, making her team the only plausible referent for 'the team'.) — stripping prior turns (K=0)
+    [Step 2b] prior-turn outcomes — kept K≥1: 2, degraded to K=0: 2 (requested K=2)
+    [OK] Step 2b done — 10 dialogues generated (K=2)
+
+  [3/5] Step 3: Post-processing for story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj
+    Running Step 3 (post-processing) for story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj
+      [1/4] Post-processing relation: EARNED
+      [2/4] Post-processing relation: SOLD
+      [3/4] Post-processing relation: LOCATED_AT
+      [4/4] Post-processing relation: MEMBER_OF
+    [OK] Step 3 done — 10 dialogues after post-processing
+
+  [4/5] Step 4: False-positive collapse for story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj
+    Running Step 4 (false-positive collapse) for story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj
+    [OK] Step 4 done — 1 node(s) collapsed
+
+  [OK] — story 3ts1ar6uqqe2k1hcm1yd7c29yzm7fj finished in 530.4s
+
+----------------------------------------------------------------------
+  STORY 3/10  ->  ID: 3v5q80fxixr0io4dwuggacw4kvo32n
+----------------------------------------------------------------------
+
+  [0/5] Extracting story text for story 3v5q80fxixr0io4dwuggacw4kvo32n
+    [OK] Story text saved
+
+  [1/5] Step 1: Ambiguity detection for story 3v5q80fxixr0io4dwuggacw4kvo32n
+    Running Step 1 (ambiguity detection) for story 3v5q80fxixr0io4dwuggacw4kvo32n
+    [OK] Step 1 done — 13 ambiguous relation(s) → algo_ambiguity_tree_3v5q80fxixr0io4dwuggacw4kvo32n.json
+
+  [2/5] Step 2: Dialogue generation for story 3v5q80fxixr0io4dwuggacw4kvo32n (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3v5q80fxixr0io4dwuggacw4kvo32n
+      [Step 2a] 'DISPLAYED': K′=2 shared context edge(s)
+    [OK] Step 2a done — prior turns generated for 1 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3v5q80fxixr0io4dwuggacw4kvo32n
+    [TRIM] Dropping 12 non-ambiguous relation(s) with no clarification value: ['MISSED', 'SLID_DOWN', 'TOOK', 'CALLED_TO', 'DECIDED_TO_RETRIEVE', 'LISTENED_FOR', 'LOCATED_ON', 'CLIMBED_UP', 'NEEDED_TO_DESCEND', 'WANTED_TO_REACH', 'RETRACED', 'SURROUNDED']
+    [Step 2b] prior-turn outcomes — kept K≥1: 1, degraded to K=0: 0 (requested K=2)
+    [OK] Step 2b done — 2 dialogues generated (K=2)
+
+  [3/5] Step 3: Post-processing for story 3v5q80fxixr0io4dwuggacw4kvo32n
+    Running Step 3 (post-processing) for story 3v5q80fxixr0io4dwuggacw4kvo32n
+      [1/1] Post-processing relation: DISPLAYED
+    [OK] Step 3 done — 2 dialogues after post-processing
+
+  [4/5] Step 4: False-positive collapse for story 3v5q80fxixr0io4dwuggacw4kvo32n
+    Running Step 4 (false-positive collapse) for story 3v5q80fxixr0io4dwuggacw4kvo32n
+    [OK] Step 4 done — 0 node(s) collapsed
+
+  [OK] — story 3v5q80fxixr0io4dwuggacw4kvo32n finished in 79.6s
+
+----------------------------------------------------------------------
+  STORY 4/10  ->  ID: 3velcll3gkjo9f2axlh462bwwp9f16
+----------------------------------------------------------------------
+
+  [0/5] Extracting story text for story 3velcll3gkjo9f2axlh462bwwp9f16
+    [OK] Story text saved
+
+  [1/5] Step 1: Ambiguity detection for story 3velcll3gkjo9f2axlh462bwwp9f16
+    Running Step 1 (ambiguity detection) for story 3velcll3gkjo9f2axlh462bwwp9f16
+    [OK] Step 1 done — 3 ambiguous relation(s) → algo_ambiguity_tree_3velcll3gkjo9f2axlh462bwwp9f16.json
+
+  [2/5] Step 2: Dialogue generation for story 3velcll3gkjo9f2axlh462bwwp9f16 (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3velcll3gkjo9f2axlh462bwwp9f16
+      [Step 2a] 'ABBREVIATED_AS': K′=2 shared context edge(s)
+      [Step 2a] 'ABBREVIATED_AS': prior turns named competing subject 'British Foreign and Commonwealth Office' — sanity check failed, degrading to K=0
+      [Step 2a] 'APPOINTED_AS': K′=2 shared context edge(s)
+    [OK] Step 2a done — prior turns generated for 2 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3velcll3gkjo9f2axlh462bwwp9f16
+    [TRIM] Dropping 1 non-ambiguous relation(s) with no clarification value: ['HOLDS_TITLE']
+    [Step 2b] prior-turn outcomes — kept K≥1: 0, degraded to K=0: 2 (requested K=2)
+    [OK] Step 2b done — 4 dialogues generated (K=2)
+
+  [3/5] Step 3: Post-processing for story 3velcll3gkjo9f2axlh462bwwp9f16
+    Running Step 3 (post-processing) for story 3velcll3gkjo9f2axlh462bwwp9f16
+      [1/2] Post-processing relation: ABBREVIATED_AS
+      [2/2] Post-processing relation: APPOINTED_AS
+    [OK] Step 3 done — 4 dialogues after post-processing
+
+  [4/5] Step 4: False-positive collapse for story 3velcll3gkjo9f2axlh462bwwp9f16
+    Running Step 4 (false-positive collapse) for story 3velcll3gkjo9f2axlh462bwwp9f16
+    [OK] Step 4 done — 0 node(s) collapsed
+
+  [OK] — story 3velcll3gkjo9f2axlh462bwwp9f16 finished in 307.5s
+
+----------------------------------------------------------------------
+  STORY 5/10  ->  ID: 3w2lolrxlbfni6t5wqngs6le8llkre
+----------------------------------------------------------------------
+
+  [0/5] Extracting story text for story 3w2lolrxlbfni6t5wqngs6le8llkre
+    [OK] Story text saved
+
+  [1/5] Step 1: Ambiguity detection for story 3w2lolrxlbfni6t5wqngs6le8llkre
+    Running Step 1 (ambiguity detection) for story 3w2lolrxlbfni6t5wqngs6le8llkre
+    [OK] Step 1 done — 5 ambiguous relation(s) → algo_ambiguity_tree_3w2lolrxlbfni6t5wqngs6le8llkre.json
+
+  [2/5] Step 2: Dialogue generation for story 3w2lolrxlbfni6t5wqngs6le8llkre (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3w2lolrxlbfni6t5wqngs6le8llkre
+      [Step 2a] 'LOCATED_IN': K′=2 shared context edge(s)
+    [OK] Step 2a done — prior turns generated for 1 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3w2lolrxlbfni6t5wqngs6le8llkre
+    [TRIM] Dropping 4 non-ambiguous relation(s) with no clarification value: ['HAS_OFFICE_IN', 'HAS_OFFICE_NEAR', 'HAS_OFFICE_AT', 'ADDED_LANDS_TO']
+    [Step 2b] prior-turn outcomes — kept K≥1: 0, degraded to K=0: 1 (requested K=2)
+    [OK] Step 2b done — 3 dialogues generated (K=2)
+
+  [3/5] Step 3: Post-processing for story 3w2lolrxlbfni6t5wqngs6le8llkre
+    Running Step 3 (post-processing) for story 3w2lolrxlbfni6t5wqngs6le8llkre
+      [1/1] Post-processing relation: LOCATED_IN
+    [OK] Step 3 done — 3 dialogues after post-processing
+
+  [4/5] Step 4: False-positive collapse for story 3w2lolrxlbfni6t5wqngs6le8llkre
+    Running Step 4 (false-positive collapse) for story 3w2lolrxlbfni6t5wqngs6le8llkre
+    [OK] Step 4 done — 0 node(s) collapsed
+
+  [OK] — story 3w2lolrxlbfni6t5wqngs6le8llkre finished in 141.2s
+
+----------------------------------------------------------------------
+  STORY 6/10  ->  ID: 3yhh42uu5bfa2irondg2nax6ot4l0t
+----------------------------------------------------------------------
+
+  [0/5] Extracting story text for story 3yhh42uu5bfa2irondg2nax6ot4l0t
+    [OK] Story text saved
+
+  [1/5] Step 1: Ambiguity detection for story 3yhh42uu5bfa2irondg2nax6ot4l0t
+    Running Step 1 (ambiguity detection) for story 3yhh42uu5bfa2irondg2nax6ot4l0t
+    [OK] Step 1 done — 2 ambiguous relation(s) → algo_ambiguity_tree_3yhh42uu5bfa2irondg2nax6ot4l0t.json
+
+  [2/5] Step 2: Dialogue generation for story 3yhh42uu5bfa2irondg2nax6ot4l0t (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3yhh42uu5bfa2irondg2nax6ot4l0t
+      [Step 2a] 'MEMBER_OF': K′=2 shared context edge(s)
+      [Step 2a] 'SERVED_AS': K′=2 shared context edge(s)
+    [OK] Step 2a done — prior turns generated for 2 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3yhh42uu5bfa2irondg2nax6ot4l0t
+    [Step 2b] prior-turn outcomes — kept K≥1: 0, degraded to K=0: 2 (requested K=2)
+    [OK] Step 2b done — 4 dialogues generated (K=2)
+
+  [3/5] Step 3: Post-processing for story 3yhh42uu5bfa2irondg2nax6ot4l0t
+    Running Step 3 (post-processing) for story 3yhh42uu5bfa2irondg2nax6ot4l0t
+      [1/2] Post-processing relation: MEMBER_OF
+      [2/2] Post-processing relation: SERVED_AS
+    [OK] Step 3 done — 4 dialogues after post-processing
+
+  [4/5] Step 4: False-positive collapse for story 3yhh42uu5bfa2irondg2nax6ot4l0t
+    Running Step 4 (false-positive collapse) for story 3yhh42uu5bfa2irondg2nax6ot4l0t
+    [OK] Step 4 done — 0 node(s) collapsed
+
+  [OK] — story 3yhh42uu5bfa2irondg2nax6ot4l0t finished in 200.9s
+
+----------------------------------------------------------------------
+  STORY 7/10  ->  ID: 3z7ishfuh0vcpwdvxikqo4emms2z8b
+----------------------------------------------------------------------
+
+  [0/5] Extracting story text for story 3z7ishfuh0vcpwdvxikqo4emms2z8b
+    [OK] Story text saved
+
+  [1/5] Step 1: Ambiguity detection for story 3z7ishfuh0vcpwdvxikqo4emms2z8b
+    Running Step 1 (ambiguity detection) for story 3z7ishfuh0vcpwdvxikqo4emms2z8b
+    [OK] Step 1 done — 2 ambiguous relation(s) → algo_ambiguity_tree_3z7ishfuh0vcpwdvxikqo4emms2z8b.json
+
+  [2/5] Step 2: Dialogue generation for story 3z7ishfuh0vcpwdvxikqo4emms2z8b (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3z7ishfuh0vcpwdvxikqo4emms2z8b
+      [Step 2a] 'PRODUCED': K′=2 shared context edge(s)
+      [Step 2a] 'AIRED_DURING': K′=2 shared context edge(s)
+    [OK] Step 2a done — prior turns generated for 2 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3z7ishfuh0vcpwdvxikqo4emms2z8b
+    [Step 2b] prior-turn outcomes — kept K≥1: 1, degraded to K=0: 1 (requested K=2)
+    [OK] Step 2b done — 5 dialogues generated (K=2)
+
+  [3/5] Step 3: Post-processing for story 3z7ishfuh0vcpwdvxikqo4emms2z8b
+    Running Step 3 (post-processing) for story 3z7ishfuh0vcpwdvxikqo4emms2z8b
+      [1/2] Post-processing relation: PRODUCED
+      [2/2] Post-processing relation: AIRED_DURING
+    [OK] Step 3 done — 5 dialogues after post-processing
+
+  [4/5] Step 4: False-positive collapse for story 3z7ishfuh0vcpwdvxikqo4emms2z8b
+    Running Step 4 (false-positive collapse) for story 3z7ishfuh0vcpwdvxikqo4emms2z8b
+    [OK] Step 4 done — 0 node(s) collapsed
+
+  [OK] — story 3z7ishfuh0vcpwdvxikqo4emms2z8b finished in 1022.5s
+
+----------------------------------------------------------------------
+  STORY 8/10  ->  ID: 3z9wi9eozzoatcf20lbme2j8k6ahko
+----------------------------------------------------------------------
+
+  [0/5] Extracting story text for story 3z9wi9eozzoatcf20lbme2j8k6ahko
+    [OK] Story text saved
+
+  [1/5] Step 1: Ambiguity detection for story 3z9wi9eozzoatcf20lbme2j8k6ahko
+    Running Step 1 (ambiguity detection) for story 3z9wi9eozzoatcf20lbme2j8k6ahko
+    [OK] Step 1 done — 0 ambiguous relation(s) → algo_ambiguity_tree_3z9wi9eozzoatcf20lbme2j8k6ahko.json
+
+  [2/5] Step 2: Dialogue generation for story 3z9wi9eozzoatcf20lbme2j8k6ahko (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3z9wi9eozzoatcf20lbme2j8k6ahko
+    [OK] Step 2a done — prior turns generated for 0 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3z9wi9eozzoatcf20lbme2j8k6ahko
+    [SKIP] No ambiguous relations in algo tree for story 3z9wi9eozzoatcf20lbme2j8k6ahko — writing empty outputs
+
+  [3/5] Step 3: Post-processing for story 3z9wi9eozzoatcf20lbme2j8k6ahko
+    Running Step 3 (post-processing) for story 3z9wi9eozzoatcf20lbme2j8k6ahko
+    [SKIP] No relations to post-process for story 3z9wi9eozzoatcf20lbme2j8k6ahko
+
+  [4/5] Step 4: False-positive collapse for story 3z9wi9eozzoatcf20lbme2j8k6ahko
+    Running Step 4 (false-positive collapse) for story 3z9wi9eozzoatcf20lbme2j8k6ahko
+    [OK] Step 4 done — 0 node(s) collapsed
+
+  [OK] — story 3z9wi9eozzoatcf20lbme2j8k6ahko finished in 2.5s
+
+----------------------------------------------------------------------
+  STORY 9/10  ->  ID: 3zak8w07i4edl8eiwr83extp1no0uz
+----------------------------------------------------------------------
+
+  [0/5] Extracting story text for story 3zak8w07i4edl8eiwr83extp1no0uz
+    [OK] Story text saved
+
+  [1/5] Step 1: Ambiguity detection for story 3zak8w07i4edl8eiwr83extp1no0uz
+    Running Step 1 (ambiguity detection) for story 3zak8w07i4edl8eiwr83extp1no0uz
+    [OK] Step 1 done — 9 ambiguous relation(s) → algo_ambiguity_tree_3zak8w07i4edl8eiwr83extp1no0uz.json
+
+  [2/5] Step 2: Dialogue generation for story 3zak8w07i4edl8eiwr83extp1no0uz (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3zak8w07i4edl8eiwr83extp1no0uz
+      [Step 2a] 'LAUNCHED': K′=2 shared context edge(s)
+      [Step 2a] 'TARGETED': K′=2 shared context edge(s)
+      [Step 2a] 'ESTABLISHED': K′=2 shared context edge(s)
+      [Step 2a] 'ISSUED': K′=2 shared context edge(s)
+      [Step 2a] 'OCCURRED_ON': K′=2 shared context edge(s)
+      [Step 2a] 'OCCURRED_AT': K′=2 shared context edge(s)
+      [Step 2a] 'LED': K′=2 shared context edge(s)
+    [OK] Step 2a done — prior turns generated for 7 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3zak8w07i4edl8eiwr83extp1no0uz
+    [TRIM] Dropping 2 non-ambiguous relation(s) with no clarification value: ['STRAINED', 'SEIZED']
+    [Step 2b] prior-turn outcomes — kept K≥1: 4, degraded to K=0: 3 (requested K=2)
+    [OK] Step 2b done — 17 dialogues generated (K=2)
+
+  [3/5] Step 3: Post-processing for story 3zak8w07i4edl8eiwr83extp1no0uz
+    Running Step 3 (post-processing) for story 3zak8w07i4edl8eiwr83extp1no0uz
+      [1/7] Post-processing relation: LAUNCHED
+      [2/7] Post-processing relation: TARGETED
+      [3/7] Post-processing relation: ESTABLISHED
+      [4/7] Post-processing relation: ISSUED
+      [5/7] Post-processing relation: OCCURRED_ON
+      [6/7] Post-processing relation: OCCURRED_AT
+      [7/7] Post-processing relation: LED
+    [OK] Step 3 done — 17 dialogues after post-processing
+
+  [4/5] Step 4: False-positive collapse for story 3zak8w07i4edl8eiwr83extp1no0uz
+    Running Step 4 (false-positive collapse) for story 3zak8w07i4edl8eiwr83extp1no0uz
+    [OK] Step 4 done — 1 node(s) collapsed
+
+  [OK] — story 3zak8w07i4edl8eiwr83extp1no0uz finished in 803.1s
+
+----------------------------------------------------------------------
+  STORY 10/10  ->  ID: 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+----------------------------------------------------------------------
+
+  [0/5] Extracting story text for story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+    [OK] Story text saved
+
+  [1/5] Step 1: Ambiguity detection for story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+    Running Step 1 (ambiguity detection) for story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+    [OK] Step 1 done — 4 ambiguous relation(s) → algo_ambiguity_tree_3zgvpd4g6thvng5j0gvlf0a9z1zzt3.json
+
+  [2/5] Step 2: Dialogue generation for story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3 (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+      [Step 2a] 'HAS_AGE': K′=2 shared context edge(s)
+      [Step 2a] 'LOCATED_IN': K′=2 shared context edge(s)
+    [OK] Step 2a done — prior turns generated for 2 relation(s)
+    Running Step 2b (ambiguity dialogue generation) for story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+    [TRIM] Dropping 2 non-ambiguous relation(s) with no clarification value: ['WORKS_AS', 'OWNS']
+    [Step 2b] prior-turn outcomes — kept K≥1: 2, degraded to K=0: 0 (requested K=2)
+    [OK] Step 2b done — 4 dialogues generated (K=2)
+
+  [3/5] Step 3: Post-processing for story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+    Running Step 3 (post-processing) for story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+      [1/2] Post-processing relation: HAS_AGE
+      [2/2] Post-processing relation: LOCATED_IN
+    [OK] Step 3 done — 4 dialogues after post-processing
+
+  [4/5] Step 4: False-positive collapse for story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+    Running Step 4 (false-positive collapse) for story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+    [OK] Step 4 done — 0 node(s) collapsed
+
+  [OK] — story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3 finished in 280.8s
+
+======================================================================
+  KG PIPELINE v2 COMPLETE
+  Total time  : 4017.1s (67.0 min)
+  Successful  : 10 stories — ['3strjbfxowr0yl6x0fsbslmwwwctka', '3ts1ar6uqqe2k1hcm1yd7c29yzm7fj', '3v5q80fxixr0io4dwuggacw4kvo32n', '3velcll3gkjo9f2axlh462bwwp9f16', '3w2lolrxlbfni6t5wqngs6le8llkre', '3yhh42uu5bfa2irondg2nax6ot4l0t', '3z7ishfuh0vcpwdvxikqo4emms2z8b', '3z9wi9eozzoatcf20lbme2j8k6ahko', '3zak8w07i4edl8eiwr83extp1no0uz', '3zgvpd4g6thvng5j0gvlf0a9z1zzt3']
+  Failed      : 0 stories — []
+  Prior turns : kept K≥1: 12, degraded to K=0: 14
+  Degrade why : {'no_branch_source_or_empty': 10, 'name_leak': 3, 'judge_resolved': 1}
+  Log         : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\outputs\pipeline_logs\kg_pipeline_v2_20260614_161300.txt
+  Summary     : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\outputs\pipeline_logs\kg_pipeline_v2_summary_20260614_161300.json
+======================================================================

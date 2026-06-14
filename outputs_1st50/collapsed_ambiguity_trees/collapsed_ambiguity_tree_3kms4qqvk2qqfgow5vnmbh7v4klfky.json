@@ -1,0 +1,118 @@
+{
+    "3kms4qqvk2qqfgow5vnmbh7v4klfky": {
+        "RECEIVED": {
+            "ambiguous": true,
+            "initial_question": "How many votes did the prime ministerial candidate get?",
+            "clarification_options": [
+                [
+                    "Baburam Bhattarai",
+                    "RECEIVED"
+                ],
+                [
+                    "Ram Chandra Poudel",
+                    "DEFEATED"
+                ]
+            ],
+            "clarification_question": "Which candidate were you asking about — Baburam Bhattarai or Ram Chandra Poudel?",
+            "user": {
+                "Baburam Bhattarai": {
+                    "user_reply": "I was asking about Baburam Bhattarai.",
+                    "ambiguous": false,
+                    "final_answer_text": "Baburam Bhattarai received 340 votes in parliament.",
+                    "FinalAnswer": [
+                        [
+                            "340 votes",
+                            "RECEIVED"
+                        ]
+                    ]
+                },
+                "Ram Chandra Poudel": {
+                    "user_reply": "Ram Chandra Poudel, of course.",
+                    "ambiguous": false,
+                    "final_answer_text": "Ram Chandra Poudel received 235 votes.",
+                    "FinalAnswer": [
+                        [
+                            "235 votes",
+                            "RECEIVED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Whom did Pushpa Kamal Dahal dismiss?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He dismissed the Army Chief."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Who did Pushpa Kamal Dahal have a dispute with that led to his resignation?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He had a dispute with the President."
+                }
+            ]
+        },
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "initial_question": "Where is that located?",
+            "clarification_options": [
+                [
+                    "Kathmandu",
+                    "@@start"
+                ],
+                [
+                    "Madhesi front",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the location of Kathmandu, or the location of the Madhesi front?",
+            "user": {
+                "Kathmandu": {
+                    "user_reply": "Kathmandu, I was asking about the city.",
+                    "ambiguous": false,
+                    "final_answer_text": "Kathmandu is located in Nepal.",
+                    "FinalAnswer": [
+                        [
+                            "Nepal",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Madhesi front": {
+                    "user_reply": "The Madhesi front, that's what I meant.",
+                    "ambiguous": false,
+                    "final_answer_text": "The Madhesi front is located in Southern Nepal.",
+                    "FinalAnswer": [
+                        [
+                            "Southern Nepal",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What new role did Baburam Bhattarai assume on Sunday?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Baburam Bhattarai became the new Prime Minister of Nepal."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What position did Baburam Bhattarai assume in the Nepalese government?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He assumed the position of Prime Minister."
+                }
+            ]
+        }
+    }
+}

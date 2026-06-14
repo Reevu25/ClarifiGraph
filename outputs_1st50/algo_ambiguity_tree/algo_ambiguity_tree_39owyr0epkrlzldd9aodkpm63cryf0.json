@@ -1,0 +1,103 @@
+{
+    "39owyr0epkrlzldd9aodkpm63cryf0": {
+        "HUNTS": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Danny Meadow Mouse",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Danny Meadow Mouse",
+                    "HUNTS"
+                ]
+            ]
+        },
+        "CLASSIFIED_AS": {
+            "ambiguous": false,
+            "currentPath": [
+                [
+                    "Danny Meadow Mouse",
+                    "##&first"
+                ]
+            ],
+            "FinalAnswer": [
+                [
+                    "Predators",
+                    "CLASSIFIED_AS"
+                ]
+            ]
+        },
+        "SPECIES": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "Danny Meadow Mouse",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "Whitetail the Marsh Hawk",
+                    "GUARDS_AGAINST"
+                ],
+                [
+                    "Hooty the Owl",
+                    "GUARDS_AGAINST"
+                ]
+            ],
+            "user": {
+                "Whitetail the Marsh Hawk": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Danny Meadow Mouse",
+                            "##&first"
+                        ],
+                        [
+                            "Whitetail the Marsh Hawk",
+                            "GUARDS_AGAINST"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Marsh Hawk",
+                            "SPECIES"
+                        ]
+                    ]
+                },
+                "Hooty the Owl": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Danny Meadow Mouse",
+                            "##&first"
+                        ],
+                        [
+                            "Hooty the Owl",
+                            "GUARDS_AGAINST"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Owl",
+                            "SPECIES"
+                        ]
+                    ]
+                }
+            }
+        },
+        "DESIRE_TO_EAT": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Danny Meadow Mouse",
+                    "DESIRE_TO_EAT"
+                ]
+            ]
+        }
+    }
+}

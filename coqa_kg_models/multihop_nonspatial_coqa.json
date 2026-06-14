@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "data": [
+    {
+      "id": "multihop_authorship_story3",
+      "source": "synthetic_multihop",
+      "filename": "multihop_authorship_story3",
+      "story": "The corruption case generated a thick stack of paperwork, and figuring out who actually wrote each document became its own small puzzle. Detective Marsh wrote the Crime Report, the foundational document that opened the file. A second officer, Officer Reyes, wrote the Witness Statement after interviewing the bystanders. But Marsh did more than write a report — he also leads the departmental task force assigned to the case, and several of its members produced documents of their own. The task force includes Sergeant Doyle, an experienced field officer. Doyle personally wrote the Field Notes from the stakeout, and Doyle also supervises a junior colleague, Inspector Hale. Hale, in turn, wrote the Arrest Memo, the formal record justifying the detention. So the question 'who wrote the document' has several legitimate answers depending on which document is meant: Marsh wrote the Crime Report, Reyes wrote the Witness Statement, Doyle wrote the Field Notes, and Hale wrote the Arrest Memo. Doyle and Hale are two distinct people with separate write-ups, so once the trail reaches Doyle's part of the task force, one still has to ask whether Doyle or Hale is the author in question.",
+      "questions": [],
+      "answers": []
+    }
+  ]
+}

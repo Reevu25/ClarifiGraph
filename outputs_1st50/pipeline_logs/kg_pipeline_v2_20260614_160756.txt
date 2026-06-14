@@ -1,0 +1,33 @@
+======================================================================
+  KG PIPELINE v2 STARTED
+  Time      : 2026-06-14 16:07:56
+  Graph     : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\coqa_kg_models\coqa_abg_kg_final_first50.json
+  Log       : C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\outputs\pipeline_logs\kg_pipeline_v2_20260614_160756.txt
+======================================================================
+[WARN] Story IDs not found in graph (skipping): ['3z7ishfuh0vcpwdvxikqo4emms2z8b']
+
+Stories to process (9): ['3strjbfxowr0yl6x0fsbslmwwwctka', '3ts1ar6uqqe2k1hcm1yd7c29yzm7fj', '3v5q80fxixr0io4dwuggacw4kvo32n', '3velcll3gkjo9f2axlh462bwwp9f16', '3w2lolrxlbfni6t5wqngs6le8llkre', '3yhh42uu5bfa2irondg2nax6ot4l0t', '3z9wi9eozzoatcf20lbme2j8k6ahko', '3zak8w07i4edl8eiwr83extp1no0uz', '3zgvpd4g6thvng5j0gvlf0a9z1zzt3']
+
+[Setup] Resolving LLM backend configuration
+[Setup] Gemini unavailable: Gemini API key not found. Provide 'gemini_api_key' directly, set GEMINI_API_KEY in environment, or define keys in .env as GEMINI_API_KEY_1, GEMINI_API_KEY_2, ... or GEMINI_API_KEYS={...}. Searched: C:\Users\reevu\Documents\Ambiguity_git\.env, C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\.env
+[Setup] GROQ fallback disabled: GROQ API key not found. Provide --groq-api-key, set GROQ_API_KEY, or define keys in .env as GROQ_API_KEY_1, GROQ_API_KEY_2, ... or GROQ_API_KEYS={...}. Searched: C:\Users\reevu\Documents\Ambiguity_git\.env, C:\Users\reevu\Documents\Ambiguity_git\ambiguity_clarification_pipeline_test\.env
+[Setup] OpenRouter keys  : 1
+[Setup] OpenRouter models: ['deepseek/deepseek-v4-pro', 'nvidia/nemotron-3-super-120b-a12b:free', 'deepseek/deepseek-v4-flash:free']
+[Setup] OpenRouter provider pinned → ['deepseek'] (Gemini/GROQ skipped)
+[Setup] Configuring Step 2 client  : gemini-3-flash-preview
+[Setup] Configuring Step 3/4 client: gemini-3.1-pro-preview
+
+----------------------------------------------------------------------
+  STORY 1/9  ->  ID: 3strjbfxowr0yl6x0fsbslmwwwctka
+----------------------------------------------------------------------
+
+  [0/5] Extracting story text for story 3strjbfxowr0yl6x0fsbslmwwwctka
+    [OK] Story text saved
+
+  [1/5] Step 1: Ambiguity detection for story 3strjbfxowr0yl6x0fsbslmwwwctka
+    Running Step 1 (ambiguity detection) for story 3strjbfxowr0yl6x0fsbslmwwwctka
+    [OK] Step 1 done — 5 ambiguous relation(s) → algo_ambiguity_tree_3strjbfxowr0yl6x0fsbslmwwwctka.json
+
+  [2/5] Step 2: Dialogue generation for story 3strjbfxowr0yl6x0fsbslmwwwctka (prior-turns K=2)
+    Running Step 2a (prior-turn generation, K=2) for story 3strjbfxowr0yl6x0fsbslmwwwctka
+      [Step 2a] 'RULED': K′=2 shared context edge(s)

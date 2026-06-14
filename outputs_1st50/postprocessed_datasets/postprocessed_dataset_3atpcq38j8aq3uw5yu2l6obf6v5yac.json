@@ -1,0 +1,126 @@
+[
+    {
+        "story_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac",
+        "target_relation": "CONVEYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What sentiment was being conveyed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the note that brought the unexpected news, or the sound Louis made in reaction?"
+            },
+            {
+                "speaker": "user",
+                "text": "I was referring to the note."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The note from James conveyed anxiety and distress over the unexpected twins."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac",
+        "target_relation": "CONVEYED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What sentiment was being conveyed?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the note that brought the unexpected news, or the sound Louis made in reaction?"
+            },
+            {
+                "speaker": "user",
+                "text": "The sound he made, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The sound Louis made expressed consternation and amusement, surprising his father."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac",
+        "target_relation": "WROTE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which season did the breakfast occur?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The breakfast occurred in summer."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the title of Chapter XI?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The title of Chapter XI is Aunt Catharine's Home."
+            },
+            {
+                "speaker": "user",
+                "text": "What writing appears in this chapter?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the poem by E. A. Poe, or the note from James?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant Poe's poem."
+            },
+            {
+                "speaker": "assistant",
+                "text": "The chapter opens with a poem by Edgar Allan Poe."
+            }
+        ],
+        "prior_turns_count": 2
+    },
+    {
+        "story_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac",
+        "target_relation": "WROTE",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "In which season did the breakfast occur?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The breakfast occurred in summer."
+            },
+            {
+                "speaker": "user",
+                "text": "What is the title of Chapter XI?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The title of Chapter XI is Aunt Catharine's Home."
+            },
+            {
+                "speaker": "user",
+                "text": "What writing appears in this chapter?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the poem by E. A. Poe, or the note from James?"
+            },
+            {
+                "speaker": "user",
+                "text": "The note James wrote."
+            },
+            {
+                "speaker": "assistant",
+                "text": "James wrote a note to his friend, and later a letter to Lady Conway."
+            }
+        ],
+        "prior_turns_count": 2
+    }
+]

@@ -1,0 +1,57 @@
+[
+    {
+        "story_id": "3pwwm24lhsymjlaj8bbc1t4f0hq82u",
+        "target_relation": "SPOKE_TO",
+        "ambiguous": true,
+        "ambiguous_user_question": "Who was he talking to?",
+        "clarification_question": "Do you mean Ormsgill speaking to Nares, or Nares speaking to Ormsgill?",
+        "branches": [
+            {
+                "reply": "Ormsgill, definitely",
+                "ambiguous": false,
+                "final_answer": "Ormsgill spoke to Nares",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What kind of face did the man with the rifle have?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He had a heavy expressionless face."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What kind of build did the man with the rifle have?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He had a muscular build."
+                    }
+                ]
+            },
+            {
+                "reply": "I meant Nares",
+                "ambiguous": false,
+                "final_answer": "Nares spoke to Ormsgill",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What kind of face did the man with the rifle have?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He had a heavy expressionless face."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What kind of build did the man with the rifle have?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "He had a muscular build."
+                    }
+                ]
+            }
+        ]
+    }
+]

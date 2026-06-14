@@ -1,0 +1,220 @@
+{
+    "3jpsl1dz5szwrvsrrstap8d824han0": {
+        "WORKED_AS": {
+            "ambiguous": true,
+            "initial_question": "What was the profession of one of the inventors of the teleprompter?",
+            "clarification_options": [
+                [
+                    "Fred Barton",
+                    "WORKED_AS"
+                ],
+                [
+                    "Hubert Joseph Schlafly",
+                    "WORKED_WITH"
+                ],
+                [
+                    "Irving Kahn",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking about the profession of Fred Barton, Hubert Joseph Schlafly, or Irving Kahn?",
+            "user": {
+                "Fred Barton": {
+                    "user_reply": "It was Fred Barton",
+                    "ambiguous": false,
+                    "final_answer_text": "He worked as an actor",
+                    "FinalAnswer": [
+                        [
+                            "Actor",
+                            "WORKED_AS"
+                        ]
+                    ]
+                },
+                "Hubert Joseph Schlafly": {
+                    "user_reply": "Hubert Joseph Schlafly, for sure",
+                    "ambiguous": false,
+                    "final_answer_text": "He worked as an electrical engineer",
+                    "FinalAnswer": [
+                        [
+                            "Electrical Engineer",
+                            "WORKED_AS"
+                        ]
+                    ]
+                },
+                "Irving Kahn": {
+                    "user_reply": "It was Irving Kahn",
+                    "ambiguous": false,
+                    "final_answer_text": "He worked as Vice-President",
+                    "FinalAnswer": [
+                        [
+                            "Vice-President",
+                            "WORKED_AS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What country is Chicago located in?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Chicago is in the USA."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What device did Schlafly's co-workers help develop?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They helped invent the teleprompter."
+                }
+            ]
+        },
+        "USED": {
+            "ambiguous": true,
+            "initial_question": "What was used to show the words?",
+            "clarification_options": [
+                [
+                    "First Teleprompter",
+                    "@@start"
+                ],
+                [
+                    "Herbert Hoover",
+                    "@@start"
+                ],
+                [
+                    "Later Teleprompter Versions",
+                    "@@start"
+                ],
+                [
+                    "Politicians",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Are you asking which entity used something to show the words—the First Teleprompter (using printed paper), Later Teleprompter Versions (using television screens), Herbert Hoover (using a teleprompter), or Politicians (using teleprompters)?",
+            "user": {
+                "First Teleprompter": {
+                    "user_reply": "It was First Teleprompter",
+                    "ambiguous": false,
+                    "final_answer_text": "The teleprompter used printed paper",
+                    "FinalAnswer": [
+                        [
+                            "Printed Paper",
+                            "USED"
+                        ]
+                    ]
+                },
+                "Herbert Hoover": {
+                    "user_reply": "Herbert Hoover definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Teleprompter was used",
+                    "FinalAnswer": [
+                        [
+                            "Teleprompter",
+                            "USED"
+                        ]
+                    ]
+                },
+                "Later Teleprompter Versions": {
+                    "user_reply": "Later Teleprompter Versions",
+                    "ambiguous": false,
+                    "final_answer_text": "Later versions of the teleprompter used television screens",
+                    "FinalAnswer": [
+                        [
+                            "Television Screens",
+                            "USED"
+                        ]
+                    ]
+                },
+                "Politicians": {
+                    "user_reply": "It was Politicians",
+                    "ambiguous": false,
+                    "final_answer_text": "The Teleprompter was used",
+                    "FinalAnswer": [
+                        [
+                            "Teleprompter",
+                            "USED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "In which country is Chicago?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Chicago is in the USA."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What did the co-workers create?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "They created the teleprompter."
+                }
+            ]
+        },
+        "LOCATED_IN": {
+            "ambiguous": true,
+            "initial_question": "Where was that?",
+            "clarification_options": [
+                [
+                    "Republican National Convention",
+                    "LOCATED_IN"
+                ],
+                [
+                    "Chicago",
+                    "LOCATED_IN"
+                ]
+            ],
+            "clarification_question": "Are you asking about the location of the Republican National Convention or the location of Chicago?",
+            "user": {
+                "Republican National Convention": {
+                    "user_reply": "Republican National Convention, definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "It is located in Chicago",
+                    "FinalAnswer": [
+                        [
+                            "Chicago",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                },
+                "Chicago": {
+                    "user_reply": "It was Chicago",
+                    "ambiguous": false,
+                    "final_answer_text": "The convention was in the USA",
+                    "FinalAnswer": [
+                        [
+                            "USA",
+                            "LOCATED_IN"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What title did Herbert Hoover hold when he first used a teleprompter?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "He was a former President."
+                },
+                {
+                    "speaker": "user",
+                    "text": "Who was the first politician to use a teleprompter?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Herbert Hoover was the first politician to use a teleprompter."
+                }
+            ]
+        }
+    }
+}

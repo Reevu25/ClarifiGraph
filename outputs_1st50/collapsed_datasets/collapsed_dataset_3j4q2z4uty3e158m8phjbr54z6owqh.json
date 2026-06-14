@@ -1,0 +1,57 @@
+[
+    {
+        "story_id": "3j4q2z4uty3e158m8phjbr54z6owqh",
+        "target_relation": "ALSO_KNOWN_AS",
+        "ambiguous": true,
+        "ambiguous_user_question": "What's the other name for the base area?",
+        "clarification_question": "Do you mean what Akrotiri Base Area is also known as, or Dhekelia Cantonment?",
+        "branches": [
+            {
+                "reply": "Akrotiri Base Area, that one.",
+                "ambiguous": false,
+                "final_answer": "Akrotiri Base Area is also called the Western Sovereign Base Area.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What is the abbreviation for Akrotiri and Dhekelia?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Akrotiri and Dhekelia is abbreviated as SBA."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What is Akrotiri and Dhekelia classified as?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Akrotiri and Dhekelia is a British Overseas Territory."
+                    }
+                ]
+            },
+            {
+                "reply": "Dhekelia Cantonment",
+                "ambiguous": false,
+                "final_answer": "Dhekelia Cantonment is the Eastern Sovereign Base Area, often shortened to ESBA.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What is the abbreviation for Akrotiri and Dhekelia?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Akrotiri and Dhekelia is abbreviated as SBA."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What is Akrotiri and Dhekelia classified as?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Akrotiri and Dhekelia is a British Overseas Territory."
+                    }
+                ]
+            }
+        ]
+    }
+]

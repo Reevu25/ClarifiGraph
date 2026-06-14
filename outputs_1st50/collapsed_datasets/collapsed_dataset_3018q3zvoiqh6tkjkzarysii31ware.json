@@ -1,0 +1,273 @@
+[
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "MEANS",
+        "ambiguous": true,
+        "ambiguous_user_question": "What does this cyber slang term mean?",
+        "clarification_question": "Can you specify which one? Antizen, Geili, Gelivable, Hengelivable, beixiaokang, beizisha, ungelivable, xiaokang, or zisha?",
+        "branches": [
+            {
+                "reply": "I was asking about Antizen",
+                "ambiguous": false,
+                "final_answer": "Antizen refers to college graduates who earn poor salaries and live in small rented apartments, like laborious ants.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Chinese character do netizens use to express helplessness towards false conclusions?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They use the character bei."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Chinese netizens coin?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chinese netizens coined Chinese expressions."
+                    }
+                ]
+            },
+            {
+                "reply": "Geili, that's the one",
+                "ambiguous": false,
+                "final_answer": "Geili means 'giving strength' or 'giving power'.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Chinese character do netizens use to express helplessness towards false conclusions?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They use the character bei."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Chinese netizens coin?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chinese netizens coined Chinese expressions."
+                    }
+                ]
+            },
+            {
+                "reply": "Gelivable, actually",
+                "ambiguous": false,
+                "final_answer": "Gelivable means 'giving power' or 'cool', combining 'geili' and '-able'.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Chinese character do netizens use to express helplessness towards false conclusions?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They use the character bei."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Chinese netizens coin?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chinese netizens coined Chinese expressions."
+                    }
+                ]
+            },
+            {
+                "reply": "Hengelivable, I meant",
+                "ambiguous": false,
+                "final_answer": "Hengelivable means 'very cool', intensifying 'gelivable'.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Chinese character do netizens use to express helplessness towards false conclusions?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They use the character bei."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Chinese netizens coin?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chinese netizens coined Chinese expressions."
+                    }
+                ]
+            },
+            {
+                "reply": "beixiaokang, right",
+                "ambiguous": false,
+                "final_answer": "Beixiaokang means 'being said to be living a fairly comfortable life', using the passive 'bei' to convey helplessness.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Chinese character do netizens use to express helplessness towards false conclusions?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They use the character bei."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Chinese netizens coin?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chinese netizens coined Chinese expressions."
+                    }
+                ]
+            },
+            {
+                "reply": "beizisha, exactly",
+                "ambiguous": false,
+                "final_answer": "Beizisha means 'officially presumed to have committed suicide', a sarcastic use of the passive voice.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Chinese character do netizens use to express helplessness towards false conclusions?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They use the character bei."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Chinese netizens coin?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chinese netizens coined Chinese expressions."
+                    }
+                ]
+            },
+            {
+                "reply": "Ungelivable, that's what I was thinking",
+                "ambiguous": false,
+                "final_answer": "Ungelivable means 'dull, not cool at all', the opposite of gelivable.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Chinese character do netizens use to express helplessness towards false conclusions?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They use the character bei."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Chinese netizens coin?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chinese netizens coined Chinese expressions."
+                    }
+                ]
+            },
+            {
+                "reply": "Xiaokang, yes",
+                "ambiguous": false,
+                "final_answer": "Xiaokang means 'a fairly comfortable life'.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Chinese character do netizens use to express helplessness towards false conclusions?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They use the character bei."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Chinese netizens coin?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chinese netizens coined Chinese expressions."
+                    }
+                ]
+            },
+            {
+                "reply": "Zisha, that one",
+                "ambiguous": false,
+                "final_answer": "Zisha means 'suicide'.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Which Chinese character do netizens use to express helplessness towards false conclusions?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They use the character bei."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did Chinese netizens coin?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Chinese netizens coined Chinese expressions."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3018q3zvoiqh6tkjkzarysii31ware",
+        "target_relation": "CONSISTS_OF",
+        "ambiguous": true,
+        "ambiguous_user_question": "How is it constructed, exactly?",
+        "clarification_question": "Are you asking about 'Geili' or 'Suan Ni Hen'?",
+        "branches": [
+            {
+                "reply": "Geili, definitely",
+                "ambiguous": false,
+                "final_answer": "Geili consists of Chinese characters.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What does the term Antizen refer to?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Antizen refers to college graduates who earn poor salaries and live in small rented apartments."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What character did Chinese netizens adopt to express a passive voice?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They adopted the character bei."
+                    }
+                ]
+            },
+            {
+                "reply": "I meant Suan Ni Hen.",
+                "ambiguous": false,
+                "final_answer": "Suan Ni Hen consists of three characters.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What does the term Antizen refer to?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "Antizen refers to college graduates who earn poor salaries and live in small rented apartments."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What character did Chinese netizens adopt to express a passive voice?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They adopted the character bei."
+                    }
+                ]
+            }
+        ]
+    }
+]

@@ -1,0 +1,140 @@
+[
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "PERFORMED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What song did they perform?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the song Spirit performed, or the one Led Zeppelin performed?"
+            },
+            {
+                "speaker": "user",
+                "text": "Spirit, definitely."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Spirit performed \"Taurus\", the song that's at the center of the copyright lawsuit against Led Zeppelin."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "PERFORMED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What song did they perform?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Do you mean the song Spirit performed, or the one Led Zeppelin performed?"
+            },
+            {
+                "speaker": "user",
+                "text": "Led Zeppelin, that's who I was talking about."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Led Zeppelin performed \"Stairway to Heaven\", which the lawsuit alleges was copied from Spirit's \"Taurus\"."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "CREATED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "So what did the band actually create?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Wait, are we talking about what Spirit came up with, or what Led Zeppelin produced?"
+            },
+            {
+                "speaker": "user",
+                "text": "I meant Spirit."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Spirit created the instrumental track \"Taurus,\" which is the song at the heart of the copyright suit."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "CREATED",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "So what did the band actually create?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Wait, are we talking about what Spirit came up with, or what Led Zeppelin produced?"
+            },
+            {
+                "speaker": "user",
+                "text": "Led Zeppelin."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Led Zeppelin designed their album covers with a distinctive typeface that became iconic, and the lawsuit filing even mimics that look."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "PLAYED_GUITAR_FOR",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which band did that guitarist play for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Randy California's group, or Jimmy Page's?"
+            },
+            {
+                "speaker": "user",
+                "text": "Randy California, the Spirit guitarist."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Randy California played guitar for the band Spirit."
+            }
+        ],
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "39rp059mehtvsncjl5e6748ef2mbm2",
+        "target_relation": "PLAYED_GUITAR_FOR",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "Which band did that guitarist play for?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about Randy California's group, or Jimmy Page's?"
+            },
+            {
+                "speaker": "user",
+                "text": "Jimmy Page."
+            },
+            {
+                "speaker": "assistant",
+                "text": "Jimmy Page played guitar for Led Zeppelin."
+            }
+        ],
+        "prior_turns_count": 0
+    }
+]

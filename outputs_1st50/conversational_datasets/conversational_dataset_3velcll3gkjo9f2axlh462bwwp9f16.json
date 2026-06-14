@@ -1,0 +1,98 @@
+[
+    {
+        "story_id": "3velcll3gkjo9f2axlh462bwwp9f16",
+        "target_relation": "ABBREVIATED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is the abbreviation for that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the abbreviation for British Foreign and Commonwealth Office or for Knight Commander?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was British Foreign and Commonwealth Office"
+            },
+            {
+                "speaker": "assistant",
+                "text": "It is abbreviated as FCO"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3velcll3gkjo9f2axlh462bwwp9f16",
+        "target_relation": "ABBREVIATED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is the abbreviation for that?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the abbreviation for British Foreign and Commonwealth Office or for Knight Commander?"
+            },
+            {
+                "speaker": "user",
+                "text": "Knight Commander, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "The abbreviation is KCMG"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3velcll3gkjo9f2axlh462bwwp9f16",
+        "target_relation": "APPOINTED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a British Ambassador appointed as?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the responsibilities of a British Ambassador or of Sir David Manning?"
+            },
+            {
+                "speaker": "user",
+                "text": "It was British Ambassador"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He was appointed as CMG and KCMG"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    },
+    {
+        "story_id": "3velcll3gkjo9f2axlh462bwwp9f16",
+        "target_relation": "APPOINTED_AS",
+        "dialogue": [
+            {
+                "speaker": "user",
+                "text": "What is a British Ambassador appointed as?"
+            },
+            {
+                "speaker": "assistant",
+                "text": "Are you asking about the responsibilities of a British Ambassador or of Sir David Manning?"
+            },
+            {
+                "speaker": "user",
+                "text": "Sir David Manning, definitely"
+            },
+            {
+                "speaker": "assistant",
+                "text": "He was appointed a CMG"
+            }
+        ],
+        "prior_turns_k": 2,
+        "prior_turns_count": 0
+    }
+]

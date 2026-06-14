@@ -1,0 +1,39 @@
+root: 3a7y0r2p2ooc4i9zn4twg97pu6hjx7
+└── CREATED
+    └── ❓ Initial Q: "What would our world be missing without them?"
+        └── ❓ Clarification: "Are you asking whether our world would be missing the ideas of Albert Einstein or the art of Auguste Rodin?"
+            ├── 📜 Prior 1 Q: "What did Beethoven create?"
+            ├── 📜 Prior 1 A: "He created music."
+            ├── 📜 Prior 2 Q: "What would the world be missing without Beethoven?"
+            ├── 📜 Prior 2 A: "The world would be missing Beethoven's music."
+            ├── 🗣️ Reply: "Albert Einstein, definitely"
+            │   └── ✅ FINAL: "They created Ideas"
+            └── 🗣️ Reply: "It was Auguste Rodin"
+                └── ✅ FINAL: "He created art"
+
+└── TAUGHT
+    └── ❓ Initial Q: "Who did the music teacher teach?"
+        └── ❓ Clarification: "Are you asking about Beethoven's music teacher or the music teacher who taught Enrico Caruso?"
+            ├── 📜 Prior 1 Q: "What did Albert Einstein create?"
+            ├── 📜 Prior 1 A: "He created ideas."
+            ├── 📜 Prior 2 Q: "What did Albert Einstein's ideas influence?"
+            ├── 📜 Prior 2 A: "Albert Einstein's ideas influenced the world."
+            ├── 🗣️ Reply: "Definitely Beethoven's Music Teacher"
+            │   └── ✅ FINAL: "Beethoven was taught music"
+            └── 🗣️ Reply: "Definitely Beethoven's Music Teacher"
+                └── ✅ FINAL: "Beethoven was taught music"
+
+└── CONSIDERED_STUPID
+    └── ❓ Initial Q: "In the story, who was called stupid or an idiot by a parent or teacher?"
+        └── ❓ Clarification: "Are you asking which parent or teacher called someone stupid or an idiot: Auguste Rodin's Father, Thomas Edison's Father, or Thomas Edison's Teachers?"
+            ├── 📜 Prior 1 Q: "What did Albert Einstein contribute to the world as mentioned in the story?"
+            ├── 📜 Prior 1 A: "He contributed ideas."
+            ├── 📜 Prior 2 Q: "How did Albert Einstein influence the world?"
+            ├── 📜 Prior 2 A: "His ideas have influenced the world."
+            ├── 🗣️ Reply: "Auguste Rodin's Father"
+            │   └── ✅ FINAL: "Auguste Rodin was considered stupid"
+            ├── 🗣️ Reply: "Thomas Edison's Father, definitely"
+            │   └── ✅ FINAL: "Thomas Edison was considered stupid"
+            └── 🗣️ Reply: "Thomas Edison's Teachers, definitely"
+                └── ✅ FINAL: "Thomas Edison was considered stupid"
+

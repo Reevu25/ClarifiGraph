@@ -1,0 +1,57 @@
+[
+    {
+        "story_id": "3efe17qcrc58hvsa5uko5oai28hshr",
+        "target_relation": "TRAVELED_THROUGH",
+        "ambiguous": true,
+        "ambiguous_user_question": "What route did they take?",
+        "clarification_question": "Wait, are you asking about the route Diana took, or the way the cows went?",
+        "branches": [
+            {
+                "reply": "Diana, I meant her path.",
+                "ambiguous": false,
+                "final_answer": "Anne and Diana walked to school together through Lover's Lane, Willowmere, Violet Vale, and the Birch Path.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did the Avonlea school girls do with their lunches?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They always combined their lunches to share among everyone."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What would exclusively sharing tarts brand a student as?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It would brand a student as awful mean."
+                    }
+                ]
+            },
+            {
+                "reply": "The cows, definitely.",
+                "ambiguous": false,
+                "final_answer": "The cows were taken to the back pasture along Lover's Lane.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "What did the Avonlea school girls do with their lunches?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They always combined their lunches to share among everyone."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What would exclusively sharing tarts brand a student as?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "It would brand a student as awful mean."
+                    }
+                ]
+            }
+        ]
+    }
+]

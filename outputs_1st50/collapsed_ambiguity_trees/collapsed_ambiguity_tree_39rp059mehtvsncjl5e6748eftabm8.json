@@ -1,0 +1,118 @@
+{
+    "39rp059mehtvsncjl5e6748eftabm8": {
+        "PART_OF": {
+            "ambiguous": true,
+            "initial_question": "What larger whole does this belong to?",
+            "clarification_options": [
+                [
+                    "Western region",
+                    "@@start"
+                ],
+                [
+                    "named ranges",
+                    "@@start"
+                ]
+            ],
+            "clarification_question": "Wait, do you mean what larger whole the Western region belongs to, or the named mountain ranges?",
+            "user": {
+                "Western region": {
+                    "user_reply": "I was asking about the Western region, actually.",
+                    "ambiguous": false,
+                    "final_answer_text": "The Western region is part of the United States.",
+                    "FinalAnswer": [
+                        [
+                            "United States",
+                            "PART_OF"
+                        ]
+                    ]
+                },
+                "named ranges": {
+                    "user_reply": "I meant the named ranges.",
+                    "ambiguous": false,
+                    "final_answer_text": "The 77 named mountain ranges are all part of the Rocky Mountains.",
+                    "FinalAnswer": [
+                        [
+                            "Rocky Mountains",
+                            "PART_OF"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What is Maiasaura designated as in Montana?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Maiasaura is the Montana state fossil."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What is a nickname for the state of Montana?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Big Sky Country is a nickname for Montana."
+                }
+            ]
+        },
+        "DESIGNATED_AS": {
+            "ambiguous": true,
+            "initial_question": "What was actually designated?",
+            "clarification_options": [
+                [
+                    "ponderosa pine",
+                    "VOTED_FOR"
+                ],
+                [
+                    "western meadowlark",
+                    "SELECTED"
+                ]
+            ],
+            "clarification_question": "Are you asking about the ponderosa pine being designated, or the western meadowlark?",
+            "user": {
+                "ponderosa pine": {
+                    "user_reply": "The ponderosa pine, definitely.",
+                    "ambiguous": false,
+                    "final_answer_text": "The ponderosa pine was officially designated as Montana's state tree.",
+                    "FinalAnswer": [
+                        [
+                            "Montana state tree",
+                            "DESIGNATED_AS"
+                        ]
+                    ]
+                },
+                "western meadowlark": {
+                    "user_reply": "The western meadowlark, that one.",
+                    "ambiguous": false,
+                    "final_answer_text": "The western meadowlark was designated as the official state bird of Montana.",
+                    "FinalAnswer": [
+                        [
+                            "Montana state bird",
+                            "DESIGNATED_AS"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "What did Montana schoolchildren select?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Montana schoolchildren selected several Montana state symbols."
+                },
+                {
+                    "speaker": "user",
+                    "text": "When did Montana schoolchildren vote on the state tree?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Montana schoolchildren selected the state tree in a 1908 referendum."
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,25 @@
+root: 3zgvpd4g6thvng5j0gvlf0a9z1zzt3
+└── HAS_AGE
+    └── ❓ Initial Q: "How old are they?"
+        └── ❓ Clarification: "Do you mean Rudy Saldia's age or MJ's age?"
+            ├── 📜 Prior 1 Q: "What is Rudi's occupation?"
+            ├── 📜 Prior 1 A: "Rudi is a postman."
+            ├── 📜 Prior 2 Q: "What does a visitor see in Philadelphia?"
+            ├── 📜 Prior 2 A: "A visitor sees Rudi."
+            ├── 🗣️ Reply: "Rudy Saldia, I'm asking about him."
+            │   └── ✅ FINAL: "Rudy Saldia is 25 years old."
+            └── 🗣️ Reply: "MJ, the cat."
+                └── ✅ FINAL: "MJ is just 6 months old."
+
+└── LOCATED_IN
+    └── ❓ Initial Q: "Where exactly is that?"
+        └── ❓ Clarification: "Do you mean the location of the noisy streets of Philadelphia, or the drawer where MJ was born?"
+            ├── 📜 Prior 1 Q: "When was MJ born?"
+            ├── 📜 Prior 1 A: "MJ was born on April Fool's Day."
+            ├── 📜 Prior 2 Q: "How is MJ different from other cats?"
+            ├── 📜 Prior 2 A: "Unlike other cats, MJ comfortably rides on her owner's shoulder during his postal route."
+            ├── 🗣️ Reply: "The noisy streets of Philadelphia."
+            │   └── ✅ FINAL: "The noisy streets are in Philadelphia."
+            └── 🗣️ Reply: "The drawer, definitely."
+                └── ✅ FINAL: "The drawer MJ was born in is in Rudy Saldia's bedroom."
+

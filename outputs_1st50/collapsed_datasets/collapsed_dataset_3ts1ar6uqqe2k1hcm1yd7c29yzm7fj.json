@@ -1,0 +1,133 @@
+[
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "EARNED",
+        "ambiguous": true,
+        "ambiguous_user_question": "What did they make?",
+        "clarification_question": "Are you asking about the money Meng Zhaoxiang's team earned selling cakes, or what the students' parents earn to support them?",
+        "branches": [
+            {
+                "reply": "Meng Zhaoxiang's team",
+                "ambiguous": false,
+                "final_answer": "Meng Zhaoxiang's team spent 39.5 yuan on ingredients and got back 80 yuan from selling cakes, so they earned 80 yuan.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Into how many teams were the 800 students divided?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They were divided into 112 teams."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did the 800 students learn about leading happy lives?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They learned that their parents work hard to earn the money needed to lead happy lives."
+                    }
+                ]
+            },
+            {
+                "reply": "Students' parents, definitely",
+                "ambiguous": false,
+                "final_answer": "The students realized that their parents work hard to earn the money needed to lead happy lives.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "Into how many teams were the 800 students divided?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They were divided into 112 teams."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What did the 800 students learn about leading happy lives?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They learned that their parents work hard to earn the money needed to lead happy lives."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "LOCATED_AT",
+        "ambiguous": true,
+        "ambiguous_user_question": "Where did the team sell their stuff?",
+        "clarification_question": "Do you mean Huqi's team, at the Children Activity Centre, or Wang Yongyi's team, at the square?",
+        "branches": [
+            {
+                "reply": "Huqi's team",
+                "ambiguous": false,
+                "final_answer": "Huqi's team sold educational books right in front of the Children Activity Centre.",
+                "prior_turns": []
+            },
+            {
+                "reply": "Wang Yongyi's team",
+                "ambiguous": false,
+                "final_answer": "Wang Yongyi's team was selling ice cream in a square.",
+                "prior_turns": []
+            }
+        ]
+    },
+    {
+        "story_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj",
+        "target_relation": "MEMBER_OF",
+        "ambiguous": true,
+        "ambiguous_user_question": "Which team were you in?",
+        "clarification_question": "Wait, do you mean Meng Zhaoxiang's team, or Wang Yongyi's team?",
+        "branches": [
+            {
+                "reply": "I was in Meng Zhaoxiang's team.",
+                "ambiguous": false,
+                "final_answer": "Meng Zhaoxiang's team sold all their cakes in four hours, spending 39.5 yuan and earning 80 yuan.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "How many teams were the 800 students divided into?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The 800 students were divided into 112 teams."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What kind of lives do the 800 students have?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They have happy lives."
+                    }
+                ]
+            },
+            {
+                "reply": "Definitely Wang Yongyi's group.",
+                "ambiguous": false,
+                "final_answer": "Wang Yongyi's team sold ice cream and raised money for Project Hope, even getting a 100-yuan donation from a foreigner.",
+                "prior_turns": [
+                    {
+                        "speaker": "user",
+                        "text": "How many teams were the 800 students divided into?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "The 800 students were divided into 112 teams."
+                    },
+                    {
+                        "speaker": "user",
+                        "text": "What kind of lives do the 800 students have?"
+                    },
+                    {
+                        "speaker": "assistant",
+                        "text": "They have happy lives."
+                    }
+                ]
+            }
+        ]
+    }
+]

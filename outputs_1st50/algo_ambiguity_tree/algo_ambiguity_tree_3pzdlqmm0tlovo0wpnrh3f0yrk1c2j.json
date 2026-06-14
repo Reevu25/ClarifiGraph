@@ -1,0 +1,299 @@
+{
+    "3pzdlqmm0tlovo0wpnrh3f0yrk1c2j": {
+        "CLASSIFIED_AS": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Unix",
+                    "@@start"
+                ],
+                [
+                    "The Open Group",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Unix": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Unix",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Unix",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                },
+                "The Open Group": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "The Open Group",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Industry standards consortium",
+                            "CLASSIFIED_AS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "DEVELOPED": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Dennis Ritchie",
+                    "@@start"
+                ],
+                [
+                    "IBM",
+                    "@@start"
+                ],
+                [
+                    "Ken Thompson",
+                    "@@start"
+                ],
+                [
+                    "Microsoft",
+                    "@@start"
+                ],
+                [
+                    "Sun Microsystems",
+                    "@@start"
+                ],
+                [
+                    "University of California, Berkeley",
+                    "@@start"
+                ],
+                [
+                    "Apple",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Dennis Ritchie": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Dennis Ritchie",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "AT&T Unix",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "IBM": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "IBM",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "AIX",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "Ken Thompson": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Ken Thompson",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "AT&T Unix",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "Microsoft": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Microsoft",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Xenix",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "Sun Microsystems": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Sun Microsystems",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "Solaris",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "University of California, Berkeley": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "University of California, Berkeley",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "BSD",
+                            "DEVELOPED"
+                        ]
+                    ]
+                },
+                "Apple": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Apple",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "macOS",
+                            "DEVELOPED"
+                        ]
+                    ]
+                }
+            }
+        },
+        "VARIANT_OF": {
+            "ambiguous": false,
+            "currentPath": [],
+            "FinalAnswer": [
+                [
+                    "Unix",
+                    "VARIANT_OF"
+                ]
+            ]
+        },
+        "ABBREVIATED_AS": {
+            "ambiguous": true,
+            "clarificationOptions": [
+                [
+                    "Santa Cruz Operation",
+                    "@@start"
+                ],
+                [
+                    "Single UNIX Specification",
+                    "@@start"
+                ]
+            ],
+            "user": {
+                "Santa Cruz Operation": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Santa Cruz Operation",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "SCO",
+                            "ABBREVIATED_AS"
+                        ]
+                    ]
+                },
+                "Single UNIX Specification": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "Single UNIX Specification",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "SUS",
+                            "ABBREVIATED_AS"
+                        ]
+                    ]
+                }
+            }
+        },
+        "PERFORMS": {
+            "ambiguous": true,
+            "currentPath": [
+                [
+                    "shell scripting and command language",
+                    "##&first"
+                ]
+            ],
+            "clarificationOptions": [
+                [
+                    "shell scripting and command language",
+                    "PERFORMS"
+                ],
+                [
+                    "simple tools",
+                    "COMBINES"
+                ]
+            ],
+            "user": {
+                "shell scripting and command language": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "shell scripting and command language",
+                            "##&first"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "complex workflows",
+                            "PERFORMS"
+                        ]
+                    ]
+                },
+                "simple tools": {
+                    "ambiguous": false,
+                    "currentPath": [
+                        [
+                            "shell scripting and command language",
+                            "##&first"
+                        ],
+                        [
+                            "simple tools",
+                            "COMBINES"
+                        ]
+                    ],
+                    "FinalAnswer": [
+                        [
+                            "limited well-defined functions",
+                            "PERFORMS"
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+}

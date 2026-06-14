@@ -1,0 +1,61 @@
+{
+    "3r5f3lqfv2kfao0b4z9mlq4m150ozd": {
+        "KILLED": {
+            "ambiguous": true,
+            "initial_question": "Who was his victim?",
+            "clarification_options": [
+                [
+                    "Muzaffar Jung",
+                    "KILLED"
+                ],
+                [
+                    "Third Conspirator",
+                    "PURSUED"
+                ]
+            ],
+            "clarification_question": "Do you mean the victim of Muzaffar Jung or the victim of the Third Conspirator?",
+            "user": {
+                "Muzaffar Jung": {
+                    "user_reply": "It was Muzaffar Jung",
+                    "ambiguous": false,
+                    "final_answer_text": "Two conspirators were killed",
+                    "FinalAnswer": [
+                        [
+                            "Two Conspirators",
+                            "KILLED"
+                        ]
+                    ]
+                },
+                "Third Conspirator": {
+                    "user_reply": "Third Conspirator definitely",
+                    "ambiguous": false,
+                    "final_answer_text": "Muzaffar Jung was killed",
+                    "FinalAnswer": [
+                        [
+                            "Muzaffar Jung",
+                            "KILLED"
+                        ]
+                    ]
+                }
+            },
+            "prior_turns": [
+                {
+                    "speaker": "user",
+                    "text": "Against whom did the chiefs plot?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "The chiefs plotted against Nazir Jung."
+                },
+                {
+                    "speaker": "user",
+                    "text": "What is the title of Chapter 6?"
+                },
+                {
+                    "speaker": "assistant",
+                    "text": "Chapter 6 is titled The Arrival Of Clive."
+                }
+            ]
+        }
+    }
+}
