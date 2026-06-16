@@ -99,6 +99,93 @@ Phase 4 assigned role labels ("Narrator", "Father") to entity nodes for readabil
 
 ---
 
+## OIE Pipeline (script)
+
+The notebook (`New_OIE.ipynb`) has been refactored into a runnable Python package,
+`oie_pipeline/`, with one module per pipeline step plus a CLI (`run.py`). The
+**canonical labeling** step is removed (see "Canonical Labeling — Removed" above); the
+pipeline runs four stages: coreference → triple extraction → entity resolution →
+relation canonicalization, then exports an adjacency list per story.
+
+### Package layout
+
+```
+oie_pipeline/
+  config.py                    # env-var loading, model + threshold defaults
+  llm.py                       # OpenRouterLLM adapter
+  embeddings.py                # LocalEmbeddings (S-BERT)
+  text_utils.py                # clean_text + negation/blacklist helpers
+  coreference.py               # Step 0  CoreferenceResolver
+  triple_extraction.py         # Step 1  DirectOIEExtractor
+  entity_resolution.py         # Step 2  EntityResolverV3
+  relation_canonicalization.py # Step 3  RelationCanonicalizerV3
+  pipeline.py                  # CoQAHybridPipeline (single shared LLM)
+  io_utils.py                  # load_stories / incremental save + resume
+  visualize.py                 # optional vis.js HTML graph
+run.py                         # CLI entry point
+```
+
+### Setup
+
+```bash
+pip install -r requirements-oie.txt   # minimal direct deps for the script
+cp .env.example .env                   # then fill in your keys
+```
+
+Credentials and tunables are read from the environment (a `.env` file is auto-loaded).
+Required: `OPENROUTER_API_KEY`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`.
+
+> ⚠️ The old notebook had API keys committed in it. Treat those as compromised and
+> **rotate the OpenRouter key and Neo4j password.** The script never hardcodes secrets.
+
+### Running
+
+```bash
+python run.py --input stories.jsonl                       # full pipeline
+python run.py --input stories.jsonl --model deepseek/deepseek-chat-v3-0324 --free
+python run.py --input stories.jsonl --limit 2 --visualize # smoke-test 2 stories + HTML
+python run.py --input stories.jsonl --no-coref --no-relation-canon
+```
+
+| Flag | Purpose |
+|---|---|
+| `--input PATH` | Stories file (`.jsonl` / `.json` / `.csv`). **Required.** |
+| `--model NAME` | OpenRouter model id (default `qwen/qwen3.7-max`). |
+| `--free` | Use the model's free tier (appends `:free`) — no-cost runs. |
+| `--output-dir DIR` | Output folder. Default `Abg-CoQA-<model>` (e.g. `Abg-CoQA-qwen3.7-max`). |
+| `--ids-file PATH` | Text file with one story id per line. If present, process exactly those ids (capped by `--limit`). If absent/missing, fall back to random sampling. |
+| `--limit N` | Max stories to process. With `--ids-file`: caps the matched ids. Without it: random-sample N (or use all if N ≥ dataset size). |
+| `--seed N` | Random seed for sampling when no `--ids-file`. Default 42 (keeps the sampled subset stable across resumed runs). |
+| `--sleep S` | Pause S seconds between stories to dodge rate limits. Default: 0. |
+| `--no-coref` / `--no-entity-resolution` / `--no-relation-canon` | Skip that stage. |
+| `--visualize` | Save one interactive HTML graph per story (needs `pyvis`). |
+
+Output is written incrementally to `<output-dir>/coqa_abg_kg.json` as
+`{ story_id: { source: [[target, relation], ...] } }`. Re-running **resumes** (skips
+completed ids) and **retries** any records previously saved with an `error`.
+
+### Input format
+
+Each **row is one independent story**. The only required field is the story text:
+
+```json
+{"id": "story_001", "story": "When I was little, my father..."}
+{"id": "story_002", "story": "The old man sat on the porch..."}
+```
+
+- `.jsonl` — one such object per line (recommended)
+- `.json` — an array of such objects (also accepts `{"data": [...]}` or an `{id: story}` map)
+- `.csv` — a header row with a `story` column (and optionally `id`)
+
+`id` is optional; the row index is used if it's missing.
+
+**Different column names?** If your text lives in `passage`/`context`, or your id is
+`story_id`, edit the single block marked `# >>> EDIT HERE` (the `STORY_FIELDS` /
+`ID_FIELDS` tuples) in `oie_pipeline/io_utils.py` — that's the one place that maps your
+columns to `{id, story}`.
+
+---
+
 ## References
 
 - Angeli, G., Premkumar, M. J. M., & Manning, C. D. (2015). Leveraging Linguistic Structure For Open Domain Information Extraction. *ACL 2015 (Stanford OpenIE)*. https://nlp.stanford.edu/pubs/2015angeli-openie.pdf
