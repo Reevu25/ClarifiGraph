@@ -960,6 +960,10 @@ def run_step2b(
             story_text=story_text,
             llm_client=llm_client,
             verbose=True,
+            # Make the answer-aware opening question prior-turn-aware so its
+            # referring expression can't be captured by a prior-turn entity
+            # (the distractor-capture failure the judge below also backstops).
+            prior_turns_by_relation=prior_turns_by_relation,
         )
 
         ordered_tree = result["ordered_tree"]
