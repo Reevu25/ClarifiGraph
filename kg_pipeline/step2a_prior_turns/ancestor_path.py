@@ -156,9 +156,15 @@ def find_shared_context_edges(
        competing subjects* (nodes that can reach every branch). Mentioning a
        shared ancestor cannot pick a branch, so these are the most coherent
        neutral context.
-    2. **Anywhere else** — any other admissible graph edge. Prior turns need not
-       be linked to the ambiguity node, so when shared ancestors run dry we fall
-       back to unrelated-but-neutral facts rather than fabricate leaky context.
+    2. **Anywhere else** — any other admissible graph edge, **spread across
+       distinct source entities** (one edge per source per pass). Prior turns need
+       not be linked to the ambiguity node, so when shared ancestors run dry we
+       fall back to unrelated-but-neutral facts rather than fabricate leaky
+       context. Spreading matters: piling all K facts onto a single sibling entity
+       (e.g. the alphabetically-first film "50/50") makes that entity the dominant
+       antecedent that the opening question's demonstrative ("that film") binds to,
+       collapsing the ambiguity. One fact each from two unrelated entities denies
+       any single distractor that salience.
 
     Returns at most ``k`` edges; may return fewer (or none), in which case the
     caller should degrade to K=0 for this relation.
@@ -194,6 +200,19 @@ def find_shared_context_edges(
                 return
             _admit(node, edge[1], edge[0])
 
+    def _emit_one_forward(node: str) -> bool:
+        """Admit at most ONE not-yet-seen forward edge from ``node``. Returns
+        whether an edge was added — drives the round-robin spread in phase 2."""
+        for edge in sorted(
+            (e for e in forward_graph.get(node, []) if isinstance(e, list) and len(e) >= 2),
+            key=lambda e: (str(e[1]), str(e[0])),
+        ):
+            if len(edges) >= k:
+                return False
+            if _admit(node, edge[1], edge[0]):
+                return True
+        return False
+
     # 1. Shared ancestors of every competing subject (the "above the fork" set).
     ancestor_sets = [
         _all_ancestors(reverse_graph, subject)
@@ -208,13 +227,21 @@ def find_shared_context_edges(
                 break
             _emit_forward(node)
 
-    # 2. Fallback — any other admissible edge (prior turns may be unlinked).
+    # 2. Fallback — any other admissible edge (prior turns may be unlinked),
+    #    spread one-per-source across distinct entities so no single sibling
+    #    distractor dominates. Multiple passes pick up a second edge from an
+    #    entity only after every other entity has contributed one.
     if len(edges) < k:
-        for source in sorted(forward_graph.keys()):
-            if len(edges) >= k:
-                break
-            if _mentions_forbidden(source, forbidden):
-                continue
-            _emit_forward(source)
+        fallback_sources = [
+            s for s in sorted(forward_graph.keys()) if not _mentions_forbidden(s, forbidden)
+        ]
+        progressed = True
+        while len(edges) < k and progressed:
+            progressed = False
+            for source in fallback_sources:
+                if len(edges) >= k:
+                    break
+                if _emit_one_forward(source):
+                    progressed = True
 
     return edges

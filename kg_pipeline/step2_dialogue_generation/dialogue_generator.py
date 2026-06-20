@@ -168,7 +168,7 @@ You are a dataset generation system. Output ONLY one JSON object.
 
 Context (story):
 {story}
-
+{prior_section}
 The user is about to ask one opening question. Depending on which entity they
 mean, the question resolves to a different answer. Here is each candidate
 (its subject and the answer that branch resolves to) for the relation "{rel}":
@@ -176,6 +176,19 @@ mean, the question resolves to a different answer. Here is each candidate
 
 Task:
 Write the SINGLE opening question the user most naturally asks, such that:
+- It is SPOKEN BY THE USER, in the first person, as their own naturally
+  under-specified request for information. It is the question that TRIGGERS a
+  clarification, NOT a question that asks the user to clarify.
+  * CORRECT (user asking): "What genre is the movie?" / "How much did it earn?" /
+    "When did one of the other films open?"
+  * WRONG (assistant addressing the user): "Which movie's genre are you asking
+    about?" / "Could you clarify what you mean?" / "Do you mean X or Y?"
+  Therefore the question MUST NOT contain "you", "your", "are you asking",
+  "could you", "do you mean", "would you like", or any phrasing that addresses
+  the listener — the user is the speaker, not the addressee.
+- It must NOT reference the source text itself: no "the story", "the article",
+  "the piece", "mentioned", "according to". A real person asking would not say
+  these.
 - EACH candidate above is a valid answer to it (the question fits every branch,
   it does not describe only one of them).
 - It is GROUNDED in the story: do NOT invent any object, place, person, or thing
@@ -183,7 +196,7 @@ Write the SINGLE opening question the user most naturally asks, such that:
   story, do not pretend one does.
 - It stays ambiguous about WHICH candidate is meant: do NOT name a specific
   subject or reveal a specific answer.
-- It reads as one short, natural question. Do NOT use the raw relation name
+{prior_rules}- It reads as one short, natural question. Do NOT use the raw relation name
   "{rel}". Do NOT start with "I".
 
 Also judge: are the candidates' answers genuinely DIFFERENT from each other, so
@@ -386,11 +399,28 @@ Output rules:
             summary.append((str(option_key), self._resolved_objects(child)))
         return summary
 
-    @staticmethod
-    def _validate_initial_question(text: Any) -> Optional[str]:
+    # Phrasings that betray the opener is an ASSISTANT turn (addressing the user)
+    # rather than the USER's own under-specified question, or that reference the
+    # source text. The opening turn must be spoken by the user and read as a real
+    # person's request, so any of these → reject and fall back. Matched
+    # case-insensitively with word boundaries on a lowercased copy.
+    _OPENER_FORBIDDEN_PATTERNS = (
+        r"\byou\b", r"\byour\b", r"\byou're\b",          # addresses the listener
+        r"\bare you asking\b", r"\bdo you mean\b",        # explicit clarify-the-user phrasing
+        r"\bcould you\b", r"\bwould you\b", r"\bcan you\b",
+        r"\bwould you like\b",
+        r"\bthe story\b", r"\bthe article\b", r"\bthe piece\b",  # references the source text
+        r"\baccording to\b", r"\bmentioned\b",
+    )
+
+    @classmethod
+    def _validate_initial_question(cls, text: Any) -> Optional[str]:
         """Accept the model's question only if it meets the downstream contract:
-        a single non-empty line ending in exactly one '?', no quotes. Returns the
-        cleaned question, or ``None`` if it should be rejected (caller falls back).
+        a single non-empty line ending in exactly one '?', no quotes, AND it reads
+        as the user's own under-specified question — not an assistant turn that
+        asks the user to clarify, and not a turn that references the source text.
+        Returns the cleaned question, or ``None`` if it should be rejected (caller
+        falls back to the relation-only generator).
         """
         if not isinstance(text, str):
             return None
@@ -399,14 +429,40 @@ Output rules:
             return None
         if '"' in q or "'" in q:
             return None
+        lowered = q.lower()
+        if any(re.search(pat, lowered) for pat in cls._OPENER_FORBIDDEN_PATTERNS):
+            return None
         return q
+
+    @staticmethod
+    def _format_prior_turns_block(prior_turns: Optional[List[Dict[str, str]]]) -> str:
+        """Render prior Q/A turns as ``User: ... / Assistant: ...`` lines (or "")."""
+        lines: List[str] = []
+        for turn in prior_turns or []:
+            if not isinstance(turn, dict):
+                continue
+            speaker = str(turn.get("speaker", "")).strip().lower()
+            role = "User" if speaker == "user" else "Assistant"
+            text = str(turn.get("text", "")).strip()
+            if text:
+                lines.append(f"{role}: {text}")
+        return "\n".join(lines)
 
     def llm_initial_question_aware(
         self,
         relation: str,
         node: Dict[str, Any],
+        prior_turns: Optional[List[Dict[str, str]]] = None,
     ) -> Tuple[str, bool, str]:
         """Generate an answer-aware initial question for an ambiguous root node.
+
+        When ``prior_turns`` are supplied (K≥1), the question is generated
+        *prior-turn-aware*: the model is shown the turns that will precede the
+        opening question and instructed not to let any referring expression bind
+        to an entity named in them (which would silently resolve the ambiguity by
+        coreference — the "distractor capture" failure). Without that guard a bare
+        demonstrative like "that film" attaches to the prior-turn topic instead of
+        ranging over the competing subjects.
 
         Returns ``(question, genuinely_ambiguous, reason)``. Falls back to the
         relation-only :meth:`llm_initial_question` (and ``genuinely_ambiguous=True``)
@@ -423,9 +479,33 @@ Output rules:
             f'- subject "{subject}" -> answer: {", ".join(answers) if answers else "(unresolved)"}'
             for subject, answers in branches
         )
+
+        prior_block = self._format_prior_turns_block(prior_turns)
+        if prior_block:
+            prior_section = (
+                "\nPrior conversation turns (these come immediately BEFORE the "
+                "opening question the user is about to ask):\n" + prior_block + "\n"
+            )
+            prior_rules = (
+                '- CRITICAL: the opening question comes RIGHT AFTER the prior turns '
+                'above, which discuss one or more specific named entities. Your '
+                'question MUST NOT be readable as being about any entity named in '
+                'those prior turns. Do NOT use a bare demonstrative or pronoun '
+                '("that film", "this book", "it", "that one") whose nearest '
+                'antecedent would be an entity from the prior turns — that silently '
+                'resolves the reference by coreference and destroys the ambiguity. '
+                'Instead scope the reference across the whole candidate set (e.g. '
+                '"one of the other books", "another of those films"), so '
+                'it stays ambiguous about which candidate is meant.\n'
+            )
+        else:
+            prior_section = ""
+            prior_rules = ""
+
         self.llm_call_count += 1
         prompt = self.INITIAL_QUESTION_AWARE_TEMPLATE.format(
             story=self.story_text, rel=rel_readable, branches=branch_lines,
+            prior_section=prior_section, prior_rules=prior_rules,
         )
         raw = gemini_llm_call(
             self.model,
@@ -542,6 +622,7 @@ Output rules:
         self,
         relations: Iterable[str],
         story_relations: Optional[Dict[str, Any]] = None,
+        prior_turns_by_relation: Optional[Dict[str, Dict[str, List[Dict[str, str]]]]] = None,
     ) -> QuestionBank:
         """Build the per-relation question bank.
 
@@ -554,10 +635,17 @@ Output rules:
         caller can drop them. Inner-edge relations (not top-level) keep the
         relation-only generation; their initial question is never used as a
         dialogue's opening turn.
+
+        ``prior_turns_by_relation`` (``{relation: {branch_source: turns}}``, from
+        Step 2a) makes the answer-aware question *prior-turn-aware*: the branch-
+        independent prior block for a relation is passed in so the opening question
+        is built to stay ambiguous given those turns (no demonstrative captured by
+        a prior-turn entity).
         """
         question_bank: QuestionBank = {}
         relation_list = list(relations)
         story_relations = story_relations or {}
+        prior_turns_by_relation = prior_turns_by_relation or {}
         self.flagged_unambiguous_relations = set()
         self._log(f"Building question bank for {len(relation_list)} relations")
 
@@ -565,8 +653,11 @@ Output rules:
             self._log(f"[QuestionBank] ({index}/{len(relation_list)}) relation '{relation}'")
             root_node = story_relations.get(relation)
             if isinstance(root_node, dict) and root_node.get("ambiguous") is True:
+                # Prior turns are branch-independent — grab the one shared block.
+                branch_map = prior_turns_by_relation.get(relation) or {}
+                prior_block = next((t for t in branch_map.values() if t), None)
                 initial_question, genuinely_ambiguous, reason = self.llm_initial_question_aware(
-                    relation, root_node,
+                    relation, root_node, prior_turns=prior_block,
                 )
                 if not genuinely_ambiguous:
                     self.flagged_unambiguous_relations.add(relation)
@@ -942,6 +1033,7 @@ def run_story_pipeline(
     dotenv_path: Optional[str] = None,
     verbose: bool = True,
     llm_client: Optional[Any] = None,
+    prior_turns_by_relation: Optional[Dict[str, Dict[str, List[Dict[str, str]]]]] = None,
 ) -> Dict[str, Any]:
     def log(message: str) -> None:
         if verbose:
@@ -976,7 +1068,11 @@ def run_story_pipeline(
     )
     log("Starting question bank generation")
     story_relations = story_ambiguity_tree.get(story_id, {})
-    question_bank = helper.build_question_bank_llm(relations, story_relations=story_relations)
+    question_bank = helper.build_question_bank_llm(
+        relations,
+        story_relations=story_relations,
+        prior_turns_by_relation=prior_turns_by_relation,
+    )
 
     # Drop relations the answer-aware pass judged not genuinely ambiguous (every
     # branch resolves to the same answer) before generating any dialogue, so they
