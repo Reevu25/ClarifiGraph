@@ -15,8 +15,10 @@ Examples
 
     # Toggle stages off:
     python run.py --input stories.jsonl --no-coref --no-relation-canon
-Use this : python run.py --input .\coqa_abg_train.json --ids-file .\story_ids_batch_combined_no.txt --model "openrouter/owl-alpha" --output-dir Owl_A --limit 2 --visualize
+    python run.py --input .\coqa_abg_train.json --ids-file .\story_ids_batch_combined_no.txt --model "openrouter/owl-alpha" --output-dir Owl_A --limit 2 --visualize
 Input format & credentials: see the "OIE Pipeline (script)" section in README.md.
+
+USE THIS : python run.py --input coqa_abg_ambiguous_stories.json --ids-file .\story_ids_batch_combined_no.txt --model "qwen/qwen3.7-max" --output-dir Abg-CoQA-Final_Qwen_3.7_Max --limit 100
 """
 
 import argparse
