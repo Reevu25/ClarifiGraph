@@ -200,9 +200,23 @@ Final answers should be informative sentences that a knowledgeable person would 
 Sometimes the pipeline's clarification questions are semantically wrong for the relation being discussed.
 
 ✗ BAD (LOCATED_IN relation): "Are you asking about the family connections of Eunice Kennedy Shriver?"
-✓ GOOD (LOCATED_IN relation): "Are you asking where Eunice Kennedy Shriver's events took place, or where Maria Shriver was?"
+✓ GOOD (LOCATED_IN relation): "Do you mean Eunice Kennedy Shriver or Maria Shriver?"
 
-If a clarification question mentions concepts from a DIFFERENT relation, rewrite it to be about the correct relation.
+If a clarification question mentions concepts from a DIFFERENT relation, rewrite it to be about the correct relation — but still name the options BY NAME ONLY (see Problem 5).
+
+### Problem 5: Clarification Questions Must Name Options BY NAME ONLY
+The clarification question's ONLY job is to ask which option the user meant. It must list the option names and NOTHING else — no descriptor, no role, no relative clause, and it must NEVER reveal or hint at any option's answer. Do not let a natural-sounding rewrite smuggle the answer into the question.
+
+✗ BAD: "Do you mean Silas Watson, who's Kenneth's guardian, or Kenneth Forbes, who's friends with the girls?"
+✓ GOOD: "Do you mean Silas Watson or Kenneth Forbes?"
+
+✗ BAD: "Do you mean Ormsgill speaking to Nares, or Nares speaking to Ormsgill?"
+✓ GOOD: "Do you mean Ormsgill or Nares?"
+
+✗ BAD: "Are you talking about the Dominican Republic Embassy that didn't answer phone calls, or the Venezuelan Embassy that never responded?"
+✓ GOOD: "Do you mean the Dominican Republic Embassy or the Venezuelan Embassy?"
+
+Use the SAME option names already present in the question (the `"user"` keys / `"clarification_options"`); just strip any descriptor or answer-leaking clause. Keep it one short, natural sentence.
 
 ### Problem 4: Contextual Irrelevance & Inaccuracy
 - Verify EVERY final answer against the story text.

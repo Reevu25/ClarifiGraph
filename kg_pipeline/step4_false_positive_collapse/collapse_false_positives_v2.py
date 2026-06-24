@@ -295,13 +295,15 @@ DROP an option (keep=false) ONLY when it is clearly spurious — any of:
 1. MISLABELLED — the answer is actually about a DIFFERENT entity than the option names (the named entity did not perform the action/relation being asked about).
 2. DUPLICATE — its answer means the same thing as another kept option's answer (same entity, same fact). Keep just one; drop the rest.
 3. NOT GROUNDED — the story does not support the named entity being an answer to THIS question; it was dragged in incidentally and does not itself satisfy the relation.
+4. REFLEXIVE / DEGENERATE — the option only "answers" the question by re-reading its referent as an entity already named in the question itself, producing a trivial restatement rather than a real competing reading. Example: for "Where did that happen?" an option "where <Place> is" whose answer is just "<Place> is in <Country>" — that treats the place named in the answer as the thing being located, instead of the event the question is about. Such an option is not a genuine alternative reading and should be dropped.
 
 KEEP an option (keep=true) when the named entity genuinely and distinctly satisfies the question in the story — even a different person, a related-but-distinct event, or an answer reached through several steps. Multi-step but genuine answers are valid and must be kept.
 
 RULES:
 - WHEN IN DOUBT, KEEP. Do not drop a genuine distinct answer just because it is surprising.
 - Never drop so many that fewer than 2 genuine options remain, UNLESS the options truly all collapse to one single answer.
-- If you drop any option, rewrite the clarification question so it names ONLY the kept options and reads naturally. If you drop none, return the question unchanged.
+- If you drop any option, rewrite the clarification question so it names ONLY the kept options. If you drop none, return the question unchanged.
+- The rewritten clarification question MUST name the kept options BY NAME ONLY — bare entity names, nothing else. Do NOT append any descriptor, role, relative clause, or any part of an option's answer (no "X, who is …", no "X that did …"). It must NOT reveal or hint at any option's answer. Phrase it like "Do you mean X or Y?".
 
 Return ONLY this JSON:
 ```json
@@ -416,6 +418,185 @@ def prune_spurious_options(
     return kept, rewritten
 
 
+# ── Same-fact answer-equivalence collapse ────────────────────────────────────
+#
+# `prune_spurious_options` is deliberately conservative and keeps every genuine,
+# distinct answer — including two *different people* who each satisfy the relation.
+# But sometimes the branches resolve to answers that convey the SAME underlying
+# fact or event, just phrased from different grammatical subjects:
+#   • LACK     — "Amerli has no electricity"      vs "the residents are without electricity"
+#   • ATTACKED — "Tom was attacked by Lew Flapp"   vs "Lew Flapp was attacked by Tom"  (one mutual fight)
+#   • DEFENDED — "he defended his conservative record" vs "the adviser defended that record"
+#   • PROHIBITS— "no texting during meals" (Linda) vs "no texting during meals" (Gary)
+# In each case the asker learns the same thing whichever option they pick, so the
+# "ambiguity" is spurious. This pass groups options whose answers mean the same
+# fact/event, keeps one representative per group, and — if everything collapses to
+# a single group — turns the node into one plain answer (the relation is then
+# dropped as not genuinely ambiguous). It is strictly about ANSWER equivalence,
+# not subject identity: genuinely distinct answers (Janis Joplin vs Jimi Hendrix,
+# both "career shortened by addiction" but about different people and different
+# facts) are KEPT.
+
+EQUIVALENT_ANSWER_PROMPT = """You are auditing the options offered for an ambiguous question to find options that, despite different wording, lead to ANSWERS THAT MEAN THE SAME THING — so the user would learn the same fact whichever they picked.
+
+## STORY
+{story}
+
+## THE ORIGINAL (AMBIGUOUS) QUESTION
+"{initial_question}"
+
+## CLARIFICATION THE SYSTEM ASKED
+"{clarification_question}"
+
+## OPTIONS — each with the answer that would be given if the user picked it
+{options_block}
+
+## YOUR TASK
+Partition the options into GROUPS. Put two options in the SAME group ONLY when their answers convey the SAME underlying fact or event — i.e. a reader who asked the original question would gain no new information by distinguishing them. This includes:
+1. SAME ENTITY at different granularity or named differently (a town vs "its residents"; a person vs "he").
+2. ONE EVENT OR RELATION described from two sides — the SAME pair of entities in a single relation, only with the roles/direction swapped (X attacked Y vs Y was attacked by X; "Ormsgill spoke to Nares" vs "Nares spoke to Ormsgill"; X married Y vs Y married X). This is the same single fact viewed from either end, NOT two competing answers — the only thing that differs is which participant is named first. Whenever two options' answers describe the same relation over the SAME set of participants with the direction merely flipped, GROUP THEM. The opening question ("Who was he talking to?") cannot encode that direction, so the two are not genuinely distinct referents.
+3. SAME FACT restated (both answers assert the same core fact, even if one adds a minor detail).
+
+Keep options in SEPARATE groups when their answers are genuinely different facts — most importantly, when they are about DIFFERENT PEOPLE OR THINGS that each independently satisfy the question (e.g. Janis Joplin vs Jimi Hendrix both having careers shortened by addiction: two different people, two different facts — DO NOT group).
+
+RULES:
+- BE CONSERVATIVE. When unsure whether two answers are the same fact, put them in SEPARATE groups.
+- For each group, pick the representative whose answer is the MOST COMPLETE (longest, most informative).
+- If every option ends up in its own group (nothing is equivalent), return each as a singleton group.
+- If you merge any options, rewrite the clarification question so it names ONLY the representatives. If nothing merges, return the question unchanged.
+- The rewritten clarification question MUST name the representatives BY NAME ONLY — bare entity names, nothing else. Do NOT append any descriptor, role, relative clause, or any part of an option's answer. It must NOT reveal or hint at any option's answer. Phrase it like "Do you mean X or Y?".
+
+Return ONLY this JSON:
+```json
+{{
+    "groups": [
+        {{"options": ["<entity exactly as written above>", "..."], "representative": "<one of those entities>", "reason": "one short sentence"}}
+    ],
+    "rewritten_clarification_question": "..."
+}}
+```
+"""
+
+
+def collapse_equivalent_answers(
+    model: Any,
+    story_text: str,
+    node: Dict[str, Any],
+    relation_name: str,
+) -> tuple:
+    """Group a resolved ambiguous node's options by ANSWER equivalence (same
+    underlying fact/event) and keep one representative per group.
+
+    Returns ``(kept_keys, rewritten_clarification_question)`` when at least two
+    options collapse into one group, or ``(None, None)`` to keep everything as-is
+    (also the safe response on any parse/validation failure). ``kept_keys``
+    preserves the original option order.
+    """
+    options = node.get("clarification_options")
+    user_branches = node.get("user")
+    if not isinstance(options, list) or not isinstance(user_branches, dict) or len(options) < 2:
+        return None, None
+
+    prompt = EQUIVALENT_ANSWER_PROMPT.format(
+        story=story_text,
+        initial_question=node.get("initial_question", "") or "",
+        clarification_question=node.get("clarification_question", "") or "",
+        options_block=_options_with_answers_block(node),
+    )
+    response_text = llm_call(
+        model,
+        prompt,
+        label=f"Collapse equivalent answers for '{relation_name}'",
+    )
+    result = _parse_json_block(response_text)
+    if not isinstance(result, dict):
+        print(f"      ⚠ Could not parse equivalence response — keeping all options", flush=True)
+        return None, None
+
+    groups = result.get("groups")
+    if not isinstance(groups, list) or not groups:
+        return None, None
+
+    option_keys = _option_keys(options)
+    kept: List[str] = []
+    seen_members: set = set()
+    merged_any = False
+    for group in groups:
+        if not isinstance(group, dict):
+            continue
+        members_raw = group.get("options")
+        members = [
+            m for m in (
+                _match_option_key(str(o), option_keys)
+                for o in (members_raw if isinstance(members_raw, list) else [])
+            ) if m is not None
+        ]
+        if not members:
+            continue
+        rep = _match_option_key(str(group.get("representative", "")), option_keys)
+        if rep is None or rep not in members:
+            rep = members[0]
+        if len(members) > 1:
+            merged_any = True
+        for m in members:
+            seen_members.add(m)
+        if rep not in kept:
+            kept.append(rep)
+
+    # If the LLM omitted some options from every group, keep them (conservative).
+    for k in option_keys:
+        if k not in seen_members and k not in kept:
+            kept.append(k)
+
+    if not merged_any or len(kept) >= len(option_keys):
+        return None, None
+    if not kept:
+        return None, None
+
+    # Preserve original option order.
+    kept_ordered = [k for k in option_keys if k in kept]
+    rewritten = result.get("rewritten_clarification_question")
+    rewritten = rewritten.strip() if isinstance(rewritten, str) and rewritten.strip() else None
+    return kept_ordered, rewritten
+
+
+def _apply_kept_keys(
+    node: Dict[str, Any],
+    user_branches: Dict[str, Any],
+    options: List[Any],
+    kept_keys: List[str],
+    rewritten_cq: Optional[str],
+    label: str,
+) -> tuple:
+    """Apply a ``(kept_keys, rewritten_cq)`` decision from a pruning/equivalence
+    pass to ``node``.
+
+    Returns ``(collapsed, node, user_branches, options)``. When ``collapsed`` is
+    not ``None`` the node fully collapsed to a single answer and the caller should
+    return it immediately. Otherwise ``node``/``user_branches``/``options`` are the
+    updated (dropped-option) structures to keep processing.
+    """
+    dropped = [k for k in user_branches.keys() if k not in kept_keys]
+    print(f"      ✂ {label}: dropped {len(dropped)} option(s): {dropped}", flush=True)
+
+    if len(kept_keys) == 1:
+        print(
+            f"      ↓ One genuine option remains ('{kept_keys[0]}') — collapsing to a single answer",
+            flush=True,
+        )
+        return _collapse_to_single_answer(node, user_branches.get(kept_keys[0], {})), node, user_branches, options
+
+    new_user = {k: user_branches[k] for k in kept_keys if k in user_branches}
+    new_options = [
+        opt for opt in options
+        if (opt[0] if isinstance(opt, list) and opt else opt) in kept_keys
+    ]
+    node = {**node, "user": new_user, "clarification_options": new_options}
+    if rewritten_cq:
+        node["clarification_question"] = rewritten_cq
+    return None, node, new_user, new_options
+
+
 def _collapse_to_single_answer(node: Dict[str, Any], survivor: Dict[str, Any]) -> Dict[str, Any]:
     """Turn an ambiguous node into a plain answer carrying the single surviving
     branch's answer (used when pruning leaves exactly one genuine option). Drops
@@ -527,21 +708,27 @@ def walk_and_collapse(
     # of a genuine ambiguity intact.
     kept_keys, rewritten_cq = prune_spurious_options(model, story_text, node, relation_name)
     if kept_keys is not None:
-        dropped = [k for k in user_branches.keys() if k not in kept_keys]
-        print(f"      ✂ Pruned {len(dropped)} spurious option(s): {dropped}", flush=True)
-
-        if len(kept_keys) == 1:
+        collapsed, node, user_branches, options = _apply_kept_keys(
+            node, user_branches, options, kept_keys, rewritten_cq, "Pruned spurious"
+        )
+        if collapsed is not None:
             # Only one genuine answer survives — there is nothing left to clarify.
-            print(f"      ↓ One genuine option remains ('{kept_keys[0]}') — collapsing to a single answer", flush=True)
-            return _collapse_to_single_answer(node, user_branches.get(kept_keys[0], {}))
+            return collapsed
 
-        new_user = {k: user_branches[k] for k in kept_keys if k in user_branches}
-        new_options = [opt for opt in options if (opt[0] if isinstance(opt, list) and opt else opt) in kept_keys]
-        node = {**node, "user": new_user, "clarification_options": new_options}
-        if rewritten_cq:
-            node["clarification_question"] = rewritten_cq
-        user_branches = new_user
-        options = new_options
+    # Same-fact equivalence collapse: group options whose answers convey the SAME
+    # underlying fact/event (a town vs its residents, one mutual event from both
+    # sides, the same fact restated) and keep one representative each. Genuinely
+    # distinct answers (different people/facts) are kept. If everything collapses
+    # to a single group the node becomes one plain answer and the relation is
+    # dropped downstream as not genuinely ambiguous.
+    if isinstance(options, list) and len(options) >= 2:
+        kept_keys, rewritten_cq = collapse_equivalent_answers(model, story_text, node, relation_name)
+        if kept_keys is not None:
+            collapsed, node, user_branches, options = _apply_kept_keys(
+                node, user_branches, options, kept_keys, rewritten_cq, "Collapsed equivalent answers"
+            )
+            if collapsed is not None:
+                return collapsed
 
     result = check_false_positive(model, story_text, node, relation_name)
     verdict = result.get("verdict", "TRUE_AMBIGUITY")

@@ -160,9 +160,15 @@ Output rules:
     # describe only one branch, or whose answer is unrelated to the branches.
     # This variant is given every branch as "subject -> answer" so the question
     # is constrained to be one that EACH branch genuinely answers, grounded only
-    # in story entities. It also judges whether the branches are genuinely
-    # distinguishable (different real answers) — when they all collapse to the
-    # same answer there is no real ambiguity to ask about.
+    # in story entities. It also makes two ambiguity judgments: (a) whether the
+    # branches are genuinely distinguishable (different real answers) — when they
+    # all collapse to one answer there is nothing to be ambiguous about; and
+    # (b) whether the OPENING QUESTION AS PHRASED is referentially ambiguous given
+    # the story, i.e. a reader honestly couldn't tell which candidate is meant.
+    # Judgment (b) catches the "Who's he?" / "What kind of country is it?" failures
+    # where a pronoun/demonstrative is captured by one salient story entity even
+    # though the branch answers differ. A false (b) triggers one re-craft attempt
+    # (see _RECRAFT_RULES); if that also fails the relation is dropped.
     INITIAL_QUESTION_AWARE_TEMPLATE = """
 You are a dataset generation system. Output ONLY one JSON object.
 
@@ -199,14 +205,39 @@ Write the SINGLE opening question the user most naturally asks, such that:
 {prior_rules}- It reads as one short, natural question. Do NOT use the raw relation name
   "{rel}". Do NOT start with "I".
 
-Also judge: are the candidates' answers genuinely DIFFERENT from each other, so
-that the question is truly ambiguous? If every candidate resolves to essentially
-the SAME answer, it is NOT genuinely ambiguous.
+Also make TWO separate judgments about the question you wrote:
+
+1. "answers_differ": Are the candidates' answers genuinely DIFFERENT from each
+   other? If every candidate resolves to essentially the SAME answer, set this
+   false (there is nothing to be ambiguous about). ALSO set this false when the
+   candidates are just the SAME relation over the SAME pair of entities with the
+   direction/roles merely SWAPPED — e.g. "Ormsgill spoke to Nares" vs "Nares spoke
+   to Ormsgill", or "X married Y" vs "Y married X". That is one fact viewed from
+   either end, not two competing answers, and the opening question cannot encode
+   which direction is meant — so it is NOT genuinely ambiguous.
+
+2. "opening_referentially_ambiguous": Read ONLY your opening question against the
+   story, with NO knowledge of the candidate list. Could a careful reader of the
+   story honestly NOT tell which of the candidate subjects is meant — i.e. do at
+   least TWO candidates remain live readings of the question? Set this FALSE if:
+   - The question uses a pronoun or demonstrative ("he", "she", "it", "that",
+     "that one", "the country", "the man") whose most natural antecedent in the
+     story is ONE specific, salient entity — so a reader would simply resolve it
+     to that entity and never think to ask which candidate is meant. (e.g. "Who's
+     he?" right after the story makes one man most salient; "What kind of country
+     is it?" when one country dominates the story.)
+   - The story context makes one candidate the obvious intended referent, so the
+     question is not really open between the candidates.
+   - One of the "candidates" is not a real reading of the question at all (e.g. a
+     reflexive/degenerate option like the place-name itself answering "where is
+     it"), leaving effectively one genuine reading.
+   Set it TRUE only if the question genuinely leaves two or more candidates open.
 
 Return ONLY this JSON (no code fences, no commentary):
 {{
   "question": "<the opening question, ending with exactly one '?', no quotes inside>",
-  "genuinely_ambiguous": true or false,
+  "answers_differ": true or false,
+  "opening_referentially_ambiguous": true or false,
   "reason": "<one short sentence>"
 }}
 """
@@ -224,27 +255,32 @@ Original ambiguous user question:
 Target relation under clarification:
 {rel}
 
-Available options (each line is "<option name>" followed by the underlying fact that
-shows that entity's ROLE in the relation — who did what to whom):
+Available options (one per line — these are the option NAMES the user must choose
+between; the parenthetical fact is background for YOUR understanding only and MUST
+NOT appear in the question):
 {options}
 
 Task:
-Generate ONE short, natural clarification question that asks the user to pick between the available options.
-The assistant is responding directly to the user's question above — keep it brief and on-point.
-
-Direction matters:
-- Each option names an entity, and the fact beside it shows that entity's role in the relation "{rel}".
-- The SAME entity may appear on different sides of the relation across options (e.g. as the one acting in one option and the one acted upon in another).
-- Phrase the clarification so the DIRECTION is unambiguous — distinguish "who {rel} someone" from "who was {rel} by someone" — instead of merely listing the entity names. Use the facts to decide the correct direction; do NOT assume the option entity is always the answer.
+Generate ONE short, natural clarification question that asks the user to pick
+between the available options BY NAME ONLY. The assistant is responding directly
+to the user's question above — keep it brief and on-point. The ONLY purpose of
+this turn is to ask which option the user meant; it must NOT begin to answer the
+question.
 
 Strict requirements:
-- The clarification question MUST explicitly mention every option's "<option name>".
+- The clarification question MUST list every option's "<option name>" verbatim,
+  and NOTHING about each option except its name.
+- Do NOT append any descriptor, role, relative clause, or fact to any option
+  (no "X, who is …", no "X that did …", no "X speaking to …"). Just the bare name.
+- Do NOT reveal, hint at, or restate any option's resolved answer — the
+  parenthetical facts above are for your understanding and are FORBIDDEN in the
+  output. If you find yourself adding "who", "which", "that", or any clause after
+  an option name, delete it.
 - The clarification question MUST ask the user to choose exactly ONE option.
-- Do NOT introduce new entities or concepts not already in the options or story.
-- Do NOT answer the question (do not reveal the fact's resolved value as the answer).
+- Do NOT introduce new entities or concepts not already in the option names.
 - Do NOT repeat the original question verbatim.
 - Do NOT add preamble phrases like "Just to clarify", "To make sure I understand", or "I want to confirm".
-- Start directly with the question — e.g. "Are you asking about X or Y?"
+- Start directly with the question — e.g. "Do you mean X or Y?" or "Are you asking about X, Y, or Z?".
 - One sentence only, no hedging.
 
 Output rules:
@@ -448,6 +484,23 @@ Output rules:
                 lines.append(f"{role}: {text}")
         return "\n".join(lines)
 
+    # Stronger anti-capture instruction injected on a re-craft attempt, after the
+    # first opening question was judged referentially un-ambiguous (a pronoun /
+    # demonstrative captured by one salient story entity, or the story otherwise
+    # singling out one candidate). It tells the model exactly how the previous
+    # attempt failed and forces the referring expression to range over the set.
+    _RECRAFT_RULES = (
+        '- RE-CRAFT: your previous opening question "{prev_q}" was NOT genuinely '
+        'ambiguous — a reader resolved it to ONE candidate ({prev_reason}). '
+        'Rewrite it so it CANNOT be pinned to a single candidate: do NOT open '
+        'with a bare pronoun or demonstrative ("he", "she", "it", "that", '
+        '"that one", "the country") whose antecedent in the story is one salient '
+        'entity. Scope the referring expression across the WHOLE candidate set '
+        '(e.g. "one of those two people", "one of the regions", "either of them") '
+        'and ask about the shared relation, so at least two candidates stay live '
+        'readings. Do NOT use the words "you", "your", "the story", or "mentioned".\n'
+    )
+
     def llm_initial_question_aware(
         self,
         relation: str,
@@ -463,6 +516,17 @@ Output rules:
         coreference — the "distractor capture" failure). Without that guard a bare
         demonstrative like "that film" attaches to the prior-turn topic instead of
         ranging over the competing subjects.
+
+        Two judgments are returned from the same call: whether the branches resolve
+        to genuinely different answers (``answers_differ``) and whether the *opening
+        question as phrased* is referentially ambiguous between the candidates given
+        the story (``opening_referentially_ambiguous``). The latter catches the
+        "Who's he?" / "What kind of country is it?" failures where a pronoun is
+        captured by one salient story entity even though the branch answers differ.
+        On a referential-capture verdict we make ONE re-craft attempt with a
+        stronger anti-capture instruction (per the "re-craft, don't just drop"
+        policy); if it still fails, ``genuinely_ambiguous`` comes back ``False`` and
+        the caller drops the relation.
 
         Returns ``(question, genuinely_ambiguous, reason)``. Falls back to the
         relation-only :meth:`llm_initial_question` (and ``genuinely_ambiguous=True``)
@@ -502,32 +566,73 @@ Output rules:
             prior_section = ""
             prior_rules = ""
 
-        self.llm_call_count += 1
-        prompt = self.INITIAL_QUESTION_AWARE_TEMPLATE.format(
-            story=self.story_text, rel=rel_readable, branches=branch_lines,
-            prior_section=prior_section, prior_rules=prior_rules,
-        )
-        raw = gemini_llm_call(
-            self.model,
-            prompt,
-            label=f"[{self.llm_call_count}] Answer-aware initial question for '{relation}'",
-            verbose=self.verbose,
-        )
-        parsed = self._parse_json_object(raw)
-        if isinstance(parsed, dict):
-            question = self._validate_initial_question(parsed.get("question"))
-            if question is not None:
-                genuinely = parsed.get("genuinely_ambiguous")
-                # Default to ambiguous unless the model explicitly says otherwise.
-                genuinely_ambiguous = False if genuinely is False else True
-                reason = str(parsed.get("reason", "") or "")
-                return question, genuinely_ambiguous, reason
+        # First attempt, then up to one re-craft if the opener is referentially
+        # captured by a single story entity (pronoun/demonstrative or story
+        # context singling one candidate out).
+        extra_rules = ""
+        last_question: Optional[str] = None
+        last_reason = ""
+        for attempt in range(2):
+            self.llm_call_count += 1
+            prompt = self.INITIAL_QUESTION_AWARE_TEMPLATE.format(
+                story=self.story_text, rel=rel_readable, branches=branch_lines,
+                prior_section=prior_section, prior_rules=prior_rules + extra_rules,
+            )
+            label = (
+                f"[{self.llm_call_count}] Answer-aware initial question for "
+                f"'{relation}'" + (" (re-craft)" if attempt else "")
+            )
+            raw = gemini_llm_call(
+                self.model, prompt, label=label, verbose=self.verbose,
+            )
+            parsed = self._parse_json_object(raw)
+            question = (
+                self._validate_initial_question(parsed.get("question"))
+                if isinstance(parsed, dict) else None
+            )
+            if question is None:
+                # Unparseable / contract-violating response.
+                if last_question is not None:
+                    # Keep the prior valid attempt rather than discarding it.
+                    return last_question, False, last_reason or "referentially un-ambiguous opener"
+                self._log(
+                    f"[QuestionBank] answer-aware generation for '{relation}' did not "
+                    f"parse — falling back to relation-only question"
+                )
+                return self.llm_initial_question(relation), True, ""
 
+            answers_differ = parsed.get("answers_differ")
+            opener_ambig = parsed.get("opening_referentially_ambiguous")
+            reason = str(parsed.get("reason", "") or "")
+
+            # answers_differ collapsing → no real ambiguity, no re-craft can help.
+            if answers_differ is False:
+                return question, False, reason or "all branches resolve to the same answer"
+
+            # Opener is genuinely ambiguous → accept. Default to ambiguous unless
+            # the model explicitly flags referential capture.
+            if opener_ambig is not False:
+                return question, True, reason
+
+            # Referentially captured. Re-craft once; if this was already the
+            # re-craft, give up and signal drop.
+            last_question, last_reason = question, reason
+            if attempt == 0:
+                extra_rules = self._RECRAFT_RULES.format(
+                    prev_q=question, prev_reason=reason or "one salient entity",
+                )
+                self._log(
+                    f"[QuestionBank] '{relation}' opener not referentially ambiguous "
+                    f"({reason}) — re-crafting once"
+                )
+                continue
+
+        # Re-craft also failed: caller drops the relation.
         self._log(
-            f"[QuestionBank] answer-aware generation for '{relation}' did not parse — "
-            f"falling back to relation-only question"
+            f"[QuestionBank] '{relation}' opener still not referentially ambiguous "
+            f"after re-craft ({last_reason}) — flagging for drop"
         )
-        return self.llm_initial_question(relation), True, ""
+        return last_question or self.llm_initial_question(relation), False, last_reason
 
     @staticmethod
     def _parse_json_object(text: str) -> Optional[dict]:
@@ -663,7 +768,8 @@ Output rules:
                     self.flagged_unambiguous_relations.add(relation)
                     self._log(
                         f"[QuestionBank] '{relation}' flagged NOT genuinely ambiguous "
-                        f"(all branches resolve to the same answer) — {reason}"
+                        f"(branches resolve to the same answer, or the opening "
+                        f"question is referentially captured by one entity) — {reason}"
                     )
             else:
                 initial_question = self.llm_initial_question(relation)
