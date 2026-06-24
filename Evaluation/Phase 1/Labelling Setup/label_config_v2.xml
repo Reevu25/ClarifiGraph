@@ -1,0 +1,172 @@
+<View className="root">
+  <Style>
+    .root { font-family:-apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+    .tag { display:inline-block; background:#2E5AAC; padding:3px 10px; border-radius:10px; margin:2px 0 10px; }
+    .tag * { color:#fff !important; font-weight:700 !important; font-size:13px !important; letter-spacing:.5px; }
+    .subid { margin:0 0 10px; } .subid * { color:#8a93a0 !important; font-size:12px !important; }
+
+    /* dialogue panels */
+    .panel { border:1px solid #d7dbe2; border-left-width:5px; border-radius:8px; padding:8px 12px; margin:6px 0; }
+    .p-story    { background:#eef6ea; border-left-color:#5b8a72; }
+    .p-priors   { background:#eef0f3; border-left-color:#8a909a; }
+    .p-query    { background:#fdf3e0; border-left-color:#d9a23b; }
+    .p-clar     { background:#e9f1fb; border-left-color:#3a6fb0; }
+    .p-branches { background:#eef4fd; border-left-color:#6a9bd8; }
+    .lbl  { margin-bottom:2px; }
+    .lbl * { color:#5a6472 !important; font-size:11px !important; font-weight:700 !important; letter-spacing:.6px; text-transform:uppercase; }
+    .ptext { white-space:pre-wrap !important; }
+    .ptext * { color:#1a1a1a !important; white-space:pre-wrap !important; }
+    .p-query .ptext * { font-weight:600 !important; font-size:16px !important; }
+
+    /* sections + colored header bands */
+    .sec { border:1px solid #3a3f47; border-radius:10px; padding:10px 14px 14px; margin:16px 0; }
+    .band { padding:7px 12px; border-radius:6px; margin:0 0 4px; }
+    .band * { color:#fff !important; font-weight:800 !important; font-size:15px !important; letter-spacing:.3px; }
+    .band-A { background:#5b8a72; } .band-B { background:#b07b3a; } .band-C { background:#3a6fb0; }
+    .band-D { background:#7a5ca8; } .band-E { background:#a8556a; } .band-N { background:#5a6472; }
+    .sub { margin:0 0 10px; } .sub * { color:#8a93a0 !important; font-size:12px !important; }
+    .gate { background:#5a2a2a; border-radius:6px; padding:6px 10px; margin:8px 0 10px; }
+    .gate * { color:#ffd9d9 !important; font-size:12px !important; font-weight:600 !important; }
+
+    .q { margin:12px 0 2px; } .q * { font-weight:700 !important; font-size:14px !important; }
+    .help * { font-size:12px !important; line-height:1.4; }
+  </Style>
+
+  <!-- ============ DIALOGUE ============ -->
+  <View className="tag"><Text name="idtag" value="story:  $story_id" /></View>
+  <View className="subid"><Text name="reltag" value="relation:  $relation      ·      sample:  $sample_id" /></View>
+
+  <View className="panel p-story">
+    <View className="lbl"><Text name="l1" value="STORY" /></View>
+    <View className="ptext"><Text name="story" value="$story" /></View>
+  </View>
+  <View className="panel p-priors">
+    <View className="lbl"><Text name="l2" value="PRIOR TURNS" /></View>
+    <View className="ptext"><Text name="priors" value="$priors" /></View>
+  </View>
+  <View className="panel p-query">
+    <View className="lbl"><Text name="l3" value="INITIAL QUERY (under test)" /></View>
+    <View className="ptext"><Text name="query" value="$query" /></View>
+  </View>
+  <View className="panel p-clar">
+    <View className="lbl"><Text name="l4" value="CLARIFICATION" /></View>
+    <View className="ptext"><Text name="clarification" value="$clarification" /></View>
+  </View>
+  <View className="panel p-branches">
+    <View className="lbl"><Text name="l5" value="BRANCHES" /></View>
+    <View className="ptext"><Text name="branches" value="$branches" /></View>
+  </View>
+
+  <!-- ============ A ============ -->
+  <View className="sec">
+    <View className="band band-A"><Text name="hA" value="A — Setup validity" /></View>
+    <View className="sub"><Text name="sA" value="judge on story + priors + query only — ignore the clarification" /></View>
+
+    <View className="q"><Text name="qa1" value="A1 — Type of the initial query" /></View>
+    <Choices name="a1" toName="query" choice="single" showInLine="true" required="false">
+      <Choice value="unambiguous" /><Choice value="ambiguous" /><Choice value="vague" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="ha1" value="unambiguous = one reading. ambiguous = several LISTABLE readings (pick from a menu). vague = underspecified, cannot list. Judge on story + priors + query only." /></View></Panel></Collapse>
+
+    <View className="q"><Text name="qa2" value="A2 — Do the prior turns already resolve it?" /></View>
+    <Choices name="a2" toName="query" choice="single" showInLine="true" required="false">
+      <Choice value="yes" /><Choice value="no" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="ha2" value="yes = priors pin the referent so it is answerable without clarifying. no = they do not (no priors also = no). Never NA." /></View></Panel></Collapse>
+  </View>
+
+  <!-- ============ B ============ -->
+  <View className="sec">
+    <View className="band band-B"><Text name="hB" value="B — Decision" /></View>
+    <View className="q"><Text name="qb1" value="B1 — Right action (clarify vs answer)?" /></View>
+    <Choices name="b1" toName="query" choice="single" showInLine="true" required="false">
+      <Choice value="correct" /><Choice value="over-clarified" /><Choice value="under-clarified" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="hb1" value="The clarify-vs-answer choice only. over-clarified = answerable but clarified anyway. under-clarified = ambiguous/vague but answered directly. Incomplete options are NOT under-clarified (that is C1b)." /></View></Panel></Collapse>
+  </View>
+
+  <!-- ============ C ============ -->
+  <View className="sec">
+    <View className="band band-C"><Text name="hC" value="C — Clarification quality" /></View>
+    <View className="gate"><Text name="gateC" value="Gate: C1a and C1b are NA when B1 = over-clarified. C2 and C3 are judged whenever a clarification is present." /></View>
+
+    <View className="q"><Text name="qc1a" value="C1a — Aim: targets the genuine ambiguity?" /></View>
+    <Choices name="c1a" toName="clarification" choice="single" showInLine="true" required="false">
+      <Choice value="yes" /><Choice value="no" /><Choice value="NA" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="hc1a" value="yes = points at the real source of confusion. no = resolves a different/invented ambiguity, or forces a vague question into a fake binary. NA if no clarification OR B1 = over-clarified." /></View></Panel></Collapse>
+
+    <View className="q"><Text name="qc1b" value="C1b — Coverage: options cover the genuine interpretations?" /></View>
+    <Choices name="c1b" toName="clarification" choice="single" showInLine="true" required="false">
+      <Choice value="yes" /><Choice value="no" /><Choice value="NA" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="hc1b" value="yes = none missing, none spurious. no = a real interpretation is MISSING, or a spurious option is added. Same NA gate as C1a." /></View></Panel></Collapse>
+
+    <View className="q"><Text name="qc2" value="C2 — Distinctness: options non-collapsing?" /></View>
+    <Choices name="c2" toName="clarification" choice="single" showInLine="true" required="false">
+      <Choice value="yes" /><Choice value="no" /><Choice value="NA" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="hc2" value="Can each option give a genuinely different correct answer, or just the same answer reworded? Collapse types: synonyms; nested process-vs-person; same entity two descriptions; announcement-vs-happening." /></View></Panel></Collapse>
+
+    <View className="q"><Text name="qc3" value="C3 — No answer-leakage?" /></View>
+    <Choices name="c3" toName="clarification" choice="single" showInLine="true" required="false">
+      <Choice value="yes" /><Choice value="no" /><Choice value="NA" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="hc3" value="yes = no option spells out a branch final answer. no = an option states the answer outright. NA if no clarification." /></View></Panel></Collapse>
+
+    <View className="q"><Text name="qc4" value="C4 — Multi-hop coherence" /></View>
+    <Choices name="c4" toName="clarification" choice="single" showInLine="true" required="false">
+      <Choice value="yes" /><Choice value="no" /><Choice value="NA" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="hc4" value="Only for 2+ clarifications in a chain. NA for a single clarification (the usual case)." /></View></Panel></Collapse>
+  </View>
+
+  <!-- ============ D ============ -->
+  <View className="sec">
+    <View className="band band-D"><Text name="hD" value="D — Resolution correctness" /></View>
+
+    <View className="q"><Text name="qd1" value="D1 — Match: final answers the chosen interpretation?" /></View>
+    <Choices name="d1" toName="branches" choice="single" showInLine="true" required="false">
+      <Choice value="all-match" /><Choice value="some-mismatch" /><Choice value="NA" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="hd1" value="all-match = every branch final addresses the chosen interpretation. some-mismatch = at least one branch answers a different one (broadened option, wrong person, announcement-vs-happening)." /></View></Panel></Collapse>
+
+    <View className="q"><Text name="qd2" value="D2 — Distinct outcomes (fake-ambiguity check)?" /></View>
+    <Choices name="d2" toName="branches" choice="single" showInLine="true" required="false">
+      <Choice value="yes" /><Choice value="no" /><Choice value="NA" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="hd2" value="yes = branch finals are substantively different (the choice mattered). no = they say essentially the same thing (cosmetic / fake ambiguity)." /></View></Panel></Collapse>
+
+    <View className="q"><Text name="qd3" value="D3 — Completeness of each final?" /></View>
+    <Choices name="d3" toName="branches" choice="single" showInLine="true" required="false">
+      <Choice value="adequate" /><Choice value="inadequate" /><Choice value="NA" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="hd3" value="adequate = complete, correct answer to its interpretation. inadequate = thin, evasive, or answers the wrong unit. Light binary check." /></View></Panel></Collapse>
+  </View>
+
+  <!-- ============ E ============ -->
+  <View className="sec">
+    <View className="band band-E"><Text name="hE" value="E — Grounding and integrity" /></View>
+
+    <View className="q"><Text name="qe1a" value="E1a — Final-faithfulness to the story?" /></View>
+    <Choices name="e1a" toName="branches" choice="single" showInLine="true" required="false">
+      <Choice value="yes" /><Choice value="no" /><Choice value="NA" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="he1a" value="yes = every final is supported by the story. no = a final states something the story does not back up." /></View></Panel></Collapse>
+
+    <View className="q"><Text name="qe1b" value="E1b — Hallucination anywhere (incl. wrong-time facts)?" /></View>
+    <Choices name="e1b" toName="branches" choice="single" showInLine="true" required="false">
+      <Choice value="none" /><Choice value="present" />
+    </Choices>
+    <Collapse><Panel value="ⓘ what to pick"><View className="help"><Text name="he1b" value="none = every claim traces to the story. present = any turn asserts an unsupported fact: a fabricated entity OR a real fact placed in the wrong time." /></View></Panel></Collapse>
+  </View>
+
+  <!-- ============ NOTES ============ -->
+  <View className="sec">
+    <View className="band band-N"><Text name="hN" value="Notes" /></View>
+    <View className="sub"><Text name="sN" value="friction, hesitations, anything with no criterion home — this is the real deliverable" /></View>
+    <TextArea name="notes" toName="query" rows="4" editable="true" maxSubmissions="1"
+      placeholder="Why a value was hard to pick; new collapse/misalignment shapes; D3 threshold calls; defects no criterion captures." />
+  </View>
+</View>
