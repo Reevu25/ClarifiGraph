@@ -1,0 +1,14 @@
+criterion,n,raw_agreement,cohens_kappa,note
+a1,50,0.74,0.27,
+a2,50,0.98,0.0,
+b1,50,0.76,0.13,
+c1a,50,0.72,0.17,
+c1b,0,,,no data
+c2,0,,,no data
+c3,50,0.94,0.85,
+c4,0,,,no data
+d1,0,,,no data
+d2,0,,,no data
+d3,0,,,no data
+e1a,0,,,no data
+e1b,0,,,no data
