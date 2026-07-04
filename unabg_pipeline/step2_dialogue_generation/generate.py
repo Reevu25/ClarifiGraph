@@ -156,8 +156,16 @@ def generate_dialogue_record(
         multi_source=multi_source_relations(story_graph),
     )
 
-    # A hard (anaphoric) query is only well-formed if the priors pin the subject.
-    if difficulty == "hard" and not edges:
+    # A hard (anaphoric) query is only well-formed if the priors actually PIN the
+    # subject — i.e. the subject is named in a prior-turn edge, so coreference has
+    # a genuine antecedent. Filler edges about *other* entities don't pin it (the
+    # anaphor would then resolve via world knowledge, not context, making gold
+    # a2=yes wrong). If the subject can't be pinned, skip so the orchestrator
+    # backfills a pinnable candidate at this slot.
+    subject_pinned = any(
+        (e[0] == candidate.subject or e[2] == candidate.subject) for e in edges
+    )
+    if difficulty == "hard" and not subject_pinned:
         return None
 
     prior_turns: List[DialogueTurn] = []
