@@ -14,6 +14,7 @@ STORIES_DIR = OUTPUTS_UNABG_DIR / "stories"
 SELECTION_DIR = OUTPUTS_UNABG_DIR / "unamb_selection"          # Step 1' candidates
 DATASETS_DIR = OUTPUTS_UNABG_DIR / "unamb_datasets"            # Step 2'/3' final records
 VALIDATION_DIR = OUTPUTS_UNABG_DIR / "unamb_validation"        # Step 3' judge traces
+VIZ_DIR = OUTPUTS_UNABG_DIR / "unamb_visualizations"          # ordered-dialogue transcripts
 PIPELINE_LOGS_DIR = OUTPUTS_UNABG_DIR / "pipeline_logs"
 
 
@@ -23,6 +24,7 @@ def ensure_output_dirs() -> None:
         SELECTION_DIR,
         DATASETS_DIR,
         VALIDATION_DIR,
+        VIZ_DIR,
         PIPELINE_LOGS_DIR,
     ):
         directory.mkdir(parents=True, exist_ok=True)
