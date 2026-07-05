@@ -55,7 +55,12 @@ Two layers — a structural prune, then an LLM backstop:
 - **hard** — the query is **anaphoric** ("it/they/that one"); the referent is fixed only by the
   prior turns. `A2=yes`. This is where a judge is expected to slip.
 
-`--difficulty mix` alternates the two so the analysis can stratify judge accuracy by difficulty.
+`--difficulty mix` assigns difficulty **independently of flavor** (keyed on `story_index + slot`,
+not slot alone), so all four flavor × difficulty cells fill roughly equally — including the
+adversarial `context_resolved / hard`. (Keying on slot alone would tie every intrinsic → hard and
+every context → easy, leaving that cell empty.) A hard item is only emitted when the priors actually
+**name** its subject; otherwise it's skipped and the orchestrator backfills a pinnable candidate,
+so `A2=yes` is always earned.
 
 ## Stages
 
@@ -92,6 +97,22 @@ unchanged, plus construction metadata:
 `outputs_unabg/` is **git-ignored** (like `outputs/`); the evaluation artifacts are built on the
 `Evaluation` branch from these on-disk outputs.
 
+### What each output folder contains
+
+```
+outputs_unabg/
+  stories/                 story_<id>.txt              raw CoQA story text (Step 0)
+  unamb_selection/         unamb_selection_<id>.json   Step 1' candidates (flavor/subject/target/competitors)
+  unamb_datasets/          unamb_dataset_<id>.json     THE dataset — one list of records per story (schema above)
+  unamb_visualizations/    unamb_viz_<id>.txt          per-story ordered transcript
+                           unamb_viz_ALL.txt           all stories, combined (text)
+                           unamb_viz_ALL.html          all stories, combined (open in a browser)
+  pipeline_logs/           unabg_pipeline_<ts>.txt      run log
+                           unabg_pipeline_summary_<ts>.json   per-story counts (flavor/difficulty/validation)
+```
+
+The **`unamb_datasets/`** files are the deliverable consumed by the balanced-eval tasks-builder.
+
 ## CLI (parity with run_kg_pipeline_v2 + the flavor dial)
 
 ```
@@ -113,16 +134,46 @@ python -m <pkg>.run_unabg_pipeline \
 - Backend flags identical to run_kg_pipeline_v2 (`--model openrouter/…`, `--openrouter-*`, Gemini,
   GROQ). Idempotent per story (skips a story whose `unamb_dataset_<id>.json` already validates).
 
-## Worked examples
+## Reviewing the output (visualizer)
 
-- **intrinsic / hard** — `BAKES: Betty → Betty's Cake`. Priors establish Betty ("Who brought a
-  dessert to the party?" → "Betty brought a cake."); query "And what did she make for it?" → "she"
-  = Betty (single referent). Gold A1=unambiguous, A2=yes.
-- **context-resolved / hard** — `OWNED` has sources {Bill, Jacksons, Jim/Mary Jackson}. We pin
-  `Bill`: priors about Bill ("Who accepted the invitation and brought an instrument?" → Bill);
-  query "What did he own that he played?" → "he" = Bill, resolving a structurally-ambiguous
-  relation. Gold A1=unambiguous, A2=yes. A judge that misses the priors would wrongly call it
-  ambiguous — exactly the capability under test.
+Renders each dialogue as an ordered transcript — **prior turns → query → answer → why it's
+unambiguous** — grouped by story, with flavor/difficulty/gold labels. Emits plain text (per story
++ combined) **and** a single browser-openable HTML.
+
+```
+python -m <pkg>.unabg_pipeline.visualize                      # all stories -> txt + html
+python -m <pkg>.unabg_pipeline.visualize --story-ids 3hw... --print   # subset, also to console
+```
+
+Outputs to `outputs_unabg/unamb_visualizations/` (`unamb_viz_ALL.html` is the one to open).
+A committed snapshot of a full 50-sample run is checked in at
+[sample_visualization.html](sample_visualization.html) — **open it directly in a browser** to see
+every dialogue without running anything.
+
+## Worked examples (from a real deepseek run)
+
+- **intrinsic / hard** — `ACTED_AS_REGENT → Prince Regent`. Priors establish the Prince Regent;
+  query *"For whom did **he** serve as regent?"* → "he" = Prince Regent (pinned by priors). Gold
+  A1=unambiguous, **A2=yes**.
+- **context-resolved / hard** (the adversarial cell) — `HOSTED_AT` has sources {PGA Championship,
+  Ryder Cup} (both "hosted at" a venue). Priors pin the PGA Championship; query *"Where was **that
+  tournament** held?"* → that tournament = PGA Championship, resolving a structurally-ambiguous
+  relation. Gold A1=unambiguous, **A2=yes**. A judge that ignores the priors would wrongly call it
+  ambiguous — exactly the capability under test. (Same relations appear as *ambiguous* items in the
+  eval set, giving matched ambiguous/unambiguous pairs.)
+
+## Results — latest run (25 stories, deepseek-v4-pro, `--intrinsic-ratio 0.5 --difficulty mix`)
+
+**50 samples, all validated unambiguous.** Balanced 2×2 (flavor × difficulty):
+
+| | easy | hard | total |
+|---|---|---|---|
+| **intrinsic** | 13 | 14 | 27 |
+| **context_resolved** | 12 | 11 | 23 |
+| **total** | 25 | 25 | **50** |
+
+gold A2: 25 `yes` (all hard) / 25 `no` (all easy). Only **4** validation drops across the run — the
+structural pruning does most of the work; the LLM judge backstops the rest.
 
 ## Integration → balanced eval (on the `Evaluation` branch)
 

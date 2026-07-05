@@ -1,0 +1,584 @@
+<!doctype html><html><head><meta charset=utf-8>
+<title>Un-abg dialogues — 50 unambiguous samples</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--bd:#e3e6ec;--tx:#1a1a1a;--mut:#6b7280;--q:#2E5AAC;}
+@media(prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1c2027;--bd:#2b3038;--tx:#e6e8eb;--mut:#9aa3af;--q:#7aa2e3;}}
+body{font-family:-apple-system,Segoe UI,Roboto,Arial;margin:24px;background:var(--bg);color:var(--tx)}
+h1{font-size:20px} h2{font-size:14px;font-family:Consolas,monospace;color:var(--mut);margin:22px 0 8px;border-bottom:1px solid var(--bd);padding-bottom:4px}
+.n{color:var(--mut);font-weight:400}
+.sum{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px 16px;margin:12px 0}
+.grid{border-collapse:collapse;margin-top:6px;font-size:13px} .grid td,.grid th{border:1px solid var(--bd);padding:4px 14px;text-align:center} .grid th{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-left-width:4px;border-radius:8px;padding:10px 14px;margin:9px 0}
+.card.context_resolved{border-left-color:#a8556a} .card.intrinsic{border-left-color:#5b8a72}
+.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.rel{font-weight:700;color:var(--q);font-family:Consolas,monospace}
+.badge{font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px}
+.f-intrinsic{background:#e9f5ec;color:#2e7d4f} .f-context_resolved{background:#fbe9ee;color:#a8556a}
+.d-easy{background:#eef2f8;color:#5a6472} .d-hard{background:#fdf0e0;color:#b07b3a}
+.subj{font-weight:600} .comp{color:var(--mut);font-size:12px}
+.gold{margin-left:auto;font-size:11px;color:var(--mut);font-family:Consolas,monospace}
+.priors{margin:6px 0} .turn{font-size:13px;margin:2px 0;padding-left:4px}
+.turn .who{display:inline-block;width:16px;font-weight:700;color:var(--mut)}
+.turn.asst{color:var(--mut)} .turn.none{color:var(--mut);font-style:italic}
+.qa{margin:8px 0;padding:8px 10px;background:rgba(46,90,172,.06);border-radius:6px}
+.qa .q{font-weight:600} .qa .a{margin-top:3px} .qa b{color:var(--q);margin-right:4px}
+.val{font-size:12px;color:var(--mut)} .val.ok::before{content:'✓ ';color:#2e7d4f} .val.warn::before{content:'? ';color:#b07b3a}
+</style></head><body>
+<h1>Un-abg dialogues — 50 unambiguous samples</h1>
+<div class='sum'>All gold A1 = <b>unambiguous</b>. Flavor × difficulty (2×2):
+<table class='grid'><tr><th></th><th>easy</th><th>hard</th><th>total</th></tr>
+<tr><th>intrinsic</th><td>13</td><td>14</td><td>27</td></tr>
+<tr><th>context_resolved</th><td>12</td><td>11</td><td>23</td></tr>
+<tr><th>total</th><td>25</td><td>25</td><td>50</td></tr></table>
+<div style='font-size:12px;color:var(--mut);margin-top:6px'>green = intrinsic · pink = context-resolved (structurally ambiguous, resolved by priors) · <b>hard</b> = anaphoric query (a2=yes) · easy = names the subject (a2=no)</div></div>
+<h2>32at8r96gl9dmhyu5trno3z8vz1sub <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>BAKES</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Betty</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Who did the guests thank for the cake?</div><div class='turn asst'><span class='who'>A</span>The guests thanked Betty for the cake.</div><div class='turn user'><span class='who'>U</span>Is Peter friends with Betty?</div><div class='turn asst'><span class='who'>A</span>Yes, Peter is friends with Betty.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What did she make for the party?</div>
+        <div class='a'><b>A</b> Betty made a cake for the party.</div></div>
+      <div class='val ok'>The pronoun &#x27;she&#x27; refers to Betty, the only female mentioned in the prior turns, and it asks what she made, which is clearly the cake.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>ACCEPTED</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Bill</span><span class='comp'>vs Martha</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Besides Martha, who did the guests thank for the music?</div><div class='turn asst'><span class='who'>A</span>The guests thanked Bill.</div><div class='turn user'><span class='who'>U</span>Who did Peter ask to bring a violin to his party?</div><div class='turn asst'><span class='who'>A</span>Peter asked Bill to bring a violin.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What did Bill agree to when Peter asked him to come to the party on Saturday?</div>
+        <div class='a'><b>A</b> Bill agreed to come to Peter&#x27;s party on Saturday.</div></div>
+      <div class='val ok'>The question refers to the specific moment Peter asked Bill to come to the party, to which Bill&#x27;s only agreement was to come (and bring Martha); no other interpretation is plausible.</div>
+    </div><h2>336kav9kyqs1yr11lf9606shu6yy2o <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>ACCEPTED</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Flora</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What did Flora anticipate?</div><div class='turn asst'><span class='who'>A</span>Flora anticipated Wyndham&#x27;s return.</div><div class='turn user'><span class='who'>U</span>What habit did Flora avoid?</div><div class='turn asst'><span class='who'>A</span>Flora avoided doubting.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Who did she say yes to?</div>
+        <div class='a'><b>A</b> She said yes to Harry.</div></div>
+      <div class='val ok'>She refers to Flora and she accepted Wyndham&#x27;s proposal, making him the only referent.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>DISPLAYED</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Room</span><span class='comp'>vs Wyndham</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What kind of furnishings did the room have?</div><div class='turn asst'><span class='who'>A</span>The room contained plain furnishings.</div><div class='turn user'><span class='who'>U</span>Whose artistic taste was evident in the room?</div><div class='turn asst'><span class='who'>A</span>The artistic taste was Flora&#x27;s.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What aesthetic quality did the room exhibit, in Wyndham&#x27;s view?</div>
+        <div class='a'><b>A</b> It exhibited a hint of artistic taste.</div></div>
+      <div class='val ok'>The story explicitly states Wyndham observed a hint of artistic taste in the room, leaving no other plausible aesthetic quality.</div>
+    </div><h2>34pgfrqonobxfi49dzxaeqtilddjwy <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>ATTRIBUTED_CAUSE</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Peter</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Why was Peter crying?</div><div class='turn asst'><span class='who'>A</span>He was crying about Paddy.</div><div class='turn user'><span class='who'>U</span>What did Peter deny regarding Pat?</div><div class='turn asst'><span class='who'>A</span>He denied mourning Pat.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Then what did he say he was crying about?</div>
+        <div class='a'><b>A</b> He said he was crying about his Aunt Jane&#x27;s death.</div></div>
+      <div class='val ok'>The question clearly refers to Peter&#x27;s stated reason for crying, which is his Aunt Jane&#x27;s death, as given in the story.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>BEGAN</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Cecily</span><span class='comp'>vs Felicity, Sara Ray</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What happened to Aunt Jane Two Years Ago?</div><div class='turn asst'><span class='who'>A</span>She passed away Two Years Ago.</div><div class='turn user'><span class='who'>U</span>What emotion did the grown-ups feel in the story?</div><div class='turn asst'><span class='who'>A</span>They felt sorrow.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> After Pat gave a plaintive little mew, what did Cecily begin doing?</div>
+        <div class='a'><b>A</b> Cecily began crying.</div></div>
+      <div class='val ok'>The question explicitly names Cecily, so the referent is clear regardless of the other characters listed.</div>
+    </div><h2>37kgen7nj3q3hka6wqozjs7y13vpp0 <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>ALTERNATIVE_TO</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Latin traducere</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Since when has the actual practice of translation hardly changed?</div><div class='turn asst'><span class='who'>A</span>It has hardly changed since antiquity.</div><div class='turn user'><span class='who'>U</span>What is context used to ascertain in translation?</div><div class='turn asst'><span class='who'>A</span>Context is used to ascertain crucial values, such as style and verse form.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> According to the etymology of the word translation, what Latin term does traducere offer an alternative to?</div>
+        <div class='a'><b>A</b> Traducere offers an alternative to the Latin term translatio.</div></div>
+      <div class='val ok'>The story explicitly states that traducere is an alternative Latin term derived from the same source as translatio, so there is only one intended referent.</div>
+    </div><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>CONTRASTS_WITH</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>theoretical diversity</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What does translation feature occasionally despite its largely unchanged practice since antiquity?</div><div class='turn asst'><span class='who'>A</span>Translation features theoretical diversity.</div><div class='turn user'><span class='who'>U</span>Since when has the actual practice of translation persisted largely unchanged?</div><div class='turn asst'><span class='who'>A</span>It has persisted since antiquity.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What does that diversity contrast with?</div>
+        <div class='a'><b>A</b> The theoretical diversity contrasts with the actual practice of translation.</div></div>
+      <div class='val ok'>The phrase &#x27;that diversity&#x27; clearly refers to the &#x27;theoretical diversity&#x27; just introduced by the assistant, and the story explicitly contrasts this diversity with the largely unchanged actual practice of translation.</div>
+    </div><h2>384pi804xs1x6vme7md3zwb1grc0su <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>APPROACHED</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Chair man</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What did the chair man come for?</div><div class='turn asst'><span class='who'>A</span>The chair man came for pence.</div><div class='turn user'><span class='who'>U</span>From what source did Bonamy draw no comfort?</div><div class='turn asst'><span class='who'>A</span>He drew no comfort from the works of the classics.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Who did the chair man approach?</div>
+        <div class='a'><b>A</b> The chair man approached Jacob.</div></div>
+      <div class='val ok'>The story mentions that Jacob pulled out notes when the chair man came for pence, so the chair man must have approached Jacob.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>EXHIBITED</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Bonamy</span><span class='comp'>vs Very urbane</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>From what did Bonamy get no comfort?</div><div class='turn asst'><span class='who'>A</span>He got no comfort from the works of the classics.</div><div class='turn user'><span class='who'>U</span>According to the narrator, what did Bonamy lack?</div><div class='turn asst'><span class='who'>A</span>Bonamy lacked steady insight into character.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What weakness did the narrator say he showed?</div>
+        <div class='a'><b>A</b> Bonamy exhibited gross sentimentality.</div></div>
+      <div class='val ok'>The prior turn explicitly asks about Bonamy, so &#x27;he&#x27; unambiguously refers to Bonamy.</div>
+    </div><h2>39owyr0epkrlzldd9aodkpm63cryf0 <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>BLEW_ACROSS</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Brother North Wind</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What did Brother North Wind shake out?</div><div class='turn asst'><span class='who'>A</span>Brother North Wind shook out snow.</div><div class='turn user'><span class='who'>U</span>What did Brother North Wind tear to pieces?</div><div class='turn asst'><span class='who'>A</span>He tore apart the Snow Clouds.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What did he blow across?</div>
+        <div class='a'><b>A</b> He blew across the Green Meadows.</div></div>
+      <div class='val ok'>The prior conversation has established Brother North Wind as the subject, and the only thing he could be blowing across is snow.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>CLASSIFIED_AS</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Hooty the Owl</span><span class='comp'>vs Whitetail the Marsh Hawk</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>When does Hooty the Owl hunt?</div><div class='turn asst'><span class='who'>A</span>Hooty the Owl hunts at night.</div><div class='turn user'><span class='who'>U</span>When does Hooty the Owl hunt?</div><div class='turn asst'><span class='who'>A</span>Hooty the Owl hunts at night.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> In the story, what group of animals does Hooty the Owl belong to?</div>
+        <div class='a'><b>A</b> Hooty the Owl is one of the predators that Danny Meadow Mouse must watch out for.</div></div>
+      <div class='val ok'>The question explicitly names &#x27;Hooty the Owl&#x27;, so there is no referential ambiguity.</div>
+    </div><h2>39rp059mehtvsncjl5e6748eftabm8 <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>BECAME</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>grizzly bear</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>In the 1981 vote for Montana&#x27;s state animal, which animal did the grizzly bear beat?</div><div class='turn asst'><span class='who'>A</span>The grizzly bear defeated the elk.</div><div class='turn user'><span class='who'>U</span>By what margin did the grizzly bear defeat the elk to become Montana&#x27;s state animal?</div><div class='turn asst'><span class='who'>A</span>The grizzly bear won by a 2–1 margin.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> After a 1981 vote by schoolchildren, what did the grizzly bear officially become?</div>
+        <div class='a'><b>A</b> The grizzly bear became the official Montana state animal.</div></div>
+      <div class='val ok'>The question refers to the 1981 vote for Montana&#x27;s state animal, and the story clearly states the grizzly bear won to become the state animal; no other plausible referent exists.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>DESIGNATED_AS</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>ponderosa pine</span><span class='comp'>vs western meadowlark</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What tree did Montana schoolchildren vote to become the state tree?</div><div class='turn asst'><span class='who'>A</span>Montana schoolchildren voted for the ponderosa pine.</div><div class='turn user'><span class='who'>U</span>What is the Maiasaura recognized as in Montana?</div><div class='turn asst'><span class='who'>A</span>It is the Montana state fossil.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What was that tree officially designated as?</div>
+        <div class='a'><b>A</b> The ponderosa pine was officially designated as the Montana state tree.</div></div>
+      <div class='val ok'>The phrase &#x27;that tree&#x27; clearly refers to the ponderosa pine discussed in the prior turn, and the question asks for its official designation, which is uniquely the state tree.</div>
+    </div><h2>39u1bhvtdlru2nyqf90cbz5uli13t0 <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>ACHIEVED_SCORE</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Tiger Woods</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>In what tournament did Tiger Woods finish tied for 28th?</div><div class='turn asst'><span class='who'>A</span>He finished tied for 28th at the PGA Championship.</div><div class='turn user'><span class='who'>U</span>In which tournament did Tiger Woods have a disastrous showing right before the PGA Championship?</div><div class='turn asst'><span class='who'>A</span>He had a disastrous showing in the WGC-Bridgestone Invitational.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What score did Tiger Woods shoot in the final round of the PGA Championship?</div>
+        <div class='a'><b>A</b> Tiger Woods shot a one-over 73 in the final round.</div></div>
+      <div class='val ok'>The story explicitly gives Woods a one-over 73 in the final round of the PGA Championship, and that is the only final-round score mentioned.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>HOSTED_AT</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>PGA Championship</span><span class='comp'>vs Ryder Cup</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Did Tiger Woods play in the PGA Championship?</div><div class='turn asst'><span class='who'>A</span>Yes, he finished tied for 28th at the PGA Championship.</div><div class='turn user'><span class='who'>U</span>At which tournament did Tiger Woods have a disappointing final round?</div><div class='turn asst'><span class='who'>A</span>He had a disappointing final round at the PGA Championship.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Where was that tournament held?</div>
+        <div class='a'><b>A</b> The PGA Championship was held at Whistling Straits.</div></div>
+      <div class='val ok'>The prior turn explicitly states the disappointing final round was at the PGA Championship, which was held at Whistling Straits per the story; no other tournament is referenced.</div>
+    </div><h2>3a7y0r2p2ooc4i9zn4twg97pu6hjx7 <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>AGREED_WITH</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Auguste Rodin&#x27;s Uncle</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What did Auguste Rodin&#x27;s uncle say about him?</div><div class='turn asst'><span class='who'>A</span>He said that Auguste Rodin was uneducable.</div><div class='turn user'><span class='who'>U</span>At what age did Albert Einstein learn to read?</div><div class='turn asst'><span class='who'>A</span>He learned to read at seven years old.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> With whom did Auguste Rodin&#x27;s uncle agree when he called the young sculptor uneducable?</div>
+        <div class='a'><b>A</b> He agreed with Auguste Rodin&#x27;s father.</div></div>
+      <div class='val ok'>The story states that Rodin&#x27;s father called him an idiot, and his uncle agreed, so the only person the uncle agreed with is Rodin&#x27;s father.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>CONSIDERED_STUPID</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Auguste Rodin&#x27;s Father</span><span class='comp'>vs Thomas Edison&#x27;s Father, Thomas Edison&#x27;s Teachers</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Who was the son that Auguste Rodin&#x27;s father considered an idiot?</div><div class='turn asst'><span class='who'>A</span>That son was Auguste Rodin.</div><div class='turn user'><span class='who'>U</span>With whom did Auguste Rodin&#x27;s uncle agree?</div><div class='turn asst'><span class='who'>A</span>He agreed with Auguste Rodin&#x27;s father.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> And who did he call an idiot?</div>
+        <div class='a'><b>A</b> Auguste Rodin</div></div>
+      <div class='val ok'>The prior conversation is entirely about Auguste Rodin&#x27;s family, and the only person in the entire story who explicitly called someone an idiot is Rodin&#x27;s father. The pronoun &#x27;he&#x27; thus refers unambiguously to the father.</div>
+    </div><h2>3atpcq38j8aq3uw5yu2l6obf6v5yac <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>ADDRESSED</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Lord Ormersfield</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What did Lord Ormersfield turn his attention to after reading the note from James?</div><div class='turn asst'><span class='who'>A</span>He went on with his letters.</div><div class='turn user'><span class='who'>U</span>What did Lord Ormersfield inquire about after receiving the note from James?</div><div class='turn asst'><span class='who'>A</span>He inquired about the desired outcome for James and his family.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Who did he say that to?</div>
+        <div class='a'><b>A</b> He said it to Louis.</div></div>
+      <div class='val ok'>The pronoun &#x27;he&#x27; refers to Lord Ormersfield, and &#x27;that&#x27; refers to his inquiry; the story clearly indicates he was speaking to Louis.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>ENJOYS</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Isabel</span><span class='comp'>vs The Twins</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Whose felicity did the twin girls complete?</div><div class='turn asst'><span class='who'>A</span>The felicity was Isabel&#x27;s.</div><div class='turn user'><span class='who'>U</span>In which season did the breakfast take place?</div><div class='turn asst'><span class='who'>A</span>The breakfast occurred in summer.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> How is Isabel after the birth of the twins?</div>
+        <div class='a'><b>A</b> Isabel is doing well.</div></div>
+      <div class='val ok'>The question directly names Isabel, so there is no ambiguous reference to resolve.</div>
+    </div><h2>3atthhxxwaog97pt5m8w48sphziix0 <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>ABBREVIATED_AS</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Universal Music Group</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Where is Universal Music Group&#x27;s global corporate headquarters located?</div><div class='turn asst'><span class='who'>A</span>It is located in Santa Monica, California.</div><div class='turn user'><span class='who'>U</span>What is Universal Music Group also known as?</div><div class='turn asst'><span class='who'>A</span>Universal Music Group.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What is it abbreviated as?</div>
+        <div class='a'><b>A</b> UMG</div></div>
+      <div class='val ok'>The pronoun &#x27;it&#x27; clearly refers to Universal Music Group, the sole topic of the prior turns, and its abbreviation is UMG.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>BUSINESS_TYPE</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Universal Music Group</span><span class='comp'>vs Universal Pictures, Vivendi</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What is Universal Music Group abbreviated as?</div><div class='turn asst'><span class='who'>A</span>Universal Music Group is abbreviated as UMG.</div><div class='turn user'><span class='who'>U</span>Where are the global corporate headquarters of Universal Music Group located?</div><div class='turn asst'><span class='who'>A</span>They are located in Santa Monica, California.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What type of company is Universal Music Group?</div>
+        <div class='a'><b>A</b> Universal Music Group is an American global music corporation.</div></div>
+      <div class='val ok'>The question explicitly names &#x27;Universal Music Group&#x27;, which is a single clear entity in the story; no other referent is plausible.</div>
+    </div><h2>3azhrg4cu4ktme1zh7c2ro3poai308 <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>ACCUSED_OF</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Roger Leon Barlow</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>On what day was Roger Leon Barlow arraigned?</div><div class='turn asst'><span class='who'>A</span>He was arraigned on Thursday.</div><div class='turn user'><span class='who'>U</span>Why was Roger Leon Barlow arrested?</div><div class='turn asst'><span class='who'>A</span>He was arrested for suspected arsons.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What is he accused of?</div>
+        <div class='a'><b>A</b> He is accused of suspected arsons.</div></div>
+      <div class='val ok'>The prior conversation is entirely about Roger Leon Barlow, so &#x27;he&#x27; clearly refers to him.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>LOCATED_IN</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Coatesville</span><span class='comp'>vs Downingtown, Philadelphia, U.S. District Court, West Chester</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>On what date did the attempted arson occur?</div><div class='turn asst'><span class='who'>A</span>The attempted arson occurred on January 25.</div><div class='turn user'><span class='who'>U</span>Who did authorities arrest for the attempted arson in Thorndale?</div><div class='turn asst'><span class='who'>A</span>Authorities arrested Mark Gilliam.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> In which state is Coatesville located?</div>
+        <div class='a'><b>A</b> Coatesville is located in Pennsylvania.</div></div>
+      <div class='val ok'>The question asks about Coatesville, which the story explicitly places in Pennsylvania, so there is no ambiguity.</div>
+    </div><h2>3g2ul9a02de618o1l8v9d6pw52s76t <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>ADMINISTERED</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Mrs. Green</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Who did Mrs. Green give medicine to?</div><div class='turn asst'><span class='who'>A</span>Mrs. Green gave medicine to Master Tubbs.</div><div class='turn user'><span class='who'>U</span>Who did the captain instruct to give medicine to Tubbs?</div><div class='turn asst'><span class='who'>A</span>The captain instructed Mrs. Green to give Tubbs medicine.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What did Mrs. Green give to Tubbs for his cold?</div>
+        <div class='a'><b>A</b> Mrs. Green gave Tubbs medicine for his cold.</div></div>
+      <div class='val ok'>The prior conversation and story clearly establish that Mrs. Green gave Tubbs medicine for his cold, making the referent unambiguous.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>GATHERED_AT</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Boys</span><span class='comp'>vs Other Teachers</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Who noticed Dick&#x27;s arrival at the Hall?</div><div class='turn asst'><span class='who'>A</span>The boys noticed Dick.</div><div class='turn user'><span class='who'>U</span>Who did the boys notice?</div><div class='turn asst'><span class='who'>A</span>The boys noticed Peleg Snuggers.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Where were they?</div>
+        <div class='a'><b>A</b> The boys were on the parade ground.</div></div>
+      <div class='val ok'>The pronoun &#x27;they&#x27; refers to the boys, the subject of the assistant&#x27;s last response, and the story previously placed them on the parade ground.</div>
+    </div><h2>3gnczx450inwug447762txi32nyapk <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>AFFILIATED_WITH</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Dr. Daniel Mietchen</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>With whom did Dr. Daniel Mietchen travel to South Korea to study Koshik?</div><div class='turn asst'><span class='who'>A</span>He traveled with Dr. Angela Stoeger-Horwath.</div><div class='turn user'><span class='who'>U</span>Whose speech did Dr. Daniel Mietchen test?</div><div class='turn asst'><span class='who'>A</span>He tested Koshik&#x27;s speech.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Where does Dr. Daniel Mietchen work?</div>
+        <div class='a'><b>A</b> Dr. Daniel Mietchen works at the University of Jena.</div></div>
+      <div class='val ok'>The story explicitly states that Dr. Daniel Mietchen is from the University of Jena in Germany, making his workplace uniquely identifiable.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>LOCATED_IN</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Seoul</span><span class='comp'>vs University of Jena, University of Vienna</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Where was CNN reporting from?</div><div class='turn asst'><span class='who'>A</span>CNN was reporting from Seoul.</div><div class='turn user'><span class='who'>U</span>Where is Everland Zoo?</div><div class='turn asst'><span class='who'>A</span>It is near Seoul.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What country is it in?</div>
+        <div class='a'><b>A</b> It is in South Korea.</div></div>
+      <div class='val ok'>The pronoun &#x27;it&#x27; refers to the most recently mentioned entity, Everland Zoo, from the prior assistant turn, so the question asks what country the zoo is in.</div>
+    </div><h2>3hwrjooet52wxl18ftcikld5ao4sei <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>ACTED_AS_REGENT</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Prince Regent</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>Who did the Prince Regent later become?</div><div class='turn asst'><span class='who'>A</span>He later became King João VI of Portugal.</div><div class='turn user'><span class='who'>U</span>Who was the Prince Regent&#x27;s mother?</div><div class='turn asst'><span class='who'>A</span>The Prince Regent was the son of Queen Maria I of Portugal.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Which queen did the Prince Regent serve as regent for?</div>
+        <div class='a'><b>A</b> The Prince Regent served as regent for Queen Maria I of Portugal.</div></div>
+      <div class='val ok'>The story and prior turns mention only one queen, Queen Maria I, making her the unique referent.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>BELONGED_TO</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Captaincy of Rio de Janeiro</span><span class='comp'>vs State of Brazil</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What Portuguese colonial territory was administered from Rio de Janeiro when the city was founded?</div><div class='turn asst'><span class='who'>A</span>Rio de Janeiro served as the seat of the Captaincy of Rio de Janeiro.</div><div class='turn user'><span class='who'>U</span>What larger political entity did Brazil become a kingdom within in 1815?</div><div class='turn asst'><span class='who'>A</span>Brazil became a kingdom within the United Kingdom of Portugal, Brazil, and Algarves.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Which empire did that captaincy belong to?</div>
+        <div class='a'><b>A</b> The Captaincy of Rio de Janeiro belonged to the Portuguese Empire.</div></div>
+      <div class='val ok'>The story explicitly states the Captaincy of Rio de Janeiro was a domain of the Portuguese Empire, making it the only empire referenced in connection with that captaincy.</div>
+    </div><h2>3j4q2z4uty3e158m8phjbr54z6owqh <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>CLASSIFIED_AS</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Akrotiri and Dhekelia</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What important role does Akrotiri and Dhekelia serve in the Mediterranean?</div><div class='turn asst'><span class='who'>A</span>It serves as a signals intelligence station.</div><div class='turn user'><span class='who'>U</span>What role does Akrotiri and Dhekelia play in the United Kingdom communications network?</div><div class='turn asst'><span class='who'>A</span>It provides a vital strategic part of the United Kingdom communications gathering and monitoring network in the Mediterranean and the Middle East.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What is its political status?</div>
+        <div class='a'><b>A</b> Akrotiri and Dhekelia is a British Overseas Territory.</div></div>
+      <div class='val ok'>The pronoun &#x27;its&#x27; clearly refers to Akrotiri and Dhekelia, the only subject discussed across all prior turns.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>ABBREVIATED_AS</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Akrotiri and Dhekelia</span><span class='comp'>vs Western Sovereign Base Area</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What is the official status of Akrotiri and Dhekelia?</div><div class='turn asst'><span class='who'>A</span>Akrotiri and Dhekelia is a British Overseas Territory.</div><div class='turn user'><span class='who'>U</span>What role does Akrotiri and Dhekelia serve?</div><div class='turn asst'><span class='who'>A</span>It serves as a signals intelligence station.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What abbreviation refers to Akrotiri and Dhekelia?</div>
+        <div class='a'><b>A</b> SBA</div></div>
+      <div class='val ok'>The question clearly asks for the abbreviation of the entire territory, which is SBA, as stated in the story; no other entity matches.</div>
+    </div><h2>3jpsl1dz5szwrvsrrstap8d824han0 <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>ANTICIPATED</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Hubert Joseph Schlafly</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What did Hubert Joseph Schlafly improve for television?</div><div class='turn asst'><span class='who'>A</span>He improved television speech.</div><div class='turn user'><span class='who'>U</span>What did Hubert Joseph Schlafly leave behind to establish the TelePrompTer Corporation?</div><div class='turn asst'><span class='who'>A</span>He left his jobs.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What did he foresee for the new device?</div>
+        <div class='a'><b>A</b> He anticipated commercial sales for the teleprompter.</div></div>
+      <div class='val ok'>The prior turns focus exclusively on Hubert Joseph Schlafly, so &#x27;he&#x27; clearly refers to him, and &#x27;the new device&#x27; unambiguously refers to the teleprompter.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>FOUNDED</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Fred Barton</span><span class='comp'>vs Hubert Joseph Schlafly, Irving Kahn</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What device did Fred Barton have the idea for?</div><div class='turn asst'><span class='who'>A</span>He had the idea for the teleprompter.</div><div class='turn user'><span class='who'>U</span>What title did Herbert Hoover hold?</div><div class='turn asst'><span class='who'>A</span>He held the title of Former President.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What company did Fred Barton co-found to sell the teleprompter?</div>
+        <div class='a'><b>A</b> Fred Barton co-founded the TelePrompTer Corporation.</div></div>
+      <div class='val ok'>The question explicitly names Fred Barton, so the referent is clear; the company he co-founded is the TelePrompTer Corporation, as stated in the story.</div>
+    </div><h2>3lrliptpeq9vjp7ouf1uxgw48azakk <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>ACTS_IN</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Pedro Mendez</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What is Pedro Mendez filming recently?</div><div class='turn asst'><span class='who'>A</span>He is filming a new TV programme.</div><div class='turn user'><span class='who'>U</span>How old was Pedro Mendez when he moved to the USA?</div><div class='turn asst'><span class='who'>A</span>He moved to the USA at age ten.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What is Pedro Mendez filming that he will both act in and produce?</div>
+        <div class='a'><b>A</b> a new TV programme</div></div>
+      <div class='val ok'>The question refers to the single new TV programme mentioned in the story, which Pedro Mendez both acts in and produces.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>CATEGORIZED_AS</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Larry Dunne</span><span class='comp'>vs Pedro Mendez Had A Farm In Panama</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>In which decade did Larry Dunne begin his career?</div><div class='turn asst'><span class='who'>A</span>Larry Dunne began his career in the 1950s.</div><div class='turn user'><span class='who'>U</span>How long has Larry Dunne been making people laugh?</div><div class='turn asst'><span class='who'>A</span>Larry Dunne has been making people laugh for more than five decades.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What style of comedian is he?</div>
+        <div class='a'><b>A</b> Larry Dunne is an old style comedian.</div></div>
+      <div class='val ok'>The prior turns are exclusively about Larry Dunne, so &#x27;he&#x27; can only refer to him.</div>
+    </div><h2>3n2bf7y2vqu5j0f5lxo2tfbc92imht <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>DATES_BACK_TO</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Insomnia</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What sleep disorder do one in three Americans have?</div><div class='turn asst'><span class='who'>A</span>One in three Americans have insomnia.</div><div class='turn user'><span class='who'>U</span>What sleep problem did famous historical people like Benjamin Franklin and Mark Twain have?</div><div class='turn asst'><span class='who'>A</span>They suffered from insomnia.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> How far back does it date?</div>
+        <div class='a'><b>A</b> Insomnia dates back to history.</div></div>
+      <div class='val ok'>The pronoun &#x27;it&#x27; clearly refers to insomnia, the sleep problem discussed throughout the prior turns and the story.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>OWNED</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Benjamin Franklin</span><span class='comp'>vs King Louis XIV</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>How many beds did Benjamin Franklin move between to fall asleep?</div><div class='turn asst'><span class='who'>A</span>He moved between four beds.</div><div class='turn user'><span class='who'>U</span>What sleep problem do many Americans experience?</div><div class='turn asst'><span class='who'>A</span>Many Americans experience insomnia.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> How many beds did Benjamin Franklin own?</div>
+        <div class='a'><b>A</b> Benjamin Franklin owned four beds.</div></div>
+      <div class='val ok'>The question explicitly names Benjamin Franklin, whose bed count is distinct in the story (four beds), leaving no other plausible referent.</div>
+    </div><h2>3strjbfxowr0yl6x0fsbslmwwwctka <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>COEXISTED_WITH</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Semi-autonomous kingdoms</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What did the semi-autonomous kingdoms lose?</div><div class='turn asst'><span class='who'>A</span>They gradually lost their independence.</div><div class='turn user'><span class='who'>U</span>What were the semi-autonomous administrative divisions of the Han dynasty called?</div><div class='turn asst'><span class='who'>A</span>Semi-autonomous kingdoms.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> In the Han Empire, what centrally-controlled administrative units coexisted with the semi-autonomous kingdoms?</div>
+        <div class='a'><b>A</b> Commanderies were the centrally-controlled administrative units that coexisted with the semi-autonomous kingdoms.</div></div>
+      <div class='val ok'>The story explicitly identifies &#x27;commanderies&#x27; as the centrally-controlled administrative units alongside semi-autonomous kingdoms, leaving no other possible referent.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>CLASSIFIED_AS</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Commanderies</span><span class='comp'>vs Dong Zhongshu, Han period, Sponsorship of Confucianism</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>From which dynasty did the Han inherit the commanderies?</div><div class='turn asst'><span class='who'>A</span>The Han inherited the commanderies from the Qin dynasty.</div><div class='turn user'><span class='who'>U</span>What were the areas directly controlled by the central government in the Han dynasty called?</div><div class='turn asst'><span class='who'>A</span>They were called commanderies.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What were they considered to be?</div>
+        <div class='a'><b>A</b> Commanderies were considered an innovation.</div></div>
+      <div class='val ok'>The prior turn establishes &#x27;they&#x27; as the commanderies, and no competing subject from the list appears in the conversation.</div>
+    </div><h2>3ts1ar6uqqe2k1hcm1yd7c29yzm7fj <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>AVOIDED</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Wang Yongyi&#x27;s team</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>How did Wang Yongyi&#x27;s team make their charitable aim known?</div><div class='turn asst'><span class='who'>A</span>They put up a board.</div><div class='turn user'><span class='who'>U</span>To which team did the foreigner give 100 yuan?</div><div class='turn asst'><span class='who'>A</span>The foreigner gave 100 yuan to Wang Yongyi&#x27;s team.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Did they encounter any officers?</div>
+        <div class='a'><b>A</b> Wang Yongyi&#x27;s team avoided any urban management officers.</div></div>
+      <div class='val ok'>Given the prior turn explicitly identified Wang Yongyi&#x27;s team as the recipient of 100 yuan, the pronoun &#x27;they&#x27; unambiguously refers to that team.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>EARNED</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Meng Zhaoxiang&#x27;s team</span><span class='comp'>vs Students&#x27; parents</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>How long did it take Meng Zhaoxiang&#x27;s team to sell all their cakes?</div><div class='turn asst'><span class='who'>A</span>Four hours.</div><div class='turn user'><span class='who'>U</span>How much did Meng Zhaoxiang&#x27;s team spend?</div><div class='turn asst'><span class='who'>A</span>They spent 39.5 yuan.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> How much money did Meng Zhaoxiang&#x27;s team earn?</div>
+        <div class='a'><b>A</b> Meng Zhaoxiang&#x27;s team earned 80 yuan.</div></div>
+      <div class='val ok'>The prior turns firmly establish Meng Zhaoxiang&#x27;s team as the topic, and the question naturally asks for their earnings (profit) from the cake sale, with no reference to parents.</div>
+    </div><h2>3v5q80fxixr0io4dwuggacw4kvo32n <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>BECAME</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Sky</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>According to the story, is climbing up or climbing down a steep mountainside the harder task?</div><div class='turn asst'><span class='who'>A</span>Climbing up is harder than climbing down.</div><div class='turn user'><span class='who'>U</span>What kind of weather did the day have earlier?</div><div class='turn asst'><span class='who'>A</span>It was clear sunshiny weather.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What happened to the sky?</div>
+        <div class='a'><b>A</b> The sky became overcast.</div></div>
+      <div class='val ok'>The story describes the sky changing from clear to overcast, so the question directly refers to that unique event.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>CALLED_TO</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>Sam Rover</span><span class='comp'>vs Tom Rover</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>How did Sam Rover feel about the situation?</div><div class='turn asst'><span class='who'>A</span>Sam Rover did not like the situation.</div><div class='turn user'><span class='who'>U</span>What was Sam Rover afraid might have happened to Dick Rover?</div><div class='turn asst'><span class='who'>A</span>He feared that Dick Rover had fallen over a cliff and hurt himself.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Who was he calling out for?</div>
+        <div class='a'><b>A</b> Sam was calling out for Dick Rover.</div></div>
+      <div class='val ok'>The prior turns focus on Sam Rover, so &#x27;he&#x27; naturally refers back to Sam, making the referent clear.</div>
+    </div><h2>3velcll3gkjo9f2axlh462bwwp9f16 <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>ACTED_AS_REGENT_FOR</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>George, Prince Regent</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What order did George, Prince Regent found?</div><div class='turn asst'><span class='who'>A</span>George, Prince Regent founded the Order of Saint Michael and Saint George.</div><div class='turn user'><span class='who'>U</span>On what date did George, Prince Regent establish the Order of St Michael and St George?</div><div class='turn asst'><span class='who'>A</span>He established it on 28 April 1818.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Whom was he acting as regent for?</div>
+        <div class='a'><b>A</b> He was acting as regent for King George III.</div></div>
+      <div class='val ok'>The story states George, Prince Regent was acting as regent for his father, King George III; no other person is mentioned.</div>
+    </div><div class='card context_resolved easy'>
+      <div class='hd'><span class='rel'>ABBREVIATED_AS</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>British Foreign and Commonwealth Office</span><span class='comp'>vs Knight Commander</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>For which organization did Sir David Manning work when he was appointed a CMG?</div><div class='turn asst'><span class='who'>A</span>He worked for the British Foreign and Commonwealth Office.</div><div class='turn user'><span class='who'>U</span>Where are British Ambassadors posted?</div><div class='turn asst'><span class='who'>A</span>British Ambassadors are posted to foreign nations.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> What is the abbreviation for the British Foreign and Commonwealth Office?</div>
+        <div class='a'><b>A</b> The abbreviation for the British Foreign and Commonwealth Office is FCO.</div></div>
+      <div class='val ok'>The question clearly asks for the abbreviation of the British Foreign and Commonwealth Office, which is explicitly abbreviated as FCO in the story.</div>
+    </div><h2>3w2lolrxlbfni6t5wqngs6le8llkre <span class='n'>(2)</span></h2><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>ADOPTED_DURING</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>Earth Science in the Public Service</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What was the previous slogan of the USGS?</div><div class='turn asst'><span class='who'>A</span>The previous slogan of the USGS was Earth Science in the Public Service.</div><div class='turn user'><span class='who'>U</span>What legislation did Congress pass that established the USGS?</div><div class='turn asst'><span class='who'>A</span>Congress passed an Act of Congress.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> For what occasion did the USGS adopt the slogan Earth Science in the Public Service?</div>
+        <div class='a'><b>A</b> The USGS adopted the slogan Earth Science in the Public Service for its hundredth anniversary.</div></div>
+      <div class='val ok'>The story explicitly states the slogan was adopted on the occasion of the USGS&#x27;s hundredth anniversary, so the question has a single clear answer.</div>
+    </div><div class='card context_resolved hard'>
+      <div class='hd'><span class='rel'>HAS_OFFICE_AT</span>
+        <span class='badge f-context_resolved'>context_resolved</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>USGS</span><span class='comp'>vs United States Geological Survey</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>What was the USGS originally tasked with doing?</div><div class='turn asst'><span class='who'>A</span>It was tasked with classification of public lands.</div><div class='turn user'><span class='who'>U</span>What was the USGS charged with examining in the geological field?</div><div class='turn asst'><span class='who'>A</span>It was charged with the examination of geological structure.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> Where is one of its major offices located?</div>
+        <div class='a'><b>A</b> One of its major offices is located at the Denver Federal Center.</div></div>
+      <div class='val ok'>The only entity discussed in the prior turns is the USGS, so &#x27;its&#x27; clearly refers to it, and the story lists its major offices.</div>
+    </div><h2>3yhh42uu5bfa2irondg2nax6ot4l0t <span class='n'>(2)</span></h2><div class='card intrinsic hard'>
+      <div class='hd'><span class='rel'>ASSASSINATED_IN</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-hard'>hard</span>
+        <span class='subj'>John Fitzgerald Kennedy</span>
+        <span class='gold'>a1=unambiguous · a2=yes · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>When did John F. Kennedy take office as President?</div><div class='turn asst'><span class='who'>A</span>He took office in January 1961.</div><div class='turn user'><span class='who'>U</span>Where was John Fitzgerald Kennedy born?</div><div class='turn asst'><span class='who'>A</span>He was born in Brookline, Massachusetts.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> When was he assassinated?</div>
+        <div class='a'><b>A</b> He was assassinated in November 1963.</div></div>
+      <div class='val ok'>The pronoun &#x27;he&#x27; clearly refers to the only person discussed, John F. Kennedy.</div>
+    </div><div class='card intrinsic easy'>
+      <div class='hd'><span class='rel'>ASSUMED_OFFICE</span>
+        <span class='badge f-intrinsic'>intrinsic</span>
+        <span class='badge d-easy'>easy</span>
+        <span class='subj'>John Fitzgerald Kennedy</span>
+        <span class='gold'>a1=unambiguous · a2=no · b1=correct</span>
+      </div>
+      <div class='priors'><div class='turn user'><span class='who'>U</span>When was John Fitzgerald Kennedy assassinated?</div><div class='turn asst'><span class='who'>A</span>He was assassinated in November 1963.</div><div class='turn user'><span class='who'>U</span>Where was John Fitzgerald Kennedy born?</div><div class='turn asst'><span class='who'>A</span>He was born in Brookline, Massachusetts.</div></div>
+      <div class='qa'><div class='q'><b>Q</b> When did John F. Kennedy take office as President of the United States?</div>
+        <div class='a'><b>A</b> John F. Kennedy took office as President in January 1961.</div></div>
+      <div class='val ok'>The question refers unambiguously to the same John F. Kennedy discussed throughout the story and prior turns; there is only one possible referent.</div>
+    </div>
+</body></html>
