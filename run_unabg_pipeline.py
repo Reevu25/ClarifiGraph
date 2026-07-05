@@ -95,15 +95,25 @@ def _plan_flavors(n: int, intrinsic_ratio: float, n_intrinsic: int, n_context: i
     return plan[:n]
 
 
-def _difficulty_for(idx: int, mode: str) -> str:
+def _difficulty_for(story_index: int, slot: int, mode: str) -> str:
+    """Difficulty for a slot, DECOUPLED from flavor.
+
+    Flavor is tied to the within-story slot (slot 0 = intrinsic, slot 1 =
+    context), so if difficulty also keyed on slot alone the two would be
+    perfectly correlated (every intrinsic → hard, every context → easy) and the
+    adversarial cell (context/hard) would never appear. Keying on
+    ``(story_index + slot)`` flips the pairing every story, so across the corpus
+    all four (flavor × difficulty) cells fill roughly equally.
+    """
     if mode in ("easy", "hard"):
         return mode
-    return "hard" if idx % 2 == 0 else "easy"       # mix: alternate, hard first
+    return "hard" if (story_index + slot) % 2 == 0 else "easy"
 
 
 def generate_for_story(
     llm_client: Any,
     story_id: str,
+    story_index: int,
     story_text: str,
     story_graph: Dict[str, Any],
     flavor: str,
@@ -127,7 +137,7 @@ def generate_for_story(
 
     kept: List[Dict[str, Any]] = []
     for slot, fl in enumerate(plan):
-        difficulty = _difficulty_for(slot, difficulty_mode)
+        difficulty = _difficulty_for(story_index, slot, difficulty_mode)
         # Try candidates from this flavor's pool, backfilling on drop / None.
         made = False
         pool = pools[fl]
@@ -305,6 +315,7 @@ def main() -> None:
         records = generate_for_story(
             llm_client=llm_client,
             story_id=story_id,
+            story_index=idx,
             story_text=story_text,
             story_graph=graph_data[story_id],
             flavor=args.flavor,
