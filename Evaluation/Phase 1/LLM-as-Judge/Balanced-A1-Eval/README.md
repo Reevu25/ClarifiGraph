@@ -22,7 +22,10 @@ ambiguous half's known pronoun-central over-clarifications — not unambiguity m
 | `_blinded_unamb.txt` | The blinded view of the 50 unambiguous samples the judge scored (gold hidden) — auditable input. |
 | `build_balanced_judge.py` | Combines judge verdicts (ambiguous 50 reused from `../judge-labels.json`; unambiguous 50 judged blind here) and computes the confusion matrices. |
 | `judge-labels-balanced.json` | The judge's A1/A2/B1 over all 100. |
-| `balanced_analysis.md` | Results + interpretation + caveats. |
+| `_shuffled_blind_view.txt` | Source-blind re-judge input: 100 items shuffled, opaque IDs, anonymized stories, story+priors+query only. |
+| `_shuffled_mapping_DONOTOPEN.json` | Sealed item→sample mapping (opened only after blind judging). |
+| `build_blind_recheck.py` | Scores the source-blind A1 verdicts vs gold; confirms the matrix is identical to the non-blind pass. |
+| `balanced_analysis.md` | Results + interpretation + caveats (incl. the source-blind check). |
 
 ## Reproduce
 ```

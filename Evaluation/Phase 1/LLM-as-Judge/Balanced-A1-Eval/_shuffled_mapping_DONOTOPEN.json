@@ -1,0 +1,602 @@
+{
+ "item_001": {
+  "sample_id": "32at8r96gl9dmhyu5trno3z8vz1sub__OWNED__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S23"
+ },
+ "item_002": {
+  "sample_id": "3a7y0r2p2ooc4i9zn4twg97pu6hjx7__TAUGHT__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S22"
+ },
+ "item_003": {
+  "sample_id": "3w2lolrxlbfni6t5wqngs6le8llkre__HAS_OFFICE_AT__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S18"
+ },
+ "item_004": {
+  "sample_id": "3velcll3gkjo9f2axlh462bwwp9f16__ABBREVIATED_AS__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S15"
+ },
+ "item_005": {
+  "sample_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj__EARNED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S25"
+ },
+ "item_006": {
+  "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__GREW_UP_IN__2",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S12"
+ },
+ "item_007": {
+  "sample_id": "3hwrjooet52wxl18ftcikld5ao4sei__TRANSFERRED_TO__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S14"
+ },
+ "item_008": {
+  "sample_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac__ENJOYS__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S03"
+ },
+ "item_009": {
+  "sample_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj__LOCATED_AT__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S25"
+ },
+ "item_010": {
+  "sample_id": "3azhrg4cu4ktme1zh7c2ro3poai308__ACCUSED_OF__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S11"
+ },
+ "item_011": {
+  "sample_id": "3j4q2z4uty3e158m8phjbr54z6owqh__ALSO_KNOWN_AS__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S09"
+ },
+ "item_012": {
+  "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__USES__2",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S24"
+ },
+ "item_013": {
+  "sample_id": "3velcll3gkjo9f2axlh462bwwp9f16__ACTED_AS_REGENT_FOR__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S15"
+ },
+ "item_014": {
+  "sample_id": "3n2bf7y2vqu5j0f5lxo2tfbc92imht__SLEEP_FOR__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S05"
+ },
+ "item_015": {
+  "sample_id": "3n2bf7y2vqu5j0f5lxo2tfbc92imht__OWNED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S05"
+ },
+ "item_016": {
+  "sample_id": "39u1bhvtdlru2nyqf90cbz5uli13t0__HOSTED_AT__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S21"
+ },
+ "item_017": {
+  "sample_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj__AVOIDED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S25"
+ },
+ "item_018": {
+  "sample_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj__EARNED__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S25"
+ },
+ "item_019": {
+  "sample_id": "39rp059mehtvsncjl5e6748eftabm8__DESIGNATED_AS__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S06"
+ },
+ "item_020": {
+  "sample_id": "32at8r96gl9dmhyu5trno3z8vz1sub__ACCEPTED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S23"
+ },
+ "item_021": {
+  "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__ALTERNATIVE_TO__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S24"
+ },
+ "item_022": {
+  "sample_id": "39u1bhvtdlru2nyqf90cbz5uli13t0__ACHIEVED_SCORE__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S21"
+ },
+ "item_023": {
+  "sample_id": "32at8r96gl9dmhyu5trno3z8vz1sub__BAKES__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S23"
+ },
+ "item_024": {
+  "sample_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj__MEMBER_OF__2",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S25"
+ },
+ "item_025": {
+  "sample_id": "384pi804xs1x6vme7md3zwb1grc0su__EXHIBITED__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S19"
+ },
+ "item_026": {
+  "sample_id": "384pi804xs1x6vme7md3zwb1grc0su__EXHIBITED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S19"
+ },
+ "item_027": {
+  "sample_id": "34pgfrqonobxfi49dzxaeqtilddjwy__BEGAN__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S17"
+ },
+ "item_028": {
+  "sample_id": "34pgfrqonobxfi49dzxaeqtilddjwy__DISPLAYED__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S17"
+ },
+ "item_029": {
+  "sample_id": "39u1bhvtdlru2nyqf90cbz5uli13t0__PLAYED__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S21"
+ },
+ "item_030": {
+  "sample_id": "3j4q2z4uty3e158m8phjbr54z6owqh__ABBREVIATED_AS__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S09"
+ },
+ "item_031": {
+  "sample_id": "3g2ul9a02de618o1l8v9d6pw52s76t__ADMINISTERED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S02"
+ },
+ "item_032": {
+  "sample_id": "32at8r96gl9dmhyu5trno3z8vz1sub__PROVIDED__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S23"
+ },
+ "item_033": {
+  "sample_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac__WROTE__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S03"
+ },
+ "item_034": {
+  "sample_id": "39owyr0epkrlzldd9aodkpm63cryf0__SPECIES__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S07"
+ },
+ "item_035": {
+  "sample_id": "3a7y0r2p2ooc4i9zn4twg97pu6hjx7__CONSIDERED_STUPID__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S22"
+ },
+ "item_036": {
+  "sample_id": "3w2lolrxlbfni6t5wqngs6le8llkre__LOCATED_IN__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S18"
+ },
+ "item_037": {
+  "sample_id": "3w2lolrxlbfni6t5wqngs6le8llkre__ADOPTED_DURING__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S18"
+ },
+ "item_038": {
+  "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__DERIVED_FROM__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S24"
+ },
+ "item_039": {
+  "sample_id": "3v5q80fxixr0io4dwuggacw4kvo32n__BECAME__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S10"
+ },
+ "item_040": {
+  "sample_id": "336kav9kyqs1yr11lf9606shu6yy2o__ACCEPTED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S13"
+ },
+ "item_041": {
+  "sample_id": "3atthhxxwaog97pt5m8w48sphziix0__BUSINESS_TYPE__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S08"
+ },
+ "item_042": {
+  "sample_id": "39owyr0epkrlzldd9aodkpm63cryf0__CLASSIFIED_AS__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S07"
+ },
+ "item_043": {
+  "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__ACTS_IN__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S12"
+ },
+ "item_044": {
+  "sample_id": "3jpsl1dz5szwrvsrrstap8d824han0__ANTICIPATED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S01"
+ },
+ "item_045": {
+  "sample_id": "3g2ul9a02de618o1l8v9d6pw52s76t__SUFFERS_FROM__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S02"
+ },
+ "item_046": {
+  "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__CONTRASTS_WITH__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S24"
+ },
+ "item_047": {
+  "sample_id": "39owyr0epkrlzldd9aodkpm63cryf0__BLEW_ACROSS__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S07"
+ },
+ "item_048": {
+  "sample_id": "39rp059mehtvsncjl5e6748eftabm8__DESIGNATED_AS__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S06"
+ },
+ "item_049": {
+  "sample_id": "3jpsl1dz5szwrvsrrstap8d824han0__WORKED_AS__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S01"
+ },
+ "item_050": {
+  "sample_id": "3n2bf7y2vqu5j0f5lxo2tfbc92imht__OWNED__2",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S05"
+ },
+ "item_051": {
+  "sample_id": "3velcll3gkjo9f2axlh462bwwp9f16__ABBREVIATED_AS__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S15"
+ },
+ "item_052": {
+  "sample_id": "3jpsl1dz5szwrvsrrstap8d824han0__FOUNDED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S01"
+ },
+ "item_053": {
+  "sample_id": "39rp059mehtvsncjl5e6748eftabm8__BECAME__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S06"
+ },
+ "item_054": {
+  "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__RULED__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S04"
+ },
+ "item_055": {
+  "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__COEXISTED_WITH__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S04"
+ },
+ "item_056": {
+  "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__LOCATED_IN__3",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S12"
+ },
+ "item_057": {
+  "sample_id": "3hwrjooet52wxl18ftcikld5ao4sei__BELONGED_TO__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S14"
+ },
+ "item_058": {
+  "sample_id": "3a7y0r2p2ooc4i9zn4twg97pu6hjx7__AGREED_WITH__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S22"
+ },
+ "item_059": {
+  "sample_id": "3yhh42uu5bfa2irondg2nax6ot4l0t__MEMBER_OF__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S20"
+ },
+ "item_060": {
+  "sample_id": "336kav9kyqs1yr11lf9606shu6yy2o__DISPLAYED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S13"
+ },
+ "item_061": {
+  "sample_id": "3n2bf7y2vqu5j0f5lxo2tfbc92imht__WORKED_AS__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S05"
+ },
+ "item_062": {
+  "sample_id": "39u1bhvtdlru2nyqf90cbz5uli13t0__HOSTED_AT__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S21"
+ },
+ "item_063": {
+  "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__OPERATED_IN__3",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S24"
+ },
+ "item_064": {
+  "sample_id": "3gnczx450inwug447762txi32nyapk__AFFILIATED_WITH__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S16"
+ },
+ "item_065": {
+  "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__CATEGORIZED_AS__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S12"
+ },
+ "item_066": {
+  "sample_id": "3hwrjooet52wxl18ftcikld5ao4sei__ACTED_AS_REGENT__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S14"
+ },
+ "item_067": {
+  "sample_id": "3yhh42uu5bfa2irondg2nax6ot4l0t__ASSUMED_OFFICE__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S20"
+ },
+ "item_068": {
+  "sample_id": "3azhrg4cu4ktme1zh7c2ro3poai308__LOCATED_IN__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S11"
+ },
+ "item_069": {
+  "sample_id": "384pi804xs1x6vme7md3zwb1grc0su__BELONGED_TO__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S19"
+ },
+ "item_070": {
+  "sample_id": "3j4q2z4uty3e158m8phjbr54z6owqh__CLASSIFIED_AS__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S09"
+ },
+ "item_071": {
+  "sample_id": "39u1bhvtdlru2nyqf90cbz5uli13t0__OCCURS_IN__2",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S21"
+ },
+ "item_072": {
+  "sample_id": "3yhh42uu5bfa2irondg2nax6ot4l0t__SERVED_AS__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S20"
+ },
+ "item_073": {
+  "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__REFERRED_TO_AS__4",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S04"
+ },
+ "item_074": {
+  "sample_id": "39rp059mehtvsncjl5e6748eftabm8__PART_OF__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S06"
+ },
+ "item_075": {
+  "sample_id": "3atthhxxwaog97pt5m8w48sphziix0__ABBREVIATED_AS__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S08"
+ },
+ "item_076": {
+  "sample_id": "3gnczx450inwug447762txi32nyapk__LOCATED_IN__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S16"
+ },
+ "item_077": {
+  "sample_id": "3n2bf7y2vqu5j0f5lxo2tfbc92imht__DATES_BACK_TO__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S05"
+ },
+ "item_078": {
+  "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__MEANS__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S24"
+ },
+ "item_079": {
+  "sample_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac__ADDRESSED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S03"
+ },
+ "item_080": {
+  "sample_id": "384pi804xs1x6vme7md3zwb1grc0su__APPROACHED__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S19"
+ },
+ "item_081": {
+  "sample_id": "3jpsl1dz5szwrvsrrstap8d824han0__USED__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S01"
+ },
+ "item_082": {
+  "sample_id": "3g2ul9a02de618o1l8v9d6pw52s76t__GATHERED_AT__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S02"
+ },
+ "item_083": {
+  "sample_id": "3gnczx450inwug447762txi32nyapk__LOCATED_IN__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S16"
+ },
+ "item_084": {
+  "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__CLASSIFIED_AS__2",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S04"
+ },
+ "item_085": {
+  "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__EXISTED_DURING__3",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S04"
+ },
+ "item_086": {
+  "sample_id": "3azhrg4cu4ktme1zh7c2ro3poai308__CHARGED_WITH__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S11"
+ },
+ "item_087": {
+  "sample_id": "3a7y0r2p2ooc4i9zn4twg97pu6hjx7__CREATED__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S22"
+ },
+ "item_088": {
+  "sample_id": "3azhrg4cu4ktme1zh7c2ro3poai308__ANNOUNCED__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S11"
+ },
+ "item_089": {
+  "sample_id": "3azhrg4cu4ktme1zh7c2ro3poai308__RESIDES_IN__2",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S11"
+ },
+ "item_090": {
+  "sample_id": "3v5q80fxixr0io4dwuggacw4kvo32n__CALLED_TO__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S10"
+ },
+ "item_091": {
+  "sample_id": "336kav9kyqs1yr11lf9606shu6yy2o__DISPLAYED__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S13"
+ },
+ "item_092": {
+  "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__PERFORMS__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S12"
+ },
+ "item_093": {
+  "sample_id": "3yhh42uu5bfa2irondg2nax6ot4l0t__ASSASSINATED_IN__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S20"
+ },
+ "item_094": {
+  "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__DEVELOPED__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S04"
+ },
+ "item_095": {
+  "sample_id": "34pgfrqonobxfi49dzxaeqtilddjwy__ATTRIBUTED_CAUSE__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S17"
+ },
+ "item_096": {
+  "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__CLASSIFIED_AS__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S04"
+ },
+ "item_097": {
+  "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__CATEGORIZED_AS__1",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S12"
+ },
+ "item_098": {
+  "sample_id": "3hwrjooet52wxl18ftcikld5ao4sei__LOCATED_IN__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S14"
+ },
+ "item_099": {
+  "sample_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac__CONVEYED__0",
+  "source": "ambiguous",
+  "gold_a1": "ambiguous",
+  "story_ref": "S03"
+ },
+ "item_100": {
+  "sample_id": "3g2ul9a02de618o1l8v9d6pw52s76t__GATHERED_AT__u1",
+  "source": "unambiguous",
+  "gold_a1": "unambiguous",
+  "story_ref": "S02"
+ }
+}
