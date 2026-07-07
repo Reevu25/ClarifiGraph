@@ -1,0 +1,9 @@
+# --- Secrets: never commit API tokens / credentials ---
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+kaggle.json
+**/kaggle.json
