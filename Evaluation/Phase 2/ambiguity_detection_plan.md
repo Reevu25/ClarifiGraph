@@ -268,3 +268,12 @@ VS Code → Kaggle CLI workflow (`convert_data.py` → `push_to_kaggle.ps1` → 
   ModernBERT-base fine-tune (`sdpa`, fp16), P/R/F1(pos) + macro-F1 + PR-AUC + confusion
   at 0.5 and val-tuned threshold, majority baseline, target-only context ablation,
   `results.{json,md}` + model artifact.
+- **Real-test eval (iteration 1)**: the test split was replaced with real, quality-filtered
+  Abg-CoQA (`build_abg_test.py`; 72 turns / 28 unseen stories; train/val stay synthetic).
+  Real-test PR-AUC (base rate 0.29): majority 0.29, position-probe 0.34, **full-context 0.40,
+  question-only 0.60**. Findings: (a) synthetic training **transfers** to real ambiguity
+  detection; (b) **question-only transfers better than full-context** (reverse of the synthetic
+  self-test, where full-context hit 0.90 val PR-AUC) — the engineered prior-turn context
+  over-fits and does not transfer; (c) the position probe collapses to the floor on real data
+  (de-confounding held). Small n → wide CIs. Details in `ambiguity_detection/results/` +
+  `RESULT_SUMMARY.md`.

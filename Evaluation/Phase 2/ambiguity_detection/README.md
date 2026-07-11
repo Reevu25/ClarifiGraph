@@ -4,13 +4,19 @@ Implements the training pipeline from [ambiguity_detection_plan.md](../ambiguity
 per-user-turn binary classification (*ambiguous* vs *not ambiguous*) with ModernBERT-base,
 trained on free Kaggle GPUs, driven entirely from VS Code via the Kaggle CLI.
 
+**Train/val = synthetic pipeline data; test = real human-annotated Abg-CoQA** on unseen
+stories — see [Real Abg-CoQA test set](#real-abg-coqa-test-set-what-the-headline-numbers-are-on).
+
 ```
 ambiguity_detection/
-├── convert_data.py            # local: collapsed_datasets -> train/val/test JSONL
+├── convert_data.py            # local: collapsed_datasets -> synthetic train/val JSONL
+├── build_abg_test.py          # local: coqa_abg_train.json -> real, filtered test.jsonl
 ├── data/                      # converted data (uploaded to Kaggle as a private dataset)
-│   ├── train.jsonl  val.jsonl  test.jsonl
+│   ├── train.jsonl  val.jsonl # SYNTHETIC (convert_data.py)
+│   ├── test.jsonl             # REAL Abg-CoQA, unseen + quality-filtered (build_abg_test.py)
 │   ├── dialogues.jsonl        # §4.1 raw dialogue records (one per branch path)
-│   ├── split_manifest.json    # story-id -> split (reproducibility, §7)
+│   ├── split_manifest.json    # synthetic story-id -> split (reproducibility, §7)
+│   ├── abg_test_manifest.json # real-test story IDs, filter/leakage counts, label balance
 │   ├── stats.json             # counts, label balance, word-length percentiles
 │   └── dataset-metadata.json  # Kaggle dataset descriptor
 ├── kaggle/
@@ -19,6 +25,28 @@ ambiguity_detection/
 ├── push_to_kaggle.ps1         # one-command dataset + kernel push
 └── results/                   # fetched Kaggle outputs land here (git-track results.{json,md})
 ```
+
+## Real Abg-CoQA test set (what the headline numbers are on)
+
+The synthetic split only measured agreement with our own pipeline. The real question is
+whether training on synthetic data **transfers to real, human-annotated ambiguity detection** —
+so the **test set is real Abg-CoQA** (`coqa_abg_train.json`), built by `build_abg_test.py`:
+
+- **Story pool:** the `story_ids_batch_combined_no.txt` index (131 IDs; on this branch under
+  `Evaluation/Phase 1/Labelling Setup/`, also on `KG_Gen`), restricted to stories **not** in
+  the 79 synthetic training stories → **leakage-free**. First `N_TEST_STORIES=28` disjoint
+  stories in file order (raise toward all 53 disjoint for more power).
+- **Quality filter (whole entry dropped):** an `ambiguous` entry is excluded if its
+  `clarification_turn.answers` has **<2 branches** (tagged ambiguous but no real choice) or
+  **any "Unknown"** `org_ans`/`clr_ans` (degenerate answer). Non-ambiguous entries (empty
+  clarification) are kept as negatives.
+- **Result:** 28 stories → 82 raw → **72 kept** (dropped 6 single-branch + 4 Unknown) →
+  **21 ambiguous / 51 non-ambiguous (~29%)**, all unseen, real labels. See `abg_test_manifest.json`.
+- **Serialization is identical** to training (same `[CTX]/[USR]/[ASST]` template, reusing
+  `convert_data.py`'s `serialize`): `[CTX] story` + history `[USR] q`/`[ASST] a` + the target
+  `[USR] question` last (target answer excluded — we classify the question).
+- **Caveat:** val is synthetic, test is real, so the val-tuned threshold may not transfer —
+  lead with the **@0.5** numbers on the real test.
 
 ## Trajectory scope + positional de-confounding
 
@@ -84,18 +112,20 @@ signal. Note: token *length* is deliberately **excluded** from the probe — len
 length, and the story is legitimate input the model *should* use; it proxies the label only
 because there are just 79 stories here and washes out on the full 741-story run.
 
-## Data snapshot (converted 2026-07-06 from `outputs/collapsed_datasets/`)
+## Data snapshot
 
+**Synthetic train/val** (`convert_data.py`, from `outputs/collapsed_datasets/`):
 - 97 source files (18 empty after Step-4 collapse) → **79 stories, 213 ambiguous relations**
 - **558 deduped examples** (prior-turn negatives + ambiguous positives + 1 hard-negative
-  reply per relation, with depth jitter): train 435 / val 86 / test 37
-- Positive (ambiguous) rate ≈ **38%** in every split (story-level stratified split, seed 42)
-- Longest example ≈ 570 words → `max_length` will land at 1024 tokens (audited in-notebook)
-- Split sizes are uneven (val 86 vs test 37) because whole stories go to one split and
-  stories vary in size — inherent to story-level splitting on 79 stories; fixed seed = 42
+  reply per relation, with depth jitter): **train 521 / val 37**, ~38% positive (story-level
+  stratified, seed 42). No synthetic test split — the real Abg-CoQA set is the test.
+- Longest example ≈ 570 words → `max_length` lands at 1024 tokens (audited in-notebook)
 
-Re-run `python convert_data.py` whenever `outputs/collapsed_datasets/` grows (e.g. the
-741-story run); then re-push the dataset with `.\push_to_kaggle.ps1 -Username <you>`.
+**Real test** (`build_abg_test.py`, from `coqa_abg_train.json`): **72 examples / 28 unseen
+stories, 21 ambiguous / 51 non-ambiguous**, quality-filtered (see the section above).
+
+Re-run `python convert_data.py` (synthetic) and/or `python build_abg_test.py` (real test)
+whenever their sources change; then re-push with `.\push_to_kaggle.ps1 -Username <you>`.
 
 ## Workflow: VS Code → Kaggle GPU
 
@@ -176,17 +206,49 @@ and `model_full_context/` (fine-tuned checkpoint + tokenizer).
 4. **Metrics** (§6): positive-class P/R/F1, macro-F1, PR-AUC, confusion matrix —
    at 0.5 **and** at the F1-optimal threshold tuned on val only
 5. **Baselines** (§10): majority class + target-only ablation (`[CTX]` story + target
-   turn, no dialogue history) — the full-vs-ablation gap is the "context matters" evidence
-6. Writes `results.json` / `results.md` and saves the best full-context model
+   turn, no dialogue history) — the full-vs-ablation gap tests whether dialogue context
+   **transfers** to real data (on the real test it flipped — see Results)
+6. Writes `results.json` / `results.md` and saves the full-context model checkpoint
+
+## Results (real Abg-CoQA test — iteration 1)
+
+Full numbers in [results/results.md](results/results.md); teammate-facing summary in
+[RESULT_SUMMARY.md](RESULT_SUMMARY.md). Headline on the real, unseen test (PR-AUC, threshold-
+independent; base rate / random = **0.29**):
+
+| System | PR-AUC |
+|---|---|
+| Majority / random | 0.29 |
+| Position-only probe | 0.34 |
+| ModernBERT — full context | 0.40 |
+| **ModernBERT — question-only (no history)** | **0.60** |
+
+Three findings:
+1. **Synthetic training transfers to real data** — both ModernBERT variants beat the majority
+   floor and the position probe on real human labels over unseen stories (best ≈ 2× the base rate).
+2. **Question-only transfers *better* than full-context (0.60 vs 0.40) — the reverse of the
+   synthetic self-test** (where full-context hit ~0.90 val PR-AUC vs question-only 0.67). The
+   full-context model over-fit to synthetic dialogue *structure*; the engineered prior-turn
+   context is the least-transferable part. So the "context matters" hypothesis (§10) holds on
+   synthetic data but **fails to transfer** — an actionable, honest result.
+3. **De-confounding held on real data** — the position probe collapsed to the majority floor
+   (PR-AUC 0.34 ≈ 0.29), confirming real ambiguity has no turn-count shortcut.
 
 ## Known iteration-1 caveats
 
-- **Small test split** (37 examples / 7 stories): metrics will have wide CIs — treat
-  iteration 1 as a pipeline shakedown, not a headline number. Rerun after the 741-story batch.
-- Labels inherit pipeline errors (see label-source caveat above).
-- **Residual positional signal:** the turn-count probe (~0.55 macro-F1) is above the 0.39
-  floor. It's modest and the model should beat it, but it's not zero — see the de-confounding
-  section. The token-length story-proxy leakage is a small-sample artifact that clears at scale.
+- **Small real test** (72 examples / 28 stories, 21 positive): real human labels now, but the
+  CIs are still wide — the 0.60-vs-0.40 gap is a strong *direction*, not a significance test.
+  Raise `N_TEST_STORIES` toward the 53 disjoint stories, and grow the synthetic training pool.
+- **Both models over-fire "ambiguous"** at 0.5 (class weights set for the synthetic ~38%
+  positive rate vs the real ~29%, plus domain shift) — so lead with threshold-independent
+  PR-AUC, not accuracy/F1 at 0.5.
+- **Training** labels inherit synthetic-pipeline errors; the **test** labels are human (real
+  Abg-CoQA), so test error is honest even if training data is imperfect.
+- **Story-text overlap is avoided by design** — the 28 test stories are disjoint from the 79
+  training stories, so the transfer claim is clean (not memorization).
+- **Positional probe:** on the *synthetic train/val* it reaches ~0.55 macro-F1 (a modest
+  residual of the depth confound — see the de-confounding section); on the *real test* it drops
+  to the majority floor, so no positional shortcut survives on real data.
 - `[CTX]` (story) is included in *both* the full and ablation inputs; the ablation isolates
   the value of **dialogue history**, not of the story itself.
 - Licensing (§11): CoQA-derived text — keep the Kaggle dataset **private** until

@@ -7,26 +7,16 @@
   "label_conflicts_resolved_to_1": 0,
   "splits": {
     "train": {
-      "stories": 64,
-      "examples": 435,
-      "positives": 167,
-      "positive_rate": 0.3839,
-      "word_len_p50": 300,
-      "word_len_p95": 441,
+      "stories": 72,
+      "examples": 521,
+      "positives": 198,
+      "positive_rate": 0.38,
+      "word_len_p50": 305,
+      "word_len_p95": 534,
       "word_len_p99": 563,
       "word_len_max": 575
     },
     "val": {
-      "stories": 8,
-      "examples": 86,
-      "positives": 31,
-      "positive_rate": 0.3605,
-      "word_len_p50": 504,
-      "word_len_p95": 548,
-      "word_len_p99": 560,
-      "word_len_max": 560
-    },
-    "test": {
       "stories": 7,
       "examples": 37,
       "positives": 15,

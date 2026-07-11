@@ -46,7 +46,10 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 SEED = 42
-SPLIT_PATTERN = {8: "val", 9: "test"}  # index % 10 -> split, else train (80/10/10)
+# The real test split is built separately by build_abg_test.py (human-annotated
+# Abg-CoQA). All synthetic data is therefore train/val only: index%10==9 -> val,
+# everything else -> train (~90/10 by story). No synthetic test.jsonl is written.
+SPLIT_PATTERN = {9: "val"}  # index % 10 -> split, else train
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
@@ -207,7 +210,9 @@ def main():
     splits = defaultdict(list)
     for ex in examples:
         splits[ex["split"]].append(ex)
-    for name in ("train", "val", "test"):
+    # Synthetic data is train/val only; the real test.jsonl is owned by build_abg_test.py
+    # (do NOT write test.jsonl here or it would clobber the real Abg-CoQA test set).
+    for name in ("train", "val"):
         with open(OUT_DIR / f"{name}.jsonl", "w", encoding="utf-8") as fh:
             for ex in sorted(splits[name], key=lambda e: (e["dialogue_id"], e["turn_index"])):
                 fh.write(json.dumps({k: v for k, v in ex.items() if k != "split"}, ensure_ascii=False) + "\n")
@@ -218,15 +223,15 @@ def main():
 
     manifest = {
         "seed": SEED,
-        "split_rule": "story-level, stratified by per-story positive rate, index%10: 8=val 9=test",
-        "stories": {name: sorted(s for s, sp in assignment.items() if sp == name) for name in ("train", "val", "test")},
+        "split_rule": "story-level, stratified by per-story positive rate, index%10: 9=val, else train (no synthetic test; real test = build_abg_test.py)",
+        "stories": {name: sorted(s for s, sp in assignment.items() if sp == name) for name in ("train", "val")},
     }
     (OUT_DIR / "split_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     stats = {"source_files": len(files), "empty_source_files": empty_files,
              "stories": len(records_by_story), "relations": sum(len(v) for v in records_by_story.values()),
              "dialogue_paths": len(dialogues), "label_conflicts_resolved_to_1": conflicts, "splits": {}}
-    for name in ("train", "val", "test"):
+    for name in ("train", "val"):
         exs = splits[name]
         n_pos = sum(e["label"] for e in exs)
         word_lens = sorted(len(e["input_text"].split()) for e in exs)
