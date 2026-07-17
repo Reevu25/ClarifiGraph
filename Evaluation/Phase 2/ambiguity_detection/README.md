@@ -127,6 +127,56 @@ stories, 21 ambiguous / 51 non-ambiguous**, quality-filtered (see the section ab
 Re-run `python convert_data.py` (synthetic) and/or `python build_abg_test.py` (real test)
 whenever their sources change; then re-push with `.\push_to_kaggle.ps1 -Username <you>`.
 
+## Record schema (identical across `train.jsonl` / `val.jsonl` / `test.jsonl`)
+
+Every example, in all three splits, is one JSON line with the **same fields**:
+
+| Field | Purpose |
+|---|---|
+| `input_text` | **Full** serialized dialogue: `[CTX] story` + all `[USR]/[ASST]` turns, target turn last |
+| `target_only_text` | **Reduced** input: `[CTX] story` + the target turn only (no dialogue history) |
+| `target_text` | The raw target question (the turn being classified) |
+| `label` | `1` = ambiguous, `0` = not ambiguous |
+| `dialogue_id`, `story_id`, `turn_index` | identifiers / metadata (not fed to the model) |
+
+Because the schema is shared, the notebook trains **both ModernBERT variants on the same rows**,
+differing only in which text column they read — that's what isolates the value of dialogue history:
+
+| Model | Input column used |
+|---|---|
+| **ModernBERT — full context** | `input_text` (whole dialogue) |
+| **ModernBERT — question-only (ablation)** | `target_only_text` (story + target turn) |
+| Position-only probe | only `[ASST]`/`[USR]` **counts** parsed from `input_text` (no words) |
+| Majority baseline | only `label` |
+
+### What `val.jsonl` is for (it is never trained on)
+
+`val` is a held-out **synthetic** slice used only to steer training, never for gradient updates:
+1. **Early stopping + best-checkpoint** — the notebook evaluates on `val` every epoch
+   (`eval_strategy="epoch"`), tracks **val macro-F1** (`metric_for_best_model="macro_f1"`), keeps
+   the best epoch (`load_best_model_at_end`), and stops if it doesn't improve for 2 epochs
+   (`EarlyStoppingCallback(patience=2)`) — so the model doesn't over-train.
+2. **Threshold tuning** — `tune_threshold` picks the F1-optimal decision cutoff on `val`
+   probabilities, then applies it to the real test (the `@tuned` rows). Caveat: `val` is
+   synthetic and `test` is real, so that cutoff may not transfer — hence we lead with `@0.5`.
+
+### `abg_test_manifest.json` — provenance of the real test set
+
+Written by `build_abg_test.py`; documents exactly how `test.jsonl` was built (reproducibility + audit):
+
+| Field | Meaning (current run) |
+|---|---|
+| `source` | `coqa_abg_train.json` (real human-annotated Abg-CoQA) |
+| `filter_index` | `story_ids_batch_combined_no.txt`, restricted to stories **not** in training |
+| `n_test_stories_requested` | 28 (`N_TEST_STORIES`) |
+| `selected_story_ids` | the 28 disjoint stories chosen (in index order) |
+| `stories_with_examples` | 26 — **2 of the 28 kept zero examples** (all their turns were filtered out) |
+| `raw_entries` → `kept` | 82 → **72** after filtering |
+| `dropped_total` / `dropped_by_reason` | 10 = **6 single_branch + 4 unknown_answer** |
+| `positives` / `negatives` / `positive_rate` | 21 / 51 / **0.29** |
+| `leakage_overlap_with_training` | **0** (asserted disjoint from the 79 training stories) |
+| `quality_filter` | the rule applied: drop ambiguous entry if <2 branches or any "Unknown" answer |
+
 ## Workflow: VS Code → Kaggle GPU
 
 ### One-time setup
@@ -202,7 +252,7 @@ and `model_full_context/` (fine-tuned checkpoint + tokenizer).
 1. **Token-length audit** (§5.2) → `max_length` = p99 rounded up to a power of two
 2. `[CTX]/[USR]/[ASST]` registered as special tokens; **left-truncation** (§5, §5.1)
 3. **ModernBERT-base**, `sdpa` attention, fp16, class-weighted cross-entropy,
-   lr 5e-5, effective batch 32, ≤5 epochs, early stop on val macro-F1, seed 42 (§8, §6)
+   lr 5e-5, effective batch 32, ≤5 epochs, **best checkpoint by val PR-AUC**, seed 42 (§8, §6)
 4. **Metrics** (§6): positive-class P/R/F1, macro-F1, PR-AUC, confusion matrix —
    at 0.5 **and** at the F1-optimal threshold tuned on val only
 5. **Baselines** (§10): majority class + target-only ablation (`[CTX]` story + target
@@ -220,25 +270,26 @@ independent; base rate / random = **0.29**):
 |---|---|
 | Majority / random | 0.29 |
 | Position-only probe | 0.34 |
-| ModernBERT — full context | 0.40 |
-| **ModernBERT — question-only (no history)** | **0.60** |
+| ModernBERT — full context | 0.42 |
+| **ModernBERT — question-only (no history)** | **0.49** |
 
-Three findings:
+Three findings (robust across checkpoint-selection choices — see the noise caveat):
 1. **Synthetic training transfers to real data** — both ModernBERT variants beat the majority
-   floor and the position probe on real human labels over unseen stories (best ≈ 2× the base rate).
-2. **Question-only transfers *better* than full-context (0.60 vs 0.40) — the reverse of the
-   synthetic self-test** (where full-context hit ~0.90 val PR-AUC vs question-only 0.67). The
-   full-context model over-fit to synthetic dialogue *structure*; the engineered prior-turn
-   context is the least-transferable part. So the "context matters" hypothesis (§10) holds on
-   synthetic data but **fails to transfer** — an actionable, honest result.
+   floor (0.29) and the position probe (0.34) on real human labels over unseen stories.
+2. **Adding dialogue history does not help transfer** — question-only ≥ full-context on the
+   real test (0.49 vs 0.42), even though both look strong on synthetic val (~0.82–0.85). The
+   engineered prior-turn context doesn't carry over; the "context matters" hypothesis (§10)
+   holds on synthetic data but not on real. (The *margin* is small and noise-sensitive — see below.)
 3. **De-confounding held on real data** — the position probe collapsed to the majority floor
    (PR-AUC 0.34 ≈ 0.29), confirming real ambiguity has no turn-count shortcut.
 
 ## Known iteration-1 caveats
 
-- **Small real test** (72 examples / 28 stories, 21 positive): real human labels now, but the
-  CIs are still wide — the 0.60-vs-0.40 gap is a strong *direction*, not a significance test.
-  Raise `N_TEST_STORIES` toward the 53 disjoint stories, and grow the synthetic training pool.
+- **Small-sample noise dominates the magnitudes.** 72 test / 37 synthetic-val examples — a
+  single knob (macro-F1 → PR-AUC checkpoint selection) moved the best real-test PR-AUC between
+  **0.49 and 0.60** across runs. The *ranking* (both > baselines; question-only ≥ full-context)
+  is stable; the exact numbers are not a significance test. Raise `N_TEST_STORIES` toward the 53
+  disjoint stories and grow the synthetic training pool before treating any gap as real.
 - **Both models over-fire "ambiguous"** at 0.5 (class weights set for the synthetic ~38%
   positive rate vs the real ~29%, plus domain shift) — so lead with threshold-independent
   PR-AUC, not accuracy/F1 at 0.5.

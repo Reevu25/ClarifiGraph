@@ -270,10 +270,12 @@ VS Code → Kaggle CLI workflow (`convert_data.py` → `push_to_kaggle.ps1` → 
   `results.{json,md}` + model artifact.
 - **Real-test eval (iteration 1)**: the test split was replaced with real, quality-filtered
   Abg-CoQA (`build_abg_test.py`; 72 turns / 28 unseen stories; train/val stay synthetic).
-  Real-test PR-AUC (base rate 0.29): majority 0.29, position-probe 0.34, **full-context 0.40,
-  question-only 0.60**. Findings: (a) synthetic training **transfers** to real ambiguity
-  detection; (b) **question-only transfers better than full-context** (reverse of the synthetic
-  self-test, where full-context hit 0.90 val PR-AUC) — the engineered prior-turn context
-  over-fits and does not transfer; (c) the position probe collapses to the floor on real data
-  (de-confounding held). Small n → wide CIs. Details in `ambiguity_detection/results/` +
+  Best checkpoint selected by **val PR-AUC** (aligned with the headline metric). Real-test
+  PR-AUC (base rate 0.29): majority 0.29, position-probe 0.34, **full-context 0.42,
+  question-only 0.49**. Robust findings: (a) synthetic training **transfers** to real ambiguity
+  detection (both beat baselines); (b) **added dialogue history does not help** transfer
+  (question-only ≥ full-context); (c) position probe collapses to the floor on real data
+  (de-confounding held). **Noise caveat:** at n=72 test / 37 val the magnitudes wobble — a
+  checkpoint-selection change (macro-F1 → PR-AUC) moved the top PR-AUC between 0.49 and 0.60;
+  the ranking is stable, the decimals are not. Details in `ambiguity_detection/results/` +
   `RESULT_SUMMARY.md`.

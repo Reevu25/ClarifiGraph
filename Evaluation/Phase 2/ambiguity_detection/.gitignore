@@ -7,6 +7,10 @@ results/model_full_context/
 # Kept out of git for the same licensing reason the Kaggle dataset is private.
 data/*.jsonl
 
+# Per-turn prediction viewer embeds CoQA story text — regenerate with
+#   python build_results_html.py   (the generator IS tracked; the HTML is not)
+results/predictions.html
+
 # The small, story-text-free artifacts below ARE tracked (see git add):
 #   data/split_manifest.json, data/stats.json, data/dataset-metadata.json
 #   results/results.md, results/results.json, results/length_histogram.png
