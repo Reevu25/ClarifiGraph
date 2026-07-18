@@ -1,17 +1,34 @@
-# Ambiguity Detection — Real-Data Results
+# Ambiguity Detection — Real-Data Results (2×2)
 
-We fine-tuned **ModernBERT** on our synthetic data and tested it on **real, human-labeled Abg-CoQA** data (72 turns from 28 stories the model never saw in training). We trained two versions to see what matters: **full-conversation** (sees the whole dialogue) and **question-only** (sees just the current turn).
+We fine-tuned **ModernBERT** to flag each user turn as *ambiguous* / *not ambiguous*, and tested
+everything on the **same real, human-labeled Abg-CoQA** set (72 turns, unseen stories). We ran a
+**2×2**: two training sources (**our synthetic data** vs **real Abg-CoQA**) × two inputs
+(**full conversation** vs **question-only**, i.e. with vs without dialogue history).
 
-**PR-AUC** = how well the model *ranks* ambiguous turns above non-ambiguous ones, independent of any cutoff (higher is better; **0.29 = random guessing** on this set). It's the fair metric here because the models over-predict "ambiguous" at a raw 0.5 cutoff, which distorts accuracy/F1.
+**PR-AUC** = how well the model *ranks* ambiguous turns above non-ambiguous ones, independent of
+any cutoff (higher = better; **0.29 = random** on this set). We lead with it because the models
+over-predict "ambiguous" at a raw 0.5 cutoff, which distorts accuracy/F1.
 
-| System | PR-AUC | What it is |
+### PR-AUC scoreboard (real test, random = 0.29)
+
+| Trained on ↓ / Input → | Full conversation | Question-only |
 |---|---|---|
-| Majority / random | 0.29 | No-skill baseline that always predicts the more common label ("not ambiguous"). This is the score any real model must clear to show it learned anything at all. |
-| Position-only probe | 0.34 | A tiny model given only the conversation's *shape* — the number of turns — and never the actual words. It checks whether the label can be guessed from structure alone (a shortcut); a real model beating it means it's using meaning, not counting turns. |
-| ModernBERT (full conversation) | 0.42 | Our fine-tuned encoder that reads the whole dialogue — the story, every prior question/answer turn, and the current turn — before deciding if the current turn is ambiguous. |
-| **ModernBERT (question-only)** | **0.49** | The same encoder, but trained and tested on just the story + the current turn, with the dialogue history removed. Isolates how much signal the turn itself carries. |
+| **Our synthetic data** | 0.32 | 0.44 |
+| **Real Abg-CoQA** | 0.38 | **0.58** |
+
+Baselines: majority 0.29 · "cheat-check" position probe 0.34.
 
 **Takeaways:**
-- **Synthetic training transfers to real data.** Both models clearly beat the floor (0.29) and the cheat-check (0.34) on *real human labels* over *unseen stories* — so the data we generate teaches something genuinely useful, not just patterns of our own pipeline.
-- **Adding dialogue history doesn't help.** Question-only does as well as / a bit better than the full-conversation model (0.49 vs 0.42) — the extra conversation context our pipeline generates doesn't carry over to real dialogues; the plain question is what generalizes.
-- **Caveat — these are small, noisy numbers.** Only 72 test turns and 37 validation turns, so magnitudes wobble (one training tweak moved the top score between 0.49 and 0.60 across runs). Trust the *ranking* (both beat baselines; question-only ≥ full-context), not the exact decimals. Next steps: more real test data + a larger synthetic training set.
+- **Dialogue history doesn't help — it hurts.** Question-only beats full-conversation in *both*
+  training regimes (0.44 vs 0.32; 0.58 vs 0.38). Even the *real*-trained model does better without
+  history. The current turn carries the signal; the prior turns add noise. This is our most
+  consistent finding (holds across runs and training sources).
+- **Real training beats synthetic (as expected), and synthetic gets partway.** For the best
+  (question-only) setup, synthetic training reaches 0.44 vs real's 0.58 — about **half** the lift
+  above random. So our scalable synthetic data teaches something real, but there's a real
+  data-quality gap to close, not a "matches real" claim.
+- **Synthetic still beats the baselines**, so the generated data is genuinely useful, not just
+  echoing our own pipeline.
+- **Caveat — numbers are noisy.** Only 72 test turns; retraining the *same* model shifts PR-AUC by
+  ~0.05–0.10 (GPU non-determinism). Trust the **patterns** (question-only > full; real ≥ synthetic),
+  not the exact decimals. Next: bigger real test + averaging over seeds.

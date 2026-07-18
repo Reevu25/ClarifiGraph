@@ -1,16 +1,24 @@
-# Ambiguity Detection â€” Iteration 1 Results (real Abg-CoQA test, unseen + quality-filtered)
+# Ambiguity Detection â€” Results (real Abg-CoQA test, unseen + quality-filtered)
 
-Model: `answerdotai/ModernBERT-base` | max_length=1024 | seed=42 | class-weighted CE | sdpa | fp16
+Model: `answerdotai/ModernBERT-base` | max_length=1024 | seed=42 | class-weighted CE | sdpa | fp16 | best ckpt by val PR-AUC
 
 | System | P(pos) | R(pos) | F1(pos) | Macro-F1 | PR-AUC | Acc |
 |---|---|---|---|---|---|---|
 | Majority class | 0.000 | 0.000 | 0.000 | 0.415 | 0.292 | 0.708 |
 | Position-only probe (leakage) | 0.000 | 0.000 | 0.000 | 0.415 | 0.338 | 0.708 |
-| ModernBERT (target-only ablation) @0.5 | 0.388 | 0.905 | 0.543 | 0.327 | 0.494 | 0.396 |
-| ModernBERT (target-only ablation) @tuned=0.84 | 0.372 | 0.762 | 0.500 | 0.369 | 0.494 | 0.396 |
-| ModernBERT (full context) @0.5 | 0.316 | 0.857 | 0.462 | 0.413 | 0.423 | 0.417 |
-| ModernBERT (full context) @tuned=0.54 | 0.309 | 0.810 | 0.447 | 0.415 | 0.423 | 0.417 |
+| Synthetic-trained | full context @0.5 | 0.000 | 0.000 | 0.000 | 0.415 | 0.316 | 0.708 |
+| Synthetic-trained | full context @tuned=0.25 | 0.358 | 0.905 | 0.514 | 0.500 | 0.316 | 0.500 |
+| Synthetic-trained | question-only @0.5 | 0.417 | 0.714 | 0.526 | 0.488 | 0.438 | 0.491 |
+| Synthetic-trained | question-only @tuned=0.49 | 0.405 | 0.714 | 0.517 | 0.467 | 0.438 | 0.472 |
+| Real-trained | full context @0.5 | 0.444 | 0.381 | 0.410 | 0.596 | 0.377 | 0.681 |
+| Real-trained | full context @tuned=0.36 | 0.308 | 0.952 | 0.465 | 0.336 | 0.377 | 0.361 |
+| Real-trained | question-only @0.5 | 0.556 | 0.238 | 0.333 | 0.535 | 0.584 | 0.623 |
+| Real-trained | question-only @tuned=0.39 | 0.417 | 0.952 | 0.580 | 0.398 | 0.584 | 0.453 |
 
-Confusion matrix â€” full context, test @0.5: `{'tn': 12, 'fp': 39, 'fn': 3, 'tp': 18}`
+**PR-AUC scoreboard (test, base rate = positive rate):**
+| Trained on \ Input | Full context | Question-only |
+|---|---|---|
+| **Synthetic** | 0.316 | 0.438 |
+| **Real Abg-CoQA** | 0.377 | 0.584 |
 
-Thresholds tuned on the **synthetic** val split (F1-optimal); the real Abg-CoQA test is never touched for tuning. Because val is synthetic and test is real, prefer the @0.5 numbers; the tuned-threshold row may not transfer across that domain gap.
+Synthetic models tune the threshold on **synthetic** val, real models on **real** val; both test on the same real Abg-CoQA set. Val sets are tiny (synthetic 37, real 23) so checkpoint selection / thresholds are noisy â€” lead with the threshold-free **PR-AUC**.

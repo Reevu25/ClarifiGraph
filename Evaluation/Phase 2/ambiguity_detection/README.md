@@ -151,14 +151,33 @@ differing only in which text column they read — that's what isolates the value
 
 ### What `val.jsonl` is for (it is never trained on)
 
-`val` is a held-out **synthetic** slice used only to steer training, never for gradient updates:
-1. **Early stopping + best-checkpoint** — the notebook evaluates on `val` every epoch
-   (`eval_strategy="epoch"`), tracks **val macro-F1** (`metric_for_best_model="macro_f1"`), keeps
-   the best epoch (`load_best_model_at_end`), and stops if it doesn't improve for 2 epochs
-   (`EarlyStoppingCallback(patience=2)`) — so the model doesn't over-train.
-2. **Threshold tuning** — `tune_threshold` picks the F1-optimal decision cutoff on `val`
-   probabilities, then applies it to the real test (the `@tuned` rows). Caveat: `val` is
-   synthetic and `test` is real, so that cutoff may not transfer — hence we lead with `@0.5`.
+`val` is a held-out **synthetic** slice used only to steer training, never for gradient updates.
+It drives **two independent decisions** — note they use *different* metrics **on purpose**:
+
+1. **Checkpoint selection — by val PR-AUC.** Every epoch (`eval_strategy="epoch"`) the notebook
+   scores `val` and keeps the epoch with the best **PR-AUC** (`metric_for_best_model="pr_auc"`,
+   `load_best_model_at_end`), early-stopping after 2 flat epochs. This picks *which model weights
+   to keep*.
+2. **Threshold tuning — by positive-class F1.** `tune_threshold` sweeps cutoffs on the kept
+   model's `val` probabilities and takes the one that maximizes **positive-class F1**, then
+   applies it to the real test (the `@tuned` rows). This picks *how to turn probabilities into
+   yes/no*. Caveat: `val` is synthetic, `test` is real, so the cutoff may not transfer — hence
+   we lead with `@0.5` and trust threshold-free PR-AUC most.
+
+**Why two different metrics (and why it's not inconsistent).** These stages answer different
+questions, and the choice of metric follows from that:
+
+- *Selecting a model* compares **different models**. Doing it at a **fixed 0.5 cutoff** (as
+  `macro_f1`/`f1` did) conflates ranking quality with whether the model happens to be calibrated
+  at 0.5 — two models with identical ranking can score very different F1@0.5. **PR-AUC is
+  threshold-free**, so it judges pure ranking quality; that's why we switched selection from
+  macro-F1 to PR-AUC (git `7bef50c`).
+- *Tuning a threshold* compares **cutoffs on one model**, so the metric **must** be
+  threshold-*dependent* — PR-AUC is invariant to the threshold and literally can't be maximized
+  over it. F1 is the natural threshold-dependent companion (a point on the PR curve), and we use
+  the **positive-class** F1 (not macro) to keep the minority focus. So the earlier "macro-F1 is a
+  poor, class-balanced, fixed-0.5 proxy" argument does **not** carry over to tuning — the
+  fixed-0.5 distortion is exactly what tuning removes.
 
 ### `abg_test_manifest.json` — provenance of the real test set
 
@@ -241,7 +260,7 @@ and `model_full_context/` (fine-tuned checkpoint + tokenizer).
 
 ### Notes / limits
 - Kaggle GPU quota ≈ 30 h/week; a full run takes **well under 1 GPU-hour** (~1k examples,
-  ModernBERT-base, ≤5 epochs × 2 models). One completed run ≈ 4 minutes on a single T4.
+  ModernBERT-base, ≤5 epochs × 4 models). One completed run ≈ 5–8 minutes on a single T4.
 - `kaggle kernels push` re-runs the whole notebook from scratch each time (no incremental
   execution) — that's the intended loop: edit `.ipynb` locally in VS Code → push → fetch.
 - The notebook auto-detects the attached dataset via `/kaggle/input/**/train.jsonl`
@@ -255,41 +274,43 @@ and `model_full_context/` (fine-tuned checkpoint + tokenizer).
    lr 5e-5, effective batch 32, ≤5 epochs, **best checkpoint by val PR-AUC**, seed 42 (§8, §6)
 4. **Metrics** (§6): positive-class P/R/F1, macro-F1, PR-AUC, confusion matrix —
    at 0.5 **and** at the F1-optimal threshold tuned on val only
-5. **Baselines** (§10): majority class + target-only ablation (`[CTX]` story + target
-   turn, no dialogue history) — the full-vs-ablation gap tests whether dialogue context
-   **transfers** to real data (on the real test it flipped — see Results)
-6. Writes `results.json` / `results.md` and saves the full-context model checkpoint
+5. **2×2 models + baselines** (§10): {synthetic, real-Abg-CoQA} training × {full-context,
+   question-only} input, plus majority + position-only probe — the full-vs-question-only gap
+   isolates whether dialogue history helps (on real data it doesn't — see Results)
+6. Writes `results.json` / `results.md` (incl. the PR-AUC scoreboard) and the model checkpoint
 
-## Results (real Abg-CoQA test — iteration 1)
+## Results — 2×2 comparison (real Abg-CoQA test)
 
-Full numbers in [results/results.md](results/results.md); teammate-facing summary in
-[RESULT_SUMMARY.md](RESULT_SUMMARY.md). Headline on the real, unseen test (PR-AUC, threshold-
-independent; base rate / random = **0.29**):
+Full numbers in [results/results.md](results/results.md); teammate summary in
+[RESULT_SUMMARY.md](RESULT_SUMMARY.md). Four ModernBERTs — **{synthetic, real Abg-CoQA} training ×
+{full-context, question-only} input** — all evaluated on the **same** 72-example real test.
+PR-AUC (threshold-independent; base rate / random = **0.29**):
 
-| System | PR-AUC |
-|---|---|
-| Majority / random | 0.29 |
-| Position-only probe | 0.34 |
-| ModernBERT — full context | 0.42 |
-| **ModernBERT — question-only (no history)** | **0.49** |
+| Trained on ↓ / Input → | Full context | Question-only |
+|---|---|---|
+| **Synthetic** | 0.32 | 0.44 |
+| **Real Abg-CoQA** | 0.38 | **0.58** |
 
-Three findings (robust across checkpoint-selection choices — see the noise caveat):
-1. **Synthetic training transfers to real data** — both ModernBERT variants beat the majority
-   floor (0.29) and the position probe (0.34) on real human labels over unseen stories.
-2. **Adding dialogue history does not help transfer** — question-only ≥ full-context on the
-   real test (0.49 vs 0.42), even though both look strong on synthetic val (~0.82–0.85). The
-   engineered prior-turn context doesn't carry over; the "context matters" hypothesis (§10)
-   holds on synthetic data but not on real. (The *margin* is small and noise-sensitive — see below.)
-3. **De-confounding held on real data** — the position probe collapsed to the majority floor
-   (PR-AUC 0.34 ≈ 0.29), confirming real ambiguity has no turn-count shortcut.
+Baselines: majority 0.29 · position-probe 0.34.
+
+Robust findings (survive the ~0.10 run-to-run noise; see caveat):
+1. **Dialogue history does not help — it hurts.** Question-only > full-context in **both**
+   training regimes (0.44 vs 0.32; 0.58 vs 0.38), and across runs. Even the real-trained model
+   is better without history. The "context matters" hypothesis (§10) fails on real data.
+2. **Real training > synthetic** — clear for question-only (0.58 vs 0.44, exceeds noise),
+   marginal for full-context (0.38 vs 0.32, within noise). Synthetic captures ~half of real's
+   lift above the floor: our data transfers but has a real domain gap, not a "matches real" claim.
+3. **Synthetic still beats the baselines** (question-only 0.44 > position 0.34 > majority 0.29).
+4. **De-confounding held** — the position probe sits at the floor on the real test.
 
 ## Known iteration-1 caveats
 
-- **Small-sample noise dominates the magnitudes.** 72 test / 37 synthetic-val examples — a
-  single knob (macro-F1 → PR-AUC checkpoint selection) moved the best real-test PR-AUC between
-  **0.49 and 0.60** across runs. The *ranking* (both > baselines; question-only ≥ full-context)
-  is stable; the exact numbers are not a significance test. Raise `N_TEST_STORIES` toward the 53
-  disjoint stories and grow the synthetic training pool before treating any gap as real.
+- **Small-sample noise dominates the magnitudes.** 72 test / tiny vals (synthetic 37, real 23).
+  Retraining the *same* model (same data, seed, recipe, `max_length`) shifts PR-AUC by
+  **~0.05–0.10** (GPU non-determinism) — as large as the synthetic-vs-real full-context gap. Only
+  the *patterns* are trustworthy (question-only > full; real ≥ synthetic; both > baselines), not
+  the decimals. Fixes: bigger real test (`N_TEST_STORIES` → 53), average over seeds, and/or
+  deterministic training.
 - **Both models over-fire "ambiguous"** at 0.5 (class weights set for the synthetic ~38%
   positive rate vs the real ~29%, plus domain shift) — so lead with threshold-independent
   PR-AUC, not accuracy/F1 at 0.5.

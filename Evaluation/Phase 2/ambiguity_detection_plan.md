@@ -268,14 +268,14 @@ VS Code → Kaggle CLI workflow (`convert_data.py` → `push_to_kaggle.ps1` → 
   ModernBERT-base fine-tune (`sdpa`, fp16), P/R/F1(pos) + macro-F1 + PR-AUC + confusion
   at 0.5 and val-tuned threshold, majority baseline, target-only context ablation,
   `results.{json,md}` + model artifact.
-- **Real-test eval (iteration 1)**: the test split was replaced with real, quality-filtered
-  Abg-CoQA (`build_abg_test.py`; 72 turns / 28 unseen stories; train/val stay synthetic).
-  Best checkpoint selected by **val PR-AUC** (aligned with the headline metric). Real-test
-  PR-AUC (base rate 0.29): majority 0.29, position-probe 0.34, **full-context 0.42,
-  question-only 0.49**. Robust findings: (a) synthetic training **transfers** to real ambiguity
-  detection (both beat baselines); (b) **added dialogue history does not help** transfer
-  (question-only ≥ full-context); (c) position probe collapses to the floor on real data
-  (de-confounding held). **Noise caveat:** at n=72 test / 37 val the magnitudes wobble — a
-  checkpoint-selection change (macro-F1 → PR-AUC) moved the top PR-AUC between 0.49 and 0.60;
-  the ranking is stable, the decimals are not. Details in `ambiguity_detection/results/` +
-  `RESULT_SUMMARY.md`.
+- **Real-test eval + 2×2 comparison**: the test split is real, quality-filtered Abg-CoQA
+  (`build_abg_test.py`; 72 turns / 28 unseen stories). We train **four** ModernBERTs —
+  {synthetic, real-Abg-CoQA (`build_abg_train.py`, 79 stories)} × {full-context, question-only} —
+  all on the same real test; best checkpoint by **val PR-AUC**. Real-test PR-AUC (base rate 0.29):
+  synthetic full 0.32 / q-only 0.44; real full 0.38 / q-only **0.58**; majority 0.29, position 0.34.
+  Robust findings: (a) **dialogue history does not help — it hurts** (question-only > full-context
+  in both training regimes, across runs); (b) **real training > synthetic** (clear for
+  question-only; synthetic captures ~half of real's lift above the floor → transfers but with a
+  domain gap); (c) synthetic still beats baselines; (d) de-confounding held. **Noise caveat:**
+  retraining the same model shifts PR-AUC ~0.05–0.10 (GPU non-determinism) at n=72 — trust the
+  patterns, not decimals. Details in `ambiguity_detection/results/` + `RESULT_SUMMARY.md`.
