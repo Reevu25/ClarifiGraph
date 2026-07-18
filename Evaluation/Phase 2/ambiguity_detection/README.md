@@ -279,38 +279,41 @@ and `model_full_context/` (fine-tuned checkpoint + tokenizer).
    isolates whether dialogue history helps (on real data it doesn't — see Results)
 6. Writes `results.json` / `results.md` (incl. the PR-AUC scoreboard) and the model checkpoint
 
-## Results — 2×2 comparison (real Abg-CoQA test)
+## Results — 2×2 comparison, multi-seed (real Abg-CoQA test)
 
 Full numbers in [results/results.md](results/results.md); teammate summary in
 [RESULT_SUMMARY.md](RESULT_SUMMARY.md). Four ModernBERTs — **{synthetic, real Abg-CoQA} training ×
-{full-context, question-only} input** — all evaluated on the **same** 72-example real test.
-PR-AUC (threshold-independent; base rate / random = **0.29**):
+{full-context, question-only} input** — each trained over **3 seeds**, all on the **same**
+72-example real test. PR-AUC, **mean ± std** (base rate / random = **0.29**):
 
 | Trained on ↓ / Input → | Full context | Question-only |
 |---|---|---|
-| **Synthetic** | 0.32 | 0.44 |
-| **Real Abg-CoQA** | 0.38 | **0.58** |
+| **Synthetic** | 0.37 ± 0.03 | **0.54 ± 0.07** |
+| **Real Abg-CoQA** | 0.34 ± 0.06 | 0.46 ± 0.08 |
 
 Baselines: majority 0.29 · position-probe 0.34.
 
-Robust findings (survive the ~0.10 run-to-run noise; see caveat):
-1. **Dialogue history does not help — it hurts.** Question-only > full-context in **both**
-   training regimes (0.44 vs 0.32; 0.58 vs 0.38), and across runs. Even the real-trained model
-   is better without history. The "context matters" hypothesis (§10) fails on real data.
-2. **Real training > synthetic** — clear for question-only (0.58 vs 0.44, exceeds noise),
-   marginal for full-context (0.38 vs 0.32, within noise). Synthetic captures ~half of real's
-   lift above the floor: our data transfers but has a real domain gap, not a "matches real" claim.
-3. **Synthetic still beats the baselines** (question-only 0.44 > position 0.34 > majority 0.29).
-4. **De-confounding held** — the position probe sits at the floor on the real test.
+Findings (read the ± bands — overlapping ⇒ within noise):
+1. **Our synthetic training matches (slightly beats) real training.** Synthetic mean ≥ real mean
+   in every cell; bands overlap ⇒ "at least a tie, trending synthetic-better." Our scalable data
+   is **not worse** than the real human dataset. *(A single earlier run said "real beats
+   synthetic" — multi-seed averaging showed that was noise.)*
+2. **Dialogue history does not help — it hurts.** Question-only > full-context in both regimes;
+   the synthetic bands don't overlap (0.54 vs 0.37). The "context matters" hypothesis (§10) fails.
+3. **Question-only beats the baselines** (0.54 ≫ position 0.34); full-context (~0.35) barely does.
+4. **De-confounding held** — the position probe sits near the floor on the real test.
+
+Caveat: bands are wide (72 test turns, ±0.03–0.08 from GPU/seed noise) — "synthetic > real" is a
+trend, not proven. Bigger real test + more seeds would tighten it.
 
 ## Known iteration-1 caveats
 
 - **Small-sample noise dominates the magnitudes.** 72 test / tiny vals (synthetic 37, real 23).
   Retraining the *same* model (same data, seed, recipe, `max_length`) shifts PR-AUC by
-  **~0.05–0.10** (GPU non-determinism) — as large as the synthetic-vs-real full-context gap. Only
-  the *patterns* are trustworthy (question-only > full; real ≥ synthetic; both > baselines), not
-  the decimals. Fixes: bigger real test (`N_TEST_STORIES` → 53), average over seeds, and/or
-  deterministic training.
+  **±0.03–0.08** (GPU non-determinism). We now train **3 seeds per config and report mean ± std**;
+  a single earlier run had flipped the synthetic-vs-real verdict. Trustworthy *patterns*:
+  question-only > full; synthetic ≥ real; question-only > baselines. Further tightening: bigger
+  real test (`N_TEST_STORIES` → 53), more seeds, and/or deterministic training.
 - **Both models over-fire "ambiguous"** at 0.5 (class weights set for the synthetic ~38%
   positive rate vs the real ~29%, plus domain shift) — so lead with threshold-independent
   PR-AUC, not accuracy/F1 at 0.5.

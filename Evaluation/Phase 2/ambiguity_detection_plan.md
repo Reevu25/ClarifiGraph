@@ -268,14 +268,15 @@ VS Code → Kaggle CLI workflow (`convert_data.py` → `push_to_kaggle.ps1` → 
   ModernBERT-base fine-tune (`sdpa`, fp16), P/R/F1(pos) + macro-F1 + PR-AUC + confusion
   at 0.5 and val-tuned threshold, majority baseline, target-only context ablation,
   `results.{json,md}` + model artifact.
-- **Real-test eval + 2×2 comparison**: the test split is real, quality-filtered Abg-CoQA
-  (`build_abg_test.py`; 72 turns / 28 unseen stories). We train **four** ModernBERTs —
+- **Real-test eval + 2×2 comparison (multi-seed, K=3)**: the test split is real, quality-filtered
+  Abg-CoQA (`build_abg_test.py`; 72 turns / 28 unseen stories). We train **four** ModernBERTs —
   {synthetic, real-Abg-CoQA (`build_abg_train.py`, 79 stories)} × {full-context, question-only} —
-  all on the same real test; best checkpoint by **val PR-AUC**. Real-test PR-AUC (base rate 0.29):
-  synthetic full 0.32 / q-only 0.44; real full 0.38 / q-only **0.58**; majority 0.29, position 0.34.
-  Robust findings: (a) **dialogue history does not help — it hurts** (question-only > full-context
-  in both training regimes, across runs); (b) **real training > synthetic** (clear for
-  question-only; synthetic captures ~half of real's lift above the floor → transfers but with a
-  domain gap); (c) synthetic still beats baselines; (d) de-confounding held. **Noise caveat:**
-  retraining the same model shifts PR-AUC ~0.05–0.10 (GPU non-determinism) at n=72 — trust the
-  patterns, not decimals. Details in `ambiguity_detection/results/` + `RESULT_SUMMARY.md`.
+  each over **3 seeds**, all on the same real test; best checkpoint by **val PR-AUC**. Real-test
+  PR-AUC mean ± std (base rate 0.29): synthetic full **0.37±0.03** / q-only **0.54±0.07**; real
+  full **0.34±0.06** / q-only **0.46±0.08**; majority 0.29, position 0.34. Findings (± bands):
+  (a) **our synthetic training matches / slightly beats real** — synthetic mean ≥ real mean in
+  every cell, bands overlap → "at least a tie, trending synthetic-better"; (b) **dialogue history
+  hurts** — question-only > full-context (synthetic bands non-overlapping); (c) question-only
+  clears baselines, full-context barely; (d) de-confounding held. **Key methodology note:** a
+  single earlier run said "real beats synthetic" — that was GPU/seed noise (±0.03–0.08 at n=72);
+  multi-seed averaging corrected it. Details in `ambiguity_detection/results/` + `RESULT_SUMMARY.md`.
