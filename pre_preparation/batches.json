@@ -1,11 +1,20 @@
 {
-  "annotator_order": ["reevu", "subham"],
+  "annotator_order": [
+    "reevu",
+    "subham"
+  ],
   "annotator_files": {
     "reevu": "story_ids_batch_reevu.txt",
     "subham": "story_ids_batch_subham.txt"
   },
   "main_merged": "story_ids_batch_combined_no.txt",
-  "per_annotator_sizes": [75, 100],
-  "combined_into_main": [1],
+  "per_annotator_sizes": [
+    75,
+    100
+  ],
+  "combined_into_main": [
+    1,
+    2
+  ],
   "note": "per_annotator_sizes[i] = new rows added per annotator in batch (i+1). combined_into_main = batches whose non-temporal stories are already appended to main_merged. Batch 1 (75/annotator) is already in main (its 131 non-temporal, reevu-block then subham-block). Batch 2 (100/annotator) is pending annotation + combine. annotator_order is reevu-then-subham to match batch-1's existing main file (cosmetic only)."
 }
