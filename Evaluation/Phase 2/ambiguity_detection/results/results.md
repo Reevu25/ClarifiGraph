@@ -1,6 +1,6 @@
 # Ambiguity Detection â€” Multi-seed (K=3) Results (real Abg-CoQA test)
 
-**3 training recipes Ã— 2 inputs**: synthetic **V1** (jitter + hard-negative de-confounding), synthetic **V2** (full priors, no jitter, no hard-negative), and **real** Abg-CoQA â€” all on the SAME 79 stories and the SAME real test. The V1-vs-V2 full-context gap is the headline: does keeping complete context beat the positional de-confounding?
+**4 training recipes Ã— 2 inputs**: synthetic **V1** (jitter + hard-negative), synthetic **V2** (full priors, no de-confounding), synthetic **V3** (full priors + matched-depth negatives from the unambiguous dialogues), and **real** Abg-CoQA â€” all on the SAME 79 stories and the SAME real test. Headline: does **V3** (full context, de-confounded by real counterexamples) finally beat **V1** on full-context, where naive **V2** failed?
 
 `answerdotai/ModernBERT-base` | max_length=1024 | seeds=[42, 43, 44] | class-weighted CE | sdpa | fp16 | best ckpt by val PR-AUC
 
@@ -8,26 +8,31 @@
 
 | Trained on \ Input | Full context | Question-only |
 |---|---|---|
-| **Synthetic V1 (jitter)** | 0.349 Â± 0.023 | 0.535 Â± 0.053 |
-| **Synthetic V2 (full priors)** | 0.309 Â± 0.026 | 0.427 Â± 0.016 |
-| **Real Abg-CoQA** | 0.346 Â± 0.019 | 0.476 Â± 0.020 |
+| **Synthetic V1 (jitter)** | 0.346 Â± 0.029 | 0.597 Â± 0.070 |
+| **Synthetic V2 (full priors)** | 0.302 Â± 0.029 | 0.503 Â± 0.157 |
+| **Synthetic V3 (matched-depth)** | 0.353 Â± 0.025 | 0.424 Â± 0.048 |
+| **Real Abg-CoQA** | 0.404 Â± 0.049 | 0.494 Â± 0.088 |
 
 Baselines (single-shot): majority 0.292 Â· position-probe 0.338
 
 Per-seed test PR-AUC:
-- `synthetic_full_context`: [0.37, 0.361, 0.316]
-- `synthetic_question_only`: [0.471, 0.601, 0.532]
-- `v2_full_context`: [0.276, 0.311, 0.339]
-- `v2_question_only`: [0.438, 0.405, 0.439]
-- `realtrained_full_context`: [0.35, 0.366, 0.32]
-- `realtrained_question_only`: [0.488, 0.449, 0.492]
+- `synthetic_full_context`: [0.314, 0.341, 0.384]
+- `synthetic_question_only`: [0.545, 0.697, 0.551]
+- `v2_full_context`: [0.342, 0.285, 0.279]
+- `v2_question_only`: [0.382, 0.725, 0.402]
+- `v3_full_context`: [0.326, 0.386, 0.348]
+- `v3_question_only`: [0.426, 0.481, 0.364]
+- `realtrained_full_context`: [0.368, 0.474, 0.37]
+- `realtrained_question_only`: [0.486, 0.391, 0.605]
 
 macro-F1 @tuned (mean Â± std):
-- `synthetic_full_context`: 0.504 Â± 0.027
-- `synthetic_question_only`: 0.538 Â± 0.032
-- `v2_full_context`: 0.464 Â± 0.039
-- `v2_question_only`: 0.382 Â± 0.010
-- `realtrained_full_context`: 0.437 Â± 0.105
-- `realtrained_question_only`: 0.425 Â± 0.102
+- `synthetic_full_context`: 0.403 Â± 0.039
+- `synthetic_question_only`: 0.587 Â± 0.077
+- `v2_full_context`: 0.484 Â± 0.040
+- `v2_question_only`: 0.406 Â± 0.073
+- `v3_full_context`: 0.525 Â± 0.025
+- `v3_question_only`: 0.448 Â± 0.030
+- `realtrained_full_context`: 0.489 Â± 0.142
+- `realtrained_question_only`: 0.457 Â± 0.011
 
 Read the Â± bands: non-overlapping => the gap is real; overlapping => it's within GPU/seed noise. Lead with threshold-free PR-AUC (tiny vals make thresholds noisy).
