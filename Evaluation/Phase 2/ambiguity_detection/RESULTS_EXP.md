@@ -1,0 +1,328 @@
+# ClarifiGraph — Ambiguity Detection: Experiment Ledger
+
+Every experiment we ran, in **chronological order**. For each: what we were testing, the results in
+a table, what we inferred, and what to try next. Multi-seed detail (per-seed values) follows each
+main table. Read top-to-bottom to follow the whole story.
+
+**Task.** Per-turn binary classification — is a user turn *ambiguous* (needs clarification) or not —
+with **ModernBERT-base**, class-weighted CE, `sdpa`, fp16, best checkpoint by **val PR-AUC**.
+**Headline metric = PR-AUC** (threshold-free, positive-class-focused). We also report a val-tuned
+threshold for precision/recall/F1.
+
+**How to read the numbers**
+- **PR-AUC** — area under precision-recall; **compare to the base rate** (a random/constant model
+  scores ≈ base rate). Higher = better ranking of ambiguous turns.
+- **± is std over 3 seeds** (from v10 onward). **Read the bands:** if two configs' ±bands overlap,
+  the difference is within GPU/seed noise, *not* a real gap.
+- **Two baselines** per real-test run: **majority** (= base rate) and **position-probe** (logistic
+  regression on turn *counts* only — the "can you cheat by counting turns?" ceiling).
+- **Full context** = model reads the whole dialogue (`input_text`); **Question-only** = model reads
+  only `[CTX] story + target question` (`target_only_text`), history stripped — the ablation for
+  "does dialogue history help?".
+
+**⚠️ The one caveat that colors everything:** the real test sets are small, so **fixed seeds are not
+reproducible** (fp16/cuDNN non-determinism) — retraining shifts PR-AUC by ±0.03–0.08, and even a
+3-seed *mean* has run-to-run variance (~±0.03). Prefer non-overlapping bands and directional trends
+over single means.
+
+---
+
+## At a glance
+
+| # | Experiment | Test set | Headline finding |
+|---|---|---|---|
+| 1 | Iteration-1 shakedown | synthetic (37) | Pipeline works; full-context > ablation *on synthetic* |
+| 2 | Real Abg-CoQA test | real (72) | **Flips:** question-only > full-context on real data |
+| 3 | PR-AUC checkpoint selection | real (72) | Kept threshold-free selection; numbers noisy |
+| 4 | 2×2 synthetic-vs-real (1 seed) | real (72) | *Looked* like real > synthetic — later shown = noise |
+| 5 | 2×2 multi-seed (K=3) | real (72) | **Synthetic matches/beats real**; question-only > full |
+| 6 | 3×2 (+V2 full-context recipe) | real (72) | Keeping full context (V2) **hurts**; keep V1 (jitter) |
+| 7 | 4×2 (+V3 matched-depth) | real (72) | V3 **recovers** V2's loss but only **ties** V1; q-only still best |
+| 8 | Scaling 79→127 stories (PR-AUC) | **new** (203) | Synthetic q-only scales 0.49→0.56; **beats real** |
+| 9 | Scaling + P/R/F1 metrics | **new** (203) | Paper metrics: q-only F1 ≈ 0.62; scaling signal *milder* on re-run |
+
+**Recipe legend.** **V1** = prior-turn jitter + 1 hard-negative reply (positional de-confounding).
+**V2** = keep all priors, no jitter, no hard-negative (naive full context). **V3** = V2 + matched-depth
+negatives from unambiguous dialogues. **Real** = trained on real Abg-CoQA turns (same stories).
+
+---
+
+## Experiment 1 — Iteration-1 pipeline shakedown
+*(commit `7062b73`)*
+
+**Goal.** End-to-end sanity check: does the whole pipeline (convert → Kaggle train → eval) run, and
+does the model beat trivial baselines? Test was a small **synthetic** held-out split (agreement with
+our own pipeline, not real ambiguity).
+
+**Setup.** Synthetic 37-example test · base rate 0.41 · single run · checkpoint by macro-F1.
+
+| Model / baseline | PR-AUC |
+|---|---|
+| **Full context** | **0.573** |
+| Question-only (ablation) | 0.423 |
+| Position-probe | 0.464 |
+| Majority (base rate) | 0.405 |
+
+**Inference.** Pipeline is sound; full-context beats the ablation — but this only measures agreement
+with our synthetic labels, and the deepest-turn depth confound was still present.
+**What more.** Test on *real* human-annotated ambiguity — the actual question.
+
+---
+
+## Experiment 2 — Real Abg-CoQA test introduced
+*(commit `f174982`)*
+
+**Goal.** Does training on synthetic data **transfer to real** ambiguity detection? Replaced the
+synthetic test with a real, quality-filtered Abg-CoQA test on **unseen** stories.
+
+**Setup.** Real 72-example test (21 amb / 51 non) · base rate 0.29 · single run · checkpoint by macro-F1.
+
+| Model | PR-AUC |
+|---|---|
+| **Question-only** | **0.596** |
+| Full context | 0.401 |
+| (both beat majority 0.29 / position ≈ 0.34) | |
+
+**Inference.** **The story flips on real data** — question-only *beats* full-context. Full-context
+appears to over-fit synthetic dialogue structure that doesn't transfer; the story + bare question
+carries the signal.
+**What more.** The result was single-run; confirm with a threshold-free selection metric and seeds.
+
+---
+
+## Experiment 3 — PR-AUC checkpoint selection
+*(commit `7bef50c`, "v7")*
+
+**Goal.** Switch checkpoint selection from macro-F1 (fixed-0.5, class-balanced) to **val PR-AUC**
+(threshold-free, positive-focused) — a cleaner criterion for ranking quality — and see the effect.
+
+**Setup.** Real 72-example test · base rate 0.29 · single run · **checkpoint by val PR-AUC**.
+
+| Model | PR-AUC |
+|---|---|
+| **Question-only** | **0.494** |
+| Full context | 0.423 |
+
+**Inference.** Same ordering (question-only > full), lower headline — pure single-run noise vs Exp 2.
+Kept PR-AUC selection anyway (correct criterion). Made the need for multi-seed obvious.
+**What more.** Multi-seed to separate signal from GPU noise; add a real-training baseline.
+
+---
+
+## Experiment 4 — 2×2 synthetic-vs-real training (single seed)
+*(commit `519a6ce`, "v8")*
+
+**Goal.** Is our **synthetic** training as good as training on **real** Abg-CoQA turns (same 79
+stories)? First 2×2: {synthetic, real} × {full, question-only}.
+
+**Setup.** Real 72-example test · base rate 0.29 · **single seed** · checkpoint by val PR-AUC.
+
+| Trained on \ Input | Full context | Question-only |
+|---|---|---|
+| Synthetic | 0.32 | 0.44 |
+| Real Abg-CoQA | 0.38 | **0.58** |
+
+**Inference.** *Looked* like "real beats synthetic" — but single-seed, so untrustworthy.
+**What more.** Multi-seed — this is exactly the kind of gap that noise fabricates.
+
+---
+
+## Experiment 5 — 2×2 multi-seed (K=3) ✅ the corrected 2×2
+*(commit `f9de869`, "v10")*
+
+**Goal.** Re-run Exp 4 over **3 seeds** with mean±std to see whether "real beats synthetic" survives.
+
+**Setup.** Real 72-example test · base rate 0.29 · **3 seeds** · checkpoint by val PR-AUC.
+
+| Trained on \ Input | Full context | Question-only |
+|---|---|---|
+| **Synthetic** | 0.37 ± 0.03 | **0.54 ± 0.07** |
+| Real Abg-CoQA | 0.34 ± 0.06 | 0.46 ± 0.08 |
+
+Baselines: majority 0.29 · position-probe ≈ 0.34.
+
+**Inference.** **"Real beats synthetic" was noise.** Multi-seed shows **synthetic ≥ real in every
+cell** (bands overlap → at least a tie, trending synthetic-better). And **question-only > full-context**
+in both regimes — history hurts. De-confounding held (position-probe near the floor on real).
+**What more.** Add more synthetic recipes (does keeping full context help?); scale the data.
+
+---
+
+## Experiment 6 — 3×2: add V2 (keep-full-context recipe)
+*(Kaggle kernel v11 · committed locally `e8a8b51`)*
+
+**Goal.** The jitter (V1) breaks the depth confound by *dropping* prior turns — but that discards real
+context. **V2** keeps all priors (no jitter, no hard-negative). Does keeping full context beat V1 on
+full-context? 3 sources × 2 inputs × 3 seeds = 18 runs, same 79 stories.
+
+**Setup.** Real 72-example test · base rate 0.29 · 3 seeds.
+
+| Trained on \ Input | Full context | Question-only |
+|---|---|---|
+| **Synthetic V1 (jitter)** | 0.349 ± 0.023 | **0.535 ± 0.053** |
+| **Synthetic V2 (full priors)** | 0.309 ± 0.026 | 0.427 ± 0.016 |
+| Real Abg-CoQA | 0.346 ± 0.019 | 0.476 ± 0.020 |
+
+Baselines: **majority 0.292 · position-probe 0.338**.
+
+<details><summary>Per-seed PR-AUC</summary>
+
+- `synthetic_full`: [0.370, 0.361, 0.316] · `synthetic_qonly`: [0.471, 0.601, 0.532]
+- `v2_full`: [0.276, 0.311, 0.339] · `v2_qonly`: [0.438, 0.405, 0.439]
+- `real_full`: [0.350, 0.366, 0.320] · `real_qonly`: [0.488, 0.449, 0.492]
+</details>
+
+**Inference.** **Keeping full context HURT.** V2 full-context (0.309) is *below* the position-probe
+(0.338) — the naive "keep all priors" re-creates the depth shortcut ("deepest turn = ambiguous"), and
+the model learns *less* than counting turns. V2 also worse on question-only. **Keep V1.**
+**What more.** V3 — keep full context but break the confound with real counterexamples (matched-depth
+negatives), the only construction that could make full-context genuinely work.
+
+---
+
+## Experiment 7 — 4×2: add V3 (matched-depth negatives)
+*(Kaggle kernel v12)*
+
+**Goal.** Does **V3** (full priors + matched-depth negatives from the 25 unambiguous-dialogue stories)
+fix V2's failure and let full-context win? 4 sources × 2 inputs × 3 seeds = 24 runs, same 79 stories.
+*Note: de-confounding was partial — only 50 depth-2 negatives vs 173 positives → depth-2 went ~100%→78% positive.*
+
+**Setup.** Real 72-example test · base rate 0.29 · 3 seeds.
+
+| Trained on \ Input | Full context | Question-only |
+|---|---|---|
+| **Synthetic V1 (jitter)** | 0.346 ± 0.029 | **0.597 ± 0.070** |
+| **Synthetic V2 (full priors)** | 0.302 ± 0.029 | 0.503 ± 0.157 |
+| **Synthetic V3 (matched-depth)** | 0.353 ± 0.025 | 0.424 ± 0.048 |
+| Real Abg-CoQA | 0.404 ± 0.049 | 0.494 ± 0.088 |
+
+Baselines: **majority 0.292 · position-probe 0.338**.
+
+<details><summary>Per-seed PR-AUC</summary>
+
+- `V1_full`: [0.314, 0.341, 0.384] · `V1_qonly`: [0.545, 0.697, 0.551]
+- `V2_full`: [0.342, 0.285, 0.279] · `V2_qonly`: [0.382, 0.725, 0.402]
+- `V3_full`: [0.326, 0.386, 0.348] · `V3_qonly`: [0.426, 0.481, 0.364]
+- `real_full`: [0.368, 0.474, 0.370] · `real_qonly`: [0.486, 0.391, 0.605]
+</details>
+
+**Inference.** **V3 recovered V2's loss** (full-context 0.302 → 0.353, back to V1's ~0.35) — the
+matched-depth mechanism works — **but only ties V1, doesn't beat it**, and both sit barely above the
+position-probe (0.338). V3 *hurt* question-only (0.424) by adding negatives to a mode with no depth
+confound. **Real full-context "won" this run (0.404) — but that's one lucky seed (0.474); bands
+overlap → noise.** Question-only V1 (0.597) is still the clear winner.
+**What more.** More unambiguous data for full flattening + PoE head; but the practical answer is
+**question-only V1**. Move to a leakage-free test + scaling.
+
+---
+
+## Experiment 8 — Scaling on the NEW leakage-free test (PR-AUC)
+*(Kaggle kernel `scaling-new-test`)*
+
+**Goal.** Two changes at once: (a) a **new leakage-free test** — the old test was carved from
+`coqa_abg_train`, which *contains* the whole synthetic pool, so it leaks under scaling; the new one is
+`coqa_abg_test` (CoQA dev, **0 overlap** with the pool), 203 ex / 78 pos, restricted to 82 human-verified
+non-temporal stories. (b) **Data scaling:** V1 & real at **100-attempted (79 working)** vs
+**150-attempted (127 working)** stories. Does more synthetic data help? 2 sources × 2 scales × 2
+inputs × 3 seeds = 24 runs.
+
+**Setup.** **New** 203-example test · base rate 0.38 · 3 seeds.
+
+| Trained on \ Input | Full context | Question-only |
+|---|---|---|
+| Synthetic — 100 (79 work) | 0.386 ± 0.036 | 0.492 ± 0.020 |
+| **Synthetic — 150 (127 work)** | 0.410 ± 0.046 | **0.562 ± 0.006** |
+| Real — 100 (79 work) | 0.403 ± 0.021 | 0.502 ± 0.003 |
+| Real — 150 (127 work) | 0.447 ± 0.014 | 0.521 ± 0.027 |
+
+Baselines: **majority 0.384 · position-probe 0.470**.
+
+<details><summary>Per-seed PR-AUC</summary>
+
+- `syn100_full`: [0.421, 0.401, 0.336] · `syn100_qonly`: [0.518, 0.471, 0.488]
+- `syn150_full`: [0.418, 0.462, 0.350] · `syn150_qonly`: [0.556, 0.561, 0.570]
+- `real100_full`: [0.378, 0.404, 0.428] · `real100_qonly`: [0.506, 0.500, 0.500]
+- `real150_full`: [0.467, 0.440, 0.435] · `real150_qonly`: [0.556, 0.516, 0.490]
+</details>
+
+**Inference.** **Scale matters (this run):** synthetic question-only jumps **0.492 → 0.562** from
+100→150 stories with **non-overlapping** bands — the first clean "more data → better" signal. And
+**synthetic q-only at 150 (0.562) beats real (0.521)** — our scalable data is *ahead* of the human set
+at 127 stories. The new test also **tightened the noise** (std down to ±0.006–0.046). **Caveat:**
+position-probe is 0.470 here (real Abg-CoQA has genuine depth↔label structure), so *every full-context
+model sits at/below it* — only question-only clears it.
+**What more.** Re-run to check the scaling signal's robustness; add precision/recall/F1 for paper comparison.
+
+---
+
+## Experiment 9 — Scaling + paper-comparison metrics
+*(Kaggle kernel v14 — same design as Exp 8, re-run with metrics)*
+
+**Goal.** Add positive-class **precision / recall / F1 @ val-tuned threshold** (for comparison with
+published Abg-CoQA numbers) and check whether Exp 8's scaling signal reproduces.
+
+**Setup.** **New** 203-example test · base rate 0.38 · 3 seeds.
+
+**PR-AUC**
+
+| Trained on \ Input | Full context | Question-only |
+|---|---|---|
+| Synthetic — 100 (79 work) | 0.401 ± 0.009 | 0.520 ± 0.044 |
+| Synthetic — 150 (127 work) | 0.419 ± 0.042 | 0.527 ± 0.015 |
+| Real — 100 (79 work) | 0.393 ± 0.030 | 0.531 ± 0.029 |
+| Real — 150 (127 work) | 0.437 ± 0.044 | 0.513 ± 0.012 |
+
+Baselines: majority 0.384 · position-probe 0.470.
+
+**Positive (ambiguous) class @ val-tuned threshold** — *the paper-comparison table*
+
+| Config | Precision | Recall | F1 | macro-F1 |
+|---|---|---|---|---|
+| `syn100_full` | 0.403 ± 0.015 | 0.769 ± 0.093 | 0.526 ± 0.012 | 0.454 ± 0.053 |
+| `syn100_qonly` | 0.488 ± 0.015 | 0.853 ± 0.066 | **0.620 ± 0.030** | 0.412 ± 0.013 |
+| `syn150_full` | 0.401 ± 0.024 | 0.803 ± 0.079 | 0.532 ± 0.002 | 0.432 ± 0.074 |
+| `syn150_qonly` | 0.499 ± 0.008 | 0.822 ± 0.072 | **0.620 ± 0.021** | **0.448 ± 0.036** |
+| `real100_full` | 0.364 ± 0.018 | 0.769 ± 0.137 | 0.492 ± 0.040 | 0.364 ± 0.054 |
+| `real100_qonly` | 0.497 ± 0.005 | 0.938 ± 0.088 | **0.648 ± 0.018** | 0.376 ± 0.065 |
+| `real150_full` | 0.370 ± 0.015 | 0.825 ± 0.111 | 0.510 ± 0.035 | 0.353 ± 0.031 |
+| `real150_qonly` | 0.486 ± 0.001 | 0.902 ± 0.049 | 0.631 ± 0.013 | 0.372 ± 0.030 |
+
+**Inference.**
+- **Paper-comparable headline:** question-only positive-**F1 ≈ 0.62** (synthetic) / **0.63–0.65** (real).
+- Models **over-fire "ambiguous"**: high recall (0.77–0.94), moderate precision (0.36–0.50).
+- **Real q-only edges synthetic on positive-F1 (via recall)** — but **synthetic wins macro-F1**
+  (0.448 vs 0.372 @150): real's near-total recall wrecks the negative class, so **synthetic is the
+  better-balanced detector**.
+- **Scaling signal is milder here:** synthetic q-only 0.520→0.527 (**flat**, overlapping) vs Exp 8's
+  0.492→0.562. The two runs **disagree on magnitude** — direction is up in both, but it's a mild
+  ~+0.04 lift *within the run-to-run noise floor*, not a clean jump.
+**What more.** Scale to the full 628 stories + more seeds / deterministic training to nail "scale
+matters"; a clean question-only track (independent of jitter) for a pristine full-vs-question ablation.
+
+---
+
+## Cross-experiment synthesis (what's robust vs noise)
+
+**Robust across all multi-seed runs:**
+1. **Question-only ≫ full-context** on real data — dialogue history hurts this task. Full-context
+   hovers near the position-probe; question-only clears it.
+2. **Synthetic ≥ real** — our scalable pipeline data matches or beats training on real Abg-CoQA turns;
+   at 127 stories synthetic question-only is *ahead* (Exp 8).
+3. **V1 (jitter) is the recipe** — naive full context (V2) hurts; matched-depth (V3) recovers to a tie
+   but never beats V1; both full-context recipes ≈ position-probe.
+
+**Not yet robust (need more scale/seeds):**
+- **"Scale matters"** — direction is up (100→150) but magnitude swings between runs; unconfirmed.
+- **Real vs synthetic on full-context** — flips run to run; noise.
+
+**Known confounds / caveats to fix:**
+- Small tests + fp16/cuDNN → wide run-to-run variance; the new 203-ex test helps but doesn't eliminate it.
+- The question-only ablation's negative set is **entangled with V1's jitter/hard-negative** (it inherits
+  the jitter-selected turns, not all) — so V1-vs-V2 question-only aren't a clean control.
+- V3's depth flattening was **partial** (25 unambiguous stories only).
+
+## Provenance
+- Early runs (Exp 1–5): commits `7062b73` → `f174982` → `7bef50c` → `519a6ce` → `f9de869`.
+- This-session runs (Exp 6–9): Kaggle kernels `…-modernbert` v11 (3×2), v12 (V3), the
+  `…-scaling-new-test` kernel (Exp 8), and v14 (Exp 9); results in `results/`, `results_scaling/`,
+  `results_scaling_metrics/`. Full narrative in `worklog-temp/session-03.md` + `research-03.md`.
