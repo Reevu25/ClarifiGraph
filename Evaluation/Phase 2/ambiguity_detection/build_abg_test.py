@@ -23,6 +23,7 @@ Run:  python build_abg_test.py   (writes data/test.jsonl + data/abg_test_manifes
 """
 
 import json
+import os
 import subprocess
 import sys
 from collections import Counter
@@ -31,16 +32,16 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 # Reuse the identical serialization used for the synthetic training data.
-from convert_data import CTX, USR, serialize  # noqa: E402
+# convert_data reads the same CG_SNAPSHOT_DIR / CG_OUT_SUBDIR env vars, so this
+# import stays in sync automatically for scale runs (see snapshot_scale.py).
+from convert_data import CTX, USR, OUT_DIR, STORIES_DIR, COLLAPSED_DIR, serialize  # noqa: E402
 
 N_TEST_STORIES = 28
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
 ABG_PATH = REPO_ROOT / "coqa_abg_train.json"
-COLLAPSED_DIR = REPO_ROOT / "outputs" / "collapsed_datasets"
 COMBINED_FILE = REPO_ROOT / "Evaluation" / "Phase 1" / "Labelling Setup" / "story_ids_batch_combined_no.txt"
-OUT_DIR = HERE / "data"
 
 
 def load_combined_ids():

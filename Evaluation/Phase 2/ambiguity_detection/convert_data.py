@@ -35,10 +35,18 @@ Serialization (S5 of the plan):
 
 Run from anywhere:  python convert_data.py
 Outputs land in ./data next to this script.
+
+Scaling override (see snapshot_scale.py / PIPELINE_RUNBOOK.md Stage 3): set CG_SNAPSHOT_DIR
+to read collapsed_datasets/ + stories/ from a frozen story-count snapshot instead of the
+live (monotonically-growing) outputs/ tree, CG_OUT_PREFIX (default "") to tag output
+filenames by scale (e.g. "syn150_"), and CG_OUT_SUBDIR (default "data") to write into a
+separate directory so a scale run never clobbers the plain train.jsonl/val.jsonl. Unset
+any/all -> unchanged current behavior.
 """
 
 import hashlib
 import json
+import os
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -53,9 +61,17 @@ SPLIT_PATTERN = {9: "val"}  # index % 10 -> split, else train
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
-COLLAPSED_DIR = REPO_ROOT / "outputs" / "collapsed_datasets"
-STORIES_DIR = REPO_ROOT / "outputs" / "stories"
-OUT_DIR = HERE / "data"
+
+# Scaling override (see snapshot_scale.py / PIPELINE_RUNBOOK.md Stage 3): when
+# CG_SNAPSHOT_DIR is set, read from a frozen story-count snapshot instead of the
+# live (monotonically-growing) outputs/ tree, and write scale-tagged filenames
+# into a separate directory so a scale run never clobbers the plain train.jsonl.
+_SNAPSHOT = os.environ.get("CG_SNAPSHOT_DIR")
+_OUTPUTS_ROOT = Path(_SNAPSHOT) if _SNAPSHOT else (REPO_ROOT / "outputs")
+COLLAPSED_DIR = _OUTPUTS_ROOT / "collapsed_datasets"
+STORIES_DIR = _OUTPUTS_ROOT / "stories"
+OUT_PREFIX = os.environ.get("CG_OUT_PREFIX", "")  # e.g. "syn150_" for a scale run
+OUT_DIR = HERE / os.environ.get("CG_OUT_SUBDIR", "data")
 
 CTX, USR, ASST = "[CTX]", "[USR]", "[ASST]"
 
@@ -213,20 +229,21 @@ def main():
     # Synthetic data is train/val only; the real test.jsonl is owned by build_abg_test.py
     # (do NOT write test.jsonl here or it would clobber the real Abg-CoQA test set).
     for name in ("train", "val"):
-        with open(OUT_DIR / f"{name}.jsonl", "w", encoding="utf-8") as fh:
+        with open(OUT_DIR / f"{OUT_PREFIX}{name}.jsonl", "w", encoding="utf-8") as fh:
             for ex in sorted(splits[name], key=lambda e: (e["dialogue_id"], e["turn_index"])):
                 fh.write(json.dumps({k: v for k, v in ex.items() if k != "split"}, ensure_ascii=False) + "\n")
 
-    with open(OUT_DIR / "dialogues.jsonl", "w", encoding="utf-8") as fh:
+    with open(OUT_DIR / f"{OUT_PREFIX}dialogues.jsonl", "w", encoding="utf-8") as fh:
         for d in dialogues:
             fh.write(json.dumps(d, ensure_ascii=False) + "\n")
 
     manifest = {
         "seed": SEED,
+        "collapsed_dir": str(COLLAPSED_DIR),
         "split_rule": "story-level, stratified by per-story positive rate, index%10: 9=val, else train (no synthetic test; real test = build_abg_test.py)",
         "stories": {name: sorted(s for s, sp in assignment.items() if sp == name) for name in ("train", "val")},
     }
-    (OUT_DIR / "split_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (OUT_DIR / f"{OUT_PREFIX}split_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     stats = {"source_files": len(files), "empty_source_files": empty_files,
              "stories": len(records_by_story), "relations": sum(len(v) for v in records_by_story.values()),
@@ -242,10 +259,10 @@ def main():
             "word_len_p50": pct(50), "word_len_p95": pct(95), "word_len_p99": pct(99),
             "word_len_max": word_lens[-1] if word_lens else 0,
         }
-    (OUT_DIR / "stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    (OUT_DIR / f"{OUT_PREFIX}stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
 
     print(json.dumps(stats, indent=2))
-    print(f"\nWrote {sum(len(v) for v in splits.values())} examples to {OUT_DIR}")
+    print(f"\nWrote {sum(len(v) for v in splits.values())} examples to {OUT_DIR} (prefix={OUT_PREFIX!r})")
 
 
 if __name__ == "__main__":

@@ -16,11 +16,17 @@ Per the plan:
 Leakage: the 79 training stories are disjoint from the 28 real-test stories (asserted).
 
 Run:  python build_abg_train.py   (writes data/real_train.jsonl, data/real_val.jsonl,
-                                    data/abg_train_manifest.json)
+                                    data/real_abg_train_manifest.json)
+
+Scaling override (see snapshot_scale.py / PIPELINE_RUNBOOK.md Stage 3): set CG_SNAPSHOT_DIR
+to read from a frozen story-count snapshot instead of the live outputs/ tree, CG_OUT_PREFIX
+(default "real_") to tag output filenames by scale (e.g. "real150_"), and CG_OUT_SUBDIR
+(default "data") to write into a separate directory. Unset -> unchanged current behavior.
 """
 
 import hashlib
 import json
+import os
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -28,10 +34,25 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 # Reuse identical serialization + the training-story set from the test builder.
-from build_abg_test import ABG_PATH, OUT_DIR, build_example, norm, training_story_ids  # noqa: E402
+from build_abg_test import ABG_PATH, OUT_DIR, HERE, COLLAPSED_DIR, build_example, norm, training_story_ids  # noqa: E402
 
 SEED = 42
 VAL_FRACTION = 0.10  # story-level
+# Scaling override: "real150_" for a scale=150 run; default keeps the existing
+# "real_train.jsonl" / "real_val.jsonl" names unchanged. See snapshot_scale.py.
+OUT_PREFIX = os.environ.get("CG_OUT_PREFIX", "real_")
+# The test set is fixed (independent of scale) and always lives in the canonical
+# data/ dir, never under a scale-tagged OUT_DIR -- so the leakage guard below must
+# check there regardless of where this run's OUT_DIR points. This MUST be the v2
+# test (build_abg_test_v2.py / coqa_abg_test.json) -- the one actually in use --
+# read directly from its jsonl since test_v2_manifest.json stores counts, not ids.
+# v2 is drawn from a separate CoQA split with 0 overlap against the WHOLE 628-story
+# ambiguous pool by construction (not just the current training subset), so it stays
+# leakage-free at any scale. The old v1 test (build_abg_test.py, abg_test_manifest.json,
+# 28 stories) was only disjoint from the ~79-story pool it was built against -- it
+# silently starts overlapping once training scales past that, which is exactly what
+# this guard is here to catch if v1 is ever used again.
+CANONICAL_TEST_JSONL = HERE / "data" / "test_v2_abgtest.jsonl"
 
 
 def assign_val_stories(story_labels):
@@ -71,17 +92,20 @@ def main():
         split = "real_val" if ex["story_id"] in val_stories else "real_train"
         splits[split].append(ex)
 
-    # --- leakage guard: 79 train stories must be disjoint from the 28 real-test stories ---
-    test_manifest = OUT_DIR / "abg_test_manifest.json"
-    if test_manifest.exists():
-        test_stories = set(json.loads(test_manifest.read_text(encoding="utf-8"))["selected_story_ids"])
+    # --- leakage guard: train stories must be disjoint from the real-test stories ---
+    # (test.jsonl is v2's real leakage-free test now; abg_test_manifest.json is v1's,
+    #  kept only as this guard's story-id source -- always read from canonical data/.)
+    if CANONICAL_TEST_JSONL.exists():
+        test_stories = {json.loads(line)["story_id"]
+                         for line in CANONICAL_TEST_JSONL.read_text(encoding="utf-8").splitlines() if line}
         overlap = train_stories & test_stories
         assert not overlap, f"LEAKAGE: real-train stories overlap real-test stories: {overlap}"
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for name, rows in splits.items():
+        suffix = "train" if name == "real_train" else "val"
         rows.sort(key=lambda x: x["dialogue_id"])
-        with open(OUT_DIR / f"{name}.jsonl", "w", encoding="utf-8") as fh:
+        with open(OUT_DIR / f"{OUT_PREFIX}{suffix}.jsonl", "w", encoding="utf-8") as fh:
             for ex in rows:
                 fh.write(json.dumps(ex, ensure_ascii=False) + "\n")
 
@@ -93,17 +117,17 @@ def main():
 
     manifest = {
         "source": "coqa_abg_train.json",
-        "stories": "the 79 synthetic-training stories (outputs/collapsed_datasets)",
+        "stories": f"the {len(train_stories)} synthetic-training stories ({COLLAPSED_DIR})",
         "quality_filter": "NONE (keep Unknown / <2-branch ambiguous, unlike the test set)",
         "split_rule": f"story-level, stratified by per-story positive rate, seed {SEED}, ~{int(VAL_FRACTION*100)}% val",
         "leakage_overlap_with_real_test": 0,
         "real_train": stats(splits["real_train"]),
         "real_val": stats(splits["real_val"]),
     }
-    (OUT_DIR / "abg_train_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (OUT_DIR / f"{OUT_PREFIX}abg_train_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     print(json.dumps(manifest, indent=2))
-    print(f"\nWrote real_train.jsonl ({len(splits['real_train'])}) + real_val.jsonl "
+    print(f"\nWrote {OUT_PREFIX}train.jsonl ({len(splits['real_train'])}) + {OUT_PREFIX}val.jsonl "
           f"({len(splits['real_val'])}) to {OUT_DIR}")
 
 
