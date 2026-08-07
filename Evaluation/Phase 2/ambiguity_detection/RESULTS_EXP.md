@@ -40,6 +40,7 @@ over single means.
 | 7 | 4×2 (+V3 matched-depth) | real (72) | V3 **recovers** V2's loss but only **ties** V1; q-only still best |
 | 8 | Scaling 79→127 stories (PR-AUC) | **new** (203) | Synthetic q-only scales 0.49→0.56; **beats real** |
 | 9 | Scaling + P/R/F1 metrics | **new** (203) | Paper metrics: q-only F1 ≈ 0.62; scaling signal *milder* on re-run |
+| 10 | 5-seed re-run of Exp 9 | **new** (203) | Scaling signal **doesn't reproduce a 3rd time**; q-only F1 ≈ 0.62–0.65 **does** |
 
 **Recipe legend.** **V1** = prior-turn jitter + 1 hard-negative reply (positional de-confounding).
 **V2** = keep all priors, no jitter, no hard-negative (naive full context). **V3** = V2 + matched-depth
@@ -301,6 +302,69 @@ matters"; a clean question-only track (independent of jitter) for a pristine ful
 
 ---
 
+## Experiment 10 — Scaling + paper-comparison metrics, 5-seed re-run
+*(Kaggle kernel v15 — identical design to Exp 9, `SEEDS=[42,43,44,45,46]` instead of `[42,43,44]`; no other configs touched)*
+
+**Goal.** Exp 9's scaling signal (0.520→0.527, flat) disagreed sharply with Exp 8's (0.492→0.562) —
+too close to call with 3 seeds. Re-run the same 8-config grid with **5 seeds** to get a tighter
+variance estimate on both the scaling delta and the paper-comparison P/R/F1 numbers.
+
+**Setup.** **New** 203-example test · base rate 0.38 · **5 seeds** · checkpoint by val PR-AUC.
+
+**PR-AUC**
+
+| Trained on \ Input | Full context | Question-only |
+|---|---|---|
+| Synthetic — 100 (79 work) | 0.440 ± 0.051 | 0.508 ± 0.031 |
+| Synthetic — 150 (127 work) | 0.399 ± 0.029 | 0.530 ± 0.031 |
+| Real — 100 (79 work) | 0.426 ± 0.030 | 0.508 ± 0.048 |
+| Real — 150 (127 work) | 0.443 ± 0.040 | 0.522 ± 0.017 |
+
+Baselines: majority 0.384 · position-probe 0.470.
+
+**Positive (ambiguous) class @ val-tuned threshold** — *the paper-comparison table*
+
+| Config | Precision | Recall | F1 | macro-F1 |
+|---|---|---|---|---|
+| `syn100_full` | 0.448 ± 0.077 | 0.538 ± 0.263 | 0.446 ± 0.079 | 0.490 ± 0.065 |
+| `syn100_qonly` | 0.484 ± 0.009 | 0.864 ± 0.033 | **0.620 ± 0.014** | 0.391 ± 0.021 |
+| `syn150_full` | 0.384 ± 0.008 | 0.818 ± 0.095 | 0.520 ± 0.018 | 0.390 ± 0.054 |
+| `syn150_qonly` | 0.494 ± 0.009 | 0.848 ± 0.079 | **0.623 ± 0.022** | **0.422 ± 0.053** |
+| `real100_full` | 0.408 ± 0.042 | 0.600 ± 0.175 | 0.475 ± 0.062 | 0.493 ± 0.050 |
+| `real100_qonly` | 0.491 ± 0.007 | 0.904 ± 0.068 | **0.636 ± 0.021** | 0.389 ± 0.033 |
+| `real150_full` | 0.393 ± 0.015 | 0.838 ± 0.112 | 0.533 ± 0.026 | 0.401 ± 0.077 |
+| `real150_qonly` | 0.493 ± 0.003 | 0.973 ± 0.024 | **0.654 ± 0.007** | 0.348 ± 0.020 |
+
+<details><summary>Per-seed test PR-AUC</summary>
+
+- `syn100_full`: [0.394, 0.476, 0.497, 0.470, 0.365] · `syn100_qonly`: [0.480, 0.491, 0.503, 0.500, 0.568]
+- `syn150_full`: [0.378, 0.391, 0.364, 0.444, 0.419] · `syn150_qonly`: [0.511, 0.587, 0.497, 0.523, 0.532]
+- `real100_full`: [0.383, 0.434, 0.401, 0.462, 0.452] · `real100_qonly`: [0.502, 0.482, 0.447, 0.591, 0.516]
+- `real150_full`: [0.497, 0.446, 0.394, 0.476, 0.403] · `real150_qonly`: [0.542, 0.500, 0.504, 0.539, 0.524]
+</details>
+
+**Inference.**
+- **"Scale matters" does not survive a third run.** Synthetic q-only 100→150: **+0.022** here
+  (0.508→0.530, bands overlap), vs Exp 9's +0.007 and Exp 8's +0.070 — three multi-seed runs of the
+  *same* comparison give three different magnitudes, none close to reproducing Exp 8. **Treat the
+  100→150 scaling claim as unconfirmed / noise-floor** until a much bigger jump in scale or a
+  deterministic training setup is used.
+- **Full-context scaling even flipped sign this run**: syn100_full (0.440) → syn150_full (0.399) is a
+  *decrease* — the third different direction/magnitude across Exp 8 (up strongly), Exp 9 (up mildly),
+  Exp 10 (down). Full-context is simply not a reliable signal at this data/seed scale.
+- **The paper-comparison headline reproduces cleanly**, though: question-only positive-F1 sits at
+  **0.62–0.65** across synthetic and real, at both scales — same range as Exp 9 despite the PR-AUC
+  scaling noise. This is now the most defensible number to report.
+- **Real's recall-vs-balance trade-off sharpens with more seeds**: `real150_qonly` recall climbs to
+  **0.973 ± 0.024** (from Exp 9's 0.902) with the **worst macro-F1** (0.348) of the whole grid — near-
+  total recall increasingly looks systematic, not a lucky seed. `syn150_qonly` keeps the best
+  macro-F1 balance (0.422) — reconfirms **synthetic q-only is the better-balanced detector**.
+**What more.** Stop chasing the 100→150 scaling claim at this noise floor — either jump to a much
+larger scale (300+ stories) or fix the seed/GPU non-determinism before re-testing it. The stable,
+reportable result from Exp 9+10 is the **paper-comparison table**: question-only positive-F1 ≈ 0.62–0.65.
+
+---
+
 ## Cross-experiment synthesis (what's robust vs noise)
 
 **Robust across all multi-seed runs:**
@@ -310,9 +374,19 @@ matters"; a clean question-only track (independent of jitter) for a pristine ful
    at 127 stories synthetic question-only is *ahead* (Exp 8).
 3. **V1 (jitter) is the recipe** — naive full context (V2) hurts; matched-depth (V3) recovers to a tie
    but never beats V1; both full-context recipes ≈ position-probe.
+4. **Paper-comparison headline** — question-only positive-class **F1 ≈ 0.62–0.65** (synthetic and
+   real, both scales), reproduced independently in Exp 9 (3 seeds) and Exp 10 (5 seeds).
+5. **Real over-fires "ambiguous"** — recall climbs toward ceiling with scale/seeds (0.90→0.97 at 150),
+   at the cost of the worst macro-F1 in the grid (Exp 9, sharpened in Exp 10); synthetic stays the
+   better-balanced detector.
 
 **Not yet robust (need more scale/seeds):**
-- **"Scale matters"** — direction is up (100→150) but magnitude swings between runs; unconfirmed.
+- **"Scale matters" (100→150) — now contradicted three times over.** Exp 8: +0.070 (non-overlapping,
+  looked real). Exp 9 (3 seeds): +0.007 (flat). Exp 10 (5 seeds): +0.022 (still inside the noise
+  band), and **full-context flipped sign entirely** (up, up, then down across the three runs). Given
+  three independent multi-seed re-runs of the identical comparison never agree on magnitude — and one
+  disagrees on direction — this is **noise, not signal**, at the 79→127-story scale. Don't cite it
+  without a much bigger scale jump or deterministic training.
 - **Real vs synthetic on full-context** — flips run to run; noise.
 
 **Known confounds / caveats to fix:**
@@ -326,3 +400,5 @@ matters"; a clean question-only track (independent of jitter) for a pristine ful
 - This-session runs (Exp 6–9): Kaggle kernels `…-modernbert` v11 (3×2), v12 (V3), the
   `…-scaling-new-test` kernel (Exp 8), and v14 (Exp 9); results in `results/`, `results_scaling/`,
   `results_scaling_metrics/`. Full narrative in `worklog-temp/session-03.md` + `research-03.md`.
+- Exp 10: Kaggle kernel `…-modernbert` v15 (5-seed re-run of Exp 9's identical 8-config grid,
+  `SEEDS=[42,43,44,45,46]`); results in `results_scaling_metrics_5seed/`.
