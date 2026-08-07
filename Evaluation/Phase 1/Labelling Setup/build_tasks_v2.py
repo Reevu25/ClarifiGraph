@@ -15,6 +15,9 @@ Story selection:
 
 Usage (your case): skip the first 20, take the next 25, cap at 50 tasks:
   python '.\Evaluation\Phase 1\Labelling Setup\build_tasks_v2.py'  --id-file '.\Evaluation\Phase 1\Labelling Setup\story_ids_batch_combined_no.txt'  --skip 20 --stories 25 --max-tasks 50
+
+IMPORTANT: run this script only from the ClarifiGraph repo root, or the output path will be built incorrectly.
+
 """
 
 import argparse, json, os
