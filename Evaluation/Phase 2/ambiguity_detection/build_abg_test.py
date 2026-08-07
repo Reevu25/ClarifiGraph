@@ -31,10 +31,10 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-# Reuse the identical serialization used for the synthetic training data.
-# convert_data reads the same CG_SNAPSHOT_DIR / CG_OUT_SUBDIR env vars, so this
-# import stays in sync automatically for scale runs (see snapshot_scale.py).
-from convert_data import CTX, USR, OUT_DIR, STORIES_DIR, COLLAPSED_DIR, serialize  # noqa: E402
+# Reuse the identical serialization + scale filter used for the synthetic training
+# data. convert_data reads the same CG_STORY_IDS_FILE / CG_OUT_SUBDIR env vars, so
+# this import stays in sync automatically for scale runs (see make_scale_ids.py).
+from convert_data import CTX, USR, OUT_DIR, STORIES_DIR, COLLAPSED_DIR, STORY_ID_FILTER, serialize  # noqa: E402
 
 N_TEST_STORIES = 28
 
@@ -59,6 +59,8 @@ def load_combined_ids():
 def training_story_ids():
     ids = set()
     for f in COLLAPSED_DIR.glob("collapsed_dataset_*.json"):
+        if STORY_ID_FILTER is not None and f.stem[len("collapsed_dataset_"):] not in STORY_ID_FILTER:
+            continue
         for r in json.loads(f.read_text(encoding="utf-8")):
             ids.add(r["story_id"])
     return ids

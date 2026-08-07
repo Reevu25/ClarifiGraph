@@ -1,6 +1,8 @@
 {
   "seed": 42,
   "collapsed_dir": "C:\\Users\\Subham Anand\\Desktop\\Github_Projects\\ClarifiGraph-eval-wt\\outputs\\collapsed_datasets",
+  "story_ids_file": null,
+  "story_id_filter_size": null,
   "split_rule": "story-level, stratified by per-story positive rate, index%10: 9=val, else train (no synthetic test; real test = build_abg_test.py)",
   "stories": {
     "train": [

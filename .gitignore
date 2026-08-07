@@ -8,10 +8,6 @@
 kaggle.json
 **/kaggle.json
 
-# --- Scaling snapshots: large, reproducible from the main tree's outputs/ at the
-# time (see PIPELINE_RUNBOOK.md Stage 3) -- only the derived data_scaling/*.jsonl
-# and results_scaling_*/ summaries get committed, not the raw snapshot itself.
-**/scaling_snapshots/
 __pycache__/
 **/__pycache__/
 *.log

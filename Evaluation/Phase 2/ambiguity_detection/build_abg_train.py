@@ -18,10 +18,11 @@ Leakage: the 79 training stories are disjoint from the 28 real-test stories (ass
 Run:  python build_abg_train.py   (writes data/real_train.jsonl, data/real_val.jsonl,
                                     data/real_abg_train_manifest.json)
 
-Scaling override (see snapshot_scale.py / PIPELINE_RUNBOOK.md Stage 3): set CG_SNAPSHOT_DIR
-to read from a frozen story-count snapshot instead of the live outputs/ tree, CG_OUT_PREFIX
-(default "real_") to tag output filenames by scale (e.g. "real150_"), and CG_OUT_SUBDIR
-(default "data") to write into a separate directory. Unset -> unchanged current behavior.
+Scaling override (see make_scale_ids.py / PIPELINE_RUNBOOK.md Stage 3): set CG_STORY_IDS_FILE
+to a plain story-id list to restrict the story pool to a scale checkpoint (a filter over the
+live outputs/, no data copied), CG_OUT_PREFIX (default "real_") to tag output filenames by
+scale (e.g. "real150_"), and CG_OUT_SUBDIR (default "data") to write into a separate
+directory. Unset any/all -> unchanged current behavior.
 """
 
 import hashlib

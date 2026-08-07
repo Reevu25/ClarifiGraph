@@ -36,12 +36,16 @@ Serialization (S5 of the plan):
 Run from anywhere:  python convert_data.py
 Outputs land in ./data next to this script.
 
-Scaling override (see snapshot_scale.py / PIPELINE_RUNBOOK.md Stage 3): set CG_SNAPSHOT_DIR
-to read collapsed_datasets/ + stories/ from a frozen story-count snapshot instead of the
-live (monotonically-growing) outputs/ tree, CG_OUT_PREFIX (default "") to tag output
-filenames by scale (e.g. "syn150_"), and CG_OUT_SUBDIR (default "data") to write into a
-separate directory so a scale run never clobbers the plain train.jsonl/val.jsonl. Unset
-any/all -> unchanged current behavior.
+Scaling override (see make_scale_ids.py / PIPELINE_RUNBOOK.md Stage 3): set CG_STORY_IDS_FILE
+to a plain story-id list (one per line, e.g. scale_ids/200.txt) to restrict this run to a
+scale checkpoint -- outputs/collapsed_datasets/ is a single, live, append-only directory (one
+file per story, never pruned/rewritten), so a checkpoint is just a story-id filter over it, not
+a separate copy. CG_OUTPUTS_DIR optionally points COLLAPSED_DIR/STORIES_DIR at a *different*
+live outputs/ root (read directly, nothing copied) -- e.g. the main KG_Gen tree's outputs/,
+if Stage 2 has advanced further there than this tree's local (possibly stale) copy.
+CG_OUT_PREFIX (default "") tags output filenames by scale (e.g. "syn150_"), and CG_OUT_SUBDIR
+(default "data") writes into a separate directory so a scale run never clobbers the plain
+train.jsonl/val.jsonl. Unset any/all -> unchanged current behavior.
 """
 
 import hashlib
@@ -61,15 +65,16 @@ SPLIT_PATTERN = {9: "val"}  # index % 10 -> split, else train
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
-
-# Scaling override (see snapshot_scale.py / PIPELINE_RUNBOOK.md Stage 3): when
-# CG_SNAPSHOT_DIR is set, read from a frozen story-count snapshot instead of the
-# live (monotonically-growing) outputs/ tree, and write scale-tagged filenames
-# into a separate directory so a scale run never clobbers the plain train.jsonl.
-_SNAPSHOT = os.environ.get("CG_SNAPSHOT_DIR")
-_OUTPUTS_ROOT = Path(_SNAPSHOT) if _SNAPSHOT else (REPO_ROOT / "outputs")
-COLLAPSED_DIR = _OUTPUTS_ROOT / "collapsed_datasets"
+# CG_OUTPUTS_DIR: read a *different* live outputs/ root directly (no copy) -- e.g. the main
+# KG_Gen tree's outputs/, which may be further ahead than this tree's local copy.
+_OUTPUTS_ROOT = Path(os.environ["CG_OUTPUTS_DIR"]) if os.environ.get("CG_OUTPUTS_DIR") else (REPO_ROOT / "outputs")
+COLLAPSED_DIR = _OUTPUTS_ROOT / "collapsed_datasets"  # single, live, append-only
 STORIES_DIR = _OUTPUTS_ROOT / "stories"
+
+# Scaling override: restrict to a story-id slice (a scale checkpoint) instead of copying
+# any data. See make_scale_ids.py / PIPELINE_RUNBOOK.md Stage 3.
+_IDS_FILE = os.environ.get("CG_STORY_IDS_FILE")
+STORY_ID_FILTER = (set(Path(_IDS_FILE).read_text(encoding="utf-8").split()) if _IDS_FILE else None)
 OUT_PREFIX = os.environ.get("CG_OUT_PREFIX", "")  # e.g. "syn150_" for a scale run
 OUT_DIR = HERE / os.environ.get("CG_OUT_SUBDIR", "data")
 
@@ -206,6 +211,8 @@ def assign_splits(examples):
 
 def main():
     files = sorted(COLLAPSED_DIR.glob("collapsed_dataset_*.json"))
+    if STORY_ID_FILTER is not None:
+        files = [f for f in files if f.stem[len("collapsed_dataset_"):] in STORY_ID_FILTER]
     records_by_story = defaultdict(list)
     empty_files = 0
     for f in files:
@@ -240,6 +247,7 @@ def main():
     manifest = {
         "seed": SEED,
         "collapsed_dir": str(COLLAPSED_DIR),
+        "story_ids_file": _IDS_FILE, "story_id_filter_size": (len(STORY_ID_FILTER) if STORY_ID_FILTER is not None else None),
         "split_rule": "story-level, stratified by per-story positive rate, index%10: 9=val, else train (no synthetic test; real test = build_abg_test.py)",
         "stories": {name: sorted(s for s, sp in assignment.items() if sp == name) for name in ("train", "val")},
     }
