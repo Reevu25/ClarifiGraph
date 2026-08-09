@@ -319,11 +319,13 @@ kaggle kernels output gabbar365/clarifigraph-ambiguity-detection-modernbert -p <
    (the "100 then 150 then 200…" stacked record) — this is what a scaling-curve plot reads from;
    `RESULTS_EXP.md` stays the narrative/noise history, `SCALING_CURVE.md` stays the plottable
    summary.
-3. Copy the fetched `results.json`/`results.md` into a new `results_scaling_<tag>/` dir and
-   commit it (matches `results_scaling_metrics_5seed/`'s precedent for Exp 10).
+3. Copy the fetched `results.json`/`results.md` into `results_exp/result_exp_<N>.json` /
+   `result_exp_<N>.md`, where `N` is this run's number in `RESULTS_EXP.md` — **one shared
+   folder**, files named by experiment number, not a new folder per run (all prior experiments'
+   raw results already live here this way — see `RESULTS_EXP.md`'s Provenance section).
 4. Commit + push: `scale_ids/<tag>.txt` (tiny, the actual reproducibility artifact),
-   `data_scaling/*.jsonl` (the small derived training data), and `results_scaling_<tag>/` — all
-   on the `Evaluation` branch. Update `worklog-temp/session-03.md`.
+   `data_scaling/*.jsonl` (the small derived training data), and `results_exp/result_exp_<N>.*`
+   — all on the `Evaluation` branch. Update `worklog-temp/session-03.md`.
 
 ### Notes / gotchas
 - `data_scaling/` is intentionally **separate** from `data/` — `data/` holds the original
