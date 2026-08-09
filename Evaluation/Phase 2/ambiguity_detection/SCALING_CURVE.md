@@ -22,8 +22,8 @@ Two numbers exist at every checkpoint and they mean different things:
   secondary/parenthetical figure keyed to its attempted number, never as the primary axis
   (attempted is the reproducible, comparable quantity across runs).
 
-**Rule of thumb so far**: working ≈ 80–83% of attempted (79/100, 127/150, ~166–168/200) —
-useful for a rough estimate before a new batch finishes, not exact.
+**Rule of thumb so far**: working ≈ 79–85% of attempted (79/100, 127/150, 168/200) — useful for
+a rough estimate before a new batch finishes, not exact.
 
 **Columns in the result tables below.** `pr_auc` = headline metric (threshold-free); `f1_pos` =
 positive-class F1 @ val-tuned threshold (the paper-comparison number); `macro_f1` = balance
@@ -43,18 +43,18 @@ that scale).
 |---|---|---|---|---|---|
 | 100 | 100/100 | 100 | **79** | 213 | — |
 | 150 | 150/150 | 150 | **127** | 351 | — |
-| 200 | 200/200 | 196/200 (as of this update) | **166–168** (2 stories retrying) | 446+ | 4 stories permanently unrecoverable — see below |
+| 200 | 200/200 | 197/200 | **168** | 453 | 4 stories permanently unrecoverable — see below |
 
 **Scale 200's 4 permanent gaps**: `33cusnvvnncx50c8oskdbkhinmz88p`, `3p59jyt76lk5h527b9m7sp02fzkt2o`,
 `3rxpczqmqpbunfy585nmonb8x5q1ga`, `3w92k5rlwuhctupjynokrerzwu05vq` fail Step 2a with
 `"Story ID '...' is not numeric, so it cannot index into CoQA data"` — these ids aren't in the
 standard numeric-indexed CoQA train set, so Step 2a's shared-context-edge lookup can't run, and
 (unlike a normal "no neutral edges" degrade-to-K=0) the whole story is skipped. This is a real
-pipeline bug (Step 2a should degrade gracefully here, not abort the story) — not yet fixed. A
-few other stories at 200 hit a **transient** OpenRouter routing error
-(`"No allowed providers are available... requested ['deepseek'], available ['nvidia']"`) —
-those *are* recoverable by simply re-running Stage 2 targeted at just those ids (5 of 7 recovered
-on the first retry).
+pipeline bug (Step 2a should degrade gracefully here, not abort the story) — not yet fixed.
+9 other stories at 200 hit a **transient** OpenRouter routing error
+(`"No allowed providers are available... requested ['deepseek'], available ['nvidia']"`) — all 9
+recovered cleanly after 1–2 targeted retries (`--story-ids <failed ones>`), confirming this
+class of failure is safe to just retry, not a real data problem.
 
 ---
 
@@ -84,7 +84,7 @@ Baselines (single-shot, scale-independent): majority 0.384 · position-probe 0.4
 
 Baselines: majority 0.384 · position-probe 0.470.
 
-## Scale 200 (attempted) — 166–168 working stories
+## Scale 200 (attempted) — 168 working stories
 
 *(Stages 1–2 complete, see the pipeline-progress ledger above. Stage 3 — build training data +
 train on Kaggle — not yet run. Append the results table here per `PIPELINE_RUNBOOK.md`
