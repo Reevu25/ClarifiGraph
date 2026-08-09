@@ -50,7 +50,7 @@ def load_combined_ids():
         text = COMBINED_FILE.read_text(encoding="utf-8")
     else:
         text = subprocess.run(
-            ["git", "show", "KG_Gen:story_ids_batch_combined_no.txt"],
+            ["git", "show", "KG_Gen:pre_preparation/story_ids_batch_combined_no.txt"],
             capture_output=True, text=True, cwd=REPO_ROOT,
         ).stdout
     return [ln.strip() for ln in text.split() if ln.strip()]
