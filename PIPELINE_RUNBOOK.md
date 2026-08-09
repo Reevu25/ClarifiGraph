@@ -36,6 +36,24 @@ middle**:
    done**) — takes that batch's newly-annotated rows, keeps only the **non-temporal** (` : no`)
    ones, appends them to the growing MAIN list, and records the batch as merged in
    `batches.json`. Guarded: refuses to run on a not-fully-annotated or already-combined batch.
+4. **Sync the MAIN list to `Evaluation`, every time step 3 runs.** `pre_preparation/` is tracked
+   **only** on `KG_Gen` — Stage 3's `make_scale_ids.py` (which slices this same list to build a
+   scale checkpoint's training data) runs on the `Evaluation` branch and keeps its **own**
+   committed copy at `Evaluation/Phase 1/Labelling Setup/story_ids_batch_combined_no.txt` rather
+   than reading `KG_Gen`'s git history at runtime (fragile — breaks across a future branch merge).
+   That copy goes stale the moment step 3 adds ids here, so **after every combine**, on
+   `Evaluation`:
+   ```bash
+   git checkout KG_Gen -- pre_preparation/story_ids_batch_combined_no.txt   # or: git show KG_Gen:pre_preparation/story_ids_batch_combined_no.txt > "Evaluation/Phase 1/Labelling Setup/story_ids_batch_combined_no.txt"
+   git add "Evaluation/Phase 1/Labelling Setup/story_ids_batch_combined_no.txt"
+   git commit -m "sync master id list from KG_Gen (N ids)"
+   git push origin Evaluation
+   ```
+   (First form only works while `Evaluation` is checked out and `KG_Gen` is a valid ref in this
+   same repo; the `git show > file` form works regardless of which branch is currently checked
+   out.) Skipping this doesn't break anything silently — `make_scale_ids.py` just slices a
+   **stale** list, so a "scale 250" checkpoint could quietly select the wrong 250 ids. Always
+   `wc -l` both copies and diff them before trusting a scale-checkpoint run.
 
 ### Current state
 - **628** total ambiguous stories in the pool.
@@ -186,7 +204,7 @@ Step-3; per-step trees + ASCII visualizations alongside; run log in `outputs/pip
 
 ---
 
-## Stage 3 — Scale the ambiguity-detection training run · branch `Evaluation`, worktree `ClarifiGraph-eval-wt`
+## Stage 3 — Scale the ambiguity-detection training run · branch `Evaluation`
 
 ### What it does
 Turns Stage 2's growing `outputs/collapsed_datasets/` into a new **scale checkpoint** of the
@@ -197,51 +215,52 @@ narrative ledger (`RESULTS_EXP.md`) and the cumulative scaling table (`SCALING_C
 
 **No data is ever copied for this.** `outputs/collapsed_datasets/` is a single, live,
 append-only directory — one `collapsed_dataset_<story_id>.json` file per story, written once
-and never pruned or rewritten. A "150-attempted" checkpoint is fully and permanently
+and never pruned or rewritten, and (being untracked) it's present unchanged **regardless of
+which branch is checked out**. A "150-attempted" checkpoint is fully and permanently
 reconstructible from *any later* (larger) `outputs/` — including after Stage 1/2 has moved on
-to 628 stories — by filtering to just the first 150 ids of the master ordered list
-(`pre_preparation/story_ids_batch_combined_no.txt`, the same list + order Stage 1's `--limit`
-already slices). So there's nothing to "freeze in time"; just remember which id-slice a
-checkpoint used (a few-KB text file, not a copy of the data itself).
+to 628 stories — by filtering to just the first 150 ids of the master ordered list. So there's
+nothing to "freeze in time"; just remember which id-slice a checkpoint used (a few-KB text
+file, not a copy of the data itself).
 
-All commands below run from
-`ClarifiGraph-eval-wt/Evaluation/Phase 2/ambiguity_detection/` (the `Evaluation` worktree —
-**not** the `KG_Gen` main tree, which is only where Stages 1–2 run). **Caveat:** this tree's own
-local `outputs/` copy can be stale (it was last synced at the ~100-story checkpoint) — the
-freshest data lives in the main tree, so point at it explicitly (3.2 below) rather than
-assuming this tree's local copy is current.
+All commands below run from `Evaluation/Phase 2/ambiguity_detection/`, with the **`Evaluation`
+branch checked out** (single consolidated tree — see Stage 0.4 above for why the master id
+list needs its own synced copy here, since `pre_preparation/` itself is only tracked on
+`KG_Gen` and isn't present while `Evaluation` is checked out).
 
 ### 3.1 — Slice the story-id list for this checkpoint
 ```bash
 python make_scale_ids.py --tag 200 --limit 200
 ```
-- Takes the first `--limit` ids from the master list (default: the main tree's
-  `pre_preparation/story_ids_batch_combined_no.txt`; override with `--master` if it moved) and
-  writes them to `scale_ids/<tag>.txt` — plain text, one id per line, tiny, **committed**
-  (this — not a data copy — is the thing worth keeping for reproducibility).
+- Takes the first `--limit` ids from `Evaluation`'s own committed copy of the master list
+  (`Evaluation/Phase 1/Labelling Setup/story_ids_batch_combined_no.txt` — **make sure it's
+  synced per Stage 0.4 first**; override with `--master` to point elsewhere) and writes them to
+  `scale_ids/<tag>.txt` — plain text, one id per line, tiny, **committed** (this — not a data
+  copy — is the thing worth keeping for reproducibility).
 - `--tag` = the **attempted** count (matches the existing `syn100`/`syn150` convention).
-- Sanity-checks against the main tree's live `outputs/` by default (`--outputs-dir` /
-  `CG_OUTPUTS_DIR` to point elsewhere) and prints how many of those ids are already extracted /
-  working / how many relations — confirm this looks right (roughly monotonic vs. the last
-  checkpoint) before continuing. It's fine if Stage 1/2 hasn't reached every id in the slice yet
-  (the next step just skips missing files) or has already moved past `--limit` (irrelevant —
-  only the first N ids are used, regardless of how much further `outputs/` has grown).
+- Sanity-checks against `outputs/` (untracked, present regardless of branch) by default
+  (`--outputs-dir` / `CG_OUTPUTS_DIR` to point elsewhere) and prints how many of those ids are
+  already extracted / working / how many relations — confirm this looks right (roughly
+  monotonic vs. the last checkpoint) before continuing. It's fine if Stage 1/2 hasn't reached
+  every id in the slice yet (the next step just skips missing files) or has already moved past
+  `--limit` (irrelevant — only the first N ids are used, regardless of how much further
+  `outputs/` has grown).
 
 ### 3.2 — Build synthetic + real training data for this scale
 ```bash
 TAG=200
 IDS="$(pwd)/scale_ids/$TAG.txt"
-OUTPUTS_DIR="../../../../ClarifiGraph/outputs"   # the main tree's live outputs/, not this tree's stale local copy
-CG_OUTPUTS_DIR="$OUTPUTS_DIR" CG_STORY_IDS_FILE="$IDS" CG_OUT_PREFIX="syn${TAG}_"  CG_OUT_SUBDIR="data_scaling" python convert_data.py
-CG_OUTPUTS_DIR="$OUTPUTS_DIR" CG_STORY_IDS_FILE="$IDS" CG_OUT_PREFIX="real${TAG}_" CG_OUT_SUBDIR="data_scaling" python build_abg_train.py
+CG_STORY_IDS_FILE="$IDS" CG_OUT_PREFIX="syn${TAG}_"  CG_OUT_SUBDIR="data_scaling" python convert_data.py
+CG_STORY_IDS_FILE="$IDS" CG_OUT_PREFIX="real${TAG}_" CG_OUT_SUBDIR="data_scaling" python build_abg_train.py
 ```
 - `convert_data.py` (synthetic V1: jitter + hard-negative) and `build_abg_train.py` (real,
-  human-marked, both classes, no quality filter — see `DATA_WALKTHROUGH.md`) both read directly
-  from `CG_OUTPUTS_DIR` (no copy), filtered to `CG_STORY_IDS_FILE`'s ids, and write scale-tagged
-  filenames into `data_scaling/` instead of the plain `data/train.jsonl` etc. (so this **never**
-  touches the canonical non-scaled data used by Exp 1–7). `build_abg_train.py`'s leakage guard
-  checks against the **v2 test** (`data/test_v2_abgtest.jsonl`, 0-overlap-by-construction against
-  the whole 628-story pool) — it will fail loudly if something is wrong; do not bypass it.
+  human-marked, both classes, no quality filter — see `DATA_WALKTHROUGH.md`) both read
+  `outputs/` directly (untracked, present regardless of branch — no `CG_OUTPUTS_DIR` override
+  needed in the normal single-tree setup), filtered to `CG_STORY_IDS_FILE`'s ids, and write
+  scale-tagged filenames into `data_scaling/` instead of the plain `data/train.jsonl` etc. (so
+  this **never** touches the canonical non-scaled data used by Exp 1–7). `build_abg_train.py`'s
+  leakage guard checks against the **v2 test** (`data/test_v2_abgtest.jsonl`,
+  0-overlap-by-construction against the whole 628-story pool) — it will fail loudly if
+  something is wrong; do not bypass it.
 - Real is trained on **the same working stories as synthetic at this scale** — automatic, since
   `training_story_ids()` (imported from `build_abg_test.py`) applies the same id filter.
 - `test.jsonl` is **not** rebuilt — it's scale-independent (leakage-free against the whole
@@ -254,7 +273,7 @@ CG_OUTPUTS_DIR="$OUTPUTS_DIR" CG_STORY_IDS_FILE="$IDS" CG_OUT_PREFIX="real${TAG}
 export KAGGLE_API_TOKEN=$(python3 -c "import json; print(json.load(open(r'C:\Users\Subham Anand\.kaggle\kaggle.json'))['key'])")
 kaggle datasets version -p "Evaluation/Phase 2/ambiguity_detection/data_scaling" -m "add scale $TAG" -r zip
 ```
-- Run from `ClarifiGraph-eval-wt` root. `kaggle datasets version` **replaces the whole dataset**
+- Run from the `ClarifiGraph` repo root (`Evaluation` checked out). `kaggle datasets version` **replaces the whole dataset**
   with the contents of `-p`'s directory — `data_scaling/` must therefore contain **every** prior
   scale's files too (`syn100_*`, `syn150_*`, `real100_*`, `real150_*`, `test.jsonl`), not just
   the new `syn200_`/`real200_` ones, or the older scales silently vanish from Kaggle. 3.2 only
