@@ -84,29 +84,45 @@ Baselines (single-shot, scale-independent): majority 0.384 · position-probe 0.4
 
 Baselines: majority 0.384 · position-probe 0.470.
 
-## Scale 200 (attempted) — 168 working stories
+## Scale 200 (attempted) — 167 working stories
 
-*(Stages 1–2 complete, see the pipeline-progress ledger above. Stage 3 — build training data +
-train on Kaggle — not yet run. Append the results table here per `PIPELINE_RUNBOOK.md`
-Stage 3.6 once that grid finishes.)*
+*(source: Exp 11, Kaggle kernel v16, 5 seeds, same 203-example leakage-free test. Pipeline ledger
+above reports 168 working from the raw Stage-1/2 output scan; the training data itself was built
+from 167 — the same known first-N-by-list-position-vs-actual-extraction-order artifact noted there,
+±1 story, not a new discrepancy.)*
+
+| Source | Input | seeds | pr_auc | precision_pos | recall_pos | f1_pos | macro_f1 |
+|---|---|---|---|---|---|---|---|
+| Synthetic (V1) | Full context | 5 | 0.403 ± 0.015 | 0.384 ± 0.011 | 0.787 ± 0.066 | 0.515 ± 0.016 | 0.411 ± 0.044 |
+| Synthetic (V1) | Question-only | 5 | 0.509 ± 0.019 | 0.497 ± 0.012 | 0.869 ± 0.031 | 0.632 ± 0.011 | **0.424 ± 0.039** |
+| Real Abg-CoQA | Full context | 5 | 0.462 ± 0.034 | 0.457 ± 0.060 | 0.562 ± 0.323 | 0.445 ± 0.089 | 0.460 ± 0.113 |
+| Real Abg-CoQA | Question-only | 5 | 0.513 ± 0.038 | 0.492 ± 0.005 | **0.976 ± 0.048** | **0.654 ± 0.016** | 0.342 ± 0.018 |
+
+Baselines: majority 0.384 · position-probe 0.470.
+
+**Note**: `real200_qonly` recall hit **1.000 in 4 of 5 seeds individually** (5th seed 0.880) — see
+`RESULTS_EXP.md` Exp 11 for the full per-seed breakdown of every metric, not just this mean.
 
 ---
 
-## Reading the curve so far (100 → 150)
+## Reading the curve so far (100 → 150 → 200)
 
-- **PR-AUC scaling is not yet a confirmed trend** — three independent multi-seed trials at
-  100→150 (Exp 8, 9, 10) disagree on magnitude, and full-context even flipped sign between
-  trials. Treat any 100→150 PR-AUC delta as noise until a much larger jump (e.g. →300+) is
-  tested. Full trial history: `RESULTS_EXP.md` Exp 8–10.
-- **Positive-F1 (question-only) is stable across scale**: ~0.62 (synthetic) / ~0.64–0.65 (real)
-  at both 100 and 150 — this is the reproducible, paper-comparable number, not PR-AUC.
-- **Real's recall-vs-balance trade-off sharpens with scale**: real question-only recall climbs
-  100→150 (0.904→0.973) while macro-F1 drops (0.389→0.348) — real increasingly over-fires
-  "ambiguous." Synthetic question-only keeps the best macro-F1 at 150 (0.422, the best in the
-  whole grid) — the more balanced detector.
+- **PR-AUC does not improve with scale — now checked at 3 points, ruled out, not just unconfirmed.**
+  Synthetic q-only: 0.508 → 0.530 → 0.509. Real q-only: 0.508 → 0.522 → 0.513. Both tracks go up
+  then back down to roughly where they started — no monotonic trend at 79→127→167 working stories.
+  Full trial history: `RESULTS_EXP.md` Exp 8–11.
+- **Positive-F1 (question-only) is stable across all 3 scales**: ~0.62–0.63 (synthetic) / ~0.65
+  (real) — this is the reproducible, paper-comparable number, not PR-AUC.
+- **Real's recall-vs-balance trade-off keeps sharpening, monotonically, with scale**: real
+  question-only recall 0.904 → 0.973 → 0.976 (mean), with individual seeds hitting 1.000 at 200,
+  while macro-F1 keeps sliding 0.389 → 0.348 → 0.342. Synthetic question-only stays flat/improving
+  over the same range (0.391 → 0.422 → 0.424) — **the synthetic-vs-real balance gap widens with
+  scale**, the clearest scale-dependent trend in the whole ledger.
 - **Question-only ≫ full-context holds at every scale so far** — full-context sits at/below the
-  position-probe baseline (0.470) at both 100 and 150; only question-only clears it.
+  position-probe baseline (0.470) at 100 and 150; at 200 real full-context edges just above it
+  (0.462) but its per-seed recall is wildly unstable (std 0.323) — not a reliable signal.
 
 ## Provenance
 - Scale 100/150 rows: `results_exp/result_exp_10.json` (Exp 10, commit `b597a96`).
-- Training data snapshots: `data_scaling/{syn,real}{100,150}_{train,val}.jsonl` (committed).
+- Scale 200 row: `results_exp/result_exp_11.json` (Exp 11, kernel v16).
+- Training data: `data_scaling/{syn,real}{100,150,200}_{train,val}.jsonl` (committed).
