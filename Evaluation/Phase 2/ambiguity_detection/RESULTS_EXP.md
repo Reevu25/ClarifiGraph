@@ -396,9 +396,16 @@ reportable result from Exp 9+10 is the **paper-comparison table**: question-only
 - V3's depth flattening was **partial** (25 unambiguous stories only).
 
 ## Provenance
+Raw fetched `results.json`/`results.md` per experiment live in `results_exp/result_exp_<N>.{json,md}`
+(one consolidated folder — was scattered across `results/`, `results_scaling/`,
+`results_scaling_metrics/`, `results_scaling_metrics_5seed/` before being merged). Exp 6 has no
+surviving raw file (its `results/` output was overwritten by Exp 7's run before being saved) — its
+numbers here are sourced from the run log only.
+
 - Early runs (Exp 1–5): commits `7062b73` → `f174982` → `7bef50c` → `519a6ce` → `f9de869`.
-- This-session runs (Exp 6–9): Kaggle kernels `…-modernbert` v11 (3×2), v12 (V3), the
-  `…-scaling-new-test` kernel (Exp 8), and v14 (Exp 9); results in `results/`, `results_scaling/`,
-  `results_scaling_metrics/`. Full narrative in `worklog-temp/session-03.md` + `research-03.md`.
+- This-session runs (Exp 6–9): Kaggle kernels `…-modernbert` v11 (3×2, Exp 6, no surviving raw
+  file), v12 (V3, Exp 7 → `result_exp_7.*`), the `…-scaling-new-test` kernel (Exp 8 →
+  `result_exp_8.*`), and v14 (Exp 9 → `result_exp_9.*`). Full narrative in
+  `worklog-temp/session-03.md` + `research-03.md`.
 - Exp 10: Kaggle kernel `…-modernbert` v15 (5-seed re-run of Exp 9's identical 8-config grid,
-  `SEEDS=[42,43,44,45,46]`); results in `results_scaling_metrics_5seed/`.
+  `SEEDS=[42,43,44,45,46]`) → `result_exp_10.*`.

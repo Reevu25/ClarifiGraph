@@ -108,5 +108,5 @@ Stage 3.6 once that grid finishes.)*
   position-probe baseline (0.470) at both 100 and 150; only question-only clears it.
 
 ## Provenance
-- Scale 100/150 rows: `results_scaling_metrics_5seed/results.json` (Exp 10, commit `b597a96`).
+- Scale 100/150 rows: `results_exp/result_exp_10.json` (Exp 10, commit `b597a96`).
 - Training data snapshots: `data_scaling/{syn,real}{100,150}_{train,val}.jsonl` (committed).

@@ -281,7 +281,7 @@ and `model_full_context/` (fine-tuned checkpoint + tokenizer).
 
 ## Results — 2×2 comparison, multi-seed (real Abg-CoQA test)
 
-Full numbers in [results/results.md](results/results.md); teammate summary in
+Full numbers in [results_exp/result_exp_7.md](results_exp/result_exp_7.md); teammate summary in
 [RESULT_SUMMARY.md](RESULT_SUMMARY.md). Four ModernBERTs — **{synthetic, real Abg-CoQA} training ×
 {full-context, question-only} input** — each trained over **3 seeds**, all on the **same**
 72-example real test. PR-AUC, **mean ± std** (base rate / random = **0.29**):
