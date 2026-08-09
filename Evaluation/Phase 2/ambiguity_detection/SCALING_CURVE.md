@@ -32,6 +32,33 @@ are std over `seeds`.
 
 ---
 
+## Master stacked table — every scale, one row each (append here as new scales land)
+
+**The canonical view.** Rows = `{source}_{scale}`; columns = the two input conditions
+(**Full context**, **Question-only**), each expanded into its 5 metrics (PR-AUC,
+Precision, Recall, F1, macro-F1). All cells are **mean ± std over 5 seeds**; per-seed values
+live in `RESULTS_EXP.md`'s per-experiment `<details>` blocks and `results_exp/result_exp_<N>.json`.
+When a new scale finishes (per `PIPELINE_RUNBOOK.md` Stage 3.6), add its `synN`/`realN` rows here
+in the same format — do not reshuffle existing rows.
+
+| Row | **Full context** | | | | | **Question-only** | | | | |
+|---|---|---|---|---|---|---|---|---|---|---|
+| | PR-AUC | Precision | Recall | F1 | macro-F1 | PR-AUC | Precision | Recall | F1 | macro-F1 |
+| **syn_100** | 0.440±0.051 | 0.448±0.077 | 0.538±0.263 | 0.446±0.079 | 0.490±0.065 | 0.508±0.031 | 0.484±0.009 | 0.864±0.033 | 0.620±0.014 | 0.391±0.021 |
+| **syn_150** | 0.399±0.029 | 0.384±0.008 | 0.818±0.095 | 0.520±0.018 | 0.390±0.054 | 0.530±0.031 | 0.494±0.009 | 0.848±0.079 | 0.623±0.022 | **0.422±0.053** |
+| **syn_200** | 0.403±0.015 | 0.384±0.011 | 0.787±0.066 | 0.515±0.016 | 0.411±0.044 | 0.509±0.019 | 0.497±0.012 | 0.869±0.031 | 0.632±0.011 | **0.424±0.039** |
+| **real_100** | 0.426±0.030 | 0.408±0.042 | 0.600±0.175 | 0.475±0.062 | 0.493±0.050 | 0.508±0.048 | 0.491±0.007 | 0.904±0.068 | 0.636±0.021 | 0.389±0.033 |
+| **real_150** | 0.443±0.040 | 0.393±0.015 | 0.838±0.112 | 0.533±0.026 | 0.401±0.077 | 0.522±0.017 | 0.493±0.003 | **0.973±0.024** | 0.654±0.007 | 0.348±0.020 |
+| **real_200** | 0.462±0.034 | 0.457±0.060 | 0.562±0.323 | 0.445±0.089 | 0.460±0.113 | 0.513±0.038 | 0.492±0.005 | **0.976±0.048** | **0.654±0.016** | 0.342±0.018 |
+
+Baselines (single-shot, scale-independent, same for every row): majority PR-AUC 0.384 ·
+position-probe PR-AUC 0.470.
+
+Source: `syn_100`/`real_100`, `syn_150`/`real_150` ← Exp 10 (`result_exp_10.json`);
+`syn_200`/`real_200` ← Exp 11 (`result_exp_11.json`).
+
+---
+
 ## Pipeline-progress ledger (attempted → working, independent of Kaggle training)
 
 Tracks every scale checkpoint the KG-extraction + dialogueGen pipeline has reached so far —
