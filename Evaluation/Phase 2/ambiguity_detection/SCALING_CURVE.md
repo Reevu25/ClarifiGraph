@@ -6,16 +6,55 @@ instead of hunting across experiment sections for the numbers. `RESULTS_EXP.md` 
 narrative/noise history (multiple trials per scale, inference, what-more-to-try);
 this file stays the clean data source for a scaling-curve plot.
 
-**Convention:** `scale` = the **attempted** story count (Stage-1/2 batch size), matching the
-`synN`/`realN` Kaggle filename tags — not the *working* count (stories that actually yielded
-an ambiguous relation), which is smaller and noted separately per row. When a scale has been
-re-run multiple times (more seeds, re-run for noise-checking), this table carries the **most-
-seeded / most-recent** trial only — see `RESULTS_EXP.md` for the full trial history and why
-earlier trials at the same scale disagreed.
+## Scaling convention — always plot / label by ATTEMPTED, not working
 
-**Columns.** `pr_auc` = headline metric (threshold-free); `f1_pos` = positive-class F1 @
-val-tuned threshold (the paper-comparison number); `macro_f1` = balance across both classes
-(low = model over-fires "ambiguous", wrecking the negative class). All ± are std over `seeds`.
+Two numbers exist at every checkpoint and they mean different things:
+
+- **Attempted** = how many story ids were fed into Stage 1 (`run.py --limit N`, the MAIN
+  combined id list slice — see `PIPELINE_RUNBOOK.md` Stage 0/1). This is the number we *chose*
+  and *control* — it's what "scaling the pipeline" means, it's reproducible from the id-slice
+  file alone (`scale_ids/<N>.txt`), and it's what the `synN`/`realN` Kaggle filename tags use.
+  **This is the x-axis for every scaling plot, and the number to say out loud ("the 200 run").**
+- **Working / usable** = how many of those attempted stories actually survived the full
+  pipeline and produced at least one ambiguous relation (`outputs/collapsed_datasets/` — a
+  non-empty `collapsed_dataset_<id>.json`). This is *smaller*, not fully predictable in
+  advance, and is what actually becomes training data — always report it too, but as a
+  secondary/parenthetical figure keyed to its attempted number, never as the primary axis
+  (attempted is the reproducible, comparable quantity across runs).
+
+**Rule of thumb so far**: working ≈ 80–83% of attempted (79/100, 127/150, ~166–168/200) —
+useful for a rough estimate before a new batch finishes, not exact.
+
+**Columns in the result tables below.** `pr_auc` = headline metric (threshold-free); `f1_pos` =
+positive-class F1 @ val-tuned threshold (the paper-comparison number); `macro_f1` = balance
+across both classes (low = model over-fires "ambiguous", wrecking the negative class). All ±
+are std over `seeds`.
+
+---
+
+## Pipeline-progress ledger (attempted → working, independent of Kaggle training)
+
+Tracks every scale checkpoint the KG-extraction + dialogueGen pipeline has reached so far —
+updated as soon as Stages 1–2 finish for a new attempted count, **before** any Kaggle training
+run exists for it (the result tables below only get a row once Stage 3 has actually trained on
+that scale).
+
+| Attempted | Extracted (Stage 1) | Collapsed-dataset files (Stage 2) | Working (non-empty) | Relations | Notes |
+|---|---|---|---|---|---|
+| 100 | 100/100 | 100 | **79** | 213 | — |
+| 150 | 150/150 | 150 | **127** | 351 | — |
+| 200 | 200/200 | 196/200 (as of this update) | **166–168** (2 stories retrying) | 446+ | 4 stories permanently unrecoverable — see below |
+
+**Scale 200's 4 permanent gaps**: `33cusnvvnncx50c8oskdbkhinmz88p`, `3p59jyt76lk5h527b9m7sp02fzkt2o`,
+`3rxpczqmqpbunfy585nmonb8x5q1ga`, `3w92k5rlwuhctupjynokrerzwu05vq` fail Step 2a with
+`"Story ID '...' is not numeric, so it cannot index into CoQA data"` — these ids aren't in the
+standard numeric-indexed CoQA train set, so Step 2a's shared-context-edge lookup can't run, and
+(unlike a normal "no neutral edges" degrade-to-K=0) the whole story is skipped. This is a real
+pipeline bug (Step 2a should degrade gracefully here, not abort the story) — not yet fixed. A
+few other stories at 200 hit a **transient** OpenRouter routing error
+(`"No allowed providers are available... requested ['deepseek'], available ['nvidia']"`) —
+those *are* recoverable by simply re-running Stage 2 targeted at just those ids (5 of 7 recovered
+on the first retry).
 
 ---
 
@@ -45,9 +84,11 @@ Baselines (single-shot, scale-independent): majority 0.384 · position-probe 0.4
 
 Baselines: majority 0.384 · position-probe 0.470.
 
-## Scale 200 (attempted) — TBD working stories
+## Scale 200 (attempted) — 166–168 working stories
 
-*(not yet run — append here per PIPELINE_RUNBOOK.md Stage 3.6 once the next batch's grid finishes)*
+*(Stages 1–2 complete, see the pipeline-progress ledger above. Stage 3 — build training data +
+train on Kaggle — not yet run. Append the results table here per `PIPELINE_RUNBOOK.md`
+Stage 3.6 once that grid finishes.)*
 
 ---
 
