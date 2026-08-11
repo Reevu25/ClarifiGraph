@@ -1,0 +1,21 @@
+{
+  "source": "coqa_abg_train.json",
+  "stories": "the 251 synthetic-training stories (C:\\Users\\Subham Anand\\Desktop\\Github_Projects\\ClarifiGraph\\outputs\\collapsed_datasets)",
+  "quality_filter": "NONE (keep Unknown / <2-branch ambiguous, unlike the test set)",
+  "split_rule": "story-level, stratified by per-story positive rate, seed 42, ~10% val",
+  "leakage_overlap_with_real_test": 0,
+  "real_train": {
+    "examples": 631,
+    "stories": 226,
+    "positives": 260,
+    "negatives": 371,
+    "positive_rate": 0.412
+  },
+  "real_val": {
+    "examples": 75,
+    "stories": 25,
+    "positives": 33,
+    "negatives": 42,
+    "positive_rate": 0.44
+  }
+}
