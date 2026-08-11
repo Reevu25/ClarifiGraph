@@ -147,6 +147,46 @@ Baselines: majority 0.384 · position-probe 0.470.
 
 ---
 
+## Scale 250 (attempted) — 210 working stories
+
+*(source: Exp 12, Kaggle kernel v17, 5 seeds, same 203-example leakage-free test — trained together
+with scale 300 in one kernel run.)*
+
+| Source | Input | seeds | pr_auc | precision_pos | recall_pos | f1_pos | macro_f1 |
+|---|---|---|---|---|---|---|---|
+| Synthetic (V1) | Full context | 5 | 0.419 ± 0.038 | 0.396 ± 0.013 | 0.769 ± 0.023 | 0.523 ± 0.011 | 0.450 ± 0.033 |
+| Synthetic (V1) | Question-only | 5 | 0.538 ± 0.029 | 0.486 ± 0.004 | 0.861 ± 0.036 | 0.622 ± 0.011 | 0.401 ± 0.023 |
+| Real Abg-CoQA | Full context | 5 | 0.439 ± 0.012 | 0.400 ± 0.027 | 0.772 ± 0.109 | 0.523 ± 0.024 | 0.435 ± 0.095 |
+| Real Abg-CoQA | Question-only | 5 | 0.542 ± 0.016 | 0.498 ± 0.009 | **0.968 ± 0.033** | **0.658 ± 0.003** | 0.370 ± 0.049 |
+
+Baselines: majority 0.384 · position-probe 0.470.
+
+**Note**: `syn250_qonly` PR-AUC (0.538) is the highest synthetic q-only value seen up to this scale —
+see `RESULTS_EXP.md` Exp 12 for the full per-seed breakdown and the emerging-trend discussion.
+
+---
+
+## Scale 300 (attempted) — 251 working stories
+
+*(source: Exp 12, Kaggle kernel v17, 5 seeds, same 203-example leakage-free test — trained together
+with scale 250 in one kernel run.)*
+
+| Source | Input | seeds | pr_auc | precision_pos | recall_pos | f1_pos | macro_f1 |
+|---|---|---|---|---|---|---|---|
+| Synthetic (V1) | Full context | 5 | 0.424 ± 0.031 | 0.395 ± 0.007 | 0.785 ± 0.064 | 0.525 ± 0.011 | 0.439 ± 0.040 |
+| Synthetic (V1) | Question-only | 5 | **0.558 ± 0.024** | 0.491 ± 0.005 | 0.835 ± 0.042 | 0.618 ± 0.009 | 0.425 ± 0.034 |
+| Real Abg-CoQA | Full context | 5 | 0.427 ± 0.047 | 0.390 ± 0.014 | **0.936 ± 0.041** | 0.550 ± 0.012 | 0.342 ± 0.062 |
+| Real Abg-CoQA | Question-only | 5 | 0.516 ± 0.013 | 0.491 ± 0.003 | 0.944 ± 0.055 | 0.645 ± 0.016 | 0.362 ± 0.029 |
+
+Baselines: majority 0.384 · position-probe 0.470.
+
+**Note**: `syn300_qonly` PR-AUC (0.558) is the highest value in the whole ledger, continuing the
+200→250→300 upward run. `real300_full` recall (0.936) is a new high for full-context real, and its
+macro-F1 (0.342) ties `real200_qonly` for the worst-balanced config seen so far — see `RESULTS_EXP.md`
+Exp 12 for the full per-seed breakdown and discussion.
+
+---
+
 ## Reading the curve so far (100 → 150 → 200 → 250 → 300)
 
 - **Synthetic question-only PR-AUC finally shows a real-looking trend — retracting the earlier
