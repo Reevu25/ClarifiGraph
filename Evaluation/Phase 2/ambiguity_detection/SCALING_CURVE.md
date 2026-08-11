@@ -22,8 +22,8 @@ Two numbers exist at every checkpoint and they mean different things:
   secondary/parenthetical figure keyed to its attempted number, never as the primary axis
   (attempted is the reproducible, comparable quantity across runs).
 
-**Rule of thumb so far**: working ≈ 79–85% of attempted (79/100, 127/150, 168/200) — useful for
-a rough estimate before a new batch finishes, not exact.
+**Rule of thumb so far**: working ≈ 79–85% of attempted (79/100, 127/150, 168/200, 210/250,
+251/300) — useful for a rough estimate before a new batch finishes, not exact.
 
 **Columns in the result tables below.** `pr_auc` = headline metric (threshold-free); `f1_pos` =
 positive-class F1 @ val-tuned threshold (the paper-comparison number); `macro_f1` = balance
@@ -70,18 +70,28 @@ that scale).
 |---|---|---|---|---|---|
 | 100 | 100/100 | 100 | **79** | 213 | — |
 | 150 | 150/150 | 150 | **127** | 351 | — |
-| 200 | 200/200 | 197/200 | **168** | 453 | 4 stories permanently unrecoverable — see below |
+| 200 | 200/200 | 197/200 | **168** | 453 | 4 stories permanently unrecoverable at this scale — superseded by the 8 below |
+| 250 | — | 244/250 | **210** | 559 | 6 of the 8 permanent gaps fall inside the first 250 — see below |
+| 300 | 300/300 | 292/300 | **251** | 682 | all 8 permanent gaps fall inside the first 300 — see below |
 
-**Scale 200's 4 permanent gaps**: `33cusnvvnncx50c8oskdbkhinmz88p`, `3p59jyt76lk5h527b9m7sp02fzkt2o`,
-`3rxpczqmqpbunfy585nmonb8x5q1ga`, `3w92k5rlwuhctupjynokrerzwu05vq` fail Step 2a with
-`"Story ID '...' is not numeric, so it cannot index into CoQA data"` — these ids aren't in the
-standard numeric-indexed CoQA train set, so Step 2a's shared-context-edge lookup can't run, and
-(unlike a normal "no neutral edges" degrade-to-K=0) the whole story is skipped. This is a real
-pipeline bug (Step 2a should degrade gracefully here, not abort the story) — not yet fixed.
-9 other stories at 200 hit a **transient** OpenRouter routing error
-(`"No allowed providers are available... requested ['deepseek'], available ['nvidia']"`) — all 9
-recovered cleanly after 1–2 targeted retries (`--story-ids <failed ones>`), confirming this
-class of failure is safe to just retry, not a real data problem.
+**Permanently unrecoverable stories (growing list, do not retry — not worth the time, see below).**
+8 known so far, discovered incrementally as the attempted count grew (4 at scale 200, 4 more
+between 200→300): `3w92k5rlwuhctupjynokrerzwu05vq`, `3rxpczqmqpbunfy585nmonb8x5q1ga`,
+`3p59jyt76lk5h527b9m7sp02fzkt2o`, `33cusnvvnncx50c8oskdbkhinmz88p`, `30x31n5d63qt78kwzoawo2nep6sasl`,
+`3dip6yhapcsee1mz1v6d3ud4yrg8eb`, `3s4aw7t80bir169p6e34zdnj505l4k`, `34j10vatjfyw0aohj8d4a0wwjhgiqt`
+— all fail Step 2a with `"Story ID '...' is not numeric, so it cannot index into CoQA data"`. These
+ids aren't in the standard numeric-indexed CoQA train set, so Step 2a's shared-context-edge lookup
+can't run, and (unlike a normal "no neutral edges" degrade-to-K=0) the whole story is skipped. This
+is a real pipeline bug (Step 2a should degrade gracefully here, not abort the story) — not yet
+fixed. Since the count keeps growing roughly proportionally with attempted scale (4→8 from 200→300),
+expect a few more at each future checkpoint; **don't spend retry time on these**, they fail
+identically every time regardless of network conditions.
+
+At 300, **32 other stories** genuinely hit a **transient** OpenRouter routing/connection error
+(provider 404s + a real internet outage during the run) — all 32 recovered cleanly after 1–2
+retry passes (`--story-ids <failed ones>`; 2 needed a second targeted pass after the first
+unrestricted re-run), confirming this whole class of failure is safe to just retry, not a real
+data problem — distinct from the 8 permanent ones above.
 
 ---
 
