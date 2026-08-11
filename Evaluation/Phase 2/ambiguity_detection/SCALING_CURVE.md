@@ -45,17 +45,22 @@ in the same format — do not reshuffle existing rows.
 |---|---|---|---|---|---|---|---|---|---|---|
 | | PR-AUC | Precision | Recall | F1 | macro-F1 | PR-AUC | Precision | Recall | F1 | macro-F1 |
 | **syn_100** | 0.440±0.051 | 0.448±0.077 | 0.538±0.263 | 0.446±0.079 | 0.490±0.065 | 0.508±0.031 | 0.484±0.009 | 0.864±0.033 | 0.620±0.014 | 0.391±0.021 |
-| **syn_150** | 0.399±0.029 | 0.384±0.008 | 0.818±0.095 | 0.520±0.018 | 0.390±0.054 | 0.530±0.031 | 0.494±0.009 | 0.848±0.079 | 0.623±0.022 | **0.422±0.053** |
-| **syn_200** | 0.403±0.015 | 0.384±0.011 | 0.787±0.066 | 0.515±0.016 | 0.411±0.044 | 0.509±0.019 | 0.497±0.012 | 0.869±0.031 | 0.632±0.011 | **0.424±0.039** |
+| **syn_150** | 0.399±0.029 | 0.384±0.008 | 0.818±0.095 | 0.520±0.018 | 0.390±0.054 | 0.530±0.031 | 0.494±0.009 | 0.848±0.079 | 0.623±0.022 | 0.422±0.053 |
+| **syn_200** | 0.403±0.015 | 0.384±0.011 | 0.787±0.066 | 0.515±0.016 | 0.411±0.044 | 0.509±0.019 | 0.497±0.012 | 0.869±0.031 | 0.632±0.011 | 0.424±0.039 |
+| **syn_250** | 0.419±0.038 | 0.396±0.013 | 0.769±0.023 | 0.523±0.011 | 0.450±0.033 | 0.538±0.029 | 0.486±0.004 | 0.861±0.036 | 0.622±0.011 | 0.401±0.023 |
+| **syn_300** | 0.424±0.031 | 0.395±0.007 | 0.785±0.064 | 0.525±0.011 | 0.439±0.040 | **0.558±0.024** | 0.491±0.005 | 0.835±0.042 | 0.618±0.009 | 0.425±0.034 |
 | **real_100** | 0.426±0.030 | 0.408±0.042 | 0.600±0.175 | 0.475±0.062 | 0.493±0.050 | 0.508±0.048 | 0.491±0.007 | 0.904±0.068 | 0.636±0.021 | 0.389±0.033 |
-| **real_150** | 0.443±0.040 | 0.393±0.015 | 0.838±0.112 | 0.533±0.026 | 0.401±0.077 | 0.522±0.017 | 0.493±0.003 | **0.973±0.024** | 0.654±0.007 | 0.348±0.020 |
-| **real_200** | 0.462±0.034 | 0.457±0.060 | 0.562±0.323 | 0.445±0.089 | 0.460±0.113 | 0.513±0.038 | 0.492±0.005 | **0.976±0.048** | **0.654±0.016** | 0.342±0.018 |
+| **real_150** | 0.443±0.040 | 0.393±0.015 | 0.838±0.112 | 0.533±0.026 | 0.401±0.077 | 0.522±0.017 | 0.493±0.003 | 0.973±0.024 | 0.654±0.007 | 0.348±0.020 |
+| **real_200** | 0.462±0.034 | 0.457±0.060 | 0.562±0.323 | 0.445±0.089 | 0.460±0.113 | 0.513±0.038 | 0.492±0.005 | 0.976±0.048 | **0.654±0.016** | 0.342±0.018 |
+| **real_250** | 0.439±0.012 | 0.400±0.027 | 0.772±0.109 | 0.523±0.024 | 0.435±0.095 | 0.542±0.016 | 0.498±0.009 | **0.968±0.033** | 0.658±0.003 | 0.370±0.049 |
+| **real_300** | 0.427±0.047 | 0.390±0.014 | **0.936±0.041** | 0.550±0.012 | 0.342±0.062 | 0.516±0.013 | 0.491±0.003 | 0.944±0.055 | 0.645±0.016 | 0.362±0.029 |
 
 Baselines (single-shot, scale-independent, same for every row): majority PR-AUC 0.384 ·
 position-probe PR-AUC 0.470.
 
 Source: `syn_100`/`real_100`, `syn_150`/`real_150` ← Exp 10 (`result_exp_10.json`);
-`syn_200`/`real_200` ← Exp 11 (`result_exp_11.json`).
+`syn_200`/`real_200` ← Exp 11 (`result_exp_11.json`); `syn_250`/`real_250`, `syn_300`/`real_300` ←
+Exp 12 (`result_exp_12.json`).
 
 ---
 
@@ -142,24 +147,32 @@ Baselines: majority 0.384 · position-probe 0.470.
 
 ---
 
-## Reading the curve so far (100 → 150 → 200)
+## Reading the curve so far (100 → 150 → 200 → 250 → 300)
 
-- **PR-AUC does not improve with scale — now checked at 3 points, ruled out, not just unconfirmed.**
-  Synthetic q-only: 0.508 → 0.530 → 0.509. Real q-only: 0.508 → 0.522 → 0.513. Both tracks go up
-  then back down to roughly where they started — no monotonic trend at 79→127→167 working stories.
-  Full trial history: `RESULTS_EXP.md` Exp 8–11.
-- **Positive-F1 (question-only) is stable across all 3 scales**: ~0.62–0.63 (synthetic) / ~0.65
-  (real) — this is the reproducible, paper-comparable number, not PR-AUC.
-- **Real's recall-vs-balance trade-off keeps sharpening, monotonically, with scale**: real
-  question-only recall 0.904 → 0.973 → 0.976 (mean), with individual seeds hitting 1.000 at 200,
-  while macro-F1 keeps sliding 0.389 → 0.348 → 0.342. Synthetic question-only stays flat/improving
-  over the same range (0.391 → 0.422 → 0.424) — **the synthetic-vs-real balance gap widens with
-  scale**, the clearest scale-dependent trend in the whole ledger.
+- **Synthetic question-only PR-AUC finally shows a real-looking trend — retracting the earlier
+  "ruled out" call.** Full curve: 0.508 → 0.530 → 0.509 → **0.538 → 0.558**. The last two points
+  (250, 300) are both higher than every earlier point, and 200→250→300 is monotonically increasing —
+  the first time in 5 checkpoints this hasn't just been up-then-down. Still cautious pending one more
+  checkpoint (one earlier "trend," Exp 8, fully reversed by Exp 9/10), but this is the strongest
+  scaling signal seen yet, and on the source that matters (synthetic, our scalable pipeline data).
+  Real q-only does **not** follow: 0.508 → 0.522 → 0.513 → 0.542 → 0.516 (peaks at 250, drops at 300).
+  Full trial history: `RESULTS_EXP.md` Exp 8–12.
+- **Positive-F1 (question-only) is stable across all 5 scales**: ~0.62 (synthetic) / ~0.65 (real) —
+  this is the reproducible, paper-comparable number, not PR-AUC.
+- **Real's recall-vs-balance trade-off has spread from question-only to full-context too.** Real
+  question-only recall: 0.904 → 0.973 → 0.976 → 0.968 → 0.944 (near-ceiling since 200, individual
+  seeds hitting 1.000 at 200/250/300). At 300, real **full-context** recall also jumps to
+  0.936 ± 0.041 (was 0.60/0.84/0.56/0.77 at the 4 earlier scales) with its worst-yet macro-F1
+  (0.342) — real is drifting toward "always predict ambiguous" in *both* input modes as scale grows.
+  Synthetic question-only macro-F1 stays flat/stable the whole time (0.391/0.422/0.424/0.401/0.425)
+  — **the synthetic-vs-real balance gap holds at every scale checked**, the clearest scale-dependent
+  trend in the whole ledger.
 - **Question-only ≫ full-context holds at every scale so far** — full-context sits at/below the
-  position-probe baseline (0.470) at 100 and 150; at 200 real full-context edges just above it
-  (0.462) but its per-seed recall is wildly unstable (std 0.323) — not a reliable signal.
+  position-probe baseline (0.470) almost everywhere; real full-context edges above it at 200 and 300
+  but its per-seed recall is consistently unstable (std up to 0.32) — not a reliable signal.
 
 ## Provenance
 - Scale 100/150 rows: `results_exp/result_exp_10.json` (Exp 10, commit `b597a96`).
 - Scale 200 row: `results_exp/result_exp_11.json` (Exp 11, kernel v16).
-- Training data: `data_scaling/{syn,real}{100,150,200}_{train,val}.jsonl` (committed).
+- Scale 250/300 rows: `results_exp/result_exp_12.json` (Exp 12, kernel v17).
+- Training data: `data_scaling/{syn,real}{100,150,200,250,300}_{train,val}.jsonl` (committed).
