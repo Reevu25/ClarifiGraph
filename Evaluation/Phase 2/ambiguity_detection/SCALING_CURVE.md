@@ -71,32 +71,52 @@ updated as soon as Stages 1–2 finish for a new attempted count, **before** any
 run exists for it (the result tables below only get a row once Stage 3 has actually trained on
 that scale).
 
-| Attempted | Extracted (Stage 1) | Collapsed-dataset files (Stage 2) | Working (non-empty) | Relations | Notes |
-|---|---|---|---|---|---|
-| 100 | 100/100 | 100 | **79** | 213 | — |
-| 150 | 150/150 | 150 | **127** | 351 | — |
-| 200 | 200/200 | 197/200 | **168** | 453 | 4 stories permanently unrecoverable at this scale — superseded by the 8 below |
-| 250 | — | 244/250 | **210** | 559 | 6 of the 8 permanent gaps fall inside the first 250 — see below |
-| 300 | 300/300 | 292/300 | **251** | 682 | all 8 permanent gaps fall inside the first 300 — see below |
+| Attempted | Extracted (Stage 1) | Collapsed-dataset files present (Stage 2) | Working (non-empty) | Relations | Missing — permanent bug | Missing — still-open |
+|---|---|---|---|---|---|---|
+| 100 | 100/100 | 100/100 | **82** | 229 | 0 | 0 |
+| 150 | 150/150 | 149/150 | **126** | 349 | 1 | 0 |
+| 200 | 200/200 | 196/200 | **167** | 451 | 4 | 0 |
+| 250 | 250/250 | 244/250 | **210** | 559 | 6 | 0 |
+| 300 | 300/300 | 292/300 | **251** | 682 | 8 | 0 |
+| **400** | **400/400** | **368/400** | **314** | **849** | 9 | **23** |
+
+Recomputed directly from live `outputs/collapsed_datasets/` (per-scale id slice × file
+existence/content), 2026-08-16 — this is the authoritative method (`make_scale_ids.py`'s sanity
+check uses the same logic). Minor drift vs. earlier-recorded values for 100/150/200 (previously
+79/127/168 working) is expected: a few early-batch stories got incidentally touched by later
+targeted `--story-ids` retries and their Step-4 output changed. Does **not** retroactively change
+what the frozen `data_scaling/` files used for Exp 10–12 training actually contained — those
+per-scale detail sections below are historical training-data records, left as-is.
 
 **Permanently unrecoverable stories (growing list, do not retry — not worth the time, see below).**
-8 known so far, discovered incrementally as the attempted count grew (4 at scale 200, 4 more
-between 200→300): `3w92k5rlwuhctupjynokrerzwu05vq`, `3rxpczqmqpbunfy585nmonb8x5q1ga`,
-`3p59jyt76lk5h527b9m7sp02fzkt2o`, `33cusnvvnncx50c8oskdbkhinmz88p`, `30x31n5d63qt78kwzoawo2nep6sasl`,
-`3dip6yhapcsee1mz1v6d3ud4yrg8eb`, `3s4aw7t80bir169p6e34zdnj505l4k`, `34j10vatjfyw0aohj8d4a0wwjhgiqt`
+9 known so far, discovered incrementally as the attempted count grew (4 at scale 200, 4 more
+between 200→300, 1 more between 300→400): `3w92k5rlwuhctupjynokrerzwu05vq`,
+`3rxpczqmqpbunfy585nmonb8x5q1ga`, `3p59jyt76lk5h527b9m7sp02fzkt2o`, `33cusnvvnncx50c8oskdbkhinmz88p`,
+`30x31n5d63qt78kwzoawo2nep6sasl`, `3dip6yhapcsee1mz1v6d3ud4yrg8eb`, `3s4aw7t80bir169p6e34zdnj505l4k`,
+`34j10vatjfyw0aohj8d4a0wwjhgiqt`, `39o5d9o87tsdg6wftn5mmp5qwmbc3f`
 — all fail Step 2a with `"Story ID '...' is not numeric, so it cannot index into CoQA data"`. These
 ids aren't in the standard numeric-indexed CoQA train set, so Step 2a's shared-context-edge lookup
 can't run, and (unlike a normal "no neutral edges" degrade-to-K=0) the whole story is skipped. This
 is a real pipeline bug (Step 2a should degrade gracefully here, not abort the story) — not yet
-fixed. Since the count keeps growing roughly proportionally with attempted scale (4→8 from 200→300),
-expect a few more at each future checkpoint; **don't spend retry time on these**, they fail
-identically every time regardless of network conditions.
+fixed. Since the count keeps growing roughly proportionally with attempted scale (4→8→9 from
+200→300→400), expect a few more at each future checkpoint; **don't spend retry time on these**,
+they fail identically every time regardless of network conditions.
 
 At 300, **32 other stories** genuinely hit a **transient** OpenRouter routing/connection error
 (provider 404s + a real internet outage during the run) — all 32 recovered cleanly after 1–2
 retry passes (`--story-ids <failed ones>`; 2 needed a second targeted pass after the first
 unrestricted re-run), confirming this whole class of failure is safe to just retry, not a real
-data problem — distinct from the 8 permanent ones above.
+data problem — distinct from the permanent ones above.
+
+At 400, **55 stories** failed the initial unrestricted run: 9 permanent (above) + 46 transient. A
+first targeted retry of the 46 recovered 16 (→30 still failing); a second targeted retry of a
+follow-on OpenRouter routing bug (provider-pin + default-model fallback mismatch, see
+`PIPELINE_RUNBOOK.md`) recovered more, leaving **23 still-open**. Unlike the 300-scale batch, these
+23 were **not** chased to zero — retrying is not free (minutes per story, no guarantee of
+convergence), so the decision was made to stop and accept the scale-400 checkpoint at 314/400
+working rather than keep re-running the same subset indefinitely. These 23 are *not* known to be
+permanently broken (they hit ordinary transient errors, not the Step-2a bug), just not pursued
+further at this checkpoint — a future scale-up run may recover some of them incidentally.
 
 ---
 
