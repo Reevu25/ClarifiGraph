@@ -43,6 +43,7 @@ over single means.
 | 10 | 5-seed re-run of Exp 9 | **new** (203) | Scaling signal **doesn't reproduce a 3rd time**; q-only F1 ≈ 0.62–0.65 **does** |
 | 11 | Scale 200 only, full per-seed metrics | **new** (203) | PR-AUC flat across 3 scales; real q-only recall hits **1.000 in 4/5 seeds** |
 | 12 | Scales 250+300 together | **new** (203) | Synthetic q-only PR-AUC **finally trends up 3 checkpoints straight**; real over-firing spreads to full-context too |
+| 13 | Scales 350+400 together | **new** (203) | Synthetic q-only PR-AUC streak **breaks at 350**, partially recovers at 400 — not monotonic; real full-context PR-AUC hits its **highest value yet** (0.482) |
 
 **Recipe legend.** **V1** = prior-turn jitter + 1 hard-negative reply (positional de-confounding).
 **V2** = keep all priors, no jitter, no hard-negative (naive full context). **V3** = V2 + matched-depth
@@ -523,6 +524,96 @@ it's a couple of high-recall seeds dominating the mean or a genuine shift.
 
 ---
 
+## Experiment 13 — Scales 350 + 400 together (multi-scale grid, kernel v18)
+*(Same multi-scale notebook design as Exp 12: `TRAIN_SCALES=["350","400"]`, 8 configs × 5 seeds =
+40 runs, one kernel run.)*
+
+**Goal.** Direct test of Exp 12's open question: does synthetic question-only PR-AUC keep climbing
+at 350/400, confirming the first genuine scaling trend after 5 checkpoints of noise? 284 working
+stories at 350, 314 at 400 (23 stories left unrecovered after 2 retry passes — see
+`SCALING_CURVE.md`'s pipeline-progress ledger for why retrying was stopped there).
+
+**Setup.** Same 203-example new test · base rate 0.38 · 5 seeds · checkpoint by val PR-AUC.
+
+**PR-AUC**
+
+| Trained on \ Input | Full context | Question-only |
+|---|---|---|
+| Synthetic — 350 (284 work) | 0.413 ± 0.023 | 0.520 ± 0.033 |
+| Real — 350 (284 work) | 0.474 ± 0.061 | 0.542 ± 0.031 |
+| Synthetic — 400 (314 work) | 0.416 ± 0.017 | 0.551 ± 0.023 |
+| Real — 400 (314 work) | 0.482 ± 0.032 | 0.498 ± 0.027 |
+
+Baselines: majority 0.384 · position-probe 0.470.
+
+**Positive (ambiguous) class @ val-tuned threshold**
+
+| Config | Precision | Recall | F1 | macro-F1 |
+|---|---|---|---|---|
+| `syn350_full` | 0.394 ± 0.004 | 0.769 ± 0.082 | 0.520 ± 0.020 | 0.443 ± 0.027 |
+| `syn350_qonly` | 0.496 ± 0.014 | 0.824 ± 0.127 | **0.616 ± 0.050** | 0.441 ± 0.027 |
+| `real350_full` | 0.409 ± 0.022 | 0.785 ± 0.140 | 0.532 ± 0.021 | 0.444 ± 0.095 |
+| `real350_qonly` | 0.488 ± 0.008 | 0.928 ± 0.050 | **0.639 ± 0.017** | 0.364 ± 0.027 |
+| `syn400_full` | 0.385 ± 0.016 | 0.762 ± 0.063 | 0.510 ± 0.018 | 0.422 ± 0.050 |
+| `syn400_qonly` | 0.492 ± 0.009 | 0.848 ± 0.029 | **0.622 ± 0.008** | 0.422 ± 0.035 |
+| `real400_full` | 0.399 ± 0.025 | 0.928 ± 0.085 | 0.555 ± 0.007 | 0.358 ± 0.098 |
+| `real400_qonly` | 0.491 ± 0.004 | 0.965 ± 0.026 | **0.650 ± 0.006** | 0.346 ± 0.028 |
+
+<details><summary>Per-seed values (all 5 metrics)</summary>
+
+- `syn350_full`: PR-AUC [0.435,0.395,0.396,0.392,0.446] · precision [0.392,0.401,0.391,0.393,0.394] ·
+  recall [0.718,0.885,0.846,0.731,0.667] · F1 [0.507,0.552,0.534,0.511,0.495] · macro-F1 [0.459,0.417,0.406,0.458,0.477]
+- `syn350_qonly`: PR-AUC [0.458,0.538,0.533,0.522,0.551] · precision [0.473,0.512,0.493,0.496,0.507] ·
+  recall [0.573,0.853,0.880,0.893,0.920] · F1 [0.518,0.640,0.632,0.638,0.654] · macro-F1 [0.469,0.474,0.411,0.415,0.435]
+- `real350_full`: PR-AUC [0.389,0.549,0.534,0.471,0.427] · precision [0.376,0.392,0.419,0.421,0.439] ·
+  recall [0.897,0.974,0.795,0.615,0.641] · F1 [0.530,0.559,0.549,0.500,0.521] · macro-F1 [0.329,0.332,0.491,0.526,0.545]
+- `real350_qonly`: PR-AUC [0.536,0.554,0.572,0.486,0.563] · precision [0.483,0.478,0.493,0.500,0.486] ·
+  recall [0.947,0.853,1.000,0.947,0.893] · F1 [0.640,0.612,0.661,0.654,0.629] · macro-F1 [0.332,0.380,0.330,0.396,0.380]
+- `syn400_full`: PR-AUC [0.429,0.440,0.399,0.417,0.393] · precision [0.394,0.366,0.379,0.411,0.372] ·
+  recall [0.718,0.718,0.885,0.744,0.744] · F1 [0.509,0.485,0.531,0.530,0.496] · macro-F1 [0.464,0.402,0.348,0.489,0.405]
+- `syn400_qonly`: PR-AUC [0.531,0.559,0.567,0.518,0.581] · precision [0.482,0.484,0.496,0.489,0.508] ·
+  recall [0.893,0.827,0.813,0.867,0.840] · F1 [0.626,0.611,0.616,0.625,0.633] · macro-F1 [0.369,0.414,0.450,0.406,0.469]
+- `real400_full`: PR-AUC [0.489,0.519,0.433,0.511,0.457] · precision [0.382,0.448,0.387,0.390,0.386] ·
+  recall [0.974,0.769,0.987,0.910,1.000] · F1 [0.549,0.566,0.556,0.546,0.557] · macro-F1 [0.290,0.546,0.301,0.369,0.287]
+- `real400_qonly`: PR-AUC [0.481,0.488,0.552,0.481,0.488] · precision [0.490,0.496,0.493,0.486,0.487] ·
+  recall [0.973,0.920,1.000,0.960,0.973] · F1 [0.652,0.645,0.661,0.646,0.649] · macro-F1 [0.338,0.400,0.330,0.335,0.324]
+</details>
+
+**Inference.**
+- **Exp 12's "3 checkpoints monotonic" streak breaks at 350.** Full synthetic q-only curve:
+  0.508(100) → 0.530(150) → 0.509(200) → 0.538(250) → 0.558(300) → **0.520(350)** → 0.551(400). 350
+  drops back below even the 250 value; 400 partially recovers but stays below 300's peak. Five
+  checkpoints (100–300) looked like they might be settling into a trend; two more (350/400) show
+  it's still within the same noisy 0.49–0.56 band this metric has occupied since Exp 8. **Retracting
+  Exp 12's framing** — synthetic q-only PR-AUC does not have a confirmed scaling trend after 7
+  checkpoints, same conclusion as Exp 11, now on firmer footing (more points, still no monotonic run
+  longer than 3).
+- **Real full-context PR-AUC hits its highest value yet, two checkpoints in a row.** 0.426(100) →
+  0.443(150) → 0.462(200) → 0.439(250) → 0.427(300) → **0.474(350) → 0.482(400)**. Previous max
+  across 5 checkpoints was 200's 0.462; both new points clear it, and it's the first time this metric
+  has moved in the same direction twice in a row. Too early to call a trend (real full-context has
+  reversed itself before — see Exp 9→10), but worth watching specifically, since every other
+  real-data metric at this scale is flat-to-worsening.
+- **Real's over-firing continues unabated.** `real400_qonly` macro-F1 = 0.346, `real350_qonly` =
+  0.364 — both near the ledger's historic low (200's 0.342). `real400_full` recall hits
+  **0.928 ± 0.085** (individual seeds up to 1.000), continuing the full-context-recall-creep Exp 12
+  first flagged at 300. Real is now over-firing at every scale ≥ 300, in both input modes.
+- **Synthetic q-only macro-F1 stays the most stable metric in the whole ledger**: 0.391 → 0.422 →
+  0.424 → 0.401 → 0.425 → **0.441 → 0.422** across all 7 scales — still the least noisy number
+  measured, and still clearly better-balanced than real's steady decline (0.389 → 0.348 → 0.342 →
+  0.370 → 0.362 → 0.364 → 0.346). This is the most reproducible finding across all 13 experiments.
+- Paper-comparison headline holds at a 6th and 7th checkpoint: question-only positive-F1 ≈ **0.62**
+  (synthetic) / **0.65** (real), same range as every prior scale.
+
+**What more.** PR-AUC has now been checked at 7 scales with no confirmed monotonic trend on either
+source — worth either (a) accepting it's genuinely flat/noisy at this data-scale range and stopping
+the search, or (b) a much bigger jump (e.g. 400→800) to see if the effect only shows up past a
+scale this pipeline hasn't reached yet. The real-full-context uptick at 350/400 is the more
+promising open thread right now — worth checking if it's a couple of dominant seeds or a genuine
+shift once another checkpoint lands.
+
+---
+
 ## Cross-experiment synthesis (what's robust vs noise)
 
 **Robust across all multi-seed runs:**
@@ -533,27 +624,33 @@ it's a couple of high-recall seeds dominating the mean or a genuine shift.
 3. **V1 (jitter) is the recipe** — naive full context (V2) hurts; matched-depth (V3) recovers to a tie
    but never beats V1; both full-context recipes ≈ position-probe.
 4. **Paper-comparison headline** — question-only positive-class **F1 ≈ 0.62–0.65** (synthetic and
-   real), reproduced independently across FIVE scales now: Exp 9 (3 seeds, 100/150), Exp 10
-   (5 seeds, 100/150), Exp 11 (5 seeds, 200), Exp 12 (5 seeds, 250/300).
+   real), reproduced independently across SEVEN scales now: Exp 9 (3 seeds, 100/150), Exp 10
+   (5 seeds, 100/150), Exp 11 (5 seeds, 200), Exp 12 (5 seeds, 250/300), Exp 13 (5 seeds, 350/400).
 5. **Real over-fires "ambiguous"**, and it's spreading, not just worsening — question-only recall
-   climbs toward ceiling with scale (0.90→0.97→0.976→0.968→0.944 at 100/150/200/250/300, individual
-   seeds hitting 1.000 at 200/250/300), and at 300 the same pathology now shows up in **full-context
-   too** (`real300_full` recall 0.936±0.041, its worst-yet macro-F1 0.342 tying question-only's low
-   point). Synthetic question-only macro-F1 stays flat/stable over the same range
-   (0.391/0.422/0.424/0.401/0.425) — **the synthetic-vs-real balance gap holds at every scale checked
-   so far**, the clearest scale-dependent trend in the whole ledger (confirmed Exp 9/10/11/12).
+   climbs toward ceiling with scale (0.90→0.97→0.976→0.968→0.944→0.928→0.965 at
+   100/150/200/250/300/350/400, individual seeds hitting 1.000 at 200/250/300/350/400), and from 300
+   onward the same pathology shows up in **full-context too** (`real300_full` 0.936, `real350_full`
+   0.785, `real400_full` 0.928±0.085, individual seeds up to 1.000). Synthetic question-only macro-F1
+   stays the most stable metric measured over the same range (0.391/0.422/0.424/0.401/0.425/0.441/0.422)
+   — **the synthetic-vs-real balance gap holds at every scale checked so far (now 7)**, the clearest,
+   most reproducible scale-dependent finding in the whole ledger (confirmed Exp 9/10/11/12/13).
+6. **Real full-context PR-AUC's highest values are both the two newest checkpoints** — 0.474(350),
+   0.482(400), clearing the prior 5-checkpoint max (200's 0.462). Two-in-a-row is a weak signal
+   (promoted from "not yet robust" below only once a 3rd point confirms direction).
 
 **Not yet robust (need more scale/seeds):**
-- **Synthetic question-only PR-AUC — retracting the earlier "ruled out" call.** Exp 11 (this ledger,
-  previously) called scaling PR-AUC "ruled out" after 100→150→200 went up-then-down. Exp 12 adds two
-  more points and **synthetic q-only is now monotonically increasing three checkpoints straight**:
-  0.509(200)→0.538(250)→0.558(300), and both are higher than any earlier scale. Real q-only does
-  *not* follow the same pattern (peaks at 250, drops at 300). One prior "trend" (Exp 8) fully reversed
-  by Exp 9/10, so this needs at least one more checkpoint (350+) before calling it confirmed — but
-  it's no longer accurate to say scale has no effect on synthetic PR-AUC.
-- **Full-context PR-AUC vs scale** — flips sign across runs for synthetic (Exp 8 up, Exp 9 up mild,
-  Exp 10 down, Exp 12 roughly flat 0.419→0.424); real full-context is noisy at every scale (std as
-  high as 0.32 on recall) — still no confirmed signal here.
+- **Synthetic question-only PR-AUC — Exp 12's "3 checkpoints monotonic" call did not survive Exp 13.**
+  Full curve: 0.508(100)→0.530(150)→0.509(200)→0.538(250)→0.558(300)→**0.520(350)**→0.551(400). The
+  200→250→300 streak Exp 12 flagged as the first real signal breaks immediately at 350 (drops below
+  even 250) before partially recovering at 400 (still below 300's peak). Two prior "trends" (Exp 8,
+  then Exp 12) have now both failed to extend past 3 points — **back to "no confirmed scaling trend
+  after 7 checkpoints,"** the same conclusion as Exp 11, now on much firmer footing.
+- **Real full-context PR-AUC vs scale** — see item 6 above; two-point uptick at 350/400, needs a
+  3rd checkpoint before calling direction.
+- **Full-context PR-AUC vs scale (synthetic)** — flips sign across runs (Exp 8 up, Exp 9 up mild,
+  Exp 10 down, Exp 12 roughly flat 0.419→0.424, Exp 13 roughly flat 0.413→0.416) — still no confirmed
+  signal here after 7 scales; this metric has never shown a run longer than 2 checkpoints in one
+  direction.
 
 **Known confounds / caveats to fix:**
 - Small tests + fp16/cuDNN → wide run-to-run variance; the new 203-ex test helps but doesn't eliminate it.
@@ -579,3 +676,5 @@ numbers here are sourced from the run log only.
   4 configs × 5 seeds, every metric now records per-seed values not just PR-AUC) → `result_exp_11.*`.
 - Exp 12: Kaggle kernel `…-modernbert` v17 (multi-scale notebook design, `TRAIN_SCALES=["250","300"]`
   trained together in one run, 8 configs × 5 seeds) → `result_exp_12.*`.
+- Exp 13: Kaggle kernel `…-modernbert` v18 (`TRAIN_SCALES=["350","400"]` trained together in one run,
+  8 configs × 5 seeds) → `result_exp_13.*`.
