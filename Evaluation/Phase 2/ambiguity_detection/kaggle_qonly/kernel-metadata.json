@@ -1,0 +1,15 @@
+{
+  "id": "gabbar365/clarifigraph-ambiguity-qonly-10seed",
+  "title": "ClarifiGraph Ambiguity QOnly 10seed",
+  "code_file": "ambiguity_modernbert_qonly.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "enable_internet": "true",
+  "dataset_sources": ["gabbar365/clarifigraph-ambiguity-scaling"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
