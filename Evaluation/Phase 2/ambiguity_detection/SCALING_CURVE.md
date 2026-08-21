@@ -33,61 +33,10 @@ are std over `seeds`.
 
 ---
 
-## Question-only, 10 seeds, ONE kernel run — THE AUTHORITATIVE CURVE (Exp 14)
-
-**Use this table, not the 5-seed one below, for any question-only claim.** All 7 scales trained
-together in a single kernel at 10 seeds (140 trainings, 8.52h), so no cross-run offset is possible
-and the error bar is ~0.005–0.011 instead of ~0.013. The 5-seed master table further down is kept
-as the historical record — its question-only column is **superseded** by this one.
-
-| Row | n train (q-only) | PR-AUC | Precision | Recall | F1 | macro-F1 |
-|---|---|---|---|---|---|---|
-| **syn_100** | 511 | 0.522±0.031 | 0.490±0.016 | 0.768±0.107 | 0.595±0.038 | 0.442±0.048 |
-| **syn_150** | 789 | 0.525±0.024 | 0.498±0.009 | 0.836±0.067 | 0.624±0.023 | **0.444±0.027** |
-| **syn_200** | 996 | 0.519±0.018 | 0.496±0.010 | 0.889±0.035 | 0.636±0.009 | 0.411±0.041 |
-| **syn_250** | 1300 | 0.518±0.019 | 0.489±0.005 | 0.892±0.043 | 0.631±0.013 | 0.390±0.027 |
-| **syn_300** | 1516 | 0.529±0.028 | 0.485±0.011 | 0.831±0.074 | 0.611±0.026 | 0.410±0.032 |
-| **syn_350** | 1773 | 0.528±0.015 | 0.491±0.010 | 0.868±0.024 | 0.627±0.012 | 0.410±0.028 |
-| **syn_400** | 1915 | 0.529±0.034 | 0.501±0.015 | 0.860±0.064 | 0.632±0.016 | 0.436±0.054 |
-| **real_100** | 138 | 0.529±0.031 | 0.484±0.004 | 0.888±0.059 | 0.626±0.016 | 0.376±0.035 |
-| **real_150** | 226 | 0.528±0.030 | 0.492±0.004 | 0.956±0.079 | 0.649±0.023 | 0.355±0.036 |
-| **real_200** | 297 | 0.541±0.017 | 0.495±0.006 | 0.967±0.058 | 0.654±0.012 | 0.355±0.046 |
-| **real_250** | 370 | **0.542±0.014** | 0.490±0.004 | 0.955±0.043 | 0.648±0.013 | 0.353±0.023 |
-| **real_300** | 442 | 0.515±0.020 | 0.491±0.006 | 0.953±0.041 | 0.648±0.014 | 0.359±0.021 |
-| **real_350** | 519 | 0.527±0.033 | 0.493±0.008 | 0.916±0.048 | 0.641±0.013 | 0.388±0.040 |
-| **real_400** | 575 | 0.530±0.020 | 0.495±0.004 | **0.983±0.029** | **0.658±0.005** | 0.349±0.033 |
-
-Baselines: majority PR-AUC 0.384 · position-probe PR-AUC 0.470. Every config clears both.
-
-**The curve is flat.** PR-AUC vs log10(training size), regressed on per-seed values:
-synthetic slope **+0.013 per 10× data (p=0.43)**, real **−0.006 (p=0.69)**. Paired largest-vs-smallest:
-synthetic 400−100 = +0.007 (p=0.56, 6/10 seeds positive); real +0.001 (p=0.91, 5/10). Synthetic PR-AUC
-spans just **0.518–0.529** across a 3.7× range of training data.
-
-**What changed vs the 5-seed numbers, and why.** Synthetic q-only spread across the 7 scales was
-**0.050** in the old data and is **0.011** here — a 4.7× collapse. Exp 12's headline 0.558 peak at
-scale 300 re-measures as 0.529. The cause was **seed count, not run structure**: the old-vs-new
-deltas show no systematic per-kernel offset, matching the earlier finding that within-run and
-between-run adjacent-scale deltas were the same size (0.0202 vs 0.0226). Single-run training removed
-a *potential* confound and remains the right design; the variance reduction came from 10 seeds.
-
-**The one large, significant effect** is synthetic-vs-real balance, and it does **not** vary with
-scale: paired by seed, synthetic wins macro-F1 at all 7 scales (+0.022…+0.088, p<0.01 at 6/7) and
-real wins recall at all 7 (+0.048…+0.123, all significant). Real buys recall by over-predicting
-"ambiguous" — 0.983 recall at scale 400 against 0.349 macro-F1.
-
-Source: `results_exp/result_exp_14.{json,md}`; per-training timings in
-`results_exp/result_exp_14_timing.csv`.
-
----
-
 ## Master stacked table — every scale, one row each (append here as new scales land)
 
-> **Superseded for question-only by the Exp 14 table above** (5 seeds, and each scale measured in
-> a different kernel run). Kept as the historical record and as the only source for **full-context**
-> numbers, which Exp 14 did not re-run.
-
-**The canonical view.** Rows = `{source}_{scale}`; columns = the two input conditions
+**The canonical view — read this table first.** It is the only place both input conditions appear side by side.
+Rows = `{source}_{scale}`; columns = the two input conditions
 (**Full context**, **Question-only**), each expanded into its 5 metrics (PR-AUC,
 Precision, Recall, F1, macro-F1). All cells are **mean ± std over 5 seeds**; per-seed values
 live in `RESULTS_EXP.md`'s per-experiment `<details>` blocks and `results_exp/result_exp_<N>.json`.
@@ -119,6 +68,40 @@ Source: `syn_100`/`real_100`, `syn_150`/`real_150` ← Exp 10 (`result_exp_10.js
 `syn_200`/`real_200` ← Exp 11 (`result_exp_11.json`); `syn_250`/`real_250`, `syn_300`/`real_300` ←
 Exp 12 (`result_exp_12.json`); `syn_350`/`real_350`, `syn_400`/`real_400` ← Exp 13
 (`result_exp_13.json`).
+
+---
+
+## Secondary reference — question-only at 10 seeds, single run
+
+A higher-precision re-measurement of the **question-only column above**: all 7 scales trained
+together in one kernel at 10 seeds rather than 5 seeds across four separate kernels, so the
+error bar is ~0.005–0.011 instead of ~0.013. Use it when a question-only number needs to be
+quoted precisely; use the master table above for anything comparing the two input conditions.
+
+Full-context was not re-run at 10 seeds, so the master table remains the only source for it.
+
+| Row | n train (q-only) | PR-AUC | Precision | Recall | F1 | macro-F1 |
+|---|---|---|---|---|---|---|
+| **syn_100** | 511 | 0.522±0.031 | 0.490±0.016 | 0.768±0.107 | 0.595±0.038 | 0.442±0.048 |
+| **syn_150** | 789 | 0.525±0.024 | 0.498±0.009 | 0.836±0.067 | 0.624±0.023 | **0.444±0.027** |
+| **syn_200** | 996 | 0.519±0.018 | 0.496±0.010 | 0.889±0.035 | 0.636±0.009 | 0.411±0.041 |
+| **syn_250** | 1300 | 0.518±0.019 | 0.489±0.005 | 0.892±0.043 | 0.631±0.013 | 0.390±0.027 |
+| **syn_300** | 1516 | 0.529±0.028 | 0.485±0.011 | 0.831±0.074 | 0.611±0.026 | 0.410±0.032 |
+| **syn_350** | 1773 | 0.528±0.015 | 0.491±0.010 | 0.868±0.024 | 0.627±0.012 | 0.410±0.028 |
+| **syn_400** | 1915 | 0.529±0.034 | 0.501±0.015 | 0.860±0.064 | 0.632±0.016 | 0.436±0.054 |
+| **real_100** | 138 | 0.529±0.031 | 0.484±0.004 | 0.888±0.059 | 0.626±0.016 | 0.376±0.035 |
+| **real_150** | 226 | 0.528±0.030 | 0.492±0.004 | 0.956±0.079 | 0.649±0.023 | 0.355±0.036 |
+| **real_200** | 297 | 0.541±0.017 | 0.495±0.006 | 0.967±0.058 | 0.654±0.012 | 0.355±0.046 |
+| **real_250** | 370 | **0.542±0.014** | 0.490±0.004 | 0.955±0.043 | 0.648±0.013 | 0.353±0.023 |
+| **real_300** | 442 | 0.515±0.020 | 0.491±0.006 | 0.953±0.041 | 0.648±0.014 | 0.359±0.021 |
+| **real_350** | 519 | 0.527±0.033 | 0.493±0.008 | 0.916±0.048 | 0.641±0.013 | 0.388±0.040 |
+| **real_400** | 575 | 0.530±0.020 | 0.495±0.004 | **0.983±0.029** | **0.658±0.005** | 0.349±0.033 |
+
+Baselines: majority PR-AUC 0.384 · position-probe PR-AUC 0.470. Every config clears both.
+
+These numbers are flatter across scales than the 5-seed ones above — the analysis of why, with
+the trend statistics and significance tests, is in `RESULTS_EXP.md` (Experiment 14). Raw data:
+`results_exp/result_exp_14.{json,md}`, per-training timings in `results_exp/result_exp_14_timing.csv`.
 
 ---
 
@@ -241,7 +224,8 @@ with scale 300 in one kernel run.)*
 Baselines: majority 0.384 · position-probe 0.470.
 
 **Note**: `syn250_qonly` PR-AUC (0.538) is the highest synthetic q-only value seen up to this scale —
-see `RESULTS_EXP.md` Exp 12 for the full per-seed breakdown and the emerging-trend discussion.
+see `RESULTS_EXP.md` Exp 12 for the full per-seed breakdown. The upward trend discussed there did
+**not** survive re-measurement at 10 seeds; see “Reading the curve” below.
 
 ---
 
@@ -259,8 +243,9 @@ with scale 250 in one kernel run.)*
 
 Baselines: majority 0.384 · position-probe 0.470.
 
-**Note**: `syn300_qonly` PR-AUC (0.558) is the highest value in the whole ledger, continuing the
-200→250→300 upward run. `real300_full` recall (0.936) is a new high for full-context real, and its
+**Note**: `syn300_qonly` PR-AUC (0.558) is the highest value in the 5-seed data, apparently continuing
+a 200→250→300 upward run — an apparent run that did **not** survive re-measurement at 10 seeds
+(see “Reading the curve” below). `real300_full` recall (0.936) is a new high for full-context real, and its
 macro-F1 (0.342) ties `real200_qonly` for the worst-balanced config seen so far — see `RESULTS_EXP.md`
 Exp 12 for the full per-seed breakdown and discussion.
 
@@ -313,38 +298,34 @@ tied for the worst-balanced config seen so far, and `real400_full` recall (0.928
 
 ---
 
-## Reading the curve (settled by Exp 14)
+## Reading the curve
 
-- **PR-AUC does not improve with scale, and that is now a measured result rather than an open
-  question.** Question-only, 10 seeds, all scales in one run: synthetic slope +0.013 per 10× data
-  (p=0.43), real −0.006 (p=0.69); synthetic spans 0.518–0.529 over 511→1915 training examples. Six
-  experiments produced apparent trends here (Exp 8 up, 9/10 gone, 11 ruled out, 12 up over three
-  checkpoints, 13 broken) — **all of it was 5-seed sampling noise.** Do not re-test this without
-  either a far larger jump in scale or a larger test set.
-- **The model does learn real signal; it just saturates immediately.** All 14 configs sit at
-  0.515–0.542, comfortably above both the majority baseline (0.384) and the position-probe ceiling
-  (0.470) — so this is not "the task is unlearnable", it is "the first ~500 synthetic examples
-  extract essentially all of what this setup can extract."
+Short, factual summary only — the experiment-by-experiment narrative, trend statistics and
+significance tests live in `RESULTS_EXP.md`.
+
+- **PR-AUC does not improve with scale.** Measured across all 7 scales; the apparent trends visible
+  in the 5-seed master table above did not survive re-measurement at 10 seeds. Treat PR-AUC as flat
+  over this data range and do not read a slope into the master table's question-only column.
+- **The model does learn real signal; it saturates early.** Every config clears both the majority
+  baseline (0.384) and the position-probe ceiling (0.470) at every scale — the task is learnable,
+  but the smallest checkpoint already extracts most of what this setup can extract.
 - **Positive-F1 (question-only) is stable at ~0.62 synthetic / ~0.65 real** across all 7 scales —
-  unchanged from the 5-seed runs, and still the reproducible, paper-comparable number.
-- **Synthetic-vs-real balance is the real finding.** Synthetic wins macro-F1 at all 7 scales
-  (p<0.01 at 6/7); real wins recall at all 7 (all significant) by over-firing "ambiguous" (up to
-  0.983 recall at 0.349 macro-F1). Both rank about equally well by PR-AUC — the two sources differ
-  in **calibration/balance, not ranking**. Earlier claims that this gap *widens with scale* are
-  withdrawn: at 10 seeds it is large and flat, not growing.
-- **Full-context remains unevaluated at 10 seeds** and was dropped from Exp 14 (never cleared the
-  position-probe baseline in 7 checkpoints; ~55% of the wall clock). Its 5-seed numbers in the
-  master table below should be read with the same skepticism the question-only 5-seed numbers just
-  earned.
-- **Where the binding constraint probably is now**: the test set is 203 examples / 78 positives. Its
-  resolution — not the training-set size — may be what caps every number here. Worth quantifying
-  before spending more GPU or pipeline time on training-side scale.
+  the reproducible, paper-comparable number.
+- **Synthetic-vs-real differ in balance, not ranking.** Real reaches higher recall by over-firing
+  "ambiguous" (up to 0.983 recall at 0.349 macro-F1); synthetic stays better balanced (higher
+  macro-F1 at every scale). PR-AUC is comparable between the two. This gap is large and consistent
+  at every scale — it does **not** grow with scale.
+- **Question-only > full-context at every scale.** Synthetic full-context sits at or below the
+  position-probe baseline almost everywhere; real full-context edges above it at 200/300/350/400 but
+  with unstable per-seed recall.
+- **The likely binding constraint is now the test set** (203 examples / 78 positives), not the
+  training-set size — worth quantifying before spending more GPU or pipeline time on training scale.
 
 ## Provenance
 - Scale 100/150 rows: `results_exp/result_exp_10.json` (Exp 10, commit `b597a96`).
 - Scale 200 row: `results_exp/result_exp_11.json` (Exp 11, kernel v16).
 - Scale 250/300 rows: `results_exp/result_exp_12.json` (Exp 12, kernel v17).
 - Scale 350/400 rows: `results_exp/result_exp_13.json` (Exp 13, kernel v18).
-- **Question-only authoritative table: `results_exp/result_exp_14.json` (Exp 14, kernel
-  `clarifigraph-ambiguity-qonly-10seed` v1 — all 7 scales x 10 seeds in one run).**
+- Secondary question-only table (10 seeds, single run): `results_exp/result_exp_14.json`
+  (kernel `clarifigraph-ambiguity-qonly-10seed` v1).
 - Training data: `data_scaling/{syn,real}{100,150,200,250,300,350,400}_{train,val}.jsonl` (committed).
