@@ -51,15 +51,22 @@ in the same format — do not reshuffle existing rows.
 | **syn_200** | 0.403±0.015 | 0.384±0.011 | 0.787±0.066 | 0.515±0.016 | 0.411±0.044 | 0.509±0.019 | 0.497±0.012 | 0.869±0.031 | 0.632±0.011 | 0.424±0.039 |
 | **syn_250** | 0.419±0.038 | 0.396±0.013 | 0.769±0.023 | 0.523±0.011 | 0.450±0.033 | 0.538±0.029 | 0.486±0.004 | 0.861±0.036 | 0.622±0.011 | 0.401±0.023 |
 | **syn_300** | 0.424±0.031 | 0.395±0.007 | 0.785±0.064 | 0.525±0.011 | 0.439±0.040 | **0.558±0.024** | 0.491±0.005 | 0.835±0.042 | 0.618±0.009 | 0.425±0.034 |
-| **syn_350** | 0.413±0.023 | 0.394±0.004 | 0.769±0.082 | 0.520±0.020 | 0.443±0.027 | 0.520±0.033 | 0.496±0.014 | 0.824±0.127 | 0.616±0.050 | **0.441±0.027** |
+| **syn_350** | 0.413±0.023 | 0.394±0.004 | 0.769±0.082 | 0.520±0.020 | 0.443±0.027 | 0.520±0.033 | 0.496±0.014 | 0.824±0.127 | 0.616±0.050 | 0.441±0.027 |
 | **syn_400** | 0.416±0.017 | 0.385±0.016 | 0.762±0.063 | 0.510±0.018 | 0.422±0.050 | 0.551±0.023 | 0.492±0.009 | 0.848±0.029 | 0.622±0.008 | 0.422±0.035 |
 | **real_100** | 0.426±0.030 | 0.408±0.042 | 0.600±0.175 | 0.475±0.062 | 0.493±0.050 | 0.508±0.048 | 0.491±0.007 | 0.904±0.068 | 0.636±0.021 | 0.389±0.033 |
 | **real_150** | 0.443±0.040 | 0.393±0.015 | 0.838±0.112 | 0.533±0.026 | 0.401±0.077 | 0.522±0.017 | 0.493±0.003 | 0.973±0.024 | 0.654±0.007 | 0.348±0.020 |
-| **real_200** | 0.462±0.034 | 0.457±0.060 | 0.562±0.323 | 0.445±0.089 | 0.460±0.113 | 0.513±0.038 | 0.492±0.005 | 0.976±0.048 | **0.654±0.016** | 0.342±0.018 |
-| **real_250** | 0.439±0.012 | 0.400±0.027 | 0.772±0.109 | 0.523±0.024 | 0.435±0.095 | 0.542±0.016 | 0.498±0.009 | **0.968±0.033** | 0.658±0.003 | 0.370±0.049 |
+| **real_200** | 0.462±0.034 | **0.457±0.060** | 0.562±0.323 | 0.445±0.089 | 0.460±0.113 | 0.513±0.038 | 0.492±0.005 | **0.976±0.048** | 0.654±0.016 | 0.342±0.018 |
+| **real_250** | 0.439±0.012 | 0.400±0.027 | 0.772±0.109 | 0.523±0.024 | 0.435±0.095 | 0.542±0.016 | **0.498±0.009** | 0.968±0.033 | **0.658±0.003** | 0.370±0.049 |
 | **real_300** | 0.427±0.047 | 0.390±0.014 | **0.936±0.041** | 0.550±0.012 | 0.342±0.062 | 0.516±0.013 | 0.491±0.003 | 0.944±0.055 | 0.645±0.016 | 0.362±0.029 |
-| **real_350** | **0.474±0.061** | 0.409±0.022 | 0.785±0.140 | 0.532±0.021 | 0.444±0.095 | 0.542±0.031 | 0.488±0.008 | 0.928±0.050 | 0.639±0.017 | 0.364±0.027 |
-| **real_400** | **0.482±0.032** | 0.399±0.025 | 0.928±0.085 | 0.555±0.007 | 0.358±0.098 | 0.498±0.027 | 0.491±0.004 | 0.965±0.026 | 0.650±0.006 | 0.346±0.028 |
+| **real_350** | 0.474±0.061 | 0.409±0.022 | 0.785±0.140 | 0.532±0.021 | 0.444±0.095 | 0.542±0.031 | 0.488±0.008 | 0.928±0.050 | 0.639±0.017 | 0.364±0.027 |
+| **real_400** | **0.482±0.032** | 0.399±0.025 | 0.928±0.085 | **0.555±0.007** | 0.358±0.098 | 0.498±0.027 | 0.491±0.004 | 0.965±0.026 | 0.650±0.006 | 0.346±0.028 |
+| **syn_100_matched** | 0.457±0.026 | 0.445±0.049 | 0.556±0.138 | 0.482±0.041 | **0.536±0.031** | 0.392±0.020 | 0.383±0.031 | 0.546±0.240 | 0.427±0.093 | **0.453±0.053** |
+| **syn_150_matched** | 0.463±0.069 | 0.394±0.028 | 0.669±0.131 | 0.488±0.041 | 0.456±0.058 | 0.398±0.033 | 0.380±0.007 | 0.851±0.094 | 0.524±0.020 | 0.361±0.053 |
+| **syn_200_matched** | 0.390±0.026 | 0.395±0.012 | 0.818±0.094 | 0.531±0.025 | 0.423±0.044 | 0.409±0.014 | 0.387±0.016 | 0.572±0.255 | 0.435±0.098 | 0.447±0.066 |
+| **syn_250_matched** | 0.411±0.062 | 0.391±0.019 | 0.841±0.085 | 0.532±0.017 | 0.393±0.079 | 0.399±0.016 | 0.380±0.008 | 0.790±0.044 | 0.513±0.014 | 0.402±0.024 |
+| **syn_300_matched** | 0.411±0.052 | 0.394±0.024 | 0.762±0.095 | 0.517±0.027 | 0.437±0.068 | 0.400±0.020 | 0.394±0.008 | 0.813±0.050 | 0.531±0.013 | 0.429±0.027 |
+| **syn_350_matched** | 0.416±0.046 | 0.389±0.022 | 0.779±0.082 | 0.518±0.030 | 0.425±0.050 | 0.407±0.014 | 0.389±0.004 | 0.872±0.088 | 0.537±0.014 | 0.379±0.061 |
+| **syn_400_matched** | 0.400±0.027 | 0.392±0.027 | 0.726±0.212 | 0.489±0.063 | 0.408±0.063 | 0.413±0.020 | 0.391±0.012 | 0.846±0.090 | 0.533±0.020 | 0.396±0.067 |
 
 Baselines (single-shot, scale-independent, same for every row): majority PR-AUC 0.384 ·
 position-probe PR-AUC 0.470.
@@ -68,6 +75,9 @@ Source: `syn_100`/`real_100`, `syn_150`/`real_150` ← Exp 10 (`result_exp_10.js
 `syn_200`/`real_200` ← Exp 11 (`result_exp_11.json`); `syn_250`/`real_250`, `syn_300`/`real_300` ←
 Exp 12 (`result_exp_12.json`); `syn_350`/`real_350`, `syn_400`/`real_400` ← Exp 13
 (`result_exp_13.json`).
+`syn_<scale>_matched` (synthetic, volume-matched to real's own example count per input
+mode) ← Exp 15 (`result_exp_15.json`) — see `RESULTS_EXP.md` Exp 15 for what this row means
+and why it does not directly compare to `syn_<scale>` on example count.
 
 ---
 
@@ -111,6 +121,11 @@ Tracks every scale checkpoint the KG-extraction + dialogueGen pipeline has reach
 updated as soon as Stages 1–2 finish for a new attempted count, **before** any Kaggle training
 run exists for it (the result tables below only get a row once Stage 3 has actually trained on
 that scale).
+
+**400 is the final checkpoint.** Exp 14 showed PR-AUC does not move across 511→1915 training
+examples (7 checkpoints, 10 seeds) — scaling further is not expected to change the results, so
+there is no plan to extract or train beyond 400. The 474-story annotated pool remains available
+if a future line of work needs it, but it is not on the roadmap right now.
 
 | Attempted | Extracted (Stage 1) | Collapsed-dataset files present (Stage 2) | Working (non-empty) | Relations | Missing — permanent bug | Missing — still-open |
 |---|---|---|---|---|---|---|
@@ -158,7 +173,8 @@ follow-on OpenRouter routing bug (provider-pin + default-model fallback mismatch
 convergence), so the decision was made to stop and accept the scale-400 checkpoint at 314/400
 working rather than keep re-running the same subset indefinitely. These 23 are *not* known to be
 permanently broken (they hit ordinary transient errors, not the Step-2a bug), just not pursued
-further at this checkpoint — a future scale-up run may recover some of them incidentally.
+further at this checkpoint. 400 is the final checkpoint (see note above), so these will not be
+revisited.
 
 ---
 

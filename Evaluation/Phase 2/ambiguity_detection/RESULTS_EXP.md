@@ -45,6 +45,7 @@ over single means.
 | 12 | Scales 250+300 together | **new** (203) | Synthetic q-only PR-AUC **finally trends up 3 checkpoints straight**; real over-firing spreads to full-context too |
 | 13 | Scales 350+400 together | **new** (203) | Synthetic q-only PR-AUC streak **breaks at 350**, partially recovers at 400 — not monotonic; real full-context PR-AUC hits its **highest value yet** (0.482) |
 | 14 | **All 7 scales × 10 seeds, ONE run**, question-only | **new** (203) | **Scaling curve is FLAT** (slope p=0.43); every earlier “trend” was seed noise (spread 0.050 → 0.011). Synthetic-vs-real balance gap **confirmed at all 7 scales** |
+| 15 | Volume-matched synthetic (both modes, 7 scales) | **new** (203) | Synthetic subsampled to real’s own example count: **balance gap survives** (macro-F1/recall, question-only) but **PR-AUC advantage does not** — real wins PR-AUC once volume is equalized, p<0.001 at all 7 scales |
 
 **Recipe legend.** **V1** = prior-turn jitter + 1 hard-negative reply (positional de-confounding).
 **V2** = keep all priors, no jitter, no hard-negative (naive full context). **V3** = V2 + matched-depth
@@ -792,13 +793,120 @@ resolution — worth quantifying before spending more GPU time on training-side 
 
 ---
 
+## Experiment 15 — Volume-matched synthetic, both input modes (kernel `volume-matched` v1)
+*(New notebook `kaggle_matched/`, separate kernel so Exp 10–14 stay reproducible. 14 configs
+(7 scales × {full-context, question-only}) × 5 seeds = 70 trainings, 2.51h.)*
+
+**Goal.** Close an unexcluded confound Exp 14 left open. Synthetic and real are matched on
+*stories* at every scale, not *examples* — at scale 400 both draw from the same 314 working
+stories, but synthetic yields 1938/1915 (full/qonly) training examples while real yields only
+817/575, a ~3.3× volume advantage that holds at every scale. Does synthetic's PR-AUC edge and
+better balance survive once that advantage is removed, or was "synthetic ≥ real" partly a volume
+effect?
+
+**Setup.** Same 203-example test · base rate 0.38 · 5 seeds · checkpoint by val PR-AUC. For each
+(scale, input mode), synthetic's train set is subsampled down to **real's own example count in
+that exact mode** (full-context target = real's raw count; question-only target = real's own
+deduplicated count — these are different populations, matched independently). Subsampling is a
+**diversified round-robin by story**, not a cutoff: shuffle story order and each story's own
+example order (seeded), then take one example per story per pass until the target is hit — every
+story with any examples contributes before any story contributes a second. Verified offline before
+running: at scale 400 this touches all 283/283 available stories vs 166/283 for a naive
+`rows[:575]` cutoff. Val is deliberately **not** volume-matched (only train — what the model
+gradient-updates on — is controlled). Real and full-volume synthetic are **not retrained**; both
+already have trustworthy 5-seed numbers in Exp 10–13, reused directly below.
+
+**Three-way comparison, question-only** (the mode carrying every prior balance/recall finding):
+
+| Scale | Row | PR-AUC | Precision | Recall | F1 | macro-F1 |
+|---|---|---|---|---|---|---|
+| 100 | syn (full-vol) | 0.508 | 0.484 | 0.864 | 0.620 | 0.391 |
+| 100 | **synMATCHED** | 0.392 | 0.383 | 0.546 | 0.427 | **0.453** |
+| 100 | real | 0.508 | 0.491 | **0.904** | 0.636 | 0.389 |
+| 150 | syn (full-vol) | 0.530 | 0.494 | 0.848 | 0.623 | 0.422 |
+| 150 | **synMATCHED** | 0.398 | 0.380 | 0.851 | 0.524 | 0.361 |
+| 150 | real | 0.522 | 0.493 | **0.973** | 0.654 | 0.348 |
+| 200 | syn (full-vol) | 0.509 | 0.497 | 0.869 | 0.632 | 0.424 |
+| 200 | **synMATCHED** | 0.409 | 0.387 | 0.572 | 0.435 | **0.447** |
+| 200 | real | 0.513 | 0.492 | **0.976** | 0.654 | 0.342 |
+| 250 | syn (full-vol) | 0.538 | 0.486 | 0.861 | 0.622 | 0.401 |
+| 250 | **synMATCHED** | 0.399 | 0.380 | 0.790 | 0.513 | 0.402 |
+| 250 | real | 0.542 | 0.498 | **0.968** | 0.658 | 0.370 |
+| 300 | syn (full-vol) | 0.558 | 0.491 | 0.835 | 0.618 | 0.425 |
+| 300 | **synMATCHED** | 0.400 | 0.394 | 0.813 | 0.531 | **0.429** |
+| 300 | real | 0.516 | 0.491 | **0.944** | 0.645 | 0.362 |
+| 350 | syn (full-vol) | 0.520 | 0.496 | 0.824 | 0.616 | 0.441 |
+| 350 | **synMATCHED** | 0.407 | 0.389 | 0.872 | 0.537 | 0.379 |
+| 350 | real | 0.542 | 0.488 | **0.928** | 0.639 | 0.364 |
+| 400 | syn (full-vol) | 0.551 | 0.492 | 0.848 | 0.622 | 0.422 |
+| 400 | **synMATCHED** | 0.413 | 0.391 | 0.846 | 0.533 | **0.396** |
+| 400 | real | 0.498 | 0.491 | **0.965** | 0.650 | 0.346 |
+
+Full per-scale full-context table and all per-seed values: `results_exp/result_exp_15.{json,md}`.
+
+**Paired significance tests** (seed values 42–46 shared across all three sources — paired where
+Exp 10–13 recorded per-seed values for the metric, Welch/unpaired where they didn't, i.e. scales
+100/150 macro-F1 only, marked below):
+
+| Comparison | Scales significant (p<0.05) | Direction |
+|---|---|---|
+| synMATCHED PR-AUC vs syn full-volume | **7/7**, all p<0.0001 | matched always **lower** — the volume cut costs 0.10–0.16 PR-AUC at every scale |
+| synMATCHED PR-AUC vs real | **7/7**, all p<0.001 | matched always **lower** — once volume is equal, **real wins PR-AUC** |
+| synMATCHED recall vs real | 6/7 (all but 350) | matched always **lower** — direction never flips |
+| synMATCHED macro-F1 vs real | 3/7 (100*, 200***, 300**) | matched always **higher** (7/7 same sign; binomial p≈0.008 for that alone), but weaker at n=5 |
+
+**Inference.**
+- **The balance/recall gap does NOT come from volume — it survives at every scale, in both
+  directions.** `synMATCHED` macro-F1 beats real's at all 7 scales (weaker significance than Exp 14's
+  10-seed test, as expected at n=5, but the sign never flips — P(7/7 by chance) ≈ 0.008) and
+  `synMATCHED` recall stays below real's at all 7 scales, 6 of them significant. Cutting synthetic
+  down to real's exact example count did not make it start over-firing "ambiguous" like real does.
+  This directly answers the question this experiment was built to ask: **volume is not the
+  explanation for the synthetic-vs-real balance gap.**
+- **But volume WAS the explanation for synthetic's PR-AUC advantage — and this reverses a "robust"
+  finding.** `synMATCHED` PR-AUC drops 0.10–0.16 below full-volume synthetic at every scale
+  (p<0.0001, 7/7), and once matched, **real's PR-AUC is higher than matched-synthetic's at every
+  scale** (p<0.001, 7/7). The cross-experiment synthesis's item 2, "Synthetic ≥ real," was
+  established entirely through PR-AUC comparisons at *unequal* volume (synthetic always had ~3.3×
+  more examples). At equal volume, real ranks better. The "synthetic ≥ real" claim needs to be
+  read as "synthetic's *pipeline scale advantage* beats real," not "synthetic data is intrinsically
+  better content" — those are different claims this experiment now separates.
+- **Two axes, two different answers — this is the real headline.** Ranking quality (PR-AUC) is a
+  volume story: more examples produce a better ranker, and real's smaller pool is a real
+  disadvantage there. Calibration/balance (macro-F1, recall) is not a volume story: it survives
+  exact volume-matching, so it must trace to something about the two sources' *content* — plausibly
+  connected to `QONLY_DEDUP_LABEL_COLLAPSE.md`'s finding that ~23% of real's question-only training
+  labels are forced positive by a text-collision artifact, at every scale, which would produce
+  exactly this pattern (a volume-independent, per-example-percentage bias toward "ambiguous") without
+  needing any additional theory.
+- **Full-context shows no consistent pattern either direction** (`synMATCHED` beats real's macro-F1 at
+  4/7 scales, loses at 3/7, no significant PR-AUC story) — consistent with full-context being weak
+  and noisy for both sources at every scale checked so far; volume-matching doesn't reveal a clean
+  effect here because there isn't a clean effect to begin with in this mode.
+
+**What more.** The PR-AUC finding deserves emphasis in any future headline framing: "our synthetic
+pipeline scales to more examples than manually-annotated real data, and that scale currently drives
+its PR-AUC edge" is a *stronger*, more honest claim than "synthetic content ranks better than real
+content" — and it's a genuinely good one (it's the entire point of a scalable synthesis pipeline).
+The balance-gap survival, combined with the dedup-collapse finding, makes fixing
+`QONLY_DEDUP_LABEL_COLLAPSE.md` a more urgent next step than it looked before this experiment — it's
+now a plausible causal candidate for the ledger's most robust finding, not just a data-quality
+footnote.
+
+---
+
 ## Cross-experiment synthesis (what's robust vs noise)
 
 **Robust across all multi-seed runs:**
 1. **Question-only ≫ full-context** on real data — dialogue history hurts this task. Full-context
    hovers near the position-probe; question-only clears it.
-2. **Synthetic ≥ real** — our scalable pipeline data matches or beats training on real Abg-CoQA turns;
-   at 127 stories synthetic question-only is *ahead* (Exp 8).
+2. **Synthetic ≥ real on PR-AUC — but Exp 15 shows this is a volume effect, not a content
+   effect.** Synthetic's PR-AUC edge over real (Exp 8 onward) has always been measured at
+   *unequal* training volume (synthetic gets ~3.3× more examples than real at every scale,
+   matched on stories not examples). Exp 15 subsampled synthetic down to real's own example
+   count and found the reverse: **real's PR-AUC is higher than volume-matched synthetic's at
+   all 7 scales (p<0.001)**. The honest claim is "synthetic's *scale* beats real's PR-AUC,"
+   not "synthetic *content* ranks better than real content."
 3. **V1 (jitter) is the recipe** — naive full context (V2) hurts; matched-depth (V3) recovers to a tie
    but never beats V1; both full-context recipes ≈ position-probe.
 4. **Paper-comparison headline** — question-only positive-class **F1 ≈ 0.62–0.65** (synthetic and
@@ -818,6 +926,12 @@ resolution — worth quantifying before spending more GPU time on training-side 
    flat, 10-seed measurements do not support a scale dependence — the gap is large and consistent
    **at every scale**, but it does not grow. The apparent widening was the same 5-seed noise that
    produced the phantom PR-AUC trend.
+   **Confirmed independent of volume by Exp 15**: subsampling synthetic down to real's own
+   example count does not close the gap — volume-matched synthetic still beats real's
+   macro-F1 at all 7 scales and stays below real's recall at all 7 — so this is now the
+   ledger's most robust finding on *two* independent axes (multi-experiment replication AND
+   volume-controlled). See Exp 15 and `QONLY_DEDUP_LABEL_COLLAPSE.md` for a plausible
+   (not yet confirmed) causal link via real's dedup-driven label noise.
 6. **Real full-context PR-AUC's highest values are both the two newest checkpoints** — 0.474(350),
    0.482(400), clearing the prior 5-checkpoint max (200's 0.462). Two-in-a-row is a weak signal
    (promoted from "not yet robust" below only once a 3rd point confirms direction).
@@ -843,6 +957,22 @@ resolution — worth quantifying before spending more GPU time on training-side 
   the jitter-selected turns, not all) — so V1-vs-V2 question-only aren't a clean control.
 - V3's depth flattening was **partial** (25 unambiguous stories only).
 
+## Open threads (parked, not started)
+
+**Test-set resolution via bootstrapping — parked, to revisit later.** Every config in this ledger
+is scored on the *same* 203-example test set, so test-set sampling error is largely common-mode
+(it shifts all numbers together) rather than a source of config-vs-config noise — the seed-to-seed
+spread (σ≈0.030) we've been chasing is training nondeterminism, not this. Where test-set size
+*does* matter is the absolute numbers: we have never put a confidence interval on e.g. "0.529
+PR-AUC," so we don't actually know whether this test set can distinguish 0.518 from 0.529 or only
+"clears 0.470." A bootstrap over the 203 examples (needs per-example test probabilities, which the
+notebook doesn't currently save) would answer this cheaply — one short re-run, not another 8h job.
+Also checked: the Abg-CoQA dev split (`coqa_abg_test.json`, 500 stories) cannot supply more
+ambiguous-turn positives — all 107 ambiguous-bearing stories are already annotated (0 unannotated
+remain); relaxing the quality filter would recover at most ~14 more (92 → ~106 ceiling). Enlarging
+the positive class is a dead end; the open question is purely how tight a confidence interval the
+existing 78 positives support.
+
 ## Provenance
 Raw fetched `results.json`/`results.md` per experiment live in `results_exp/result_exp_<N>.{json,md}`
 (one consolidated folder — was scattered across `results/`, `results_scaling/`,
@@ -864,6 +994,10 @@ numbers here are sourced from the run log only.
 - Exp 13: Kaggle kernel `…-modernbert` v18 (`TRAIN_SCALES=["350","400"]` trained together in one run,
   8 configs × 5 seeds) → `result_exp_13.*`.
 - Exp 14: Kaggle kernel `clarifigraph-ambiguity-qonly-10seed` v1 (separate notebook
+- Exp 15: Kaggle kernel `clarifigraph-ambiguity-volume-matched` v1 (separate notebook
+  `kaggle_matched/ambiguity_modernbert_matched.ipynb`; synthetic only, volume-matched to real's
+  own per-scale/per-mode example count, 7 scales × {full, question-only} × 5 seeds = 70
+  trainings, seed-major, 2.51h) → `result_exp_15.{json,md}` + `result_exp_15_timing.csv`.
   `kaggle_qonly/ambiguity_modernbert_qonly.ipynb`; all 7 scales × {synthetic, real} × question-only
   × 10 seeds = 140 trainings, seed-major, 8.52h) → `result_exp_14.{json,md}` +
   `result_exp_14_timing.csv`.
