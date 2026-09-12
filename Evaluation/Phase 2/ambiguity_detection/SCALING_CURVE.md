@@ -79,6 +79,13 @@ Exp 12 (`result_exp_12.json`); `syn_350`/`real_350`, `syn_400`/`real_400` ← Ex
 mode) ← Exp 15 (`result_exp_15.json`) — see `RESULTS_EXP.md` Exp 15 for what this row means
 and why it does not directly compare to `syn_<scale>` on example count.
 
+**Exp 16 is deliberately absent from this table.** It rebuilt the test set (356 examples, base rate
+0.211, every dialogue of the 82 pool-A stories collapsed by Max) instead of using the shared
+203-example test every row above is scored on, so its numbers are not comparable to anything here
+and adding a row would invite exactly the wrong comparison. Its own stacked table, the
+dialogue-level matching it used, and the val/test prior mismatch that makes four of its five metrics
+uninformative are all in `RESULTS_EXP.md` Exp 16.
+
 ---
 
 ## Secondary reference — question-only at 10 seeds, single run
