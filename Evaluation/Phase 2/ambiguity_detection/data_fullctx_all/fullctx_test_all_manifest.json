@@ -1,0 +1,51 @@
+{
+  "source": "coqa_abg_test.json (Abg-CoQA held-out / CoQA dev split)",
+  "story_filter": "NONE -- all 500 stories (Exp 18's pool A restricted to 82 non-temporal ambiguity-marked stories; this includes the 25 temporal-marked and the 393 never-ambiguous ones too)",
+  "quality_filter": "TEST only: drop ambiguous entry if <2 branches or any Unknown org_ans/clr_ans",
+  "serialization": "[CTX] story, then every preceding turn, judged USER turn last",
+  "label_rule": "history -> 0 (assumed), target -> entry ambiguity (annotated), clr_ans -> 0 (assumed). Dedup on (story_id, input_text); ANNOTATION WINS.",
+  "branches": "clr_ans values are PARALLEL replies sharing one prefix, never chained",
+  "clarification_turn_2": "EXCLUDED -- alternative wording of the same clarification",
+  "stories_kept": 500,
+  "entries_raw": 1055,
+  "entries_kept": 1037,
+  "rows_raw": 2726,
+  "examples": 2674,
+  "positives": 105,
+  "stories_final": 495,
+  "negatives": 2569,
+  "positive_rate": 0.0393,
+  "dropped_by_reason": {
+    "unknown_answer": 10,
+    "single_branch": 8
+  },
+  "raw_rows_by_source": {
+    "history": 1457,
+    "target": 1037,
+    "clr_ans": 232
+  },
+  "examples_by_label_origin": {
+    "assumed": 1637,
+    "annotated": 1037
+  },
+  "rows_collapsed": 52,
+  "colliding_groups": 52,
+  "groups_resolved_by_annotation": 3,
+  "vs_pool_a": {
+    "note": "Exp 18's pool-A test was 645 examples / 78 positive / 12.1%. This all-stories version is ~4x larger (2674 examples) with a similar positive count (105) spread over a much bigger negative pool -- base rate drops to 3.93%."
+  },
+  "known_label_noise": {
+    "note": "list identified for pool A (Exp 18), NOT re-derived for the wider pool -- lower bound, not exhaustive.",
+    "rows_present": 5,
+    "share_of_test": 0.0019,
+    "texts": [
+      "Yes, where?",
+      "Yes, does he?",
+      "Yes, was he?",
+      "Yes, what was his name?",
+      "Yes, where is it located?",
+      "Which insect?",
+      "No, I mean what countries border it?"
+    ]
+  }
+}

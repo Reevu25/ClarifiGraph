@@ -1,0 +1,75 @@
+{
+  "pool_definition": "first 400 ids of story_ids_batch_combined_no.txt, intersected with (synthetic has >=1 record) and (real has >=1 ambiguous entry after DUP_SKIP)",
+  "warning": "A POOL IS NOT A DATASET -- never dedupe it. Every candidate dialogue is present; the notebook draws exactly one per story per seed.",
+  "dup_skip": [
+    "33lkr6a5kekyskkbs5mtn6qxnv8t1d|20|2",
+    "3f1567xtnw53p9vefe7rx7xt10u9ql|12|1",
+    "3ftf2t8wlri896r0rn6xpwffosj9we|6|2",
+    "3x0h8uuit1oqelnz0t6o6rk5hncwsv|5|1",
+    "3zdad0o1t1d6il54zy70ifuysdoxtg|12|1"
+  ],
+  "dup_skip_reason": "target question text repeats one of the entry's own history turns -> same input with labels 0 and 1 inside one dialogue",
+  "quality_filter": "NOT applied to the real training side (matches build_abg_train.py; the filter is TEST-only, see build_qonly_test.py)",
+  "scale_axis": "scale_ids/<N>.txt = first N of the master list; the notebook intersects with the pool stories at runtime",
+  "pool_stories": 312,
+  "stories_per_scale": {
+    "100": 82,
+    "150": 126,
+    "200": 167,
+    "250": 209,
+    "300": 250,
+    "350": 282,
+    "400": 312
+  },
+  "real": {
+    "rows": 820,
+    "positives": 367,
+    "negatives": 453,
+    "dialogues": 367,
+    "stories": 312,
+    "dialogues_per_story": {
+      "1": 263,
+      "2": 45,
+      "3": 3,
+      "5": 1
+    }
+  },
+  "syn": {
+    "rows": 2197,
+    "positives": 846,
+    "negatives": 1351,
+    "dialogues": 846,
+    "stories": 312,
+    "dialogues_per_story": {
+      "1": 87,
+      "2": 93,
+      "3": 58,
+      "4": 31,
+      "5": 18,
+      "6": 10,
+      "7": 9,
+      "8": 2,
+      "9": 1,
+      "11": 1,
+      "13": 2
+    }
+  },
+  "val_pools": {
+    "recipe": "TEST recipe -- every entry/record of the story, every user turn (real: +clarification_turn clr_ans; syn: +branch replies, recursive), Max on (story_id, text). Branch replies are VAL-ONLY; training is untouched.",
+    "sliced_by": "the notebook restricts these to the seed's held-out val stories",
+    "real": {
+      "rows": 1949,
+      "positives": 263,
+      "negatives": 1686,
+      "positive_rate": 0.1349,
+      "stories": 296
+    },
+    "syn": {
+      "rows": 4119,
+      "positives": 853,
+      "negatives": 3266,
+      "positive_rate": 0.2071,
+      "stories": 312
+    }
+  }
+}

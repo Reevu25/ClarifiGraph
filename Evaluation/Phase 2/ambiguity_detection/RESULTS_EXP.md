@@ -48,6 +48,9 @@ over single means.
 | 15 | Volume-matched synthetic (both modes, 7 scales) | **new** (203) | Synthetic subsampled to real’s own example count: **balance gap survives** (macro-F1/recall, question-only) but **PR-AUC advantage does not** — real wins PR-AUC once volume is equalized, p<0.001 at all 7 scales |
 | 16 | Matched real-vs-syn, **one dialogue per story** (7 scales × 5 seeds) | **new** (356, rebuilt) | Synthetic wins PR-AUC 6/7 scales; but **every trained model loses the majority baseline on macro-F1** — val/test prior mismatch (44% vs 21%) makes all four thresholded metrics uninformative. PR-AUC the only usable column |
 | 17 | Exp 16 + **entirety test** (`clr_ans` turns) + **test-recipe val** | **new** (522) | The val fix works: real's pinned over-firing is gone. **Synthetic separates cleanly from scale 250 on — 1.44–1.48× the PR-AUC floor vs real's 1.04–1.13×** (p<0.05 at 300 and 400), and wins recall/F1 **7/7**. But the separation traces to the **test change, not the val fix** (re-scoring on Exp 16's identical 356 subset: mean Δ −0.005), and 13 of 14 configs still trail the majority baseline on macro-F1 |
+| 18 | **FULL CONTEXT** version of Exp 17 (same training rows, serialization only) | **new** (645) | **Negative result, and the position probe is what shows it: 0 of 14 configs beat turn-counting** (best `real300` 0.143 vs probe 0.150; a depth-only oracle reaches 0.278). Exp 6's V2 finding reproduced at scale with a matched design. Synthetic's Exp 17 advantage **reverses** — syn wins 2/7 here vs 6/7 — consistent with its depth confound (turn 3 = 100% positive) being anti-correlated with real's |
+| 19 | Exp 17, question-only, but test = **ALL 500 stories** (not just pool A) | **new** (2095) | Same direction as Exp 17, sharper: synthetic wins PR-AUC **7/7** (real dips *below* its own 0.048 floor at 4/7 scales; `syn400` reaches 1.72× it), recall 7/7, F1 7/7. At 4.8% positive the majority-class macro-F1 baseline (0.488) is unusually strong and **0 of 14 configs clear it** |
+| 20 | Exp 18, full context, test = **ALL 500 stories** | **new** (2674) | Confirms Exp 18 on an independent test: only **2 of 14 configs** (`real350`, `real400`) edge past their own position probe, by ~3%; all 7 synthetic configs stay below theirs. Real now dominates synthetic broadly (PR-AUC 6/7, precision 7/7, F1 7/7) — the q-only-favours-synthetic / full-context-favours-real flip **replicates on a second, independently built test set** |
 
 **Recipe legend.** **V1** = prior-turn jitter + 1 hard-negative reply (positional de-confounding).
 **V2** = keep all priors, no jitter, no hard-negative (naive full context). **V3** = V2 + matched-depth
@@ -1073,18 +1076,19 @@ Verified: **0** `clr_ans` texts collide with a history or target turn, so 0 new 
 | **real400** | 312 | 624 | 187 | 0.160±0.018 | 0.363±0.138 | 0.147±0.012 | 0.616±0.235 | 0.233±0.021 |
 | **syn400** | 312 | 720 | 374 | **0.213±0.043** | 0.392±0.097 | 0.174±0.021 | 0.787±0.093 | 0.284±0.027 |
 
-**Synthetic minus real, per scale** (PR-AUC tested paired across the 5 shared seeds):
+**Synthetic minus real, per scale** (PR-AUC paired across the 5 shared seeds; %Δ = signed
+`(syn - real) / real`):
 
-| Scale | PR-AUC | macro-F1 | Precision | Recall | F1 | PR-AUC paired p |
-|---|---|---|---|---|---|---|
-| 100 | -0.002 | +0.005 | +0.011 | +0.027 | +0.018 | 0.758 |
-| 150 | +0.002 | -0.173 | -0.014 | +0.389 | +0.025 | 0.575 |
-| 200 | +0.011 | -0.169 | +0.000 | +0.429 | +0.050 | 0.145 |
-| 250 | +0.054 | +0.025 | +0.034 | +0.189 | +0.071 | 0.057 |
-| 300 | +0.049 | +0.090 | +0.034 | +0.117 | +0.069 | 0.033 **✱** |
-| 350 | +0.062 | -0.055 | +0.029 | +0.344 | +0.072 | 0.104 |
-| 400 | +0.053 | +0.028 | +0.027 | +0.171 | +0.051 | 0.042 **✱** |
-| **syn wins / 7** | **6** | **4** | **6** | **7** | **7** | |
+| Scale | PR-AUC Δ | PR-AUC %Δ | macro-F1 Δ | macro-F1 %Δ | Precision Δ | Precision %Δ | Recall Δ | Recall %Δ | F1 Δ | F1 %Δ | PR-AUC paired p |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 100 | -0.002 | -1.4% | +0.005 | +1.2% | +0.011 | +7.8% | +0.027 | +6.0% | +0.018 | +9.2% | 0.758 |
+| 150 | +0.002 | +1.0% | -0.173 | -35.5% | -0.014 | -8.8% | +0.389 | +108.1% | +0.025 | +11.3% | 0.575 |
+| 200 | +0.011 | +6.6% | -0.169 | -38.8% | +0.000 | +0.1% | +0.429 | +108.8% | +0.050 | +24.6% | 0.145 |
+| 250 | +0.054 | +34.7% | +0.025 | +6.5% | +0.034 | +26.2% | +0.189 | +40.6% | +0.071 | +38.3% | 0.057 |
+| 300 | +0.049 | +31.1% | +0.090 | +26.8% | +0.034 | +23.2% | +0.117 | +18.9% | +0.069 | +31.6% | 0.033 **✱** |
+| 350 | +0.062 | +41.3% | -0.055 | -14.1% | +0.029 | +21.9% | +0.344 | +72.5% | +0.072 | +36.1% | 0.104 |
+| 400 | +0.053 | +33.2% | +0.028 | +7.8% | +0.027 | +18.6% | +0.171 | +27.7% | +0.051 | +22.0% | 0.042 **✱** |
+| **syn wins / 7** | **6** | – | **4** | – | **6** | – | **7** | – | **7** | – | |
 
 <details><summary>Per-seed values (5 seeds × 14 configs, incl. tuned thresholds)</summary>
 
@@ -1173,6 +1177,405 @@ agreement with the annotator-of-convenience. Expected PR-AUC cost at this rate i
 
 ---
 
+## Experiment 18 — FULL CONTEXT (kernel `fullctx-matched` v1)
+*(New builders `build_fullctx_test.py` / `build_fullctx_pools.py`, new notebook
+`kaggle_fullctx_matched/`. 14 configs × 5 seeds = 70 trainings, 2.66h, zero errors, every
+invariant assert passed. Spec: `MATCHED_EVAL_SETUP.md` + `FULLCTX_CHALLENGES.md`.)*
+
+**Goal.** Exp 17 with full context instead of question-only. Each example now carries the turns
+preceding the one being judged:
+`[CTX] story / [USR] q1 / [ASST] a1 / ... / [USR] q_k` with the judged turn always last.
+**Training rows are the same occurrences and the same counts as Exp 17** (pools 820 / 2,197,
+one-positive-per-dialogue asserted) — only the serialization differs, so any change is attributable
+to the input representation.
+
+**Setup.** Test 645 examples / 78 positive / **12.1%** / 78 stories, from the same 658 raw rows as
+Exp 17. No Max: full context keeps the history in the string, so only 13 rows collide (vs 136 under
+question-only) and both annotations of a context-dependent turn survive — positives go 75 → **78**.
+Where rows do collide the rule is **annotation wins**, not max. Val from per-source pools built with
+the test recipe (real 2,470 rows / 11.3% pos; syn 4,212 / 20.1%). `MAX_LENGTH` auto-selected 1024,
+0% truncated. Branch turns are val/test only; sibling replies share one prefix and never chain.
+
+**The position-only probe is reinstated** — logistic regression on nothing but `[USR]`/`[ASST]`
+counts. It was degenerate under question-only (every row had one `[USR]`, zero `[ASST]`) and is
+measurable here. Fitted **per run** on that run's own training rows, threshold tuned on that run's
+val, then frozen — the same treatment the model gets.
+
+Both probes are fixed values (see footnote below for why) — one fitted on real turn-counts, one on
+synthetic — so each is listed once rather than repeated per scale.
+
+| Row | stories | n_train | PR-AUC | macro-F1 | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|---|
+| **majority (0)** | – | – | 0.121 | **0.468** | 0.000 | 0.000 | 0.000 |
+| **real position probe** | – | – | *0.150* | *0.405* | *0.174* | *1.000* | *0.296* |
+| **syn position probe** | – | – | *0.150* | *0.401* | *0.071* | *0.231* | *0.109* |
+| **real100** | 82 | 165 | 0.124±0.007 | 0.385±0.123 | 0.082±0.059 | 0.395±0.495 | 0.117±0.110 |
+| **syn100** | 82 | 189 | 0.133±0.011 | 0.304±0.160 | 0.119±0.018 | 0.682±0.319 | 0.200±0.038 |
+| **real150** | 126 | 250 | 0.123±0.009 | 0.398±0.051 | 0.143±0.031 | 0.741±0.339 | 0.235±0.069 |
+| **syn150** | 126 | 286 | 0.125±0.005 | 0.367±0.101 | 0.118±0.018 | 0.582±0.271 | 0.194±0.037 |
+| **real200** | 167 | 332 | 0.123±0.012 | 0.363±0.085 | 0.151±0.021 | 0.872±0.156 | 0.257±0.035 |
+| **syn200** | 167 | 377 | 0.108±0.019 | 0.271±0.095 | 0.104±0.035 | 0.667±0.342 | 0.179±0.065 |
+| **real250** | 209 | 417 | 0.120±0.003 | 0.396±0.020 | 0.168±0.005 | **0.964±0.032** | 0.286±0.007 |
+| **syn250** | 209 | 471 | 0.117±0.008 | 0.328±0.098 | 0.123±0.009 | 0.695±0.210 | 0.207±0.020 |
+| **real300** | 250 | 499 | **0.143±0.021** | **0.429±0.034** | **0.175±0.008** | 0.920±0.081 | **0.293±0.010** |
+| **syn300** | 250 | 568 | 0.101±0.016 | 0.338±0.086 | 0.087±0.033 | 0.410±0.250 | 0.140±0.058 |
+| **real350** | 282 | 563 | 0.132±0.008 | 0.413±0.015 | 0.170±0.007 | 0.933±0.115 | 0.287±0.016 |
+| **syn350** | 282 | 645 | 0.108±0.020 | 0.324±0.082 | 0.086±0.049 | 0.503±0.386 | 0.142±0.095 |
+| **real400** | 312 | 624 | 0.121±0.004 | 0.405±0.007 | 0.169±0.004 | 0.946±0.017 | 0.286±0.006 |
+| **syn400** | 312 | 720 | 0.100±0.021 | 0.368±0.049 | 0.087±0.035 | 0.405±0.292 | 0.141±0.066 |
+
+**Synthetic minus real, per scale** (PR-AUC paired across the 5 shared seeds; %Δ = signed
+`(syn - real) / real`):
+
+| Scale | PR-AUC Δ | PR-AUC %Δ | macro-F1 Δ | macro-F1 %Δ | Precision Δ | Precision %Δ | Recall Δ | Recall %Δ | F1 Δ | F1 %Δ | PR-AUC paired p |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 100 | +0.008 | +6.8% | -0.080 | -20.9% | +0.037 | +45.1% | +0.287 | +72.7% | +0.083 | +70.5% | 0.309 |
+| 150 | +0.002 | +1.5% | -0.031 | -7.8% | -0.024 | -17.0% | -0.159 | -21.4% | -0.041 | -17.3% | 0.743 |
+| 200 | -0.014 | -11.8% | -0.093 | -25.5% | -0.047 | -31.3% | -0.205 | -23.5% | -0.078 | -30.5% | 0.189 |
+| 250 | -0.003 | -2.3% | -0.068 | -17.1% | -0.045 | -26.7% | -0.269 | -27.9% | -0.078 | -27.4% | 0.526 |
+| 300 | -0.042 | -29.6% | -0.091 | -21.1% | -0.088 | -50.3% | -0.510 | -55.4% | -0.153 | -52.2% | 0.012 **✱** |
+| 350 | -0.023 | -17.7% | -0.089 | -21.5% | -0.084 | -49.3% | -0.431 | -46.1% | -0.145 | -50.5% | 0.083 |
+| 400 | -0.021 | -17.7% | -0.037 | -9.2% | -0.081 | -48.2% | -0.541 | -57.2% | -0.145 | -50.6% | 0.108 |
+| **syn wins / 7** | **2** | – | **0** | – | **1** | – | **1** | – | **1** | – | |
+
+<details><summary>Per-seed values (5 seeds × 14 configs, incl. tuned thresholds)</summary>
+
+**Scale 100**
+- `real100`: pr-auc [0.1236, 0.1298, 0.1333, 0.1153, 0.1202], macro-f1 [0.2294, 0.2746, 0.4652, 0.4641, 0.4904], precision [0.1266, 0.1391, 0.0, 0.0426, 0.1034], recall [0.9103, 0.9615, 0.0, 0.0256, 0.0769], f1 [0.2222, 0.2431, 0.0, 0.032, 0.0882]
+- `syn100`: pr-auc [0.1318, 0.1214, 0.1348, 0.1501, 0.126], macro-f1 [0.1079, 0.4173, 0.4163, 0.1522, 0.4278], precision [0.1209, 0.094, 0.1436, 0.1256, 0.1127], recall [1.0, 0.3205, 0.6795, 1.0, 0.4103], f1 [0.2158, 0.1453, 0.2371, 0.2232, 0.1768]
+- thresholds — `real100` [0.319, 0.609, 0.652, 0.995, 0.6] · `syn100` [0.243, 0.568, 0.597, 0.555, 0.422]
+
+**Scale 150**
+- `real150`: pr-auc [0.1137, 0.1179, 0.1368, 0.1266, 0.1222], macro-f1 [0.3941, 0.4042, 0.3255, 0.4701, 0.3983], precision [0.1392, 0.1723, 0.1426, 0.0929, 0.1667], recall [0.7051, 0.9872, 0.8974, 0.1667, 0.9487], f1 [0.2326, 0.2933, 0.246, 0.1193, 0.2835]
+- `syn150`: pr-auc [0.1266, 0.1237, 0.1217, 0.1216, 0.1328], macro-f1 [0.377, 0.407, 0.4506, 0.4088, 0.1938], precision [0.1341, 0.1194, 0.1211, 0.0886, 0.1294], recall [0.7051, 0.5128, 0.3974, 0.3077, 0.9872], f1 [0.2254, 0.1937, 0.1856, 0.1375, 0.2288]
+- thresholds — `real150` [0.646, 0.494, 0.601, 0.994, 0.266] · `syn150` [0.226, 0.722, 0.544, 0.682, 0.035]
+
+**Scale 200**
+- `real200`: pr-auc [0.1124, 0.1427, 0.1183, 0.1186, 0.1212], macro-f1 [0.4086, 0.4092, 0.3841, 0.4025, 0.2119], precision [0.1749, 0.1556, 0.1269, 0.1667, 0.1318], recall [1.0, 0.8077, 0.6282, 0.9359, 0.9872], f1 [0.2977, 0.2609, 0.2112, 0.2829, 0.2326]
+- `syn200`: pr-auc [0.122, 0.1212, 0.0918, 0.1227, 0.0828], macro-f1 [0.2629, 0.3285, 0.3276, 0.1079, 0.3268], precision [0.1371, 0.1264, 0.0812, 0.1209, 0.0534], recall [0.9615, 0.7436, 0.3974, 1.0, 0.2308], f1 [0.24, 0.216, 0.1348, 0.2158, 0.0867]
+- thresholds — `real200` [0.737, 0.768, 0.879, 0.515, 0.134] · `syn200` [0.278, 0.531, 0.08, 0.135, 0.234]
+
+**Scale 250**
+- `real250`: pr-auc [0.1158, 0.1214, 0.124, 0.12, 0.1186], macro-f1 [0.4035, 0.4082, 0.3607, 0.4064, 0.4029], precision [0.1708, 0.1659, 0.1601, 0.1705, 0.1719], recall [0.9744, 0.9103, 0.9872, 0.9615, 0.9872], f1 [0.2906, 0.2806, 0.2755, 0.2896, 0.2928]
+- `syn250`: pr-auc [0.1127, 0.112, 0.1185, 0.1113, 0.1313], macro-f1 [0.4172, 0.3334, 0.3994, 0.3242, 0.168], precision [0.1104, 0.1185, 0.1317, 0.1269, 0.1275], recall [0.4231, 0.6667, 0.6282, 0.7564, 1.0], f1 [0.1751, 0.2012, 0.2178, 0.2173, 0.2261]
+- thresholds — `real250` [0.901, 0.75, 0.916, 0.584, 0.649] · `syn250` [0.999, 0.077, 0.893, 0.963, 0.739]
+
+**Scale 300**
+- `real300`: pr-auc [0.1236, 0.1496, 0.1237, 0.1746, 0.1461], macro-f1 [0.4047, 0.4356, 0.4138, 0.4858, 0.4049], precision [0.1712, 0.1675, 0.1728, 0.189, 0.1737], recall [0.9744, 0.8333, 0.9615, 0.8333, 1.0], f1 [0.2912, 0.279, 0.293, 0.3081, 0.296]
+- `syn300`: pr-auc [0.0946, 0.0928, 0.1123, 0.1225, 0.0828], macro-f1 [0.4563, 0.2445, 0.3934, 0.28, 0.3175], precision [0.0828, 0.0449, 0.1183, 0.121, 0.0672], recall [0.1667, 0.2436, 0.5385, 0.7821, 0.3205], f1 [0.1106, 0.0758, 0.194, 0.2096, 0.1111]
+- thresholds — `real300` [0.697, 0.79, 0.746, 0.985, 0.756] · `syn300` [0.804, 0.038, 0.055, 0.013, 0.293]
+
+**Scale 350**
+- `real350`: pr-auc [0.129, 0.1327, 0.1267, 0.1247, 0.1445], macro-f1 [0.4064, 0.4061, 0.4389, 0.4097, 0.4049], precision [0.1705, 0.1741, 0.1579, 0.1727, 0.1737], recall [0.9615, 1.0, 0.7308, 0.9744, 1.0], f1 [0.2896, 0.2966, 0.2597, 0.2934, 0.296]
+- `syn350`: pr-auc [0.0781, 0.13, 0.1133, 0.1194, 0.1004], macro-f1 [0.3027, 0.2806, 0.2488, 0.3295, 0.4606], precision [0.0378, 0.1282, 0.1186, 0.1191, 0.027], recall [0.1667, 0.8462, 0.8077, 0.6795, 0.0128], f1 [0.0616, 0.2226, 0.2069, 0.2027, 0.0174]
+- thresholds — `real350` [0.897, 0.869, 0.876, 0.248, 0.711] · `syn350` [0.445, 0.003, 0.045, 0.011, 0.432]
+
+**Scale 400**
+- `real400`: pr-auc [0.1264, 0.1186, 0.1241, 0.1198, 0.1171], macro-f1 [0.4175, 0.3992, 0.4037, 0.4015, 0.4045], precision [0.174, 0.1644, 0.167, 0.1689, 0.1686], recall [0.9615, 0.9231, 0.9359, 0.9615, 0.9487], f1 [0.2947, 0.2791, 0.2835, 0.2874, 0.2863]
+- `syn400`: pr-auc [0.0836, 0.1236, 0.0842, 0.1218, 0.0859], macro-f1 [0.4254, 0.3662, 0.3294, 0.3108, 0.4085], precision [0.0663, 0.1235, 0.0562, 0.1284, 0.0628], recall [0.1667, 0.641, 0.2436, 0.7949, 0.1795], f1 [0.0949, 0.207, 0.0913, 0.221, 0.093]
+- thresholds — `real400` [0.719, 0.904, 0.847, 0.239, 0.962] · `syn400` [0.452, 0.541, 0.113, 0.029, 0.993]
+</details>
+
+**Inference.**
+- **Nothing beats turn-counting. 0 of 14 configs clear the position probe**, and 0 of 14 clear the
+  majority baseline's macro-F1 (0.468). The best config, `real300` at PR-AUC 0.143, is still 0.007
+  *below* the probe; six configs sit below the 0.121 no-skill floor outright (`syn400` 0.100,
+  `syn300` 0.101). Without the probe, `real300` at 0.143 against a 0.121 floor would have read as a
+  modest positive — it is not.
+- **This is Exp 6's V2 finding, reproduced at scale under a matched design.** Exp 6 measured naive
+  full context at 0.309 against a 0.338 probe and concluded "keeping full context hurts; keep V1
+  (jitter)". Exp 18 gets the same verdict on seven scales, five seeds, a leakage-free test and
+  proper real-vs-synthetic matching. Full context **without positional de-confounding learns less
+  than counting turns** — and `convert_data.py`'s jitter, the only mechanism the project ever had
+  for breaking that confound, is banned from this line of work.
+- **0.150 is a conservative ceiling; the real turn-counting ceiling is much higher.** The test's
+  positive rate by depth is non-monotone — 1 turn 0%, **2 turns 30%**, 3 turns 9%, 4 turns 0% — so a
+  *linear* probe cannot exploit it. Fitting one-hot depth instead gives 0.167, and an oracle that
+  ranks by each tier's own test positive rate reaches **0.278**. So a classifier knowing *only* the
+  turn count, and nothing about language, beats every ModernBERT here by a wide margin.
+- **Synthetic's Exp 17 advantage reverses.** Synthetic won PR-AUC 6/7 in Exp 17; here it wins
+  **2/7**, and real wins scale 300 significantly (p=0.012). Exp 17's scale-250 step change (synthetic
+  jumping to ~0.21 and holding) does **not** reappear — synthetic instead *declines* with scale,
+  0.133 → 0.100. Since the training rows are identical to Exp 17, the reversal is caused by the
+  serialization. The likely mechanism is the parked depth confound: synthetic's turn 3 is
+  **678/678 positive** while real's deeper turns are *less* ambiguous (1 prior turn 49% vs 2 prior
+  turns 28%), so once the model can see depth, synthetic's training signal points the wrong way for
+  this test.
+- **Real "wins" by over-firing, again.** `real250`-`real400` reach recall 0.92-0.96 with precision
+  stuck at ~0.17 against a 0.121 base rate. The same balance pathology as every earlier experiment;
+  it is not evidence that real content is better.
+
+**On the probe's identical value — verified, not a bug.** Each source's probe reads the same value
+(4-6 decimal places) at all 7 scales and all 5 seeds, despite being fitted on genuinely different
+training data every time. Checked directly against the data files, offline, seed by seed at scale
+400: `n_train` for real ranges 622-629 across the 5 seeds and the 5 resulting training sets have 5
+distinct fingerprints (no two seeds sample the same dialogues); the fitted coefficients differ
+correspondingly (real `[USR]` coefficient 2.90-2.96 across seeds; syn 0.83-0.95); and the per-tier
+predicted probabilities are not bit-identical either (real's 2-prior-turn tier ranges 0.789-0.808
+across seeds). Fitting is genuinely re-run every time, on genuinely different data.
+
+What *is* invariant: the test set has only **4 distinct feature vectors** (`[#ASST, #USR]` only
+takes the 4 values that occur in the data), and for every seed and scale the fitted model ranks
+those 4 tiers in the **same monotone order** — real's order never flips, syn's never flips. PR-AUC
+depends only on rank order (with ties resolved by group), so once the ordering is fixed the value is
+a function of the test labels alone, not of the exact fit — hence identical PR-AUC despite different
+coefficients. Precision/recall/F1 collapse the same way: the tuned threshold moves seed to seed
+(real: 0.789-0.808) but always lands in the same gap between two tiers' probabilities (~0.80 vs
+~0.999 for real), so every seed produces the identical binary prediction on all 645 test rows. Real's
+coefficients run ~3x synthetic's, and probe precision/recall are 0.174/1.000 for real vs 0.071/0.231
+for syn — two genuinely different fitted models that happen to agree on ranking. Treat each source's
+probe as one fixed ceiling per source, not a per-scale measurement — but not because it was only
+fitted once.
+
+**What more.** Full context is not viable on this data without addressing the depth confound, which
+is the one thing `FULLCTX_CHALLENGES.md` parked by decision. Three options, none free: reinstate a
+jitter-equivalent (built fresh, since `convert_data.py` is banned); rebalance depth by construction
+so turn count carries no signal; or accept question-only as the working input mode and record
+full context as a closed negative. Given Exp 6, Exp 7 and now Exp 18 all reach the same verdict by
+different routes, the third is the honest default. `result_exp_18_probs.json` holds per-example test
+probabilities for all 70 runs if anyone wants to interrogate this further without retraining.
+
+---
+
+## Experiment 19 — Question-only, ALL-STORIES test (kernel `qonly-matched` v3)
+*(Same spec as Exp 17. New builder `build_qonly_test_all.py` (Exp 17's `build_qonly_test.py` left
+untouched). 14 configs × 5 seeds = 70 trainings, 3.10h, zero errors, every invariant assert
+passed.)*
+
+**Goal.** Exp 17 restricted the test to pool A (the 82 non-temporal ambiguity-marked stories). This
+repeats Exp 17's exact recipe over the **entirety of `coqa_abg_test.json`** — all 500 stories,
+temporal-marked and never-ambiguous ones included — to see whether the Exp 17 finding holds once
+the test is not curated down to a story subset. **Training, val and all matched-sampling machinery
+are byte-identical to Exp 17** — only the test file changes.
+
+**Setup.** Test built from all 500 stories: 1,055 entries → quality filter (10 `unknown_answer`,
+8 `single_branch`) → 1,037 kept → 2,726 raw rows (1,457 history + 1,037 target + 232 `clr_ans`)
+→ Max-collapsed on `(story_id, question_text)`, 631 rows collapsed, 42 conflicts resolved →
+**2,095 examples, 100 positive, 4.77%, 495 stories**. Compare Exp 17's 522/75/14.4%/78 — roughly
+4× the examples, similar positive count, spread over a much larger negative pool.
+
+| Row | stories | n_train | n_val | PR-AUC | macro-F1 | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|---|---|
+| **majority (0)** | – | – | – | 0.048 | **0.488** | 0.000 | 0.000 | 0.000 |
+| **real100** | 82 | 165 | 42 | 0.046±0.006 | 0.351±0.158 | 0.038±0.022 | 0.442±0.370 | 0.068±0.039 |
+| **syn100** | 82 | 189 | 156 | 0.054±0.004 | 0.219±0.149 | 0.050±0.005 | 0.762±0.257 | 0.092±0.006 |
+| **real150** | 126 | 250 | 76 | 0.047±0.007 | **0.400±0.077** | 0.049±0.009 | 0.418±0.179 | 0.087±0.015 |
+| **syn150** | 126 | 286 | 192 | 0.054±0.009 | 0.150±0.065 | 0.047±0.003 | **0.868±0.125** | 0.089±0.006 |
+| **real200** | 167 | 332 | 99 | 0.055±0.007 | 0.399±0.173 | 0.046±0.009 | 0.320±0.368 | 0.073±0.016 |
+| **syn200** | 167 | 377 | 232 | 0.059±0.008 | 0.194±0.177 | 0.051±0.005 | 0.818±0.242 | 0.096±0.006 |
+| **real250** | 209 | 417 | 124 | 0.047±0.010 | 0.267±0.133 | 0.051±0.013 | 0.688±0.192 | 0.094±0.018 |
+| **syn250** | 209 | 471 | 284 | 0.069±0.019 | 0.290±0.149 | 0.058±0.009 | 0.772±0.198 | 0.107±0.014 |
+| **real300** | 250 | 499 | 146 | 0.047±0.003 | 0.321±0.171 | 0.049±0.005 | 0.522±0.354 | 0.084±0.006 |
+| **syn300** | 250 | 568 | 308 | 0.063±0.012 | 0.289±0.112 | 0.057±0.006 | 0.786±0.095 | 0.106±0.010 |
+| **real350** | 282 | 563 | 163 | 0.056±0.011 | 0.294±0.163 | 0.049±0.009 | 0.624±0.251 | 0.091±0.015 |
+| **syn350** | 282 | 645 | 346 | 0.063±0.018 | 0.355±0.052 | 0.058±0.006 | 0.678±0.060 | 0.107±0.010 |
+| **real400** | 312 | 624 | 187 | 0.056±0.008 | 0.266±0.158 | 0.046±0.007 | 0.654±0.391 | 0.080±0.028 |
+| **syn400** | 312 | 720 | 374 | **0.082±0.005** | 0.353±0.071 | **0.059±0.004** | 0.694±0.127 | **0.109±0.006** |
+
+**Synthetic minus real, per scale** (PR-AUC paired across the 5 shared seeds; %Δ = signed `(syn - real) / real`):
+
+| Scale | PR-AUC Δ | PR-AUC %Δ | macro-F1 Δ | macro-F1 %Δ | Precision Δ | Precision %Δ | Recall Δ | Recall %Δ | F1 Δ | F1 %Δ | PR-AUC paired p |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 100 | +0.009 | +19.5% | -0.133 | -37.8% | +0.012 | +30.6% | +0.320 | +72.4% | +0.024 | +34.9% | 0.122 |
+| 150 | +0.007 | +14.1% | -0.249 | -62.4% | -0.002 | -4.1% | +0.450 | +107.7% | +0.003 | +3.2% | 0.239 |
+| 200 | +0.005 | +8.4% | -0.206 | -51.5% | +0.005 | +11.3% | +0.498 | +155.6% | +0.023 | +31.0% | 0.415 |
+| 250 | +0.022 | +46.7% | +0.024 | +8.9% | +0.007 | +13.0% | +0.084 | +12.2% | +0.013 | +13.9% | 0.098 |
+| 300 | +0.016 | +33.8% | -0.032 | -9.9% | +0.008 | +15.7% | +0.264 | +50.6% | +0.022 | +26.3% | 0.067 |
+| 350 | +0.007 | +12.1% | +0.061 | +20.7% | +0.009 | +17.8% | +0.054 | +8.7% | +0.016 | +18.1% | 0.545 |
+| 400 | +0.025 | +45.3% | +0.086 | +32.4% | +0.013 | +29.4% | +0.040 | +6.1% | +0.029 | +36.5% | 0.000 **✱** |
+| **syn wins / 7** | **7** | – | **3** | – | **6** | – | **7** | – | **7** | – | |
+
+<details><summary>Per-seed values (5 seeds x 14 configs, incl. tuned thresholds)</summary>
+
+**Scale 100**
+- `real100`: pr-auc [0.0503, 0.054, 0.0406, 0.041, 0.0424], macro-f1 [0.4816, 0.314, 0.3721, 0.1011, 0.4878], precision [0.0534, 0.0512, 0.0393, 0.0472, 0.0], recall [0.21, 0.68, 0.39, 0.93, 0.0], f1 [0.0852, 0.0953, 0.0714, 0.0899, 0.0]
+- `syn100`: pr-auc [0.0554, 0.0469, 0.0561, 0.0585, 0.0555], macro-f1 [0.1301, 0.2543, 0.4617, 0.0868, 0.1603], precision [0.0488, 0.0448, 0.0591, 0.0488, 0.0478], recall [0.93, 0.68, 0.35, 0.98, 0.87], f1 [0.0928, 0.0841, 0.1012, 0.0929, 0.0906]
+- thresholds — `real100` [0.461, 0.773, 0.325, 0.224, 0.851] · `syn100` [0.327, 0.515, 0.693, 0.522, 0.278]
+
+**Scale 150**
+- `real150`: pr-auc [0.0482, 0.0471, 0.058, 0.0409, 0.0427], macro-f1 [0.3062, 0.4685, 0.4434, 0.3256, 0.4539], precision [0.0478, 0.0515, 0.0631, 0.0417, 0.042], recall [0.64, 0.25, 0.47, 0.51, 0.22], f1 [0.089, 0.0855, 0.1112, 0.0771, 0.0705]
+- `syn150`: pr-auc [0.0489, 0.0514, 0.0574, 0.0443, 0.0686], macro-f1 [0.1226, 0.2422, 0.1918, 0.1129, 0.0825], precision [0.0489, 0.0427, 0.0494, 0.0465, 0.0486], recall [0.94, 0.66, 0.86, 0.9, 0.98], f1 [0.0929, 0.0801, 0.0935, 0.0884, 0.0925]
+- thresholds — `real150` [0.475, 0.677, 0.429, 0.321, 0.622] · `syn150` [0.464, 0.484, 0.5, 0.447, 0.605]
+
+**Scale 200**
+- `real200`: pr-auc [0.0569, 0.05, 0.0531, 0.0651, 0.0478], macro-f1 [0.4525, 0.5017, 0.485, 0.0921, 0.4637], precision [0.0427, 0.0536, 0.0529, 0.0486, 0.0317], recall [0.23, 0.09, 0.19, 0.97, 0.12], f1 [0.072, 0.0672, 0.0828, 0.0926, 0.0501]
+- `syn200`: pr-auc [0.0682, 0.0547, 0.0495, 0.0563, 0.067], macro-f1 [0.4211, 0.0508, 0.3489, 0.0656, 0.081], precision [0.0595, 0.048, 0.0511, 0.0482, 0.0489], recall [0.51, 1.0, 0.6, 0.99, 0.99], f1 [0.1066, 0.0915, 0.0941, 0.0919, 0.0933]
+- thresholds — `real200` [0.684, 0.411, 0.76, 0.313, 0.532] · `syn200` [0.382, 0.371, 0.63, 0.383, 0.461]
+
+**Scale 250**
+- `real250`: pr-auc [0.0519, 0.0461, 0.0382, 0.0388, 0.0614], macro-f1 [0.2072, 0.3001, 0.1379, 0.2077, 0.4805], precision [0.0516, 0.0433, 0.044, 0.0449, 0.0733], recall [0.88, 0.58, 0.82, 0.75, 0.41], f1 [0.0975, 0.0807, 0.0835, 0.0847, 0.1244]
+- `syn250`: pr-auc [0.0896, 0.0467, 0.0646, 0.0881, 0.0579], macro-f1 [0.2934, 0.057, 0.4121, 0.4257, 0.2642], precision [0.0575, 0.0478, 0.0556, 0.0721, 0.0574], recall [0.83, 0.99, 0.49, 0.66, 0.89], f1 [0.1075, 0.0912, 0.0998, 0.1299, 0.1079]
+- thresholds — `real250` [0.404, 0.477, 0.475, 0.37, 0.551] · `syn250` [0.776, 0.282, 0.933, 0.924, 0.855]
+
+**Scale 300**
+- `real300`: pr-auc [0.045, 0.0447, 0.0505, 0.0502, 0.0449], macro-f1 [0.2519, 0.5021, 0.4786, 0.2805, 0.0907], precision [0.044, 0.0586, 0.0479, 0.0474, 0.0476], recall [0.67, 0.13, 0.18, 0.68, 0.95], f1 [0.0827, 0.0807, 0.0756, 0.0885, 0.0907]
+- `syn300`: pr-auc [0.076, 0.0539, 0.0602, 0.0493, 0.0755], macro-f1 [0.3141, 0.0968, 0.3134, 0.3338, 0.387], precision [0.0579, 0.047, 0.059, 0.0559, 0.0642], recall [0.79, 0.93, 0.81, 0.71, 0.69], f1 [0.1078, 0.0895, 0.1099, 0.1036, 0.1175]
+- thresholds — `real300` [0.463, 0.376, 0.563, 0.488, 0.493] · `syn300` [0.707, 0.445, 0.848, 0.656, 0.981]
+
+**Scale 350**
+- `real350`: pr-auc [0.0496, 0.0615, 0.0649, 0.0408, 0.0653], macro-f1 [0.2048, 0.4091, 0.4205, 0.387, 0.0482], precision [0.0442, 0.0548, 0.0609, 0.0393, 0.0478], recall [0.74, 0.49, 0.53, 0.36, 1.0], f1 [0.0834, 0.0986, 0.1093, 0.0709, 0.0913]
+- `syn350`: pr-auc [0.0937, 0.0583, 0.0492, 0.0514, 0.0633], macro-f1 [0.3972, 0.339, 0.28, 0.347, 0.4096], precision [0.0659, 0.0567, 0.0514, 0.0547, 0.0626], recall [0.68, 0.71, 0.75, 0.66, 0.59], f1 [0.1201, 0.105, 0.0962, 0.1011, 0.1131]
+- thresholds — `real350` [0.542, 0.469, 0.361, 0.427, 0.463] · `syn350` [0.687, 0.824, 0.527, 0.789, 0.897]
+
+**Scale 400**
+- `real400`: pr-auc [0.0518, 0.0479, 0.0597, 0.0682, 0.0541], macro-f1 [0.3275, 0.4932, 0.2569, 0.1808, 0.0736], precision [0.044, 0.0341, 0.0501, 0.0521, 0.049], recall [0.54, 0.03, 0.77, 0.93, 1.0], f1 [0.0813, 0.0319, 0.0941, 0.0987, 0.0935]
+- `syn400`: pr-auc [0.0795, 0.0765, 0.0884, 0.0854, 0.079], macro-f1 [0.4233, 0.3591, 0.399, 0.2376, 0.3447], precision [0.0648, 0.0613, 0.0585, 0.0537, 0.0588], recall [0.57, 0.73, 0.57, 0.87, 0.73], f1 [0.1163, 0.1131, 0.1061, 0.1012, 0.1089]
+- thresholds — `real400` [0.447, 0.62, 0.484, 0.329, 0.657] · `syn400` [0.965, 0.966, 0.907, 0.526, 0.973]
+
+</details>
+
+**Inference.**
+- **Synthetic wins clearly and consistently: PR-AUC 7/7, recall 7/7, F1 7/7, precision 6/7.** Real
+  only wins macro-F1, and even there just 4/7. `syn400` is the standout config — best PR-AUC
+  (0.082, **1.72× the 0.048 floor**), best precision, best F1.
+- **Real repeatedly fails to clear its own test's floor.** `real100` (0.046), `real150` (0.047),
+  `real250` (0.047) and `real300` (0.047) all sit **at or below** the 0.048 majority-PR-AUC floor —
+  a model trained on real data at those scales ranks ambiguous turns no better than a constant
+  predictor. Every synthetic config clears the floor at every scale.
+- **The majority-class macro-F1 baseline is unusually strong here (0.488), and it is the imbalance
+  itself that makes it strong.** At 4.8% positive, always predicting 0 already scores near-perfect
+  on the dominant class, and macro-F1 averages that with the (zero) positive-class score. **0 of 14
+  trained configs clear it** — worse than Exp 17's 13/14 miss, against a *higher* bar. This is a
+  property of the metric under extreme imbalance, not evidence the models regressed.
+- **No scale-250 step change.** Exp 17's synthetic PR-AUC jumped to ~0.21 at scale 250 and held.
+  Here synthetic climbs steadily — 0.054, 0.054, 0.059, 0.069, 0.063, 0.063, 0.082 — peaking at
+  the last scale rather than stepping early. Different test, different curve shape; the step was
+  not a general property of synthetic training.
+- **Absolute PR-AUC is not comparable to Exp 17.** The floor moved from 0.144 to 0.048, so 0.082
+  here and 0.213 there are not on the same scale — only the within-test comparisons (syn vs real,
+  vs that test's own floor) carry over.
+
+**What more.** As with Exp 17, `result_exp_19_probs.json` holds per-example test probabilities for
+all 70 runs, enabling paired significance tests and bootstrap CIs without retraining.
+
+---
+
+## Experiment 20 — FULL CONTEXT, ALL-STORIES test (kernel `fullctx-matched` v2)
+*(Same spec as Exp 18. New builder `build_fullctx_test_all.py` (Exp 18's `build_fullctx_test.py`
+left untouched). 14 configs × 5 seeds = 70 trainings, 3.40h, zero errors, every invariant assert
+passed.)*
+
+**Goal.** The full-context counterpart to Exp 19 — same all-500-stories test universe, full-context
+serialization instead of question-only. Checks whether Exp 18's "full context loses to
+turn-counting" verdict, and the syn-vs-real reversal relative to question-only, replicate on a test
+set built independently of pool A. **Training, val and matched sampling are byte-identical to
+Exp 18.**
+
+**Setup.** Same 1,037 kept entries as Exp 19, same 2,726 raw rows, full-context serialization (no
+Max; dedup on `(story_id, input_text)` with annotation-wins). Only 52 of the 2,726 rows collide
+(vs Exp 19's 631 under question-only), 3 resolved by annotation → **2,674 examples, 105 positive,
+3.93%, 495 stories** (1,037 annotated, 1,637 assumed by origin). Compare Exp 18's 645/78/12.1%.
+`MAX_LENGTH` stayed 1024. Position probe reinstated, same per-run fit-and-freeze treatment as
+Exp 18. Test depth x label: 1 turn 0%, 2 turns 8%, 3 turns 5%, 4 turns 0%.
+
+Both probes are fixed values (see footnote below for why) -- one fitted on real turn-counts, one on synthetic -- so each is listed once rather than repeated per scale.
+
+| Row | stories | n_train | PR-AUC | macro-F1 | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|---|
+| **majority (0)** | – | – | 0.039 | **0.490** | 0.000 | 0.000 | 0.000 |
+| **real position probe** | – | – | *0.058* | *0.342* | *0.063* | *1.000* | *0.119* |
+| **syn position probe** | – | – | *0.058* | *0.461* | *0.043* | *0.267* | *0.074* |
+| **real100** | 82 | 165 | 0.056±0.007 | **0.421±0.086** | 0.054±0.006 | 0.501±0.344 | 0.092±0.014 |
+| **syn100** | 82 | 189 | 0.057±0.005 | 0.280±0.150 | 0.049±0.006 | 0.798±0.221 | 0.091±0.010 |
+| **real150** | 126 | 250 | 0.055±0.006 | 0.342±0.054 | 0.058±0.006 | 0.884±0.096 | 0.109±0.010 |
+| **syn150** | 126 | 286 | 0.053±0.004 | 0.328±0.125 | 0.046±0.003 | 0.646±0.290 | 0.084±0.008 |
+| **real200** | 167 | 332 | 0.056±0.004 | 0.340±0.058 | 0.059±0.005 | 0.905±0.129 | 0.111±0.010 |
+| **syn200** | 167 | 377 | 0.043±0.009 | 0.360±0.089 | 0.039±0.009 | 0.497±0.274 | 0.071±0.018 |
+| **real250** | 209 | 417 | 0.056±0.002 | 0.346±0.016 | 0.061±0.002 | **0.933±0.050** | 0.114±0.003 |
+| **syn250** | 209 | 471 | 0.054±0.008 | 0.345±0.086 | 0.039±0.016 | 0.591±0.332 | 0.072±0.033 |
+| **real300** | 250 | 499 | 0.057±0.003 | 0.387±0.029 | 0.062±0.002 | 0.817±0.094 | 0.116±0.003 |
+| **syn300** | 250 | 568 | 0.050±0.008 | 0.333±0.113 | 0.042±0.007 | 0.592±0.281 | 0.078±0.015 |
+| **real350** | 282 | 563 | **0.060±0.006** | 0.376±0.024 | 0.063±0.003 | 0.867±0.085 | 0.117±0.005 |
+| **syn350** | 282 | 645 | 0.041±0.007 | 0.380±0.097 | 0.033±0.011 | 0.379±0.297 | 0.059±0.022 |
+| **real400** | 312 | 624 | 0.060±0.007 | 0.363±0.018 | **0.063±0.001** | 0.924±0.066 | **0.118±0.003** |
+| **syn400** | 312 | 720 | 0.045±0.012 | 0.370±0.040 | 0.039±0.016 | 0.480±0.182 | 0.072±0.028 |
+
+**Synthetic minus real, per scale** (PR-AUC paired across the 5 shared seeds; %Δ = signed `(syn - real) / real`):
+
+| Scale | PR-AUC Δ | PR-AUC %Δ | macro-F1 Δ | macro-F1 %Δ | Precision Δ | Precision %Δ | Recall Δ | Recall %Δ | F1 Δ | F1 %Δ | PR-AUC paired p |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 100 | +0.001 | +1.8% | -0.141 | -33.5% | -0.005 | -9.6% | +0.297 | +59.3% | -0.001 | -1.2% | 0.837 |
+| 150 | -0.002 | -3.1% | -0.015 | -4.3% | -0.012 | -21.4% | -0.238 | -26.9% | -0.026 | -23.7% | 0.685 |
+| 200 | -0.012 | -22.3% | +0.021 | +6.1% | -0.020 | -34.6% | -0.408 | -45.1% | -0.040 | -35.9% | 0.013 **✱** |
+| 250 | -0.002 | -4.1% | -0.002 | -0.5% | -0.022 | -36.1% | -0.343 | -36.7% | -0.042 | -37.1% | 0.636 |
+| 300 | -0.007 | -12.4% | -0.054 | -13.9% | -0.020 | -32.5% | -0.225 | -27.5% | -0.038 | -33.0% | 0.093 |
+| 350 | -0.019 | -32.0% | +0.003 | +0.9% | -0.029 | -46.7% | -0.488 | -56.3% | -0.058 | -49.5% | 0.023 **✱** |
+| 400 | -0.015 | -24.7% | +0.007 | +1.8% | -0.024 | -37.9% | -0.444 | -48.0% | -0.046 | -38.7% | 0.003 **✱** |
+| **syn wins / 7** | **1** | – | **3** | – | **0** | – | **1** | – | **0** | – | |
+
+<details><summary>Per-seed values (5 seeds x 14 configs, incl. tuned thresholds)</summary>
+
+**Scale 100**
+- `real100`: pr-auc [0.0501, 0.0639, 0.0477, 0.0581, 0.0599], macro-f1 [0.4649, 0.295, 0.5098, 0.3727, 0.4626], precision [0.0474, 0.0512, 0.0586, 0.0608, 0.0517], recall [0.2952, 0.8857, 0.1238, 0.8476, 0.3524], f1 [0.0817, 0.0968, 0.0795, 0.1134, 0.0901]
+- `syn100`: pr-auc [0.0544, 0.0568, 0.0646, 0.0569, 0.052], macro-f1 [0.0378, 0.4385, 0.2841, 0.3551, 0.2853], precision [0.0393, 0.0497, 0.0513, 0.0541, 0.0492], recall [1.0, 0.4286, 0.9143, 0.781, 0.8667], f1 [0.0756, 0.0891, 0.0972, 0.1012, 0.0931]
+- thresholds — `real100` [0.527, 0.731, 0.55, 0.59, 0.625] · `syn100` [0.159, 0.955, 0.506, 0.172, 0.117]
+
+**Scale 150**
+- `real150`: pr-auc [0.0528, 0.0499, 0.0655, 0.0522, 0.0547], macro-f1 [0.3854, 0.3923, 0.2578, 0.3322, 0.3438], precision [0.0618, 0.0595, 0.0487, 0.0593, 0.0625], recall [0.819, 0.7524, 0.9143, 0.9524, 0.981], f1 [0.1149, 0.1103, 0.0924, 0.1117, 0.1176]
+- `syn150`: pr-auc [0.0579, 0.0534, 0.0488, 0.0553, 0.0509], macro-f1 [0.1388, 0.3372, 0.3307, 0.3394, 0.4913], precision [0.0415, 0.0452, 0.0484, 0.0481, 0.0464], recall [0.9429, 0.6667, 0.7429, 0.7143, 0.1619], f1 [0.0795, 0.0846, 0.0909, 0.0901, 0.0722]
+- thresholds — `real150` [0.969, 0.973, 0.437, 0.144, 0.111] · `syn150` [0.055, 0.049, 0.474, 0.115, 0.971]
+
+**Scale 200**
+- `real200`: pr-auc [0.0567, 0.0577, 0.0597, 0.0532, 0.0504], macro-f1 [0.4009, 0.2431, 0.353, 0.3453, 0.3571], precision [0.0569, 0.0503, 0.0627, 0.0623, 0.0629], recall [0.6762, 0.981, 0.9524, 0.9714, 0.9429], f1 [0.105, 0.0957, 0.1176, 0.1171, 0.1179]
+- `syn200`: pr-auc [0.0546, 0.0479, 0.0435, 0.0367, 0.0331], macro-f1 [0.3987, 0.4465, 0.2374, 0.2973, 0.4227], precision [0.0505, 0.0323, 0.0439, 0.038, 0.0284], recall [0.581, 0.2095, 0.8476, 0.619, 0.2286], f1 [0.0928, 0.0559, 0.0834, 0.0716, 0.0505]
+- thresholds — `real200` [0.587, 0.125, 0.693, 0.358, 0.441] · `syn200` [0.892, 0.771, 0.054, 0.009, 0.208]
+
+**Scale 250**
+- `real250`: pr-auc [0.0558, 0.0554, 0.0553, 0.0562, 0.0594], macro-f1 [0.3451, 0.3721, 0.3305, 0.3493, 0.3355], precision [0.0618, 0.0612, 0.0581, 0.0606, 0.0617], recall [0.9619, 0.8571, 0.9333, 0.9238, 0.9905], f1 [0.1162, 0.1142, 0.1094, 0.1137, 0.1161]
+- `syn250`: pr-auc [0.0585, 0.0573, 0.0636, 0.049, 0.0423], macro-f1 [0.3283, 0.2406, 0.3485, 0.3272, 0.4784], precision [0.0501, 0.0441, 0.0489, 0.0402, 0.0107], recall [0.781, 0.8476, 0.7048, 0.6, 0.019], f1 [0.0941, 0.0839, 0.0914, 0.0753, 0.0137]
+- thresholds — `real250` [0.85, 0.173, 0.531, 0.971, 0.506] · `syn250` [0.886, 0.77, 0.143, 0.014, 0.972]
+
+**Scale 300**
+- `real300`: pr-auc [0.0562, 0.0557, 0.0551, 0.0625, 0.0558], macro-f1 [0.392, 0.3828, 0.4203, 0.4006, 0.3407], precision [0.06, 0.0623, 0.0651, 0.063, 0.0616], recall [0.7619, 0.8381, 0.7333, 0.781, 0.9714], f1 [0.1112, 0.1159, 0.1197, 0.1166, 0.1158]
+- `syn300`: pr-auc [0.0565, 0.0504, 0.0506, 0.0557, 0.0368], macro-f1 [0.3617, 0.4656, 0.3147, 0.1558, 0.3693], precision [0.0536, 0.0388, 0.0419, 0.0417, 0.0345], recall [0.7524, 0.2095, 0.6571, 0.9238, 0.419], f1 [0.1001, 0.0655, 0.0787, 0.0797, 0.0638]
+- thresholds — `real300` [0.982, 0.672, 0.918, 0.461, 0.65] · `syn300` [0.619, 0.97, 0.001, 0.064, 0.093]
+
+**Scale 350**
+- `real350`: pr-auc [0.0583, 0.0579, 0.0636, 0.053, 0.0686], macro-f1 [0.4141, 0.362, 0.3702, 0.3837, 0.3511], precision [0.0652, 0.0618, 0.0658, 0.0598, 0.0609], recall [0.7619, 0.9048, 0.9524, 0.7905, 0.9238], f1 [0.1201, 0.1157, 0.1231, 0.1113, 0.1143]
+- `syn350`: pr-auc [0.0339, 0.0469, 0.0422, 0.0486, 0.0335], macro-f1 [0.4709, 0.3147, 0.4813, 0.2584, 0.3723], precision [0.0421, 0.0388, 0.021, 0.0421, 0.0232], recall [0.219, 0.6, 0.0476, 0.7714, 0.2571], f1 [0.0707, 0.0728, 0.0292, 0.0798, 0.0426]
+- thresholds — `real350` [0.971, 0.714, 0.684, 0.617, 0.86] · `syn350` [0.813, 0.021, 0.84, 0.925, 0.042]
+
+**Scale 400**
+- `real400`: pr-auc [0.0693, 0.0624, 0.0532, 0.0602, 0.0526], macro-f1 [0.3605, 0.3525, 0.3939, 0.3606, 0.3492], precision [0.0635, 0.0649, 0.0636, 0.0621, 0.0615], recall [0.9429, 1.0, 0.819, 0.9143, 0.9429], f1 [0.119, 0.122, 0.1181, 0.1162, 0.1155]
+- `syn400`: pr-auc [0.0621, 0.0473, 0.032, 0.0479, 0.0352], macro-f1 [0.4358, 0.3675, 0.3685, 0.3289, 0.3492], precision [0.0605, 0.0429, 0.0213, 0.0446, 0.0269], recall [0.5905, 0.5524, 0.2381, 0.6762, 0.3429], f1 [0.1098, 0.0796, 0.0391, 0.0837, 0.0499]
+- thresholds — `real400` [0.949, 0.77, 0.94, 0.339, 0.686] · `syn400` [0.989, 0.163, 0.086, 0.043, 0.373]
+
+</details>
+
+**Inference.**
+- **Confirms Exp 18: full context does not clear turn-counting.** Only **2 of 14 configs**
+  (`real350` 0.060, `real400` 0.060) edge past their source's own position probe (real: 0.058), and
+  only by about 3%. **All 7 synthetic configs stay below their own probe** (0.058), same as every
+  real config at scales 100-300. 0 of 14 configs clear the majority macro-F1 baseline (0.490).
+- **The probe again collapses to one fixed value per source** (real 0.058/0.342/0.063/1.000/0.119;
+  syn 0.058/0.461/0.043/0.267/0.074, identical at 4 decimal places across all 7 scales and 5 seeds).
+  Same structural cause verified for Exp 18: the test has only 4 distinct `[#ASST,#USR]` depth
+  tiers, and every training draw — real or synthetic, any scale — ranks those 4 tiers in the same
+  monotone order, so PR-AUC (rank-dependent only) and the threshold-gapped binary metrics land on
+  the same value despite genuinely different fitted coefficients each time.
+- **The q-only/full-context reversal now replicates on a second, independent test set.** Exp 17
+  (q-only, pool A): synthetic won PR-AUC 6/7. Exp 18 (full-context, pool A): synthetic won 2/7. Exp
+  19 (q-only, all stories): synthetic won 7/7. Exp 20 (full-context, all stories): synthetic wins
+  only **1/7** (a +0.001 tie at scale 100), and **loses significantly at 3 scales** (200, 350, 400,
+  all p<0.05, real ahead each time). Real also wins precision 7/7 and F1 7/7 here. The flip is no
+  longer a pool-A artefact — it holds under both test constructions tried so far.
+- **Real "wins" narrowly, not by over-firing this time.** Unlike the pool-A over-firing pattern
+  (Exp 11-17), real's recall here (0.82-0.93) is closer to synthetic's (0.38-0.80) than the
+  extreme splits seen before, and real's precision is *also* higher at every scale. This looks like
+  a genuine, if small, ranking edge for real under full context on this test — not a
+  balance-driven artefact — though absolute PR-AUC (0.041-0.060) is low enough that "genuine edge"
+  should be read cautiously.
+- **Absolute PR-AUC is not comparable to Exp 18** (floor 0.039 here vs 0.121 there), for the same
+  reason as Exp 19 vs Exp 17.
+
+**What more.** `result_exp_20_probs.json` holds per-example test probabilities for all 70 runs.
+With Exp 19 and 20 both in hand, the open question from Exp 18 — does the q-only/full-context
+reversal hold outside pool A — is answered: yes. What is still unresolved is *why*; the parked
+depth-confound hypothesis (synthetic's turn 3 is uniformly positive, real's deeper turns are less
+often ambiguous) remains the leading explanation but has not been directly tested.
+
+---
+
 ## Cross-experiment synthesis (what's robust vs noise)
 
 **Robust across all multi-seed runs:**
@@ -1201,8 +1604,29 @@ agreement with the annotator-of-convenience. Expected PR-AUC cost at this rate i
    **which turns are in the test**, not by the val fix and not by training. Exp 15
    (example-matched, real wins) vs Exp 17 (dialogue-matched + fuller test, synthetic wins) is the
    open disagreement.
+   **Exp 18 adds a third answer and it is input-mode dependent.** With the *same training rows* as
+   Exp 17 but full-context serialization, synthetic wins only **2/7** instead of 6/7 and real takes
+   scale 300 significantly. So the syn-vs-real PR-AUC direction depends on the matching unit
+   (Exp 15 vs 17) **and** on the input representation (Exp 17 vs 18). No headline direction claim is
+   currently supportable; what is robust is the balance/over-firing asymmetry, not the ranking.
+   **Exp 19/20 replicate the Exp 17/18 flip on an independently built test set** (all 500 stories,
+   not pool A): synthetic wins PR-AUC 7/7 under question-only (Exp 19) and only 1/7 under full
+   context (Exp 20, losing significantly at 3 scales). The input-mode dependence is therefore not a
+   pool-A artefact - it holds under two separately constructed tests now.
 3. **V1 (jitter) is the recipe** — naive full context (V2) hurts; matched-depth (V3) recovers to a tie
    but never beats V1; both full-context recipes ≈ position-probe.
+   **Exp 18 is the strongest confirmation yet, and upgrades the claim.** On seven scales, five seeds,
+   a leakage-free 645-example test and a proper matched design, **0 of 14 full-context configs beat
+   the position probe** and 0 beat the majority macro-F1. Best was `real300` at 0.143 vs a probe at
+   0.150 — and the probe is conservative: one-hot depth reaches 0.167 and a depth-only oracle 0.278.
+   Full context without positional de-confounding does not merely underperform, it loses to
+   turn-counting. Since `convert_data.py` (and therefore jitter) is banned from the Exp 16-18 line,
+   **question-only is the only viable input mode for that line of work.**
+   **Exp 20 confirms this on the independent all-stories test**, though slightly less starkly: 2 of
+   14 configs (`real350`, `real400`) edge past their own position probe by ~3%, all 7 synthetic
+   configs stay below theirs. Still no config clears the majority macro-F1 baseline. The verdict
+   stands: full context needs positional de-confounding to be viable, and that mechanism is banned
+   from this line of work.
 4. **Paper-comparison headline** — question-only positive-class **F1 ≈ 0.62–0.65** (synthetic and
    real), reproduced independently across SEVEN scales now: Exp 9 (3 seeds, 100/150), Exp 10
    (5 seeds, 100/150), Exp 11 (5 seeds, 200), Exp 12 (5 seeds, 250/300), Exp 13 (5 seeds, 350/400).
@@ -1328,6 +1752,9 @@ numbers here are sourced from the run log only.
 - Exp 13: Kaggle kernel `…-modernbert` v18 (`TRAIN_SCALES=["350","400"]` trained together in one run,
   8 configs × 5 seeds) → `result_exp_13.*`.
 - Exp 14: Kaggle kernel `clarifigraph-ambiguity-qonly-10seed` v1 (separate notebook
+  `kaggle_qonly/ambiguity_modernbert_qonly.ipynb`; all 7 scales × {synthetic, real} × question-only
+  × 10 seeds = 140 trainings, seed-major, 8.52h) → `result_exp_14.{json,md}` +
+  `result_exp_14_timing.csv`.
 - Exp 15: Kaggle kernel `clarifigraph-ambiguity-volume-matched` v1 (separate notebook
   `kaggle_matched/ambiguity_modernbert_matched.ipynb`; synthetic only, volume-matched to real's
   own per-scale/per-mode example count, 7 scales × {full, question-only} × 5 seeds = 70
@@ -1351,6 +1778,31 @@ numbers here are sourced from the run log only.
   Exp 16 numbers are recoverable from the saved probabilities, but the two experiments' headline
   PR-AUC values are **not** directly comparable (floor 0.211 vs 0.144). Also absent from
   `SCALING_CURVE.md` for the same reason as Exp 16.
-  `kaggle_qonly/ambiguity_modernbert_qonly.ipynb`; all 7 scales × {synthetic, real} × question-only
-  × 10 seeds = 140 trainings, seed-major, 8.52h) → `result_exp_14.{json,md}` +
-  `result_exp_14_timing.csv`.
+- Exp 18: Kaggle kernel `clarifigraph-ambiguity-fullctx-matched` v1 (builders
+  `build_fullctx_test.py` + `build_fullctx_pools.py` → Kaggle dataset
+  `gabbar365/clarifigraph-fullctx-matched-data`; notebook
+  `kaggle_fullctx_matched/ambiguity_modernbert_fullctx_matched.ipynb`; **full-context
+  serialization**, 645-example test, position probe reinstated, 7 scales × {real, syn} × 5 seeds =
+  70 trainings, 2.66h) → `result_exp_18.{json,md}` + `result_exp_18_timing.csv` +
+  `result_exp_18_probs.json` + `result_exp_18_length_histogram.png`. Training rows are the same
+  occurrences as Exp 17, so the two are directly attributable to serialization — but their
+  **absolute PR-AUC is not comparable** (floors 0.144 vs 0.121). Absent from `SCALING_CURVE.md`
+  for the same reason as Exp 16/17.
+- Exp 19: Kaggle kernel `clarifigraph-ambiguity-qonly-matched` **v3** (same notebook as Exp 17;
+  new builder `build_qonly_test_all.py`, Exp 17's `build_qonly_test.py` untouched → Kaggle dataset
+  `gabbar365/clarifigraph-qonly-all-matched-data`, a full copy of the Exp 17 pools/val files plus
+  the new all-stories test; training/val pools reused unchanged; **2,095-example test built from
+  all 500 `coqa_abg_test.json` stories** (vs Exp 17's 82-story pool A), 7 scales × {real, syn} ×
+  5 seeds = 70 trainings, 3.10h) → `result_exp_19.{json,md}` + `result_exp_19_timing.csv` +
+  `result_exp_19_probs.json` + `result_exp_19_length_histogram.png`. **Absolute PR-AUC is not
+  comparable to Exp 17** (floor 0.048 vs 0.144). Absent from `SCALING_CURVE.md` for the same
+  reason as Exp 16-18.
+- Exp 20: Kaggle kernel `clarifigraph-ambiguity-fullctx-matched` **v2** (same notebook as Exp 18;
+  new builder `build_fullctx_test_all.py`, Exp 18's `build_fullctx_test.py` untouched → Kaggle
+  dataset `gabbar365/clarifigraph-fullctx-all-matched-data`, same copy-plus-new-test pattern as
+  Exp 19; **2,674-example all-stories test**, full-context serialization, position probe
+  reinstated, 7 scales × {real, syn} × 5 seeds = 70 trainings, 3.40h) →
+  `result_exp_20.{json,md}` + `result_exp_20_timing.csv` + `result_exp_20_probs.json` +
+  `result_exp_20_length_histogram.png`. Training rows identical to Exp 19 (only serialization
+  differs), so directly attributable; **absolute PR-AUC not comparable to Exp 18**
+  (floor 0.039 vs 0.121). Absent from `SCALING_CURVE.md` for the same reason as Exp 16-19.
