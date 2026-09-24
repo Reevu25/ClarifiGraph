@@ -1,0 +1,25 @@
+{
+  "design": "V2 = full priors, no jitter, no hard-negative",
+  "stories": 79,
+  "relations": 213,
+  "splits": {
+    "train": {
+      "stories": 72,
+      "examples": 500,
+      "positives": 198,
+      "positive_rate": 0.396,
+      "word_len_p95": 538,
+      "word_len_p99": 559,
+      "word_len_max": 571
+    },
+    "val": {
+      "stories": 7,
+      "examples": 39,
+      "positives": 15,
+      "positive_rate": 0.3846,
+      "word_len_p95": 448,
+      "word_len_p99": 467,
+      "word_len_max": 467
+    }
+  }
+}

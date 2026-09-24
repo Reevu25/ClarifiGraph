@@ -1,0 +1,30 @@
+{
+  "source_files": 196,
+  "empty_source_files": 29,
+  "stories": 167,
+  "relations": 451,
+  "dialogue_paths": 808,
+  "label_conflicts_resolved_to_1": 0,
+  "splits": {
+    "train": {
+      "stories": 151,
+      "examples": 1009,
+      "positives": 399,
+      "positive_rate": 0.3954,
+      "word_len_p50": 300,
+      "word_len_p95": 526,
+      "word_len_p99": 578,
+      "word_len_max": 616
+    },
+    "val": {
+      "stories": 16,
+      "examples": 140,
+      "positives": 53,
+      "positive_rate": 0.3786,
+      "word_len_p50": 304,
+      "word_len_p95": 513,
+      "word_len_p99": 553,
+      "word_len_max": 557
+    }
+  }
+}

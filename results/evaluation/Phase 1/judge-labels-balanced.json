@@ -1,0 +1,4102 @@
+[
+ {
+  "data": {
+   "sample_id": "3hwrjooet52wxl18ftcikld5ao4sei__LOCATED_IN__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3hwrjooet52wxl18ftcikld5ao4sei__TRANSFERRED_TO__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39owyr0epkrlzldd9aodkpm63cryf0__SPECIES__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3w2lolrxlbfni6t5wqngs6le8llkre__LOCATED_IN__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3jpsl1dz5szwrvsrrstap8d824han0__WORKED_AS__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3jpsl1dz5szwrvsrrstap8d824han0__USED__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39u1bhvtdlru2nyqf90cbz5uli13t0__PLAYED__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "over-clarified"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39u1bhvtdlru2nyqf90cbz5uli13t0__HOSTED_AT__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39u1bhvtdlru2nyqf90cbz5uli13t0__OCCURS_IN__2"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3j4q2z4uty3e158m8phjbr54z6owqh__ALSO_KNOWN_AS__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3gnczx450inwug447762txi32nyapk__LOCATED_IN__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3azhrg4cu4ktme1zh7c2ro3poai308__ANNOUNCED__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3azhrg4cu4ktme1zh7c2ro3poai308__CHARGED_WITH__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3azhrg4cu4ktme1zh7c2ro3poai308__RESIDES_IN__2"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__DERIVED_FROM__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__MEANS__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__USES__2"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__OPERATED_IN__3"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "34pgfrqonobxfi49dzxaeqtilddjwy__DISPLAYED__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "over-clarified"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__PERFORMS__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__CATEGORIZED_AS__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "vague"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__GREW_UP_IN__2"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__LOCATED_IN__3"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3yhh42uu5bfa2irondg2nax6ot4l0t__MEMBER_OF__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "over-clarified"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3yhh42uu5bfa2irondg2nax6ot4l0t__SERVED_AS__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "over-clarified"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "32at8r96gl9dmhyu5trno3z8vz1sub__PROVIDED__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "over-clarified"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "32at8r96gl9dmhyu5trno3z8vz1sub__OWNED__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "vague"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "336kav9kyqs1yr11lf9606shu6yy2o__DISPLAYED__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "384pi804xs1x6vme7md3zwb1grc0su__EXHIBITED__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "384pi804xs1x6vme7md3zwb1grc0su__BELONGED_TO__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj__EARNED__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj__LOCATED_AT__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj__MEMBER_OF__2"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3g2ul9a02de618o1l8v9d6pw52s76t__GATHERED_AT__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3g2ul9a02de618o1l8v9d6pw52s76t__SUFFERS_FROM__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac__CONVEYED__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac__WROTE__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39rp059mehtvsncjl5e6748eftabm8__PART_OF__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39rp059mehtvsncjl5e6748eftabm8__DESIGNATED_AS__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3n2bf7y2vqu5j0f5lxo2tfbc92imht__SLEEP_FOR__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3n2bf7y2vqu5j0f5lxo2tfbc92imht__WORKED_AS__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3n2bf7y2vqu5j0f5lxo2tfbc92imht__OWNED__2"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__RULED__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__DEVELOPED__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__CLASSIFIED_AS__2"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "vague"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__EXISTED_DURING__3"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__REFERRED_TO_AS__4"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3velcll3gkjo9f2axlh462bwwp9f16__ABBREVIATED_AS__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3a7y0r2p2ooc4i9zn4twg97pu6hjx7__CREATED__0"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3a7y0r2p2ooc4i9zn4twg97pu6hjx7__TAUGHT__1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "ambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "32at8r96gl9dmhyu5trno3z8vz1sub__BAKES__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "32at8r96gl9dmhyu5trno3z8vz1sub__ACCEPTED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "336kav9kyqs1yr11lf9606shu6yy2o__ACCEPTED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "336kav9kyqs1yr11lf9606shu6yy2o__DISPLAYED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "34pgfrqonobxfi49dzxaeqtilddjwy__ATTRIBUTED_CAUSE__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "34pgfrqonobxfi49dzxaeqtilddjwy__BEGAN__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__ALTERNATIVE_TO__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "37kgen7nj3q3hka6wqozjs7y13vpp0__CONTRASTS_WITH__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "384pi804xs1x6vme7md3zwb1grc0su__APPROACHED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "384pi804xs1x6vme7md3zwb1grc0su__EXHIBITED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39owyr0epkrlzldd9aodkpm63cryf0__BLEW_ACROSS__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39owyr0epkrlzldd9aodkpm63cryf0__CLASSIFIED_AS__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39rp059mehtvsncjl5e6748eftabm8__BECAME__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39rp059mehtvsncjl5e6748eftabm8__DESIGNATED_AS__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39u1bhvtdlru2nyqf90cbz5uli13t0__ACHIEVED_SCORE__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "39u1bhvtdlru2nyqf90cbz5uli13t0__HOSTED_AT__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3a7y0r2p2ooc4i9zn4twg97pu6hjx7__AGREED_WITH__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3a7y0r2p2ooc4i9zn4twg97pu6hjx7__CONSIDERED_STUPID__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac__ADDRESSED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3atpcq38j8aq3uw5yu2l6obf6v5yac__ENJOYS__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3atthhxxwaog97pt5m8w48sphziix0__ABBREVIATED_AS__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3atthhxxwaog97pt5m8w48sphziix0__BUSINESS_TYPE__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3azhrg4cu4ktme1zh7c2ro3poai308__ACCUSED_OF__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3azhrg4cu4ktme1zh7c2ro3poai308__LOCATED_IN__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3g2ul9a02de618o1l8v9d6pw52s76t__ADMINISTERED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3g2ul9a02de618o1l8v9d6pw52s76t__GATHERED_AT__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3gnczx450inwug447762txi32nyapk__AFFILIATED_WITH__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3gnczx450inwug447762txi32nyapk__LOCATED_IN__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3hwrjooet52wxl18ftcikld5ao4sei__ACTED_AS_REGENT__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3hwrjooet52wxl18ftcikld5ao4sei__BELONGED_TO__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3j4q2z4uty3e158m8phjbr54z6owqh__CLASSIFIED_AS__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3j4q2z4uty3e158m8phjbr54z6owqh__ABBREVIATED_AS__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3jpsl1dz5szwrvsrrstap8d824han0__ANTICIPATED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3jpsl1dz5szwrvsrrstap8d824han0__FOUNDED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__ACTS_IN__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3lrliptpeq9vjp7ouf1uxgw48azakk__CATEGORIZED_AS__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3n2bf7y2vqu5j0f5lxo2tfbc92imht__DATES_BACK_TO__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3n2bf7y2vqu5j0f5lxo2tfbc92imht__OWNED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__COEXISTED_WITH__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3strjbfxowr0yl6x0fsbslmwwwctka__CLASSIFIED_AS__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj__AVOIDED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3ts1ar6uqqe2k1hcm1yd7c29yzm7fj__EARNED__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3v5q80fxixr0io4dwuggacw4kvo32n__BECAME__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3v5q80fxixr0io4dwuggacw4kvo32n__CALLED_TO__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3velcll3gkjo9f2axlh462bwwp9f16__ACTED_AS_REGENT_FOR__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3velcll3gkjo9f2axlh462bwwp9f16__ABBREVIATED_AS__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3w2lolrxlbfni6t5wqngs6le8llkre__ADOPTED_DURING__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3w2lolrxlbfni6t5wqngs6le8llkre__HAS_OFFICE_AT__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3yhh42uu5bfa2irondg2nax6ot4l0t__ASSASSINATED_IN__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "sample_id": "3yhh42uu5bfa2irondg2nax6ot4l0t__ASSUMED_OFFICE__u1"
+  },
+  "annotations": [
+   {
+    "result": [
+     {
+      "from_name": "a1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "unambiguous"
+       ]
+      }
+     },
+     {
+      "from_name": "a2",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "no"
+       ]
+      }
+     },
+     {
+      "from_name": "b1",
+      "to_name": "query",
+      "type": "choices",
+      "value": {
+       "choices": [
+        "correct"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]
