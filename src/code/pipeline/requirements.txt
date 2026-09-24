@@ -1,5 +1,8 @@
-# Direct dependencies for the OIE -> Knowledge Graph pipeline (run.py / oie_pipeline).
-# The repo's full environment freeze lives in requirements.txt; this is the minimal set.
+# Direct dependencies for both pipeline stages. Renamed/unified from kg_extraction's old
+# requirements-oie.txt; dialogue_generation had no requirements file of its own (its real
+# deps -- openai, google-generativeai -- were derived from its actual imports, see MERGE_PLAN.md).
+
+# kg_extraction (run.py / oie_pipeline)
 openai>=1.0
 neo4j>=5.0
 neo4j-graphrag>=1.0
@@ -8,3 +11,8 @@ numpy>=1.24
 tqdm>=4.65
 python-dotenv>=1.0
 pyvis>=0.3            # optional, only needed for --visualize
+
+# dialogue_generation (run_kg_pipeline_v2.py / shared/*_client.py)
+# openai is already listed above and covers both Groq and OpenRouter (both used via the
+# OpenAI-compatible client, per shared/groq_client.py and shared/openrouter_client.py).
+google-generativeai>=0.8   # shared/gemini_client.py

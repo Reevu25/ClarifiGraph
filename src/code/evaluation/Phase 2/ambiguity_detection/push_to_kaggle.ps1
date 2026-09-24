@@ -43,7 +43,9 @@ function Import-DotEnv($path) {
 }
 
 # Load .env: explicit -EnvFile, else next to this script, else repo-root .env.
-$repoRoot = (Resolve-Path (Join-Path $here "..\..\..")).Path
+$repoRoot = (Resolve-Path (Join-Path $here "..\..\..\..\..")).Path
+# data/ moved out of the code tree in the merge -- it's no longer a sibling of this script.
+$dataDir = Join-Path $repoRoot "src\data\processed\evaluation\exp01-07_baseline"
 $envCandidates = @()
 if ($EnvFile) { $envCandidates += $EnvFile }
 $envCandidates += (Join-Path $here ".env")
@@ -75,17 +77,17 @@ function Set-KaggleUsername($path) {
     if ($new -ne $raw) { Set-Content -Path $path -Value $new -Encoding utf8 }
 }
 
-Set-KaggleUsername (Join-Path $here "data\dataset-metadata.json")
+Set-KaggleUsername (Join-Path $dataDir "dataset-metadata.json")
 Set-KaggleUsername (Join-Path $here "kaggle\kernel-metadata.json")
 
 if (-not $SkipData) {
     Write-Host "== Pushing dataset $Username/clarifigraph-ambiguity-v1 =="
     $existing = kaggle datasets list -m -s "clarifigraph-ambiguity-v1" 2>$null | Out-String
     if ($existing -match "clarifigraph-ambiguity-v1") {
-        kaggle datasets version -p (Join-Path $here "data") -m "update $(Get-Date -Format s)" --dir-mode zip
+        kaggle datasets version -p $dataDir -m "update $(Get-Date -Format s)" --dir-mode zip
     }
     else {
-        kaggle datasets create -p (Join-Path $here "data") --dir-mode zip
+        kaggle datasets create -p $dataDir --dir-mode zip
     }
     Write-Host "Waiting 60s for dataset processing before kernel push..."
     Start-Sleep -Seconds 60
