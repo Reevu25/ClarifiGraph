@@ -1,9 +1,0 @@
-root: 3hsyg7lrbjy1v2ga66ejruz0dqgkk4
-├── LOCATED_IN
-    └── ❓ Initial Q: "Where is that city located?"
-        └── 🔎 Clarification: "Just to clarify—are you asking where ancient Antioch was, or where modern Antakya is?"
-            ├── 🗣️ Reply: "I was referring to Antioch."
-            │   └── ✅ FINAL: "Antioch was located in the eastern Mediterranean area, on the eastern bank of the Orontes River."
-            └── 🗣️ Reply: "Antakya, I mean the modern city."
-                └── ✅ FINAL: "Antakya is located in Turkey."
-
