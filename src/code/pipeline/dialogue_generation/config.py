@@ -18,7 +18,12 @@ DEFAULT_COQA_PATH = PIPELINE_ROOT.parents[2] / "data" / "external" / "coqa-train
 DEFAULT_GRAPH_PATH = PIPELINE_ROOT / "AdjList_20.json"
 
 # ── Output directories ──────────────────────────────────────────────────────
-OUTPUTS_DIR = PIPELINE_ROOT / "outputs"
+# Repo-root-relative, not PIPELINE_ROOT-relative: evaluation's build_*_pools.py scripts
+# read this same outputs/ tree via REPO_ROOT / "outputs" -- they must resolve to the same
+# directory. (Before the merge, dialogue_generation sat at/near repo root so the two
+# happened to coincide; now that it's nested under src/code/pipeline/, they'd diverge
+# unless OUTPUTS_DIR is anchored the same way.)
+OUTPUTS_DIR = PIPELINE_ROOT.parents[3] / "outputs"
 
 # KG pipeline outputs (Steps 1-4)
 ALGO_TREE_DIR = OUTPUTS_DIR / "algo_ambiguity_tree"
@@ -56,7 +61,10 @@ DEFAULT_GROQ_MODELS = ["openai/gpt-oss-120b"]
 DEFAULT_OPENROUTER_MODELS = ["nvidia/nemotron-3-super-120b-a12b:free"]
 
 # ── .env search locations ────────────────────────────────────────────────────
+# .env.example lives at the shared pipeline/ level (one up from PIPELINE_ROOT), not next
+# to this file -- see src/code/pipeline/.env.example.
 ENV_SEARCH_PATHS = [
+    PIPELINE_ROOT.parent / ".env",
     PIPELINE_ROOT / ".env",
 ]
 
