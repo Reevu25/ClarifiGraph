@@ -1,7 +1,7 @@
 # Pipeline overview
 
-How to run the pipeline and what each stage does, at a high level. Every flag of each stage is
-listed in that stage's README: `src/kg_extraction/README.md` and `src/dialogue_generation/README.md`.
+How to run the pipeline and what each stage does, at a high level. Every option of each stage,
+and how its steps work: `kg_extraction.md` and `dialogue_generation.md` in this folder.
 
 ## Notes — read before running
 
@@ -63,8 +63,8 @@ Runner options:
 | `--skip-stage1` | off | skip Stage 1 |
 | `--skip-stage2` | off | skip Stage 2 |
 | `--dry-run` | off | print both full commands, run neither |
-| `--stage1-args` | `""` | extra flags for Stage 1 — all listed in `src/kg_extraction/README.md` |
-| `--stage2-args` | `""` | extra flags for Stage 2 — all listed in `src/dialogue_generation/README.md` |
+| `--stage1-args` | `""` | extra flags for Stage 1 — all listed in `kg_extraction.md` |
+| `--stage2-args` | `""` | extra flags for Stage 2 — all listed in `dialogue_generation.md` |
 
 ## Input
 
@@ -88,8 +88,9 @@ For each story, one LLM (via OpenRouter) does:
 3. **Relation canonicalization** — merges relation names that mean the same thing.
 4. **Export** — each story's graph as an adjacency list into `<output-dir>/coqa_abg_kg.json`.
 
-Needs `OPENROUTER_API_KEY` and the Neo4j credentials in `.env`. Every flag (model, ids file,
-turning steps off, …): `src/kg_extraction/README.md`.
+Needs `OPENROUTER_API_KEY` and the Neo4j credentials in `.env`, and **empties the Neo4j database
+before every story** — use one that holds nothing else. Every option and each step in detail:
+`kg_extraction.md`.
 
 ## Stage 2 — dialogue generation (`src/dialogue_generation/`)
 
@@ -102,5 +103,5 @@ turning steps off, …): `src/kg_extraction/README.md`.
 | 3 | LLM rewrites the turns to sound natural, keeping the tree structure | `postprocessed_*` |
 | 4 | LLM removes ambiguities that are false positives given the story | `collapsed_*` — **the final dataset** |
 
-LLM backends are tried in order Gemini → GROQ → OpenRouter, with keys from `.env`. Every flag
-(backends and models, K, skipping steps, …): `src/dialogue_generation/README.md`.
+LLM backends are tried in order Gemini → GROQ → OpenRouter, with keys from `.env`. Every option
+(backends and models, K, skipping steps, …) and each step in detail: `dialogue_generation.md`.

@@ -16,7 +16,7 @@ Examples (from the repo root)
     # Toggle steps off:
     python src/kg_extraction/run.py --input data/example_stories.json --no-coref --no-relation-canon
 
-Input format, credentials and every flag: src/kg_extraction/README.md.
+Input format, credentials and every flag: docs/kg_extraction.md.
 """
 
 import argparse
