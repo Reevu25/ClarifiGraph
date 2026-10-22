@@ -15,16 +15,16 @@ those 9; and the judge has memory of the earlier passes. A1 is judged on
 story+priors+query only, so the empty-clarification structural difference of the
 unambiguous half is not visible.
 
-Run from repo root:
-  python "Evaluation/Phase 1/LLM-as-Judge/Balanced-A1-Eval/build_blind_recheck.py"
+Run from anywhere (paths are relative to this file):
+  python evaluation/phase1/code/balanced_recheck/build_blind_recheck.py
 """
 
 import json
 import os
 from collections import Counter
 
-BAL = os.path.join("Evaluation", "Phase 1", "LLM-as-Judge", "Balanced-A1-Eval")
-MAPPING = os.path.join(BAL, "_shuffled_mapping_DONOTOPEN.json")
+PHASE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+MAPPING = os.path.join(PHASE, "results", "balanced_recheck", "_shuffled_mapping_DONOTOPEN.json")
 
 # Judge's blind A1 verdicts, by opaque item id. Default = unambiguous; the two
 # sets below are the items judged not-unambiguous.

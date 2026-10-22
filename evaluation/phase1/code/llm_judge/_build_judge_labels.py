@@ -3,12 +3,13 @@
 Data (story/priors/query/clarification/branches + sample_id) is sourced from
 tasks.json; verdicts + short rationales are the judge's own (Claude Opus 4.8),
 produced by executing judge_protocol.md over the 50 samples.
-Run from: Evaluation/Phase 1/LLM-as-Judge/
+Run from anywhere (paths are relative to this file).
 """
 import json, os
 
-TASKS = os.path.join("..", "Labelling Setup", "tasks.json")
-OUT = "judge-labels.json"
+PHASE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+TASKS = os.path.join(PHASE, "data", "task_setup", "tasks.json")
+OUT = os.path.join(PHASE, "results", "llm_judge", "judge-labels.json")
 
 # Per-sample verdicts, indexed 0..49 in tasks.json order.
 # fields: a1, a2, b1, c1a, c3, and *_r short rationales, plus notes.

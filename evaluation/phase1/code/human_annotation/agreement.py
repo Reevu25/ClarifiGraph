@@ -6,6 +6,7 @@ import json, sys, os
 from collections import Counter
 
 CRIT=['a1','a2','b1','c1a','c1b','c2','c3','c4','d1','d2','d3','e1a','e1b']
+PHASE=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
 
 def flatten(path):
     d=json.load(open(path,encoding='utf-8')); out={}
@@ -31,9 +32,9 @@ def kappa(pairs):
     return po,(po-pe)/(1-pe)
 
 def main():
-    fa=sys.argv[1] if len(sys.argv)>1 else '/mnt/user-data/uploads/reevu-labels.json'
-    fb=sys.argv[2] if len(sys.argv)>2 else '/mnt/user-data/uploads/partial-rubruc_labelling.json'
-    out=sys.argv[3] if len(sys.argv)>3 else 'agreement.csv'
+    fa=sys.argv[1] if len(sys.argv)>1 else os.path.join(PHASE,'data','human_annotation','reevu-labels.json')
+    fb=sys.argv[2] if len(sys.argv)>2 else os.path.join(PHASE,'data','human_annotation','subham-labels.json')
+    out=sys.argv[3] if len(sys.argv)>3 else os.path.join(PHASE,'results','human_annotation','agreement.csv')
     A=flatten(fa); B=flatten(fb)
     common=[s for s in A if s in B]
     print(f"common samples: {len(common)}\n")

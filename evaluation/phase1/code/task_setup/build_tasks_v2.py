@@ -2,8 +2,9 @@
 """
 Build STRUCTURED Label Studio tasks for rubric v2.
 
-Layout (relative to --root): outputs/stories/story_{id}.txt
+Layout (relative to --root, default the repo root): outputs/stories/story_{id}.txt
                              outputs/collapsed_datasets/collapsed_dataset_{id}.json
+Writes <--out>/tasks.json (default evaluation/phase1/data/task_setup/).
 
 Each task carries SEPARATE fields (story / priors / query / clarification /
 branches) so the v2 config can style each in its own panel.
@@ -14,13 +15,13 @@ Story selection:
   --max-tasks N   cap the TOTAL number of tasks (dialogues) produced
 
 Usage (your case): skip the first 20, take the next 25, cap at 50 tasks:
-  python '.\Evaluation\Phase 1\Labelling Setup\build_tasks_v2.py'  --id-file '.\Evaluation\Phase 1\Labelling Setup\story_ids_batch_combined_no.txt'  --skip 20 --stories 25 --max-tasks 50
-
-IMPORTANT: run this script only from the ClarifiGraph repo root, or the output path will be built incorrectly.
-
+  python evaluation/phase1/code/task_setup/build_tasks_v2.py  --id-file data/dataset-prep/non-temporal_curation/story_ids_batch_combined_no.txt  --skip 20 --stories 25 --max-tasks 50
 """
 
 import argparse, json, os
+
+PHASE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+REPO_ROOT = os.path.abspath(os.path.join(PHASE, "..", ".."))
 
 
 def load_ids(path):
@@ -84,8 +85,8 @@ def fmt_branches(dlg):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=".")
-    ap.add_argument("--out", default=".")
+    ap.add_argument("--root", default=REPO_ROOT)
+    ap.add_argument("--out", default=os.path.join(PHASE, "data", "task_setup"))
     ap.add_argument("--id-file", required=True)
     ap.add_argument("--skip", type=int, default=0)
     ap.add_argument("--stories", type=int, default=None)
@@ -131,7 +132,7 @@ def main():
                 }
             )
 
-    out = os.path.join(a.out, "Evaluation", "Phase 1", "Labelling Setup", "tasks.json")
+    out = os.path.join(a.out, "tasks.json")
     json.dump(tasks, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"wrote {len(tasks)} tasks -> {os.path.abspath(out)} (cap {a.max_tasks})")
 

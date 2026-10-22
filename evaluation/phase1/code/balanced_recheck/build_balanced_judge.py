@@ -4,7 +4,7 @@ against gold — the A1 confusion matrices (detailed + 2-class), stratified by
 flavor/difficulty, plus A2/B1 agreement on the unambiguous half.
 
 Judge (Claude Opus 4.8) verdicts:
-  * ambiguous half (50): REUSED verbatim from ../judge-labels.json (already judged
+  * ambiguous half (50): REUSED verbatim from results/llm_judge/judge-labels.json (already judged
     with the same 3-pass protocol in the original LLM-as-Judge run).
   * unambiguous half (50): judged here, BLIND (from _blinded_unamb.txt, gold hidden).
     All 50 -> a1=unambiguous, b1=correct; a2=yes for the 25 anaphoric (priors-pinned)
@@ -13,19 +13,18 @@ Judge (Claude Opus 4.8) verdicts:
 Vague is folded into "ambiguous" for the 2-class matrix (both mean "not directly
 answerable / not unambiguous").
 
-Run from repo root:
-  python "Evaluation/Phase 1/LLM-as-Judge/Balanced-A1-Eval/build_balanced_judge.py"
+Run from anywhere (paths are relative to this file):
+  python evaluation/phase1/code/balanced_recheck/build_balanced_judge.py
 """
 
 import json
 import os
 from collections import Counter
 
-BASE = os.path.join("Evaluation", "Phase 1", "LLM-as-Judge")
-BAL = os.path.join(BASE, "Balanced-A1-Eval")
-TASKS = os.path.join(BAL, "tasks_balanced.json")
-AMBIG_JUDGE = os.path.join(BASE, "judge-labels.json")
-OUT_JUDGE = os.path.join(BAL, "judge-labels-balanced.json")
+PHASE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+TASKS = os.path.join(PHASE, "data", "balanced_recheck", "tasks_balanced.json")
+AMBIG_JUDGE = os.path.join(PHASE, "results", "llm_judge", "judge-labels.json")
+OUT_JUDGE = os.path.join(PHASE, "results", "balanced_recheck", "judge-labels-balanced.json")
 
 # The 25 unambiguous queries whose referent is fixed by the PRIOR TURNS (anaphoric
 # / definite) -> a2=yes. All other unambiguous queries name the subject -> a2=no.

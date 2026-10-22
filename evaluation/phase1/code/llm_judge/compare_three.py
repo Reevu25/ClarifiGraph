@@ -4,13 +4,16 @@ Shows the judged criteria (a1, a2, b1, c1a, c3), highlights any cell that differ
 from the others, and renders the judge's per-criterion rationale + notes. Dialogue
 (story/priors/query/clarification/branches) is sourced from tasks.json.
 
-Usage (from Evaluation/Phase 1/LLM-as-Judge/):
-  python compare_three.py judge-labels.json ../Human\\ Annotations/subham-labels.json \\
-         ../Human\\ Annotations/reevu-labels.json ../Labelling\\ Setup/tasks.json comparison_three.html
-Defaults match that layout, so `python compare_three.py` also works.
+Usage:
+  python compare_three.py [judge.json subham.json reevu.json tasks.json out.html]
+Defaults (relative to this file): results/llm_judge/judge-labels.json,
+data/human_annotation/{subham,reevu}-labels.json, data/task_setup/tasks.json
+-> results/llm_judge/comparison_three.html
 """
 import json, sys, os, html
 from collections import Counter
+
+PHASE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 CRIT = ["a1", "a2", "b1", "c1a", "c3"]                 # judged criteria only
 REASON = {c: f"{c}_reason" for c in CRIT}
@@ -53,11 +56,11 @@ def kappa(pairs):
 
 
 def main():
-    fj = sys.argv[1] if len(sys.argv) > 1 else "judge-labels.json"
-    fs = sys.argv[2] if len(sys.argv) > 2 else "../Human Annotations/subham-labels.json"
-    fr = sys.argv[3] if len(sys.argv) > 3 else "../Human Annotations/reevu-labels.json"
-    ft = sys.argv[4] if len(sys.argv) > 4 else "../Labelling Setup/tasks.json"
-    out = sys.argv[5] if len(sys.argv) > 5 else "comparison_three.html"
+    fj = sys.argv[1] if len(sys.argv) > 1 else os.path.join(PHASE, "results", "llm_judge", "judge-labels.json")
+    fs = sys.argv[2] if len(sys.argv) > 2 else os.path.join(PHASE, "data", "human_annotation", "subham-labels.json")
+    fr = sys.argv[3] if len(sys.argv) > 3 else os.path.join(PHASE, "data", "human_annotation", "reevu-labels.json")
+    ft = sys.argv[4] if len(sys.argv) > 4 else os.path.join(PHASE, "data", "task_setup", "tasks.json")
+    out = sys.argv[5] if len(sys.argv) > 5 else os.path.join(PHASE, "results", "llm_judge", "comparison_three.html")
 
     J, S, R = flatten(fj), flatten(fs), flatten(fr)
     tasks = {t["data"]["sample_id"]: t["data"] for t in json.load(open(ft, encoding="utf-8"))}
