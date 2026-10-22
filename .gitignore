@@ -1,6 +1,4 @@
 # Unified from KG_Gen, abg_dialogueGen, and Evaluation's root .gitignore files during the merge.
-# NOTE: the old abg_dialogueGen rule to gitignore coqa-train-v1.0.json is dropped here — that
-# file is now deliberately tracked at src/data/external/coqa-train-v1.0.json, not ignored.
 
 # --- Secrets: never commit API tokens / credentials ---
 .env
@@ -27,6 +25,12 @@ venv.bak/
 do_not_commit/
 outputs/
 outputs_unabg/
+
+# --- CoQA-derived story text: downloaded or regenerated locally, never committed ---
+data/external/*
+!data/external/README.md
+!data/external/example_*
+data/dataset-prep/dataset-builder/coqa_abg_ambiguous_stories.json
 
 # --- Byte-compiled / optimized / DLL files ---
 __pycache__/

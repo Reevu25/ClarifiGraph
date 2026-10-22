@@ -1,7 +1,7 @@
 """Select the next scaling batch of ambiguous stories for manual temporality annotation.
 
 Source pool: coqa_abg_ambiguous_stories.json  — 628 KG-filtered ambiguous stories
-(list of {story_id, story}; lives at the repo root on the KG_Gen branch).
+(list of {story_id, story}; built by ../dataset-builder/build_abg_dataset.py).
 
 Workflow (append-in-place; we maintain ONE growing file per annotator, and repeat this each batch):
   1. Guard: EVERY existing id in both files must already be annotated ' : yes' / ' : no'.
@@ -16,7 +16,7 @@ Workflow (append-in-place; we maintain ONE growing file per annotator, and repea
 The annotator then appends ' : yes' (temporal ambiguity) / ' : no' (not) to each new line; only
 NON-temporal (' : no') stories are later combined and fed to the KG pipeline.
 
-Fully reproducible from SEED. Run once per batch:  python scaling_select_batch.py
+Fully reproducible from SEED. Run once per batch:  python select_next_batch.py
 """
 
 import json
@@ -30,14 +30,13 @@ N_PER = 100                       # per annotator -> 2*N_PER selected this batch
 ROOT = Path(__file__).resolve().parent
 SUBHAM = ROOT / "story_ids_batch_subham.txt"
 REEVU = ROOT / "story_ids_batch_reevu.txt"          # the correct reevu file (more 'yes')
-SOURCE = ROOT / "coqa_abg_ambiguous_stories.json"
+SOURCE = ROOT.parent / "dataset-builder" / "coqa_abg_ambiguous_stories.json"
 
 
 def load_source_ids():
-    # look beside this script, then at the repo root (KG_Gen keeps it at root), then the branch
-    for cand in (SOURCE, ROOT.parent / "coqa_abg_ambiguous_stories.json"):
-        if cand.exists():
-            return [d["story_id"] for d in json.loads(cand.read_bytes().decode("utf-8"))]
+    # the built file in dataset-builder/, else the copy committed at the root of the KG_Gen branch
+    if SOURCE.exists():
+        return [d["story_id"] for d in json.loads(SOURCE.read_bytes().decode("utf-8"))]
     raw = subprocess.run(["git", "show", "KG_Gen:coqa_abg_ambiguous_stories.json"],
                          capture_output=True, cwd=ROOT).stdout
     return [d["story_id"] for d in json.loads(raw.decode("utf-8"))]

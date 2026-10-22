@@ -12,9 +12,9 @@ CLI surface, idempotency, and resumability untouched. Anything this runner doesn
 directly can be forwarded verbatim via --stage1-args / --stage2-args.
 
 Usage:
-    python src/code/pipeline/run_pipeline.py --stage1-args "--limit 50"
-    python src/code/pipeline/run_pipeline.py --story-ids id1,id2 --skip-stage1
-    python src/code/pipeline/run_pipeline.py --dry-run --stage1-args "--limit 5"
+    python src/run_pipeline.py --stage1-args "--limit 50"
+    python src/run_pipeline.py --story-ids id1,id2 --skip-stage1
+    python src/run_pipeline.py --dry-run --stage1-args "--limit 5"
 """
 
 import argparse
@@ -23,10 +23,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent  # src/code/pipeline/
-REPO_ROOT = HERE.parents[2]  # climbs code/, src/ -> repo root
+HERE = Path(__file__).resolve().parent  # src/
+REPO_ROOT = HERE.parent
 KG_EXTRACTION_DIR = HERE / "kg_extraction"
-DEFAULT_INPUT = REPO_ROOT / "src" / "data" / "interim" / "coqa_abg_ambiguous_stories.json"
+DEFAULT_INPUT = REPO_ROOT / "data" / "dataset-prep" / "dataset-builder" / "coqa_abg_ambiguous_stories.json"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "outputs" / "kg"
 
 
@@ -47,7 +47,7 @@ def main():
     )
     parser.add_argument(
         "--input", default=str(DEFAULT_INPUT),
-        help="Stage 1's stories file (default: src/data/interim/coqa_abg_ambiguous_stories.json)",
+        help="Stage 1's stories file (default: data/dataset-prep/dataset-builder/coqa_abg_ambiguous_stories.json)",
     )
     parser.add_argument(
         "--output-dir", default=str(DEFAULT_OUTPUT_DIR),
@@ -89,7 +89,7 @@ def main():
         if args.story_ids:
             cmd2 += ["--story-ids", args.story_ids]
         cmd2 += shlex.split(args.stage2_args)
-        # cwd=HERE (src/code/pipeline/) so "dialogue_generation" resolves as a top-level
+        # cwd=HERE (src/) so "dialogue_generation" resolves as a top-level
         # package for -m, and its internal relative imports (from .config import, etc.)
         # resolve correctly.
         run_step(

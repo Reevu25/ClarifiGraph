@@ -7,20 +7,22 @@ Reproduces the filtering the notebook does inline before running the pipeline:
   3. Deduplicate to one row per story by the id prefix (text before the first '|').
   4. Emit {"story_id": <prefix>, "story": <story text>}.
 
-Output: src/data/interim/coqa_abg_ambiguous_stories.json — a single JSON array, ready for:
-    python src/code/pipeline/kg_extraction/run.py --input src/data/interim/coqa_abg_ambiguous_stories.json ...
+Output: coqa_abg_ambiguous_stories.json next to this script — a single JSON array, and the
+default --input of src/run_pipeline.py.
 
-Run from the repo root (both INPUT_PATH/OUTPUT_PATH below are repo-root-relative):
-    python src/code/pipeline/kg_extraction/pre_preparation/build_abg_dataset.py
+Run from anywhere (paths are relative to this file):
+    python data/dataset-prep/dataset-builder/build_abg_dataset.py
 
 `story_id` / `story` are read unchanged by oie_pipeline.io_utils.load_stories
 (they're in ID_FIELDS / STORY_FIELDS), so no pipeline change is needed.
 """
 
 import json
+from pathlib import Path
 
-INPUT_PATH = "src/data/external/coqa_abg_train.json"
-OUTPUT_PATH = "src/data/interim/coqa_abg_ambiguous_stories.json"
+HERE = Path(__file__).resolve().parent
+INPUT_PATH = HERE.parents[1] / "external" / "coqa_abg_train.json"
+OUTPUT_PATH = HERE / "coqa_abg_ambiguous_stories.json"
 
 
 def main():
