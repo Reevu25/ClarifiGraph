@@ -5,7 +5,7 @@ Documentation for the pipeline in `src/`. Evaluation has its own docs under `eva
 | File | What it is |
 |---|---|
 | `README.md` | This file. |
-| `overview.md` | How the two stages connect: input format, what each stage and step does, where output goes. Start here. |
+| `overview.md` | How to run the pipeline (commands, runner options, notes) and what each stage does. Start here. |
 
-Per-stage docs (`kg_extraction/`, `dialogue_generation/`) will be added here, one folder per
-`src/` folder.
+Every flag of each stage is listed in that stage's README in `src/`:
+`src/kg_extraction/README.md` and `src/dialogue_generation/README.md`.

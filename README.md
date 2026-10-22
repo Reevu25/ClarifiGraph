@@ -25,6 +25,10 @@ ClarifiGraph builds these dialogues automatically from CoQA stories, in two stag
 The ambiguity comes from the graph, not from human annotation, so the output scales with the
 number of stories you run.
 
+> **TODO:** explain non-temporal filtering — why stories whose ambiguity is about time ("before or
+> after event E") are dropped before the pipeline, and how humans marked them. The steps are in
+> `data/dataset-prep/README.md`.
+
 ## How we evaluate it
 
 - **Phase 1 — quality.** Two humans and an LLM judge rate a sample of generated dialogues on a
@@ -33,6 +37,9 @@ number of stories you run.
   separately, on real Abg-CoQA dialogues; both are tested on real Abg-CoQA.
 
 ## Repository map
+
+**Every folder has a `README.md` that lists everything in that folder and what it is.** When you
+open a folder, read its README first.
 
 ```
 src/                     pipeline code
@@ -47,8 +54,6 @@ evaluation/              judging the pipeline's output
   phase2/                  usefulness: ModernBERT ambiguity detection
 ```
 
-Every folder has a `README.md` that lists what is in it.
-
 ## Setup
 
 1. `pip install -r requirements.txt`
@@ -61,51 +66,11 @@ Every folder has a `README.md` that lists what is in it.
 
 ## Running the pipeline
 
-`src/run_pipeline.py` runs Stage 1 then Stage 2 in one call, passing Stage 1's knowledge graph
-straight to Stage 2's `--graph`. Neither stage's own script is changed by this: both keep their
-full CLI and can resume, and any flag the runner doesn't expose can be passed through.
+One command runs both stages:
 
 ```bash
-# both stages, defaults
-python src/run_pipeline.py
-
-# try it on the 3 example stories
-python src/run_pipeline.py --input data/example_stories.json
-
-# pass stage-specific flags through (quoted, one string each)
-python src/run_pipeline.py --stage1-args "--limit 50 --model qwen/qwen3.7-max"
-python src/run_pipeline.py --stage2-args "--prior-turns 2 --skip-step4"
-
-# only one stage
-python src/run_pipeline.py --skip-stage1        # graph already extracted
-python src/run_pipeline.py --skip-stage2        # extraction only
-
-# limit Stage 2 to some stories
-python src/run_pipeline.py --story-ids id1,id2
-
-# print both commands without running them
-python src/run_pipeline.py --dry-run --stage1-args "--limit 5"
+python src/run_pipeline.py --input data/example_stories.json    # try it on 3 example stories
 ```
 
-**Options:**
-
-| Flag | Default | What it does |
-|---|---|---|
-| `--input` | `data/dataset-prep/dataset-builder/coqa_abg_ambiguous_stories.json` | Stage 1's stories file |
-| `--output-dir` | `outputs/kg` | Stage 1's output folder — Stage 2 reads `<this>/coqa_abg_kg.json` as its `--graph` |
-| `--story-ids` | *(none — every story in the graph)* | comma-separated, passed to Stage 2 only |
-| `--skip-stage1` | off | skip Stage 1 |
-| `--skip-stage2` | off | skip Stage 2 |
-| `--dry-run` | off | print both full commands, run neither |
-| `--stage1-args` | `""` | extra flags for `src/kg_extraction/run.py` (`--model`, `--free`, `--ids-file`, `--limit`, `--seed`, `--sleep`, `--visualize`, …) |
-| `--stage2-args` | `""` | extra flags for `src/dialogue_generation/run_kg_pipeline_v2.py` (`--openrouter-provider`, `--prior-turns`, `--skip-step1..4`, `--dotenv-path`, …) |
-
-**Notes:**
-- Both stages resume — re-running the same command skips work already done (Stage 1 skips story
-  ids already in its output file; each Stage 2 step checks what is already on disk).
-- `--output-dir` is shared by both stages on purpose: it is how the graph is handed over. Don't
-  set Stage 2's own `--graph` in `--stage2-args` unless you mean to override that.
-- Stage 2 uses relative imports, so it runs as `python -m dialogue_generation.run_kg_pipeline_v2`
-  from `src/`. The runner does this; it only matters if you run Stage 2 by hand.
-- All output goes to `outputs/` at the repo root (gitignored). The final dialogues are in
-  `outputs/collapsed_datasets/`. What each step writes: `docs/overview.md`.
+Output goes to `outputs/` at the repo root; the final dialogues are in
+`outputs/collapsed_datasets/`. All run options, examples and notes: **`docs/overview.md`**.

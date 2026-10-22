@@ -1,12 +1,70 @@
 # Pipeline overview
 
-The pipeline has two stages that run one after the other. `src/run_pipeline.py` runs both and
-hands Stage 1's graph to Stage 2, so you don't copy paths between two commands.
+How to run the pipeline and what each stage does, at a high level. Every flag of each stage is
+listed in that stage's README: `src/kg_extraction/README.md` and `src/dialogue_generation/README.md`.
+
+## Notes — read before running
+
+- **Setup first** (root `README.md`): requirements installed, `.env` filled in at the repo root,
+  datasets in `data/external/`.
+- **Both stages resume.** Re-running the same command skips work already done: Stage 1 skips story
+  ids already in its output file; each Stage 2 step checks what is already on disk. Safe to re-run
+  after an interruption.
+- **`--output-dir` is how the graph is handed over.** Stage 1 writes `<output-dir>/coqa_abg_kg.json`
+  and the runner passes that file to Stage 2 as `--graph`. Don't set `--graph` yourself in
+  `--stage2-args` unless you mean to override that.
+- **Stage 2 runs as a module from `src/`** (`python -m dialogue_generation.run_kg_pipeline_v2`),
+  because it uses relative imports. The runner does this; it only matters if you run Stage 2 by hand.
+- **All output goes to `outputs/`** at the repo root (gitignored). The final dialogues are in
+  `outputs/collapsed_datasets/`.
 
 ```
 stories file ─► Stage 1: kg_extraction ─► outputs/kg/coqa_abg_kg.json ─► Stage 2: dialogue_generation ─► outputs/collapsed_datasets/
                 (story -> knowledge graph)                                 (graph -> clarification dialogues)
 ```
+
+## How to run
+
+`src/run_pipeline.py` runs Stage 1 then Stage 2 in one call. Neither stage's own script is changed
+by it, and any stage flag it doesn't expose can be passed through as a quoted string.
+
+```bash
+# both stages, defaults
+python src/run_pipeline.py
+
+# try it on the 3 example stories
+python src/run_pipeline.py --input data/example_stories.json
+
+# pass stage flags through (quoted, one string each)
+python src/run_pipeline.py --stage1-args "--limit 50 --model qwen/qwen3.7-max"
+python src/run_pipeline.py --stage2-args "--prior-turns 2 --skip-step4"
+
+# only the curated stories
+python src/run_pipeline.py --stage1-args "--ids-file data/dataset-prep/non-temporal_curation/kept_ids.txt"
+
+# only one stage
+python src/run_pipeline.py --skip-stage1        # graph already extracted
+python src/run_pipeline.py --skip-stage2        # extraction only
+
+# limit Stage 2 to some stories
+python src/run_pipeline.py --story-ids id1,id2
+
+# print both commands without running them
+python src/run_pipeline.py --dry-run --stage1-args "--limit 5"
+```
+
+Runner options:
+
+| Flag | Default | What it does |
+|---|---|---|
+| `--input` | `data/dataset-prep/dataset-builder/coqa_abg_ambiguous_stories.json` | Stage 1's stories file |
+| `--output-dir` | `outputs/kg` | Stage 1's output folder; Stage 2 reads `<this>/coqa_abg_kg.json` |
+| `--story-ids` | *(every story in the graph)* | comma-separated, passed to Stage 2 only |
+| `--skip-stage1` | off | skip Stage 1 |
+| `--skip-stage2` | off | skip Stage 2 |
+| `--dry-run` | off | print both full commands, run neither |
+| `--stage1-args` | `""` | extra flags for Stage 1 — all listed in `src/kg_extraction/README.md` |
+| `--stage2-args` | `""` | extra flags for Stage 2 — all listed in `src/dialogue_generation/README.md` |
 
 ## Input
 
@@ -16,42 +74,33 @@ the story text (`story`, `text`, `passage` or `context`). See `data/example_stor
 - Default input: `data/dataset-prep/dataset-builder/coqa_abg_ambiguous_stories.json` — the 628
   Abg-CoQA training stories that contain an ambiguous turn. Build it with
   `python data/dataset-prep/dataset-builder/build_ambiguous_stories.py` (not committed).
-- To run only some stories, pass Stage 1 an ids file — plain ids, one per line
+- To run only some stories, give Stage 1 an ids file: plain ids, one per line
   (`--stage1-args "--ids-file <file>"`). Our curated list is
   `data/dataset-prep/non-temporal_curation/kept_ids.txt`.
 
 ## Stage 1 — KG extraction (`src/kg_extraction/`)
 
-Entry point `run.py`. For each story, one LLM (via OpenRouter) does:
+For each story, one LLM (via OpenRouter) does:
 
-0. **Coreference resolution** — rewrites pronouns to the entities they refer to (`--no-coref` to skip).
+0. **Coreference resolution** — rewrites pronouns to the entities they refer to.
 1. **Triple extraction** — (subject, relation, object) triples, written to Neo4j.
-2. **Entity resolution** — merges nodes that name the same entity (`--no-entity-resolution`).
-3. **Relation canonicalization** — merges relation names that mean the same thing (`--no-relation-canon`).
+2. **Entity resolution** — merges nodes that name the same entity.
+3. **Relation canonicalization** — merges relation names that mean the same thing.
 4. **Export** — each story's graph as an adjacency list into `<output-dir>/coqa_abg_kg.json`.
 
-Needs `OPENROUTER_API_KEY` and the Neo4j credentials in `.env`. Resumable: story ids already in
-the output file are skipped.
+Needs `OPENROUTER_API_KEY` and the Neo4j credentials in `.env`. Every flag (model, ids file,
+turning steps off, …): `src/kg_extraction/README.md`.
 
 ## Stage 2 — dialogue generation (`src/dialogue_generation/`)
-
-Entry point `run_kg_pipeline_v2.py`, run as a module from `src/`
-(`python -m dialogue_generation.run_kg_pipeline_v2`); the runner does this for you. Each step
-skips work already on disk, so a re-run resumes.
 
 | Step | What it does | Output under `outputs/` |
 |---|---|---|
 | 0 | Takes story text from CoQA (`data/external/coqa-train-v1.0.json`) | `stories/` |
 | 1 | No LLM. Finds relations that several different entities share in the graph — each is a candidate ambiguity — and builds a disambiguation tree for it | `algo_ambiguity_tree/` |
-| 2a | Writes K unambiguous turns that come before the ambiguous one (`--prior-turns K`, default 2) | stored with Step 2 |
+| 2a | Writes K unambiguous turns that come before the ambiguous one (default K = 2) | stored with Step 2 |
 | 2b | LLM writes the clarification dialogue for each tree branch | `conversational_ambiguity_trees/`, `conversational_datasets/`, `tree_visualizations/` |
 | 3 | LLM rewrites the turns to sound natural, keeping the tree structure | `postprocessed_*` |
 | 4 | LLM removes ambiguities that are false positives given the story | `collapsed_*` — **the final dataset** |
 
-LLM backends are tried in order Gemini → GROQ → OpenRouter, with keys from `.env`
-(`--openrouter-provider` routes to OpenRouter only).
-
-## More detail
-
-Per-stage docs (`docs/kg_extraction/`, `docs/dialogue_generation/`) are still to be written. Until
-then, each module's docstring is the reference.
+LLM backends are tried in order Gemini → GROQ → OpenRouter, with keys from `.env`. Every flag
+(backends and models, K, skipping steps, …): `src/dialogue_generation/README.md`.

@@ -1,5 +1,9 @@
 # From one KG relation to what ModernBERT sees — a full worked example
 
+> **TODO:** this walkthrough follows the Exp 1–15 data recipe (`convert_data.py`, which is not in
+> this repo — see the `Evaluation` branch). Write the same worked example for the Exp 16–20
+> builders in `code/build_data/`.
+
 This traces **one real relation of one real story** end-to-end: the raw record the KG
 pipeline produced → the deterministic construction knobs → the exact training rows →
 **the exact strings the two ModernBERT models read**. Every number and string below is the

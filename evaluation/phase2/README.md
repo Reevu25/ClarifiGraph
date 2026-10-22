@@ -18,7 +18,7 @@ No data is committed (it contains CoQA story text). The builders write it to `ou
 | File / folder | What it is |
 |---|---|
 | `README.md` | This file. |
-| `code/` | `build_data/` — the 6 scripts that build Exp 16–20's data; `notebooks/` — the 2 Kaggle training notebooks. |
+| `code/` | `build_data/` — the 6 scripts that build Exp 16–20's data, and the test-story marks they read; `notebooks/` — the 2 Kaggle training notebooks. |
 | `docs/` | The experiment ledger, the Exp 16–20 design spec, the scaling table, the training method. |
 
 ## Exp 16–20
@@ -39,13 +39,30 @@ are in their Exp 17 form. Exp 16 had the same training rows but a smaller test s
 the `clr_ans` reply turns Exp 17 added) and a validation set cut from the training dialogues. Use
 its Kaggle dataset.
 
+## What produces what
+
+One line per step — `input ──[ what runs ]──► output`. All outputs land in `outputs/phase2/`.
+
+```
+1. coqa_abg_test.json                           ──[ hand marking of the 107 test stories with an ambiguous turn ]──►  code/build_data/test_ids.txt   (82 ": no" = pool A)
+2. coqa_abg_test.json + test_ids.txt            ──[ build_qonly_test.py / build_fullctx_test.py ]─────────────────►  pool A test sets: 522 / 645 turns   (Exp 17 / 18)
+3. coqa_abg_test.json                           ──[ build_qonly_test_all.py / build_fullctx_test_all.py ]─────────►  all-stories test sets: 2095 / 2674 turns   (Exp 19 / 20)
+4. coqa_abg_train.json + kept_ids.txt
+   + pipeline outputs/collapsed_datasets/       ──[ build_qonly_pools.py / build_fullctx_pools.py ]───────────────►  real + synthetic training and validation pools
+5. pools + one test set                         ──[ Kaggle notebook in code/notebooks/ ]──────────────────────────►  trained ModernBERTs + results   (written up in docs/experiment_ledger.md)
+```
+
+> **TODO:** record who marked `test_ids.txt` and how (step 1). No record of it was found in the
+> repo or on the `Evaluation` branch.
+
 ## Rebuilding the data
 
 Needs:
 
 - `data/external/coqa_abg_train.json` and `coqa_abg_test.json` (see `data/external/README.md`)
 - the pipeline's `outputs/collapsed_datasets/` and `outputs/stories/` (pool builders only)
-- the id lists in `data/dataset-prep/non-temporal_curation/`
+- `data/dataset-prep/non-temporal_curation/kept_ids.txt` (pool builders) and
+  `code/build_data/test_ids.txt` (pool-A test builders)
 
 ```
 python evaluation/phase2/code/build_data/build_qonly_pools.py      # then build_qonly_test.py or _test_all.py

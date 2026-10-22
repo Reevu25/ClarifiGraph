@@ -1,5 +1,9 @@
 # ClarifiGraph — Ambiguity Detection: Training Methodology
 
+> **TODO:** this describes the Exp 1–15 notebook (`kaggle/ambiguity_modernbert_train.ipynb`, not in
+> this repo — see the `Evaluation` branch). Check it against the Exp 16–20 notebooks in
+> `code/notebooks/` and note what differs.
+
 What actually drives the model during training, which checkpoint gets kept, how the decision
 threshold is picked, and what gets reported at the end — pulled directly from the Kaggle
 notebook (`kaggle/ambiguity_modernbert_train.ipynb`), not from memory. Three genuinely
