@@ -29,7 +29,7 @@ were combined into `story_ids_batch_combined_no.txt` (131 of the 150) → fed to
   the source order drifted, so seed-42 sampling recovers 118 of 131, not all. Hence batch-2 uses a
   fresh, fully-reproducible rule (below) instead of trying to continue the original sample.
 
-## Batch 2 — this step (200 stories = 100 + 100), by `scaling_select_batch.py`
+## Batch 2 — this step (200 stories = 100 + 100), by `select_next_batch.py` (then named `scaling_select_batch.py`)
 1. **Exclude** the 150 already-annotated ids (from both batch files).
 2. From the **478 remaining** (kept in source order), `random.seed(42)` **shuffle** and take **200**.
 3. **Split**: first 100 → Subham, next 100 → Reevu.
@@ -50,12 +50,12 @@ were combined into `story_ids_batch_combined_no.txt` (131 of the 150) → fed to
 ## Files
 | Role | File |
 |---|---|
-| Source (628) | `coqa_abg_ambiguous_stories.json` (KG_Gen + local copy) |
-| Selection code | `scaling_select_batch.py` (seed 42, reproducible, guarded) |
+| Source (628) | `../dataset-builder/coqa_abg_ambiguous_stories.json` (built by `build_abg_dataset.py`) |
+| Selection code | `select_next_batch.py` (seed 42, reproducible, guarded) |
 | Annotator files (75 marked + 100 new each) | `story_ids_batch_subham.txt`, `story_ids_batch_reevu.txt` |
 | Batch-1 combined (non-temporal) | `story_ids_batch_combined_no.txt` |
 | Batch-2 combined (to create after marking) | `story_ids_batch_combined_no_2.txt` |
 
 ## Reproduce / extend
-`python scaling_select_batch.py` — appends the next `2*N_PER` (default 200) once the files are in a
+`python select_next_batch.py` — appends the next `2*N_PER` (default 200) once the files are in a
 clean pre-append state (guard aborts otherwise). Change `SEED` / `N_PER` at the top for future batches.

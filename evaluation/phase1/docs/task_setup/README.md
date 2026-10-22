@@ -7,16 +7,18 @@ install the tool, and the exact steps to label.
 
 ---
 
-## 1. What's in this folder
+## 1. The files
+
+Paths are relative to `evaluation/phase1/` unless they start at the repo root.
 
 | File | What it is |
 |---|---|
-| `rubric_guide_v2.docx` | **The rubric.** Definitions of every criterion, what each value means, and worked examples. Read this first. |
-| `rubric_examples_companion.docx` | **Full examples.** All worked samples in full (story, query, clarification, branches, labels). The rubric points here by `#index`. |
-| `label_config_v2.xml` | The Label Studio interface (the screen you'll label on). You paste this into the project once. |
-| `tasks.json` | The dialogues to label, already prepared. You import this into the project. |
-| `story_ids_batch_combined_no.txt` | The list of story IDs this batch was built from. Reference only — you don't open it to label. |
-| `build_tasks_v2.py` | The script that produced `tasks.json`. Only needed if the batch must be regenerated (see §5). |
+| `data/task_setup/rubric_guide_v2.docx` | **The rubric.** Definitions of every criterion, what each value means, and worked examples. Read this first. |
+| `data/task_setup/rubric_examples_companion.docx` | **Full examples.** All worked samples in full (story, query, clarification, branches, labels). The rubric points here by `#index`. |
+| `data/task_setup/label_config_v2.xml` | The Label Studio interface (the screen you'll label on). You paste this into the project once. |
+| `data/task_setup/tasks.json` | The dialogues to label, already prepared. You import this into the project. |
+| `data/dataset-prep/non-temporal_curation/story_ids_batch_combined_no.txt` (repo root) | The list of story IDs this batch was built from. Reference only — you don't open it to label. |
+| `code/task_setup/build_tasks_v2.py` | The script that produced `tasks.json`. Only needed if the batch must be regenerated (see §5). |
 
 ---
 
@@ -90,13 +92,16 @@ values and the Notes). Save that file and send it back for analysis.
 
 `tasks.json` is already built, so normally you skip this. To rebuild from raw data:
 
+From the repo root:
 ```
-python build_tasks_v2.py --root /path/to/rootdir --id-file story_ids_batch_combined_no.txt \
+python evaluation/phase1/code/task_setup/build_tasks_v2.py \
+  --id-file data/dataset-prep/non-temporal_curation/story_ids_batch_combined_no.txt \
   --skip 20 --stories 25 --max-tasks 50
 ```
 
-`--root` is the folder containing `outputs/`. `--skip`/`--stories` select which story IDs (by
-order in the id-file); `--max-tasks` caps the total. It writes `tasks_v2.json`.
+`--root` is the folder containing `outputs/` (default: the repo root). `--skip`/`--stories` select
+which story IDs (by order in the id-file); `--max-tasks` caps the total. It writes
+`evaluation/phase1/data/task_setup/tasks.json` (change with `--out`).
 
 ---
 

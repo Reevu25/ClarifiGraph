@@ -1,7 +1,8 @@
-Use the Following Command for running and creating `comparison.html` & `agreement.csv` from the code
-from inside `Evaluation/Phase 1/Human Annotations/` 
+Use the following commands, from `evaluation/phase1/`, to create `results/human_annotation/agreement.csv`
+and `results/human_annotation/comparison.html` from the two annotators' labels in `data/human_annotation/`
+(reevu vs subham is the default pair):
 ```
-python agreement.py reevu-labels.json subham-labels.json
+python code/human_annotation/agreement.py
 
-python compare_annotations.py reevu-labels.json subham-labels.json
+python code/human_annotation/compare_annotations.py
 ```

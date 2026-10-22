@@ -1,6 +1,24 @@
+# Phase 2 docs
+
+| File | What it is |
+|---|---|
+| `README.md` | This file. Below the line: the original Iteration-1 README (Exp 1–7). |
+| `RESULTS_EXP.md` | The experiment ledger: all 20 experiments in order — goal, setup, result tables, per-seed values, inference. |
+| `MATCHED_EVAL_SETUP.md` | Design spec of the matched real-vs-synthetic evaluation (Exp 16–20) — the code in `../code/` implements this. |
+| `SCALING_CURVE.md` | One row per (scale, source, input) across the scaling experiments — the plottable companion to `RESULTS_EXP.md`. |
+| `TRAINING_METHOD.md` | How the notebooks train: loss, checkpoint choice, threshold choice, what is reported. |
+| `DATA_WALKTHROUGH.md` | One real KG relation traced end-to-end to the exact strings ModernBERT reads. |
+
+---
+
+> **Kept as written, for the record.** Everything below this line is the original Phase 2 README
+> from Iteration 1 (Exp 1–7). The code, data and results folders it describes (`convert_data.py`,
+> `build_abg_test.py`, `push_to_kaggle.ps1`, `data/`, `kaggle/`, `results/`) are **not in this
+> repo any more** — see `../README.md` for what is, and where the rest lives.
+
 # Ambiguity Detection — Iteration 1 (ModernBERT on Kaggle)
 
-Implements the training pipeline from [ambiguity_detection_plan.md](../ambiguity_detection_plan.md):
+Implements the training pipeline from `ambiguity_detection_plan.md` (not in this repo):
 per-user-turn binary classification (*ambiguous* vs *not ambiguous*) with ModernBERT-base,
 trained on free Kaggle GPUs, driven entirely from VS Code via the Kaggle CLI.
 
@@ -281,8 +299,8 @@ and `model_full_context/` (fine-tuned checkpoint + tokenizer).
 
 ## Results — 2×2 comparison, multi-seed (real Abg-CoQA test)
 
-Full numbers in [results_exp/result_exp_7.md](results_exp/result_exp_7.md); teammate summary in
-[RESULT_SUMMARY.md](RESULT_SUMMARY.md). Four ModernBERTs — **{synthetic, real Abg-CoQA} training ×
+Full numbers in `results_exp/result_exp_7.md` and the teammate summary `RESULT_SUMMARY.md` (both
+in git history, not in this repo); the same numbers are in `RESULTS_EXP.md`. Four ModernBERTs — **{synthetic, real Abg-CoQA} training ×
 {full-context, question-only} input** — each trained over **3 seeds**, all on the **same**
 72-example real test. PR-AUC, **mean ± std** (base rate / random = **0.29**):
 

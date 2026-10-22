@@ -401,7 +401,7 @@ mismatch in the shared `[CTX]` half.
 | File | What it holds | Use here |
 |---|---|---|
 | `story_ids_test_ambiguous.txt` | 107 lines, `<story_id> : no|yes` - 82 `no`, 25 `yes`. Test-file stories only. | Pool-A test filter: keep the 82 `no`. |
-| `Evaluation/Phase 1/Labelling Setup/story_ids_batch_combined_no.txt` | 474 plain ids, already non-temporal. Train-file stories. | Train filter (2), and the scaling axis. |
+| `data/dataset-prep/non-temporal_curation/story_ids_batch_combined_no.txt` | 474 plain ids, already non-temporal. Train-file stories. | Train filter (2), and the scaling axis. |
 
 ## Measured: the story pool `P`
 
