@@ -1,13 +1,13 @@
 # LLM-as-Judge — Results & Analysis
 
-Judge: **Claude Opus 4.8** (via Claude Code), applying `judge_protocol.md` to the 50
+Judge: **Claude Opus 4.8** (via Claude Code), applying `protocol.md` to the 50
 clarification-dialogue samples in `evaluation/phase1/data/task_setup/tasks.json`. Criteria judged: **a1, a2,
 c1a, c3** (with **b1** computed internally to gate c1a). The judge saw only the samples + the
 rubric — never the human labels.
 
 Reproduce (from `evaluation/phase1/`):
 ```
-python code/llm_judge/_build_judge_labels.py        # -> results/llm_judge/judge-labels.json
+python code/llm_judge/build_judge_labels.py        # -> results/llm_judge/judge-labels.json
 python code/human_annotation/agreement.py results/llm_judge/judge-labels.json data/human_annotation/subham-labels.json results/llm_judge/agreement_judge_vs_subham.csv
 python code/human_annotation/agreement.py results/llm_judge/judge-labels.json data/human_annotation/reevu-labels.json results/llm_judge/agreement_judge_vs_reevu.csv
 python code/llm_judge/compare_three.py              # -> results/llm_judge/comparison_three.html

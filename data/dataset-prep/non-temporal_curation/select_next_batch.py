@@ -1,7 +1,7 @@
 """Select the next scaling batch of ambiguous stories for manual temporality annotation.
 
 Source pool: coqa_abg_ambiguous_stories.json  — 628 KG-filtered ambiguous stories
-(list of {story_id, story}; built by ../dataset-builder/build_abg_dataset.py).
+(list of {story_id, story}; built by ../dataset-builder/build_ambiguous_stories.py).
 
 Workflow (append-in-place; we maintain ONE growing file per annotator, and repeat this each batch):
   1. Guard: EVERY existing id in both files must already be annotated ' : yes' / ' : no'.
@@ -10,7 +10,7 @@ Workflow (append-in-place; we maintain ONE growing file per annotator, and repea
   3. From the remaining stories (kept in source order), shuffle with SEED and take 2*N_PER.
   4. Split: first N_PER -> Subham, next N_PER -> Reevu.
   5. APPEND the plain story_ids (one per line, no marker yet) BELOW the existing lines in the SAME
-     files -- Subham -> story_ids_batch_subham.txt, Reevu -> story_ids_batch_reevu.txt
+     files -- Subham -> subham_marks.txt, Reevu -> reevu_marks.txt
      (the *correct* reevu file: more 'yes' than story_ids_batch_reevu_annotated.txt).
 
 The annotator then appends ' : yes' (temporal ambiguity) / ' : no' (not) to each new line; only
@@ -28,8 +28,8 @@ SEED = 42
 N_PER = 100                       # per annotator -> 2*N_PER selected this batch
 
 ROOT = Path(__file__).resolve().parent
-SUBHAM = ROOT / "story_ids_batch_subham.txt"
-REEVU = ROOT / "story_ids_batch_reevu.txt"          # the correct reevu file (more 'yes')
+SUBHAM = ROOT / "subham_marks.txt"
+REEVU = ROOT / "reevu_marks.txt"          # the correct reevu file (more 'yes')
 SOURCE = ROOT.parent / "dataset-builder" / "coqa_abg_ambiguous_stories.json"
 
 

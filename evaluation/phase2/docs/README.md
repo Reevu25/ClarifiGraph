@@ -3,11 +3,11 @@
 | File | What it is |
 |---|---|
 | `README.md` | This file. Below the line: the original Iteration-1 README (Exp 1–7). |
-| `RESULTS_EXP.md` | The experiment ledger: all 20 experiments in order — goal, setup, result tables, per-seed values, inference. |
-| `MATCHED_EVAL_SETUP.md` | Design spec of the matched real-vs-synthetic evaluation (Exp 16–20) — the code in `../code/` implements this. |
-| `SCALING_CURVE.md` | One row per (scale, source, input) across the scaling experiments — the plottable companion to `RESULTS_EXP.md`. |
-| `TRAINING_METHOD.md` | How the notebooks train: loss, checkpoint choice, threshold choice, what is reported. |
-| `DATA_WALKTHROUGH.md` | One real KG relation traced end-to-end to the exact strings ModernBERT reads. |
+| `experiment_ledger.md` | The experiment ledger: all 20 experiments in order — goal, setup, result tables, per-seed values, inference. |
+| `matched_setup.md` | Design spec of the matched real-vs-synthetic evaluation (Exp 16–20) — the code in `../code/` implements this. |
+| `scaling_curve.md` | One row per (scale, source, input) across the scaling experiments — the plottable companion to `experiment_ledger.md`. |
+| `training_method.md` | How the notebooks train: loss, checkpoint choice, threshold choice, what is reported. |
+| `data_walkthrough.md` | One real KG relation traced end-to-end to the exact strings ModernBERT reads. |
 
 ---
 
@@ -50,7 +50,7 @@ The synthetic split only measured agreement with our own pipeline. The real ques
 whether training on synthetic data **transfers to real, human-annotated ambiguity detection** —
 so the **test set is real Abg-CoQA** (`coqa_abg_train.json`), built by `build_abg_test.py`:
 
-- **Story pool:** the `story_ids_batch_combined_no.txt` index (131 IDs; on this branch under
+- **Story pool:** the `kept_ids.txt` index (131 IDs; on this branch under
   `Evaluation/Phase 1/Labelling Setup/`, also on `KG_Gen`), restricted to stories **not** in
   the 79 synthetic training stories → **leakage-free**. First `N_TEST_STORIES=28` disjoint
   stories in file order (raise toward all 53 disjoint for more power).
@@ -204,7 +204,7 @@ Written by `build_abg_test.py`; documents exactly how `test.jsonl` was built (re
 | Field | Meaning (current run) |
 |---|---|
 | `source` | `coqa_abg_train.json` (real human-annotated Abg-CoQA) |
-| `filter_index` | `story_ids_batch_combined_no.txt`, restricted to stories **not** in training |
+| `filter_index` | `kept_ids.txt`, restricted to stories **not** in training |
 | `n_test_stories_requested` | 28 (`N_TEST_STORIES`) |
 | `selected_story_ids` | the 28 disjoint stories chosen (in index order) |
 | `stories_with_examples` | 26 — **2 of the 28 kept zero examples** (all their turns were filtered out) |
@@ -300,7 +300,7 @@ and `model_full_context/` (fine-tuned checkpoint + tokenizer).
 ## Results — 2×2 comparison, multi-seed (real Abg-CoQA test)
 
 Full numbers in `results_exp/result_exp_7.md` and the teammate summary `RESULT_SUMMARY.md` (both
-in git history, not in this repo); the same numbers are in `RESULTS_EXP.md`. Four ModernBERTs — **{synthetic, real Abg-CoQA} training ×
+in git history, not in this repo); the same numbers are in `experiment_ledger.md`. Four ModernBERTs — **{synthetic, real Abg-CoQA} training ×
 {full-context, question-only} input** — each trained over **3 seeds**, all on the **same**
 72-example real test. PR-AUC, **mean ± std** (base rate / random = **0.29**):
 

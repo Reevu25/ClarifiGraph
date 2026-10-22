@@ -3,8 +3,8 @@ Step 4: False-positive ambiguity detection and collapse — v2.
 
 v2 changes: adds OpenRouter as a third LLM backend (Gemini → GROQ → OpenRouter).
 
-Usage (as module):
-  python -m ambiguity_clarification_pipeline.kg_pipeline.step4_false_positive_collapse.collapse_false_positives_v2 --story-id 5238
+Usage (as a module, run from src/):
+  python -m dialogue_generation.kg_pipeline.step4_false_positive_collapse.collapse_false_positives_v2 --story-id 5238
 """
 
 import argparse

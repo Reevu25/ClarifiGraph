@@ -2,11 +2,11 @@
 """Shuffled, source-blind re-judge of A1 over all 100 samples.
 
 The judge (Claude Opus 4.8) re-scored A1 for every sample from
-`_shuffled_blind_view.txt` — 100 items in randomized order, opaque item IDs,
+`blind_view_shuffled.txt` — 100 items in randomized order, opaque item IDs,
 anonymized story labels, showing ONLY story + priors + query (the 3-pass Pass-1
 view). The judge did NOT know each item's source (ambiguous vs unambiguous),
 gold, flavor, or difficulty while judging; the mapping was sealed in
-`_shuffled_mapping_DONOTOPEN.json` and only opened here, after judging.
+`blind_mapping_DONOTOPEN.json` and only opened here, after judging.
 
 This removes the batch-level bias of the first pass (where the judge knew the 50
 were the constructed-unambiguous set). Residual limitation: 9 ambiguous samples
@@ -16,7 +16,7 @@ story+priors+query only, so the empty-clarification structural difference of the
 unambiguous half is not visible.
 
 Run from anywhere (paths are relative to this file):
-  python evaluation/phase1/code/balanced_recheck/build_blind_recheck.py
+  python evaluation/phase1/code/balanced_recheck/score_blind_recheck.py
 """
 
 import json
@@ -24,7 +24,7 @@ import os
 from collections import Counter
 
 PHASE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-MAPPING = os.path.join(PHASE, "results", "balanced_recheck", "_shuffled_mapping_DONOTOPEN.json")
+MAPPING = os.path.join(PHASE, "results", "balanced_recheck", "blind_mapping_DONOTOPEN.json")
 
 # Judge's blind A1 verdicts, by opaque item id. Default = unambiguous; the two
 # sets below are the items judged not-unambiguous.

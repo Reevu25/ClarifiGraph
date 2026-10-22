@@ -5,8 +5,8 @@ computed internally to gate c1a). The judge reasons **only** from `tasks.json` +
 it never consults the human label files, and it does **not** adopt the pipeline's own
 clarification menu just because it exists. It behaves like an independent expert.
 
-Criterion definitions are taken verbatim from `rubric_guide_v2.docx`; the enums are from
-`label_config_v2.xml`:
+Criterion definitions are taken verbatim from `rubric.docx`; the enums are from
+`label_config.xml`:
 
 | Crit | Values | Question |
 |---|---|---|
@@ -82,7 +82,7 @@ Now reveal **clarification + branches**.
 
 ## Output schema (`judge-labels.json`)
 
-Label-Studio format so the existing `agreement.py` / `compare_annotations.py` join on
+Label-Studio format so the existing `agreement.py` / `compare_two.py` join on
 `data.sample_id` unchanged. One item per sample:
 
 ```json

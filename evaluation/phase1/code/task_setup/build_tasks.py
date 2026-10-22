@@ -15,7 +15,7 @@ Story selection:
   --max-tasks N   cap the TOTAL number of tasks (dialogues) produced
 
 Usage (your case): skip the first 20, take the next 25, cap at 50 tasks:
-  python evaluation/phase1/code/task_setup/build_tasks_v2.py  --id-file data/dataset-prep/non-temporal_curation/story_ids_batch_combined_no.txt  --skip 20 --stories 25 --max-tasks 50
+  python evaluation/phase1/code/task_setup/build_tasks.py  --id-file data/dataset-prep/non-temporal_curation/kept_ids.txt  --skip 20 --stories 25 --max-tasks 50
 """
 
 import argparse, json, os

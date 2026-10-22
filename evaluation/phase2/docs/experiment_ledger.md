@@ -538,7 +538,7 @@ it's a couple of high-recall seeds dominating the mean or a genuine shift.
 **Goal.** Direct test of Exp 12's open question: does synthetic question-only PR-AUC keep climbing
 at 350/400, confirming the first genuine scaling trend after 5 checkpoints of noise? 284 working
 stories at 350, 314 at 400 (23 stories left unrecovered after 2 retry passes — see
-`SCALING_CURVE.md`'s pipeline-progress ledger for why retrying was stopped there).
+`scaling_curve.md`'s pipeline-progress ledger for why retrying was stopped there).
 
 **Setup.** Same 203-example new test · base rate 0.38 · 5 seeds · checkpoint by val PR-AUC.
 
@@ -901,8 +901,8 @@ footnote.
 ---
 
 ## Experiment 16 — Matched real-vs-synthetic, one dialogue per story (kernel `qonly-matched` v1)
-*(New spec `MATCHED_EVAL_SETUP.md`, new builders `build_qonly_test.py` / `build_qonly_pools.py`,
-new notebook `kaggle_qonly_matched/`. 14 configs (7 scales × {real, syn}) × 5 seeds = 70 trainings,
+*(New spec `matched_setup.md`, new builders `build_qonly_test.py` / `build_qonly_pools.py`,
+new notebook `notebooks/qonly/`. 14 configs (7 scales × {real, syn}) × 5 seeds = 70 trainings,
 2.43h. **`convert_data.py` and its whole dependent builder chain were forbidden** — everything
 rebuilt from scratch.)*
 
@@ -1002,7 +1002,7 @@ each seed. 5 real candidates whose target question repeats their own history tex
   dialogue contributes exactly one positive plus its 1–2 history negatives, pinning train/val at
   **39–45% positive**; the Max-collapsed test set sits at **21.1%**. Tuning positive-F1 on val
   therefore selects a threshold far too low for test. The tuned thresholds scatter 0.17–0.88 across
-  seeds with no pattern, fitted on only **17–83 val rows**. The `MATCHED_EVAL_SETUP.md` plan
+  seeds with no pattern, fitted on only **17–83 val rows**. The `matched_setup.md` plan
   predicted this shift and asserted "class weighting and the val-tuned threshold absorb it" — that
   was **wrong**; they amplify it. All 70 runs' invariant asserts passed, so the data is exactly as
   specified: the *design* is what fails, not the implementation.
@@ -1179,8 +1179,8 @@ agreement with the annotator-of-convenience. Expected PR-AUC cost at this rate i
 
 ## Experiment 18 — FULL CONTEXT (kernel `fullctx-matched` v1)
 *(New builders `build_fullctx_test.py` / `build_fullctx_pools.py`, new notebook
-`kaggle_fullctx_matched/`. 14 configs × 5 seeds = 70 trainings, 2.66h, zero errors, every
-invariant assert passed. Spec: `MATCHED_EVAL_SETUP.md` + `FULLCTX_CHALLENGES.md`.)*
+`notebooks/fullctx/`. 14 configs × 5 seeds = 70 trainings, 2.66h, zero errors, every
+invariant assert passed. Spec: `matched_setup.md` + `FULLCTX_CHALLENGES.md`.)*
 
 **Goal.** Exp 17 with full context instead of question-only. Each example now carries the turns
 preceding the one being judged:
@@ -1759,15 +1759,15 @@ numbers here are sourced from the run log only.
   `kaggle_matched/ambiguity_modernbert_matched.ipynb`; synthetic only, volume-matched to real's
   own per-scale/per-mode example count, 7 scales × {full, question-only} × 5 seeds = 70
   trainings, seed-major, 2.51h) → `result_exp_15.{json,md}` + `result_exp_15_timing.csv`.
-- Exp 16: Kaggle kernel `clarifigraph-ambiguity-qonly-matched` v1 (spec `MATCHED_EVAL_SETUP.md`;
+- Exp 16: Kaggle kernel `clarifigraph-ambiguity-qonly-matched` v1 (spec `matched_setup.md`;
   builders `build_qonly_test.py` + `build_qonly_pools.py` → Kaggle dataset
   `gabbar365/clarifigraph-qonly-matched-data`; notebook
-  `kaggle_qonly_matched/ambiguity_modernbert_qonly_matched.ipynb`; **rebuilt 356-example test**,
+  `notebooks/qonly/train_qonly.ipynb`; **rebuilt 356-example test**,
   one dialogue per story per seed, 7 scales × {real, syn} × 5 seeds = 70 trainings, seed-major,
   2.43h) → `result_exp_16.{json,md}` + `result_exp_16_timing.csv` +
   `result_exp_16_length_histogram.png`. Note: this experiment does **not** share Exp 8–15's
   203-example test set, so its numbers are not comparable to theirs and it is deliberately absent
-  from `SCALING_CURVE.md`'s master stacked table.
+  from `scaling_curve.md`'s master stacked table.
 - Exp 17: Kaggle kernel `clarifigraph-ambiguity-qonly-matched` **v2** (same spec file, "Revision for
   Exp 17"; builders re-run to add `clr_ans` to the test and to emit `real_val_pool.jsonl` /
   `syn_val_pool.jsonl`; Kaggle dataset `gabbar365/clarifigraph-qonly-matched-data` v2; **rebuilt
@@ -1777,16 +1777,16 @@ numbers here are sourced from the run log only.
   `result_exp_17_length_histogram.png`. Its 522-example test is a **superset** of Exp 16's 356 —
   Exp 16 numbers are recoverable from the saved probabilities, but the two experiments' headline
   PR-AUC values are **not** directly comparable (floor 0.211 vs 0.144). Also absent from
-  `SCALING_CURVE.md` for the same reason as Exp 16.
+  `scaling_curve.md` for the same reason as Exp 16.
 - Exp 18: Kaggle kernel `clarifigraph-ambiguity-fullctx-matched` v1 (builders
   `build_fullctx_test.py` + `build_fullctx_pools.py` → Kaggle dataset
   `gabbar365/clarifigraph-fullctx-matched-data`; notebook
-  `kaggle_fullctx_matched/ambiguity_modernbert_fullctx_matched.ipynb`; **full-context
+  `notebooks/fullctx/train_fullctx.ipynb`; **full-context
   serialization**, 645-example test, position probe reinstated, 7 scales × {real, syn} × 5 seeds =
   70 trainings, 2.66h) → `result_exp_18.{json,md}` + `result_exp_18_timing.csv` +
   `result_exp_18_probs.json` + `result_exp_18_length_histogram.png`. Training rows are the same
   occurrences as Exp 17, so the two are directly attributable to serialization — but their
-  **absolute PR-AUC is not comparable** (floors 0.144 vs 0.121). Absent from `SCALING_CURVE.md`
+  **absolute PR-AUC is not comparable** (floors 0.144 vs 0.121). Absent from `scaling_curve.md`
   for the same reason as Exp 16/17.
 - Exp 19: Kaggle kernel `clarifigraph-ambiguity-qonly-matched` **v3** (same notebook as Exp 17;
   new builder `build_qonly_test_all.py`, Exp 17's `build_qonly_test.py` untouched → Kaggle dataset
@@ -1795,7 +1795,7 @@ numbers here are sourced from the run log only.
   all 500 `coqa_abg_test.json` stories** (vs Exp 17's 82-story pool A), 7 scales × {real, syn} ×
   5 seeds = 70 trainings, 3.10h) → `result_exp_19.{json,md}` + `result_exp_19_timing.csv` +
   `result_exp_19_probs.json` + `result_exp_19_length_histogram.png`. **Absolute PR-AUC is not
-  comparable to Exp 17** (floor 0.048 vs 0.144). Absent from `SCALING_CURVE.md` for the same
+  comparable to Exp 17** (floor 0.048 vs 0.144). Absent from `scaling_curve.md` for the same
   reason as Exp 16-18.
 - Exp 20: Kaggle kernel `clarifigraph-ambiguity-fullctx-matched` **v2** (same notebook as Exp 18;
   new builder `build_fullctx_test_all.py`, Exp 18's `build_fullctx_test.py` untouched → Kaggle
@@ -1805,4 +1805,4 @@ numbers here are sourced from the run log only.
   `result_exp_20.{json,md}` + `result_exp_20_timing.csv` + `result_exp_20_probs.json` +
   `result_exp_20_length_histogram.png`. Training rows identical to Exp 19 (only serialization
   differs), so directly attributable; **absolute PR-AUC not comparable to Exp 18**
-  (floor 0.039 vs 0.121). Absent from `SCALING_CURVE.md` for the same reason as Exp 16-19.
+  (floor 0.039 vs 0.121). Absent from `scaling_curve.md` for the same reason as Exp 16-19.

@@ -157,7 +157,7 @@ details{{margin-top:8px}} summary{{cursor:pointer;color:#2E5AAC;font-size:13px}}
 <table class='stat'><thead><tr><th>pair</th>{head}</tr></thead><tbody>{stat_rows}</tbody></table>
 <div class='legend'>A cell is shaded red when that annotator differs from the other two on that criterion.
 The <b>judge rationale</b> column and <b>judge notes</b> are the LLM judge's own reasoning
-(blind draft &rarr; critique &rarr; debiased final per judge_protocol.md). Human&ndash;human κ is the
+(blind draft &rarr; critique &rarr; debiased final per protocol.md). Human&ndash;human κ is the
 ceiling: read judge alignment relative to the subham-vs-reevu row, not to 1.0.</div>
 <label><input type=checkbox onclick="document.body.classList.toggle('hideagree',this.checked)">
  show only samples with disagreements</label></div>

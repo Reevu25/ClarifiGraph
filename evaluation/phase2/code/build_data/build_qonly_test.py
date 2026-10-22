@@ -1,8 +1,8 @@
 """Build the fixed question-only TEST set (pool A) for the matched real-vs-synthetic experiment.
 
-Spec: MATCHED_EVAL_SETUP.md, Step 2.
+Spec: matched_setup.md, Step 2.
 
-  1. Keep the 82 stories marked ' : no' (non-temporal) in story_ids_test_ambiguous.txt.
+  1. Keep the 82 stories marked ' : no' (non-temporal) in test_ids.txt.
   2. Take EVERY entry of those stories from coqa_abg_test.json (ambiguous and non-ambiguous).
   3. Quality filter (Exp 8-15 convention, TEST only): drop an 'ambiguous' entry with <2
      clarification branches or any 'Unknown' org_ans/clr_ans.        217 -> 203 entries
@@ -24,7 +24,7 @@ classifier is under test for, so every clr_ans is labelled 0 and the residual no
 Story text comes from entry["story"] -- NOT outputs/stories/, where none of these 82 stories
 exist (they are from a different CoQA split).
 
-Run from anywhere:   python evaluation/phase2/code/dataset_prep/build_qonly_test.py
+Run from anywhere:   python evaluation/phase2/code/build_data/build_qonly_test.py
 Writes (under outputs/phase2/) data_qonly/qonly_test.jsonl + data_qonly/qonly_test_manifest.json
 """
 
@@ -37,7 +37,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[3]
-INDEX = REPO_ROOT / "data" / "dataset-prep" / "non-temporal_curation" / "story_ids_test_ambiguous.txt"
+INDEX = HERE / "test_ids.txt"
 ABG_TEST = REPO_ROOT / "data" / "external" / "coqa_abg_test.json"
 OUT_DIR = REPO_ROOT / "outputs" / "phase2" / "data_qonly"
 
@@ -184,7 +184,7 @@ def main():
 
     manifest = {
         "source": "coqa_abg_test.json (Abg-CoQA held-out / CoQA dev split)",
-        "story_filter": "story_ids_test_ambiguous.txt, kept ' : no' (non-temporal) = pool A",
+        "story_filter": "test_ids.txt, kept ' : no' (non-temporal) = pool A",
         "quality_filter": "TEST only: drop ambiguous entry if <2 branches or any Unknown org_ans/clr_ans",
         "label_rule": "MAX on (story_id, question_text); 1 if the question is ever an ambiguous target",
         "story_text_from": "entry['story'] (0 of these 82 stories exist in outputs/stories/)",

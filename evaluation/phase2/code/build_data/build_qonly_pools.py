@@ -1,12 +1,12 @@
 """Build the real + synthetic CANDIDATE POOLS for the matched real-vs-synthetic experiment.
 
-Spec: MATCHED_EVAL_SETUP.md, Steps 0-1 (the deterministic half).
+Spec: matched_setup.md, Steps 0-1 (the deterministic half).
 
 A pool holds EVERY candidate dialogue for every story in P, each tagged with a dialogue_id and
 expanded to one row per user turn. The notebook later draws ONE dialogue per story per seed and
 uses the rows already stored here -- nothing is re-derived at runtime.
 
-  P = first 400 ids of story_ids_batch_combined_no.txt   (non-temporal, the scaling axis)
+  P = first 400 ids of kept_ids.txt   (non-temporal, the scaling axis)
       AND the story has >= 1 non-empty synthetic record
       AND the story has >= 1 'ambiguous' real entry surviving DUP_SKIP
     -> 312 stories
@@ -43,7 +43,7 @@ The notebook slices these by the seed's held-out val stories. Val stories stay a
 shared by both arms, exactly as in Exp 16 -- only WHAT those stories produce has changed.
 Branch replies enter VAL only; training pools are untouched.
 
-Run from anywhere:   python evaluation/phase2/code/dataset_prep/build_qonly_pools.py
+Run from anywhere:   python evaluation/phase2/code/build_data/build_qonly_pools.py
 Writes (under outputs/phase2/) data_qonly/{real,syn}_pool.jsonl, data_qonly/{real,syn}_val_pool.jsonl,
 data_qonly/master_ids.txt (the 474-id ordered list, so the notebook slices its own scales with
 ids[:N]) + data_qonly/pools_manifest.json
@@ -58,7 +58,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[3]
-MASTER = REPO_ROOT / "data" / "dataset-prep" / "non-temporal_curation" / "story_ids_batch_combined_no.txt"
+MASTER = REPO_ROOT / "data" / "dataset-prep" / "non-temporal_curation" / "kept_ids.txt"
 ABG_TRAIN = REPO_ROOT / "data" / "external" / "coqa_abg_train.json"
 COLLAPSED_DIR = REPO_ROOT / "outputs" / "collapsed_datasets"
 STORIES_DIR = REPO_ROOT / "outputs" / "stories"
@@ -319,11 +319,11 @@ def main():
     write_rows("real_val_pool", real_val, vkey)
     write_rows("syn_val_pool", syn_val, vkey)
     # Ship the master ordered id list so the notebook can slice its own scales
-    # (ids[:N] is exactly what make_scale_ids.py does) -- one file, no sync risk.
+    # (ids[:N], the same slicing the Evaluation branch's make_scale_ids.py did) -- one file, no sync risk.
     (OUT_DIR / "master_ids.txt").write_text("\n".join(ids) + "\n", encoding="utf-8")
 
     manifest = {
-        "pool_definition": "first 400 ids of story_ids_batch_combined_no.txt, intersected with "
+        "pool_definition": "first 400 ids of kept_ids.txt, intersected with "
                             "(synthetic has >=1 record) and (real has >=1 ambiguous entry after DUP_SKIP)",
         "warning": "A POOL IS NOT A DATASET -- never dedupe it. Every candidate dialogue is present; "
                     "the notebook draws exactly one per story per seed.",

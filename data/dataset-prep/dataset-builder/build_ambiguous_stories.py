@@ -11,7 +11,7 @@ Output: coqa_abg_ambiguous_stories.json next to this script — a single JSON ar
 default --input of src/run_pipeline.py.
 
 Run from anywhere (paths are relative to this file):
-    python data/dataset-prep/dataset-builder/build_abg_dataset.py
+    python data/dataset-prep/dataset-builder/build_ambiguous_stories.py
 
 `story_id` / `story` are read unchanged by oie_pipeline.io_utils.load_stories
 (they're in ID_FIELDS / STORY_FIELDS), so no pipeline change is needed.

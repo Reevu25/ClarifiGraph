@@ -4,10 +4,10 @@
     "subham"
   ],
   "annotator_files": {
-    "reevu": "story_ids_batch_reevu.txt",
-    "subham": "story_ids_batch_subham.txt"
+    "reevu": "reevu_marks.txt",
+    "subham": "subham_marks.txt"
   },
-  "main_merged": "story_ids_batch_combined_no.txt",
+  "main_merged": "kept_ids.txt",
   "per_annotator_sizes": [
     75,
     100,

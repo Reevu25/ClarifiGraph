@@ -56,8 +56,8 @@ Every folder has a `README.md` that lists what is in it.
    needs `OPENROUTER_API_KEY` + the Neo4j credentials; Stage 2 needs `GEMINI_API_KEY` /
    `GROQ_API_KEY` (OpenRouter is its last fallback).
 3. Download the datasets into `data/external/` — see `data/external/README.md`.
-4. Build the input stories file: `python data/dataset-prep/dataset-builder/build_abg_dataset.py`
-   (or try the pipeline first on `data/example_input_stories.json`).
+4. Build the input stories file: `python data/dataset-prep/dataset-builder/build_ambiguous_stories.py`
+   (or try the pipeline first on `data/example_stories.json`).
 
 ## Running the pipeline
 
@@ -70,7 +70,7 @@ full CLI and can resume, and any flag the runner doesn't expose can be passed th
 python src/run_pipeline.py
 
 # try it on the 3 example stories
-python src/run_pipeline.py --input data/example_input_stories.json
+python src/run_pipeline.py --input data/example_stories.json
 
 # pass stage-specific flags through (quoted, one string each)
 python src/run_pipeline.py --stage1-args "--limit 50 --model qwen/qwen3.7-max"

@@ -2,7 +2,7 @@
 
 **Status:** **run and logged** (Exp 16). Kaggle kernel `clarifigraph-ambiguity-qonly-matched` v1,
 70/70 runs, 2.43h, zero errors, every invariant assert passed. Results in
-`results_exp/result_exp_16.{json,md}`; write-up in `RESULTS_EXP.md` Exp 16.
+`results_exp/result_exp_16.{json,md}`; write-up in `experiment_ledger.md` Exp 16.
 
 **Outcome, and the design flaw it exposed.** The run executed exactly as specified, but four of the
 five metrics are uninformative: train/val are 39-45% positive by construction (one positive per
@@ -23,7 +23,7 @@ Exp 16 design; the revision states what changed.
 
 **Exp 17 is run and logged.** Kernel `clarifigraph-ambiguity-qonly-matched` v2, 70/70 runs, 2.37h,
 zero errors, every invariant passed. Results in `results_exp/result_exp_17.*` (including
-`result_exp_17_probs.json`); write-up in `RESULTS_EXP.md` Exp 17. The val fix worked - real's pinned
+`result_exp_17_probs.json`); write-up in `experiment_ledger.md` Exp 17. The val fix worked - real's pinned
 over-firing is gone - and synthetic separates from scale 250 onward (1.44-1.48x the PR-AUC floor vs
 real's 1.04-1.13x, paired p<0.05 at two scales). But re-scoring on Exp 16's identical 356-example
 subset shows the separation comes from the **test** change, not the val change (mean delta -0.006).
@@ -32,7 +32,7 @@ subset shows the separation comes from the **test** change, not the val change (
 |---|---|
 | `build_qonly_test.py` | run -> `data_qonly/qonly_test.jsonl` (356 examples, 75 pos, 21.1%, 78 stories) |
 | `build_qonly_pools.py` | run -> `real_pool.jsonl` (820 rows), `syn_pool.jsonl` (2,197 rows), `master_ids.txt` |
-| `kaggle_qonly_matched/ambiguity_modernbert_qonly_matched.ipynb` | 18 cells, syntax-clean, data path + majority baseline + grid + aggregation dry-run against the real files |
+| `notebooks/qonly/train_qonly.ipynb` | 18 cells, syntax-clean, data path + majority baseline + grid + aggregation dry-run against the real files |
 
 Every number below was asserted by the builders at write time, so a silent data change fails loudly
 rather than passing quietly.
@@ -148,7 +148,7 @@ Not for threshold selection. Four uses, all post-hoc analysis:
   gives exactly 356 rows and 75 positives - so metrics on it can be recomputed from the saved
   probabilities without retraining. That answers "does the conclusion
   depend on the `clr_ans` rows?" with no extra run.
-- Unblocks the parked bootstrap-CI thread in `RESULTS_EXP.md`, which is blocked on exactly this.
+- Unblocks the parked bootstrap-CI thread in `experiment_ledger.md`, which is blocked on exactly this.
 - Enables example-level **paired** significance tests between real and synthetic, rather than tests
   on 5 seed means - more power at the same n, which matters for +0.013 gaps.
 - Error analysis: where real's over-firing concentrates.
@@ -206,7 +206,7 @@ The `y = 0` case "target turns of non-ambiguous dialogues" arises **only in TEST
 ```
 P <- stories satisfying ALL of:
        (1) has "ambiguous"-field dialogues whose story index is in REAL
-       (2) non-temporal  -> present in story_ids_batch_combined_no.txt (474 ids)
+       (2) non-temporal  -> present in kept_ids.txt (474 ids)
        (3) within the scale slice: the first N ids of that list  (make_scale_ids.py)
        (4) story index present in BOTH real and synthetic, each with >= 1 dialogue
        (5) within those stories, keep only REAL dialogues carrying the "ambiguous" field,
@@ -242,7 +242,7 @@ for seed in SEEDS:
 ### Step 2 — Test set (built ONCE, fixed, reused by every seed)
 
 ```
-P_test <- the 82 stories marked ' : no' in story_ids_test_ambiguous.txt
+P_test <- the 82 stories marked ' : no' in test_ids.txt
           (non-temporal AND ambiguity-marked = pool A; see Decisions locked #1)
 
 # QUALITY FILTER (Exp 8-15 convention) -- drop the WHOLE entry:
@@ -400,8 +400,8 @@ mismatch in the shared `[CTX]` half.
 
 | File | What it holds | Use here |
 |---|---|---|
-| `story_ids_test_ambiguous.txt` | 107 lines, `<story_id> : no|yes` - 82 `no`, 25 `yes`. Test-file stories only. | Pool-A test filter: keep the 82 `no`. |
-| `data/dataset-prep/non-temporal_curation/story_ids_batch_combined_no.txt` | 474 plain ids, already non-temporal. Train-file stories. | Train filter (2), and the scaling axis. |
+| `test_ids.txt` | 107 lines, `<story_id> : no|yes` - 82 `no`, 25 `yes`. Test-file stories only. | Pool-A test filter: keep the 82 `no`. |
+| `data/dataset-prep/non-temporal_curation/kept_ids.txt` | 474 plain ids, already non-temporal. Train-file stories. | Train filter (2), and the scaling axis. |
 
 ## Measured: the story pool `P`
 
@@ -526,7 +526,7 @@ depends on a seed.**
 |---|---|---|
 | `build_qonly_test.py` | Pool-A test set: keep the 82 `no` stories, all their entries, one row per `(story, question text)`, label = **Max**. | No |
 | `build_qonly_pools.py` | Candidate pools: every eligible dialogue for both sources, with `dialogue_id` so a whole dialogue can be drawn later. Applies the temporality filter and drops the 5 `DUP_SKIP` entries. | No |
-| `kaggle_qonly_matched/ambiguity_modernbert_qonly_matched.ipynb` | Val split, `sample_one_per_story`, train/val assembly, training, evaluation, per-seed metrics. | **Yes - all of it** |
+| `notebooks/qonly/train_qonly.ipynb` | Val split, `sample_one_per_story`, train/val assembly, training, evaluation, per-seed metrics. | **Yes - all of it** |
 
 Nothing seeded is precomputed, so adding or changing seeds never requires rebuilding or
 re-uploading data.
@@ -567,7 +567,7 @@ stating in the write-up.
 
 | Function | Does |
 |---|---|
-| `load_temporal_index(path)` | Parses `<id> : no\|yes` from `story_ids_test_ambiguous.txt` -> the 82 `no` ids. |
+| `load_temporal_index(path)` | Parses `<id> : no\|yes` from `test_ids.txt` -> the 82 `no` ids. |
 | `degenerate(entry)` | The Exp 8-15 quality filter: returns a drop reason for an `ambiguous` entry with <2 clarification branches or any `Unknown` `org_ans`/`clr_ans`, else `None`. |
 | `main()` | 82 `no` stories -> 217 entries -> drop 14 by `degenerate()` -> 203 -> expand to 488 user-turn rows -> group by `(story_id, question text)`, label = max -> **356** examples -> write `qonly_test.jsonl` + counts. `story_id = entry["id"].split("|")[0]`. Story text from `entry["story"]`. |
 
@@ -664,7 +664,7 @@ val-tuned threshold absorb it; it belongs in the write-up.
 | Path | Contents |
 |---|---|
 | `results_exp/result_exp_16.{json,md}` + `_timing.csv` | Raw Kaggle results, fetched after the run. |
-| `RESULTS_EXP.md` | Write-up. **Not** a new `SCALING_CURVE.md` master-table row - different test set, so these numbers do not compare to Exp 8-15. |
+| `experiment_ledger.md` | Write-up. **Not** a new `scaling_curve.md` master-table row - different test set, so these numbers do not compare to Exp 8-15. |
 
 ## Decisions - all settled
 

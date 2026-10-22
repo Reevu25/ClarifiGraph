@@ -4,8 +4,7 @@ Common runner for the two-stage synthetic-dialogue pipeline: KG extraction (Stag
 kg_extraction/run.py) then ambiguity-clarification dialogue generation (Stage 2,
 dialogue_generation/run_kg_pipeline_v2.py). Chains the two existing, independently
 resumable CLIs via subprocess and wires Stage 1's output KG file straight into Stage 2's
---graph, replacing the manual copy-the-path-between-two-commands step the old
-PIPELINE_RUNBOOK.md documented.
+--graph, so no path is copied by hand between two commands.
 
 Neither stage's own script is modified or refactored here -- both keep their full existing
 CLI surface, idempotency, and resumability untouched. Anything this runner doesn't expose

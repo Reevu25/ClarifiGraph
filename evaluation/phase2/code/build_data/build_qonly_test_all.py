@@ -5,7 +5,7 @@ stories). This version drops BOTH restrictions and takes the entirety of coqa_ab
 every one of the 500 stories, temporal or not, ambiguous-marked or not. build_qonly_test.py
 itself is UNCHANGED and still produces Exp 17's qonly_test.jsonl.
 
-Spec: MATCHED_EVAL_SETUP.md, Step 2 -- same recipe, wider story pool.
+Spec: matched_setup.md, Step 2 -- same recipe, wider story pool.
 
   1. Keep ALL story ids present in coqa_abg_test.json (500, vs pool A's 82).
   2. Take EVERY entry of those stories (ambiguous and non-ambiguous).
@@ -26,7 +26,7 @@ treat the "known_label_noise" manifest field as a lower bound, not exhaustive.
 
 Story text comes from entry["story"] -- not outputs/stories/ (different CoQA split).
 
-Run from anywhere:   python evaluation/phase2/code/dataset_prep/build_qonly_test_all.py
+Run from anywhere:   python evaluation/phase2/code/build_data/build_qonly_test_all.py
 Writes (under outputs/phase2/) data_qonly/qonly_test_all.jsonl + data_qonly/qonly_test_all_manifest.json
 """
 

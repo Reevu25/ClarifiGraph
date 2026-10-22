@@ -13,18 +13,18 @@ Paths are relative to `evaluation/phase1/` unless they start at the repo root.
 
 | File | What it is |
 |---|---|
-| `data/task_setup/rubric_guide_v2.docx` | **The rubric.** Definitions of every criterion, what each value means, and worked examples. Read this first. |
-| `data/task_setup/rubric_examples_companion.docx` | **Full examples.** All worked samples in full (story, query, clarification, branches, labels). The rubric points here by `#index`. |
-| `data/task_setup/label_config_v2.xml` | The Label Studio interface (the screen you'll label on). You paste this into the project once. |
+| `data/task_setup/rubric.docx` | **The rubric.** Definitions of every criterion, what each value means, and worked examples. Read this first. |
+| `data/task_setup/rubric_examples.docx` | **Full examples.** All worked samples in full (story, query, clarification, branches, labels). The rubric points here by `#index`. |
+| `data/task_setup/label_config.xml` | The Label Studio interface (the screen you'll label on). You paste this into the project once. |
 | `data/task_setup/tasks.json` | The dialogues to label, already prepared. You import this into the project. |
-| `data/dataset-prep/non-temporal_curation/story_ids_batch_combined_no.txt` (repo root) | The list of story IDs this batch was built from. Reference only — you don't open it to label. |
-| `code/task_setup/build_tasks_v2.py` | The script that produced `tasks.json`. Only needed if the batch must be regenerated (see §5). |
+| `data/dataset-prep/non-temporal_curation/kept_ids.txt` (repo root) | The list of story IDs this batch was built from. Reference only — you don't open it to label. |
+| `code/task_setup/build_tasks.py` | The script that produced `tasks.json`. Only needed if the batch must be regenerated (see §5). |
 
 ---
 
 ## 2. How to read the rubric (do this before labeling)
 
-Open **`rubric_guide_v2.docx`** and read in this order:
+Open **`rubric.docx`** and read in this order:
 
 1. **"How to read the examples"** and **"How this rubric is organized"** — these explain the
    five categories and how grouped criteria (like C1a/C1b) work. ~5 minutes.
@@ -35,7 +35,7 @@ Open **`rubric_guide_v2.docx`** and read in this order:
 **Using the examples.** Every example in the rubric starts with a locator line like
 `#7 · UNDERGO · Minh Pham · id 37trt2x24qr5`. The quoted query and the verdict are usually
 enough. When you want the *whole* dialogue for that case, open
-**`rubric_examples_companion.docx`** and find the card with the same `#index` — it has the
+**`rubric_examples.docx`** and find the card with the same `#index` — it has the
 story, priors, query, clarification, branches, and the labels in full.
 
 **The three habits the rubric asks for:**
@@ -67,7 +67,7 @@ Open **http://localhost:8080**. On first run, create a local account — any ema
 to the labeling setup (don't import yet).
 
 **B. Paste the interface.** In **Labeling Setup → Custom template** (code view), clear the box,
-paste the entire contents of **`label_config_v2.xml`**, and **Save**. The preview on the right
+paste the entire contents of **`label_config.xml`**, and **Save**. The preview on the right
 should show colored panels (story / priors / query / clarification / branches) and the A–E
 criteria sections.
 
@@ -94,8 +94,8 @@ values and the Notes). Save that file and send it back for analysis.
 
 From the repo root:
 ```
-python evaluation/phase1/code/task_setup/build_tasks_v2.py \
-  --id-file data/dataset-prep/non-temporal_curation/story_ids_batch_combined_no.txt \
+python evaluation/phase1/code/task_setup/build_tasks.py \
+  --id-file data/dataset-prep/non-temporal_curation/kept_ids.txt \
   --skip 20 --stories 25 --max-tasks 50
 ```
 
@@ -134,4 +134,4 @@ Grounding:
 - **C4 = NA** unless there are two or more clarifications in a chain (almost always NA).
 - **A1, A2, E1b** are never NA.
 
-When in doubt, the cheat-sheet table in `rubric_guide_v2.docx` is the fastest answer.
+When in doubt, the cheat-sheet table in `rubric.docx` is the fastest answer.

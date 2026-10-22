@@ -1,14 +1,14 @@
 {
-  "id": "gabbar365/clarifigraph-ambiguity-qonly-matched",
-  "title": "ClarifiGraph Ambiguity QOnly Matched",
-  "code_file": "ambiguity_modernbert_qonly_matched.ipynb",
+  "id": "gabbar365/clarifigraph-ambiguity-fullctx-matched",
+  "title": "ClarifiGraph Ambiguity FullCtx Matched",
+  "code_file": "train_fullctx.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": "true",
   "enable_gpu": "true",
   "machine_shape": "NvidiaTeslaT4",
   "enable_internet": "true",
-  "dataset_sources": ["gabbar365/clarifigraph-qonly-all-matched-data"],
+  "dataset_sources": ["gabbar365/clarifigraph-fullctx-all-matched-data"],
   "competition_sources": [],
   "kernel_sources": [],
   "model_sources": []

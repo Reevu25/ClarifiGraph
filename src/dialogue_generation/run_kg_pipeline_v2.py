@@ -10,16 +10,13 @@ OpenRouter is tried last, so existing Gemini / GROQ configs keep working
 with zero changes.  Set only OPENROUTER_API_KEY / OPENROUTER_MODEL in .env
 to use OpenRouter exclusively.
 
-Usage (as module):
-  python -m ambiguity_clarification_pipeline.run_kg_pipeline_v2 --graph path/to/graph.json --model openrouter/nvidia/nemotron-3-super-120b-a12b:free
-  python -m ambiguity_clarification_pipeline.run_kg_pipeline_v2 --story-ids 5238,2006
-  python -m ambiguity_clarification_pipeline.run_kg_pipeline_v2 --openrouter-api-key sk-or-... --openrouter-model openrouter/nvidia/nemotron-3-super-120b-a12b:free
-  USE THIS : python -m ambiguity_clarification_pipeline_test.run_kg_pipeline_v2 --graph ambiguity_clarification_pipeline_test/coqa_kg_models/coqa_abg_kg_claude.json --story-ids 3atthhxxwaog97pt5m8w48sphziix0  --openrouter-api-key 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 --openrouter-model openrouter/deepseek/deepseek-v4-pro --openrouter-provider deepseek
+Usage (as a module, run from src/; src/run_pipeline.py does this for you):
+  python -m dialogue_generation.run_kg_pipeline_v2
+  python -m dialogue_generation.run_kg_pipeline_v2 --graph path/to/graph.json --story-ids 5238,2006
+  python -m dialogue_generation.run_kg_pipeline_v2 --model openrouter/deepseek/deepseek-v4-pro --openrouter-provider deepseek
 
-  # Shorthand: --model openrouter/<model-id> sets the OpenRouter model and enables OpenRouter mode.
-  # The OpenRouter API key is still required (via --openrouter-api-key or OPENROUTER_API_KEY in .env).
-  python -m ambiguity_clarification_pipeline_test.run_kg_pipeline_v2 --graph path/to/graph.json --model openrouter/nvidia/nemotron-3-super-120b-a12b:free
-  python -m ambiguity_clarification_pipeline_test.run_kg_pipeline_v2 --graph path/to/graph.json --story-ids 3679 --model openrouter/meta-llama/llama-3.3-70b-instruct:free
+  # --model openrouter/<model-id> sets the OpenRouter model and enables OpenRouter mode.
+  # The OpenRouter API key comes from --openrouter-api-key or OPENROUTER_API_KEY in .env.
 """
 
 import argparse

@@ -334,7 +334,7 @@ here is invented):
 
 The test set is **`build_abg_test_v2.py`** over **`coqa_abg_test.json`** (Abg-CoQA's held-out /
 CoQA-dev split), restricted to the **82 human-verified non-temporal** ambiguity stories in
-`story_ids_test_ambiguous.txt` (the ` : no` marks). It is **0-overlap with the 628 training pool** by
+`test_ids.txt` (the ` : no` marks). It is **0-overlap with the 628 training pool** by
 construction → leakage-free at every scale. Final size: **203 rows = 78 ambiguous / 125 non-ambiguous**,
 drawn from **82 kept stories (78 of which actually yield rows)**. Of 92 raw ambiguous entries, 14 are
 dropped by the quality filter; all 125 non-ambiguous are kept. This is the test used throughout scaling

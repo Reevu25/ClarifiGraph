@@ -15,13 +15,15 @@ EXPERIMENTS_DIR = PIPELINE_ROOT.parent
 # ── Data inputs ──────────────────────────────────────────────────────────────
 # PIPELINE_ROOT is src/dialogue_generation/; parents[1] is the repo root.
 DEFAULT_COQA_PATH = PIPELINE_ROOT.parents[1] / "data" / "external" / "coqa-train-v1.0.json"
-DEFAULT_GRAPH_PATH = PIPELINE_ROOT / "AdjList_20.json"
 
 # ── Output directories ──────────────────────────────────────────────────────
 # Repo-root-relative, not PIPELINE_ROOT-relative: evaluation's build_*_pools.py scripts
 # read this same outputs/ tree via REPO_ROOT / "outputs" -- they must resolve to the same
 # directory.
 OUTPUTS_DIR = PIPELINE_ROOT.parents[1] / "outputs"
+
+# Stage 1's output file (src/run_pipeline.py's default --output-dir is outputs/kg).
+DEFAULT_GRAPH_PATH = OUTPUTS_DIR / "kg" / "coqa_abg_kg.json"
 
 # KG pipeline outputs (Steps 1-4)
 ALGO_TREE_DIR = OUTPUTS_DIR / "algo_ambiguity_tree"

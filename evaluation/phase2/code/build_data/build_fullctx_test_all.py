@@ -1,41 +1,31 @@
-"""Build the fixed FULL-CONTEXT test set (pool A) for the matched real-vs-synthetic experiment.
+"""Build the ALL-STORIES full-context TEST set for Exp 20.
 
-Full-context companion to build_qonly_test.py. Same 82 stories, same quality filter, same
-occurrences -- the ONLY difference is serialization and how rows are deduplicated.
+Companion to build_fullctx_test.py (Exp 18, pool A only -- 82 non-temporal ambiguity-marked
+stories). This version drops BOTH restrictions and takes the entirety of coqa_abg_test.json:
+every one of the 500 stories, temporal or not, ambiguous-marked or not. build_fullctx_test.py
+itself is UNCHANGED and still produces Exp 18's fullctx_test.jsonl.
 
   input_text = [CTX] story
                [USR] q1   [ASST] a1     ... every turn preceding the judged one ...
                [USR] q_k                <- the user turn being judged, always last
 
-  1. Keep the 82 stories marked ' : no' (non-temporal) in story_ids_test_ambiguous.txt.
-  2. Every entry of those stories from coqa_abg_test.json (ambiguous and non-ambiguous).
-  3. Quality filter (Exp 8-15 convention, TEST only).            217 -> 203 entries
+  1. Keep ALL story ids present in coqa_abg_test.json (500, vs pool A's 82).
+  2. Every entry of those stories (ambiguous and non-ambiguous).
+  3. Quality filter (Exp 8-15 convention, TEST only).             1055 -> 1037 entries
   4. One row per USER turn, each with its own growing prefix:
        history_turns[].question              -> 0   (assumed)
        target_turn.question                  -> 1 iff the entry is ambiguous  (annotated)
        clarification_turn.answers[].clr_ans  -> 0   (assumed)
-                                                                  -> 658 raw rows
-  5. Deduplicate on (story_id, input_text)                        -> 645 examples
+                                                                   -> 2726 raw rows
+  5. Deduplicate on (story_id, input_text)                        -> 2674 examples
 
-PARALLEL BRANCHES. The clr_ans values of one clarification_turn are alternative replies at the
-same juncture, not a sequence. They all share the prefix
-    ... [USR] target question [ASST] clarification question
-and are NEVER chained one after another. #examples from branches == #clr_ans.
+Same PARALLEL BRANCHES rule as Exp 18: clr_ans values share one prefix and are never chained.
+Same ANNOTATION WINS resolution as Exp 18 on the (rare) colliding groups.
 
-NO MAX. Question-only had to collapse on (story, question text), which flattened 136 rows and
-forced 30 contradictory labels into one. Full context keeps the history in the input, so those
-rows stay distinct and both annotations survive -- positives go 75 -> 78.
+Story text comes from entry["story"].
 
-Only 13 rows collide here, and where they do the rule is ANNOTATION WINS, not max: a row whose
-source is "target" carries a real Abg-CoQA label; "history" and "clr_ans" rows are labelled 0 by
-our assumption. An annotation always beats an assumption. Asserted: no group ever holds two
-annotations that disagree (impossible under full context -- different history lengths give
-different inputs).
-
-Story text comes from entry["story"] -- none of these 82 stories exist in outputs/stories/.
-
-Run from anywhere:   python evaluation/phase2/code/dataset_prep/build_fullctx_test.py
-Writes (under outputs/phase2/) data_fullctx/fullctx_test.jsonl + data_fullctx/fullctx_test_manifest.json
+Run from anywhere:   python evaluation/phase2/code/build_data/build_fullctx_test_all.py
+Writes (under outputs/phase2/) data_fullctx/fullctx_test_all.jsonl + data_fullctx/fullctx_test_all_manifest.json
 """
 
 import json
@@ -47,17 +37,15 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[3]
-INDEX = REPO_ROOT / "data" / "dataset-prep" / "non-temporal_curation" / "story_ids_test_ambiguous.txt"
 ABG_TEST = REPO_ROOT / "data" / "external" / "coqa_abg_test.json"
 OUT_DIR = REPO_ROOT / "outputs" / "phase2" / "data_fullctx"
 
 CTX, USR, ASST = "[CTX]", "[USR]", "[ASST]"
 
-EXPECT = {"stories_kept": 82, "entries_raw": 217, "entries_kept": 203,
-          "rows_raw": 658, "examples": 645, "positives": 78, "stories_final": 78}
+EXPECT = {"stories_kept": 500, "entries_raw": 1055, "entries_kept": 1037,
+          "rows_raw": 2726, "examples": 2674, "positives": 105, "stories_final": 495}
 
-# Question-shaped clr_ans that are underspecified standalone. Recorded in the manifest ONLY --
-# never used to drop a row (identifying them needs the ambiguity judgement under test).
+# Known-noisy clr_ans identified for pool A (Exp 18); NOT re-derived for the wider pool here.
 KNOWN_NOISY = [
     "Yes, where?", "Yes, does he?", "Yes, was he?", "Yes, what was his name?",
     "Yes, where is it located?", "Which insect?",
@@ -69,16 +57,9 @@ def norm(text):
     return " ".join(str(text).split())
 
 
-def non_temporal_ids():
-    ids = set()
-    for line in INDEX.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if ":" not in line:
-            continue
-        sid, verdict = line.split(":", 1)
-        if verdict.strip().lower() == "no":
-            ids.add(sid.strip())
-    return ids
+def all_story_ids():
+    """Every story id present in coqa_abg_test.json -- no temporality or ambiguity filter."""
+    return {e["id"].split("|")[0] for e in json.loads(ABG_TEST.read_text(encoding="utf-8"))["data"]}
 
 
 def degenerate(entry):
@@ -94,7 +75,8 @@ def degenerate(entry):
 
 
 def entry_rows(entry, story_text):
-    """(turn_id, input_text, label, source) per USER turn, prefix growing turn by turn."""
+    """(turn_id, input_text, label, source) per USER turn, prefix growing turn by turn.
+    Identical logic to Exp 18."""
     rows = []
     ctx = [f"{CTX} {story_text}"]
     for h in sorted(entry.get("history_turns", []), key=lambda t: t.get("turn_id", 0)):
@@ -131,7 +113,7 @@ def resolve(group):
 
 
 def main():
-    keep = non_temporal_ids()
+    keep = all_story_ids()
     entries = [e for e in json.loads(ABG_TEST.read_text(encoding="utf-8"))["data"]
                if e["id"].split("|")[0] in keep]
 
@@ -160,7 +142,6 @@ def main():
     for (sid, text), group in sorted(groups.items()):
         label, origin = resolve(group)
         origins[origin] += 1
-        # report the role that set the label; ties go to the annotated one
         source = "target" if origin == "annotated" else group[0][2]
         examples.append({
             "story_id": sid,
@@ -195,13 +176,15 @@ def main():
                         if r["input_text"].rsplit(USR + " ", 1)[-1] in noisy)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    with open(OUT_DIR / "fullctx_test.jsonl", "w", encoding="utf-8") as fh:
+    with open(OUT_DIR / "fullctx_test_all.jsonl", "w", encoding="utf-8") as fh:
         for r in examples:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     manifest = {
         "source": "coqa_abg_test.json (Abg-CoQA held-out / CoQA dev split)",
-        "story_filter": "story_ids_test_ambiguous.txt, kept ' : no' (non-temporal) = pool A",
+        "story_filter": "NONE -- all 500 stories (Exp 18's pool A restricted to 82 non-temporal "
+                         "ambiguity-marked stories; this includes the 25 temporal-marked and the "
+                         "393 never-ambiguous ones too)",
         "quality_filter": "TEST only: drop ambiguous entry if <2 branches or any Unknown org_ans/clr_ans",
         "serialization": "[CTX] story, then every preceding turn, judged USER turn last",
         "label_rule": "history -> 0 (assumed), target -> entry ambiguity (annotated), "
@@ -217,25 +200,24 @@ def main():
         "rows_collapsed": sum(n_rows.values()) - len(examples),
         "colliding_groups": collisions,
         "groups_resolved_by_annotation": conflicts,
-        "vs_question_only": {
-            "raw_rows": "identical (658) -- same occurrences, both serializations",
-            "qonly_examples": 522, "qonly_positives": 75,
-            "note": "question-only collapses on (story, question text), losing 136 rows and "
-                     "flattening 30 contradictory labels; full context keeps the history so only "
-                     "13 collide and both annotations of a turn survive (75 -> 78 positives)",
+        "vs_pool_a": {
+            "note": "Exp 18's pool-A test was 645 examples / 78 positive / 12.1%. This all-stories "
+                     "version is ~4x larger (2674 examples) with a similar positive count (105) "
+                     "spread over a much bigger negative pool -- base rate drops to 3.93%.",
         },
         "known_label_noise": {
-            "note": "underspecified standalone clr_ans, arguably mislabelled 0. DOCUMENTED, NOT DROPPED.",
+            "note": "list identified for pool A (Exp 18), NOT re-derived for the wider pool -- "
+                     "lower bound, not exhaustive.",
             "rows_present": noisy_present,
             "share_of_test": round(noisy_present / len(examples), 4),
             "texts": KNOWN_NOISY,
         },
     }
-    (OUT_DIR / "fullctx_test_manifest.json").write_text(
+    (OUT_DIR / "fullctx_test_all_manifest.json").write_text(
         json.dumps(manifest, indent=2), encoding="utf-8")
 
     print(json.dumps(manifest, indent=2))
-    print(f"\nWrote {len(examples)} examples to {OUT_DIR / 'fullctx_test.jsonl'}")
+    print(f"\nWrote {len(examples)} examples to {OUT_DIR / 'fullctx_test_all.jsonl'}")
 
 
 if __name__ == "__main__":

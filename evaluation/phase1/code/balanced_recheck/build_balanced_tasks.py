@@ -19,7 +19,7 @@ Gold A1:
     clarification dialogue). NOTE: a few were human-flagged over-clarified — see analysis caveat.
 
 Run from anywhere (paths are relative to this file):
-  python evaluation/phase1/code/balanced_recheck/build_unabg_tasks.py
+  python evaluation/phase1/code/balanced_recheck/build_balanced_tasks.py
 """
 
 import glob

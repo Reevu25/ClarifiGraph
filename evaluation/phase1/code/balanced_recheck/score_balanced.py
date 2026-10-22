@@ -6,7 +6,7 @@ flavor/difficulty, plus A2/B1 agreement on the unambiguous half.
 Judge (Claude Opus 4.8) verdicts:
   * ambiguous half (50): REUSED verbatim from results/llm_judge/judge-labels.json (already judged
     with the same 3-pass protocol in the original LLM-as-Judge run).
-  * unambiguous half (50): judged here, BLIND (from _blinded_unamb.txt, gold hidden).
+  * unambiguous half (50): judged here, BLIND (from blind_view_unamb.txt, gold hidden).
     All 50 -> a1=unambiguous, b1=correct; a2=yes for the 25 anaphoric (priors-pinned)
     queries listed below, else no.
 
@@ -14,7 +14,7 @@ Vague is folded into "ambiguous" for the 2-class matrix (both mean "not directly
 answerable / not unambiguous").
 
 Run from anywhere (paths are relative to this file):
-  python evaluation/phase1/code/balanced_recheck/build_balanced_judge.py
+  python evaluation/phase1/code/balanced_recheck/score_balanced.py
 """
 
 import json

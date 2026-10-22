@@ -6,8 +6,8 @@ v2 changes: adds OpenRouter as a third LLM backend (Gemini → GROQ → OpenRout
 Uses Gemini Pro (or fallback) to rewrite mechanical LLM-generated text into
 natural, human-like conversations while preserving tree structure exactly.
 
-Usage (as module):
-  python -m ambiguity_clarification_pipeline.kg_pipeline.step3_postprocessing.postprocess_v2 --story-id 5238
+Usage (as a module, run from src/):
+  python -m dialogue_generation.kg_pipeline.step3_postprocessing.postprocess_v2 --story-id 5238
 """
 
 import argparse

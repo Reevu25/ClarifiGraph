@@ -2,7 +2,7 @@
 """Assemble judge-labels.json (Label-Studio format) from the judge's verdicts.
 Data (story/priors/query/clarification/branches + sample_id) is sourced from
 tasks.json; verdicts + short rationales are the judge's own (Claude Opus 4.8),
-produced by executing judge_protocol.md over the 50 samples.
+produced by executing protocol.md over the 50 samples.
 Run from anywhere (paths are relative to this file).
 """
 import json, os

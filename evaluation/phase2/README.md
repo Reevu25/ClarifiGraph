@@ -7,7 +7,7 @@ dialogues and, separately, on real Abg-CoQA dialogues, and test both on real Abg
 ## What is in this folder — and what is not
 
 We ran 20 experiments. **All 20** are written up, with every result table, in
-`docs/RESULTS_EXP.md`. **Only the code for Exp 16–20 is here**: the matched real-vs-synthetic
+`docs/experiment_ledger.md`. **Only the code for Exp 16–20 is here**: the matched real-vs-synthetic
 design (one dialogue per story, both sides matched), which is the result we present. Exp 1–15
 have no code, data or notebook in this folder. Their code and data are in git history (the
 `Evaluation` branch) and their data and notebooks on Kaggle.
@@ -18,7 +18,7 @@ No data is committed (it contains CoQA story text). The builders write it to `ou
 | File / folder | What it is |
 |---|---|
 | `README.md` | This file. |
-| `code/` | `dataset_prep/` — the 6 scripts that build Exp 16–20's data; `notebooks/` — the 2 Kaggle training notebooks. |
+| `code/` | `build_data/` — the 6 scripts that build Exp 16–20's data; `notebooks/` — the 2 Kaggle training notebooks. |
 | `docs/` | The experiment ledger, the Exp 16–20 design spec, the scaling table, the training method. |
 
 ## Exp 16–20
@@ -48,19 +48,19 @@ Needs:
 - the id lists in `data/dataset-prep/non-temporal_curation/`
 
 ```
-python evaluation/phase2/code/dataset_prep/build_qonly_pools.py      # then build_qonly_test.py or _test_all.py
-python evaluation/phase2/code/dataset_prep/build_fullctx_pools.py    # then build_fullctx_test.py or _test_all.py
+python evaluation/phase2/code/build_data/build_qonly_pools.py      # then build_qonly_test.py or _test_all.py
+python evaluation/phase2/code/build_data/build_fullctx_pools.py    # then build_fullctx_test.py or _test_all.py
 ```
 
 Output goes to `outputs/phase2/data_qonly/` and `outputs/phase2/data_fullctx/`. To train, upload
 that folder as a Kaggle dataset and push the matching notebook folder:
-`kaggle kernels push -p evaluation/phase2/code/notebooks/qonly_matched`.
+`kaggle kernels push -p evaluation/phase2/code/notebooks/qonly`.
 
 The four test builders were re-run after the repo restructure; their output matches the data used
 for Exp 17–20.
 
 > **Caution — the id list grows.** The pool builders read *every* id in
-> `data/dataset-prep/non-temporal_curation/story_ids_batch_combined_no.txt`. Exp 16–20 used the
+> `data/dataset-prep/non-temporal_curation/kept_ids.txt`. Exp 16–20 used the
 > 474 ids it holds today. When a new curation batch is combined, that file gets longer, and a
 > rebuild will use more stories — it will **no longer reproduce Exp 16–20**. To reproduce them
 > after that, use only the first 474 ids. Each pool build also writes the ids it used to

@@ -103,7 +103,7 @@ turn is called "ambiguous" — that maximizes **positive-class F1 on the validat
 brute-force argmax over every threshold on the val precision-recall curve. That *same* tuned
 threshold is then applied to the test set (never re-tuned on test).
 
-This is why every result table in `RESULTS_EXP.md` / `SCALING_CURVE.md` reports two regimes:
+This is why every result table in `experiment_ledger.md` / `scaling_curve.md` reports two regimes:
 - **`@0.5`** — the naive default threshold, kept only as a reference point.
 - **`@tuned`** — the val-optimized threshold; this is what the reported precision, recall, F1,
   and macro-F1 numbers in the paper-comparison tables actually use.
@@ -142,9 +142,9 @@ never optimized:
   (`[ASST]`/`[USR]` marker counts in `input_text`, deliberately excluding token length, which is
   legitimate story signal, not a construction artifact). This is the *positional-shortcut
   ceiling*: if a trained ModernBERT can't clear this, it's learning to count turns, not to
-  detect ambiguity. See `RESULTS_EXP.md` for why prior-turn jitter + a depth-capped hard-negative
+  detect ambiguity. See `experiment_ledger.md` for why prior-turn jitter + a depth-capped hard-negative
   reply were added specifically to break this shortcut during **data construction** (a separate
-  concern from anything in this doc — see `DATA_WALKTHROUGH.md`).
+  concern from anything in this doc — see `data_walkthrough.md`).
 
 ## 6. Per-seed reporting (as of Experiment 11)
 

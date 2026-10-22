@@ -1,8 +1,8 @@
 # ClarifiGraph — Ambiguity Detection: Scaling Curve (cumulative)
 
-The **plottable** companion to `RESULTS_EXP.md`. One row per `(scale, source, input)` —
+The **plottable** companion to `experiment_ledger.md`. One row per `(scale, source, input)` —
 stack a new block here every time a new scale checkpoint finishes (100, then 150, then 200, …)
-instead of hunting across experiment sections for the numbers. `RESULTS_EXP.md` stays the
+instead of hunting across experiment sections for the numbers. `experiment_ledger.md` stays the
 narrative/noise history (multiple trials per scale, inference, what-more-to-try);
 this file stays the clean data source for a scaling-curve plot.
 
@@ -39,7 +39,7 @@ are std over `seeds`.
 Rows = `{source}_{scale}`; columns = the two input conditions
 (**Full context**, **Question-only**), each expanded into its 5 metrics (PR-AUC,
 Precision, Recall, F1, macro-F1). All cells are **mean ± std over 5 seeds**; per-seed values
-live in `RESULTS_EXP.md`'s per-experiment `<details>` blocks and `results_exp/result_exp_<N>.json`.
+live in `experiment_ledger.md`'s per-experiment `<details>` blocks and `results_exp/result_exp_<N>.json`.
 When a new scale finishes (per `PIPELINE_RUNBOOK.md` Stage 3.6), add its `synN`/`realN` rows here
 in the same format — do not reshuffle existing rows.
 
@@ -76,7 +76,7 @@ Source: `syn_100`/`real_100`, `syn_150`/`real_150` ← Exp 10 (`result_exp_10.js
 Exp 12 (`result_exp_12.json`); `syn_350`/`real_350`, `syn_400`/`real_400` ← Exp 13
 (`result_exp_13.json`).
 `syn_<scale>_matched` (synthetic, volume-matched to real's own example count per input
-mode) ← Exp 15 (`result_exp_15.json`) — see `RESULTS_EXP.md` Exp 15 for what this row means
+mode) ← Exp 15 (`result_exp_15.json`) — see `experiment_ledger.md` Exp 15 for what this row means
 and why it does not directly compare to `syn_<scale>` on example count.
 
 **Exp 16 is deliberately absent from this table.** It rebuilt the test set (356 examples, base rate
@@ -84,7 +84,7 @@ and why it does not directly compare to `syn_<scale>` on example count.
 203-example test every row above is scored on, so its numbers are not comparable to anything here
 and adding a row would invite exactly the wrong comparison. Its own stacked table, the
 dialogue-level matching it used, and the val/test prior mismatch that makes four of its five metrics
-uninformative are all in `RESULTS_EXP.md` Exp 16.
+uninformative are all in `experiment_ledger.md` Exp 16.
 
 ---
 
@@ -117,7 +117,7 @@ Full-context was not re-run at 10 seeds, so the master table remains the only so
 Baselines: majority PR-AUC 0.384 · position-probe PR-AUC 0.470. Every config clears both.
 
 These numbers are flatter across scales than the 5-seed ones above — the analysis of why, with
-the trend statistics and significance tests, is in `RESULTS_EXP.md` (Experiment 14). Raw data:
+the trend statistics and significance tests, is in `experiment_ledger.md` (Experiment 14). Raw data:
 `results_exp/result_exp_14.{json,md}`, per-training timings in `results_exp/result_exp_14_timing.csv`.
 
 ---
@@ -228,7 +228,7 @@ from 167 — the same known first-N-by-list-position-vs-actual-extraction-order 
 Baselines: majority 0.384 · position-probe 0.470.
 
 **Note**: `real200_qonly` recall hit **1.000 in 4 of 5 seeds individually** (5th seed 0.880) — see
-`RESULTS_EXP.md` Exp 11 for the full per-seed breakdown of every metric, not just this mean.
+`experiment_ledger.md` Exp 11 for the full per-seed breakdown of every metric, not just this mean.
 
 ---
 
@@ -247,7 +247,7 @@ with scale 300 in one kernel run.)*
 Baselines: majority 0.384 · position-probe 0.470.
 
 **Note**: `syn250_qonly` PR-AUC (0.538) is the highest synthetic q-only value seen up to this scale —
-see `RESULTS_EXP.md` Exp 12 for the full per-seed breakdown. The upward trend discussed there did
+see `experiment_ledger.md` Exp 12 for the full per-seed breakdown. The upward trend discussed there did
 **not** survive re-measurement at 10 seeds; see “Reading the curve” below.
 
 ---
@@ -269,7 +269,7 @@ Baselines: majority 0.384 · position-probe 0.470.
 **Note**: `syn300_qonly` PR-AUC (0.558) is the highest value in the 5-seed data, apparently continuing
 a 200→250→300 upward run — an apparent run that did **not** survive re-measurement at 10 seeds
 (see “Reading the curve” below). `real300_full` recall (0.936) is a new high for full-context real, and its
-macro-F1 (0.342) ties `real200_qonly` for the worst-balanced config seen so far — see `RESULTS_EXP.md`
+macro-F1 (0.342) ties `real200_qonly` for the worst-balanced config seen so far — see `experiment_ledger.md`
 Exp 12 for the full per-seed breakdown and discussion.
 
 ---
@@ -292,7 +292,7 @@ Baselines: majority 0.384 · position-probe 0.470.
 **Note**: `syn350_qonly` PR-AUC (0.520) drops back below `syn300`'s 0.558 — the 200→250→300 upward
 run does not continue here, breaking Exp 12's "3 checkpoints monotonic" read (see "Reading the
 curve" below). `real350_full` PR-AUC (0.474) is a new high for full-context real, clearing the
-prior max (200's 0.462) — see `RESULTS_EXP.md` Exp 13 for the full per-seed breakdown.
+prior max (200's 0.462) — see `experiment_ledger.md` Exp 13 for the full per-seed breakdown.
 
 ---
 
@@ -317,14 +317,14 @@ PR-AUC (0.482) is the highest value in the whole ledger for that cell, two check
 (350, 400) now above the old 200-era max — worth watching. `real400_qonly` macro-F1 (0.346) is
 tied for the worst-balanced config seen so far, and `real400_full` recall (0.928, seeds up to
 1.000) confirms real's full-context over-firing (first seen at 300) persists at scale — see
-`RESULTS_EXP.md` Exp 13 for the full per-seed breakdown.
+`experiment_ledger.md` Exp 13 for the full per-seed breakdown.
 
 ---
 
 ## Reading the curve
 
 Short, factual summary only — the experiment-by-experiment narrative, trend statistics and
-significance tests live in `RESULTS_EXP.md`.
+significance tests live in `experiment_ledger.md`.
 
 - **PR-AUC does not improve with scale.** Measured across all 7 scales; the apparent trends visible
   in the 5-seed master table above did not survive re-measurement at 10 seeds. Treat PR-AUC as flat

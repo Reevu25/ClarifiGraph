@@ -1,24 +1,22 @@
 """
 CLI entry point for the OIE -> Knowledge Graph pipeline.
 
-Examples
+Examples (from the repo root)
 --------
-    # Full pipeline on a local stories file (output dir auto-named from model):
-    python run.py --input stories.jsonl
+    # Quick smoke-test on the example stories, with HTML graphs:
+    python src/kg_extraction/run.py --input data/example_stories.json --limit 2 --visualize
 
     # Pick a model / use its free tier / custom output dir:
-    python run.py --input stories.jsonl --model deepseek/deepseek-chat-v3-0324 --free
-    python run.py --input stories.jsonl --output-dir my_run
+    python src/kg_extraction/run.py --input data/example_stories.json --model deepseek/deepseek-chat-v3-0324 --free
+    python src/kg_extraction/run.py --input data/example_stories.json --output-dir outputs/kg
 
-    # Quick smoke-test on the first 2 stories, with HTML graphs:
-    python run.py --input stories.jsonl --limit 2 --visualize
+    # Only the curated stories:
+    python src/kg_extraction/run.py --input data/dataset-prep/dataset-builder/coqa_abg_ambiguous_stories.json --ids-file data/dataset-prep/non-temporal_curation/kept_ids.txt --model qwen/qwen3.7-max --output-dir outputs/kg
 
-    # Toggle stages off:
-    python run.py --input stories.jsonl --no-coref --no-relation-canon
-    python run.py --input .\coqa_abg_train.json --ids-file .\story_ids_batch_combined_no.txt --model "openrouter/owl-alpha" --output-dir Owl_A --limit 2 --visualize
-Input format & credentials: see the "OIE Pipeline (script)" section in README.md.
+    # Toggle steps off:
+    python src/kg_extraction/run.py --input data/example_stories.json --no-coref --no-relation-canon
 
-USE THIS : python run.py --input coqa_abg_ambiguous_stories.json --ids-file .\story_ids_batch_combined_no.txt --model "qwen/qwen3.7-max" --output-dir Abg-CoQA-Final_Qwen_3.7_Max --limit 100
+Input format, credentials and every flag: src/kg_extraction/README.md.
 """
 
 import argparse

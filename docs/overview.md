@@ -11,14 +11,14 @@ stories file ─► Stage 1: kg_extraction ─► outputs/kg/coqa_abg_kg.json �
 ## Input
 
 A stories file: `.json`, `.jsonl` or `.csv`. Each row needs an id (`id`, `story_id` or `_id`) and
-the story text (`story`, `text`, `passage` or `context`). See `data/example_input_stories.json`.
+the story text (`story`, `text`, `passage` or `context`). See `data/example_stories.json`.
 
 - Default input: `data/dataset-prep/dataset-builder/coqa_abg_ambiguous_stories.json` — the 628
   Abg-CoQA training stories that contain an ambiguous turn. Build it with
-  `python data/dataset-prep/dataset-builder/build_abg_dataset.py` (not committed).
+  `python data/dataset-prep/dataset-builder/build_ambiguous_stories.py` (not committed).
 - To run only some stories, pass Stage 1 an ids file — plain ids, one per line
   (`--stage1-args "--ids-file <file>"`). Our curated list is
-  `data/dataset-prep/non-temporal_curation/story_ids_batch_combined_no.txt`.
+  `data/dataset-prep/non-temporal_curation/kept_ids.txt`.
 
 ## Stage 1 — KG extraction (`src/kg_extraction/`)
 

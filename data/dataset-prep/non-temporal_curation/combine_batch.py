@@ -3,9 +3,9 @@
 For batch N it takes that batch's newly-added rows in each annotator file (boundaries from
 batches.json), keeps only the NON-temporal (' : no') stories, stacks them in ANNOTATOR order, and:
   * writes the per-batch CURRENT file (fed to the pipeline for THIS batch only) ->
-        story_ids_batch_combined_no_current_<N>.txt   (plain ids)
+        kept_ids_batch<N>.txt   (plain ids)
   * APPENDS that same block to the growing MAIN merged file (the running record) ->
-        story_ids_batch_combined_no.txt
+        kept_ids.txt
   * records the batch in batches.json 'combined_into_main'.
 
 So each pipeline run generates datasets for ONLY the new stories, while main keeps the full history.
@@ -73,7 +73,7 @@ def main():
                              f"' : yes/no' (e.g. {unmarked[0]!r}). Finish marking before combining.")
         block += [story_id(r) for r in rows if _marker(r) == "no"]
 
-    current = ROOT / f"story_ids_batch_combined_no_current_{batch}.txt"
+    current = ROOT / f"kept_ids_batch{batch}.txt"
     current.write_text("\n".join(block) + "\n", encoding="utf-8")
 
     data = main_file.read_bytes()                       # append to main (trailing-newline safe)

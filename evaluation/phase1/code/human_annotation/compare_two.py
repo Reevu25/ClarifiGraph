@@ -2,7 +2,7 @@
 """Side-by-side viewer for two Label Studio exports, joined on sample_id.
 Shows a per-criterion agreement summary (raw % + Cohen's kappa, NA as a category)
 at the top, then one card per shared sample with disagreements highlighted.
-Usage: python compare_annotations.py fileA.json fileB.json [out.html]"""
+Usage: python compare_two.py fileA.json fileB.json [out.html]"""
 import json, sys, os, html
 from collections import Counter
 
@@ -38,7 +38,7 @@ def kappa(pairs):
 def main():
     fa=sys.argv[1] if len(sys.argv)>1 else os.path.join(PHASE,'data','human_annotation','reevu-labels.json')
     fb=sys.argv[2] if len(sys.argv)>2 else os.path.join(PHASE,'data','human_annotation','subham-labels.json')
-    out=sys.argv[3] if len(sys.argv)>3 else os.path.join(PHASE,'results','human_annotation','comparison.html')
+    out=sys.argv[3] if len(sys.argv)>3 else os.path.join(PHASE,'results','human_annotation','comparison_two.html')
     nameA=os.path.splitext(os.path.basename(fa))[0]
     nameB=os.path.splitext(os.path.basename(fb))[0]
     A=flatten(fa); B=flatten(fb)

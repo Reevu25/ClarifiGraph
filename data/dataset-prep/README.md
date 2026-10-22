@@ -7,10 +7,10 @@ produce those clarifications.
 
 ```
 external/coqa_abg_train.json
- └─ dataset-builder/build_abg_dataset.py  ─►  coqa_abg_ambiguous_stories.json  (628 stories)
+ └─ dataset-builder/build_ambiguous_stories.py  ─►  coqa_abg_ambiguous_stories.json  (628 stories)
      └─ non-temporal_curation/select_next_batch.py  ─►  100 new ids per annotator, per batch
          └─ each annotator marks every id  ": yes" (temporal) or ": no"
-             └─ non-temporal_curation/combine_batch.py  ─►  story_ids_batch_combined_no.txt  (474 ids so far)
+             └─ non-temporal_curation/combine_batch.py  ─►  kept_ids.txt  (474 ids so far)
                  └─ pipeline:  --stage1-args "--ids-file <that file>"
 ```
 

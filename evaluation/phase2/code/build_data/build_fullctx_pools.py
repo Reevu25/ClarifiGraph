@@ -22,7 +22,7 @@ PARALLEL BRANCHES. Sibling replies answer the SAME clarification, so they share 
 are never chained. #examples from branches == #replies. Nested synthetic branches DO chain: a
 child reply genuinely follows its parent reply and that parent's clarification.
 
-Run from anywhere:   python evaluation/phase2/code/dataset_prep/build_fullctx_pools.py
+Run from anywhere:   python evaluation/phase2/code/build_data/build_fullctx_pools.py
 Writes (under outputs/phase2/) data_fullctx/{real,syn}_fc_pool.jsonl, data_fullctx/{real,syn}_fc_val_pool.jsonl,
 data_fullctx/master_ids.txt + data_fullctx/fc_pools_manifest.json
 """
@@ -36,7 +36,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[3]
-MASTER = REPO_ROOT / "data" / "dataset-prep" / "non-temporal_curation" / "story_ids_batch_combined_no.txt"
+MASTER = REPO_ROOT / "data" / "dataset-prep" / "non-temporal_curation" / "kept_ids.txt"
 ABG_TRAIN = REPO_ROOT / "data" / "external" / "coqa_abg_train.json"
 COLLAPSED_DIR = REPO_ROOT / "outputs" / "collapsed_datasets"
 STORIES_DIR = REPO_ROOT / "outputs" / "stories"
