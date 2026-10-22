@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "data": [
+    {
+      "id": "3atthhxxwaog97pt5m8w48sphziix0|6|2",
+      "story": "Universal Music Group (also known in the United States as UMG Recordings, Inc. and abbreviated as UMG) is an American global music corporation that is a subsidiary of the French media conglomerate Vivendi. UMG's global corporate headquarters are in Santa Monica, California. It is considered one of the \"Big Three\" record labels, along with Sony Music and Warner Music Group. \n\nUniversal Music was once the record company attached to film studio Universal Pictures. Its origins go back to the formation of the American branch of Decca Records in September 1934. The Decca Record Co. Ltd. of England spun American Decca off in 1939. MCA Inc. merged with American Decca in 1962. The present organization was formed when its parent company Seagram purchased PolyGram in May 1998 and merged it with Universal Music Group in early 1999. However, the name had first appeared in 1996 when MCA Music Entertainment Group was renamed Universal Music Group. The PolyGram acquisition included Deutsche Grammophon which traces its ancestry to Berliner Gramophone making Deutsche Grammophon UMG's oldest unit. UMG's Canadian unit traces its ancestry to a Berliner Gramophone breakaway firm the Compo Company. \n\nBetween 1995 and 2000, music companies were found to have artificially inflated compact disc prices through the use of illegal marketing practices such as minimum advertised pricing, doing so in order to end price wars that began in the early 1990s by discounters such as Best Buy and Target. A settlement in 2002 included the music publishers and distributors; Sony Music, Warner Music, Bertelsmann Music Group, EMI Music and Universal Music Group. In restitution for price fixing they agreed to pay a $67.4 million fine and distribute $75.7 million in CDs to public and non-profit groups but admitted no wrongdoing. It is estimated suppliers/customers were overcharged by nearly $500 million and up to $5 per album which conflicts with proof of sale and purchase interests.",
+      "target_turn": {
+        "turn_id": 6,
+        "question": "What do they call them?",
+        "answer": "the \"Big Three\"",
+        "rationale": " It is considered one of the \"Big Three\" record labels",
+        "span_start": 274,
+        "span_end": 328
+      },
+      "history_turns": [
+        {
+          "turn_id": 4,
+          "question": "Are they as large a company as Sony Music?",
+          "answer": "Yes",
+          "rationale": "It is considered one of the \"Big Three\" record labels, along with Sony Music and Warner Music Group. "
+        },
+        {
+          "turn_id": 5,
+          "question": "And who else?",
+          "answer": "Warner Music Group",
+          "rationale": "\"Big Three\" record labels, along with Sony Music and Warner Music Group. "
+        }
+      ],
+      "ambiguity": "ambiguous",
+      "clarification_turn": {
+        "question": "Who?",
+        "answers": [
+          {
+            "clr_ans": "The group of three companies.",
+            "org_ans": "the \"Big Three\""
+          },
+          {
+            "clr_ans": "The company that is as large as Sony Music and Warner Music Group.",
+            "org_ans": "Universal Music Group (also known in the United States as UMG Recordings, Inc. and abbreviated as UMG)"
+          }
+        ]
+      },
+      "source": "wikipedia"
+    },
+    {
+      "id": "3atthhxxwaog97pt5m8w48sphziix0|6|1",
+      "story": "Universal Music Group (also known in the United States as UMG Recordings, Inc. and abbreviated as UMG) is an American global music corporation that is a subsidiary of the French media conglomerate Vivendi. UMG's global corporate headquarters are in Santa Monica, California. It is considered one of the \"Big Three\" record labels, along with Sony Music and Warner Music Group. \n\nUniversal Music was once the record company attached to film studio Universal Pictures. Its origins go back to the formation of the American branch of Decca Records in September 1934. The Decca Record Co. Ltd. of England spun American Decca off in 1939. MCA Inc. merged with American Decca in 1962. The present organization was formed when its parent company Seagram purchased PolyGram in May 1998 and merged it with Universal Music Group in early 1999. However, the name had first appeared in 1996 when MCA Music Entertainment Group was renamed Universal Music Group. The PolyGram acquisition included Deutsche Grammophon which traces its ancestry to Berliner Gramophone making Deutsche Grammophon UMG's oldest unit. UMG's Canadian unit traces its ancestry to a Berliner Gramophone breakaway firm the Compo Company. \n\nBetween 1995 and 2000, music companies were found to have artificially inflated compact disc prices through the use of illegal marketing practices such as minimum advertised pricing, doing so in order to end price wars that began in the early 1990s by discounters such as Best Buy and Target. A settlement in 2002 included the music publishers and distributors; Sony Music, Warner Music, Bertelsmann Music Group, EMI Music and Universal Music Group. In restitution for price fixing they agreed to pay a $67.4 million fine and distribute $75.7 million in CDs to public and non-profit groups but admitted no wrongdoing. It is estimated suppliers/customers were overcharged by nearly $500 million and up to $5 per album which conflicts with proof of sale and purchase interests.",
+      "target_turn": {
+        "turn_id": 6,
+        "question": "What do they call them?",
+        "answer": "the \"Big Three\"",
+        "rationale": " It is considered one of the \"Big Three\" record labels",
+        "span_start": 274,
+        "span_end": 328
+      },
+      "history_turns": [
+        {
+          "turn_id": 5,
+          "question": "And who else?",
+          "answer": "Warner Music Group",
+          "rationale": "\"Big Three\" record labels, along with Sony Music and Warner Music Group. "
+        }
+      ],
+      "ambiguity": "non_ambiguous",
+      "clarification_turn": {},
+      "source": "wikipedia"
+    }
+  ]
+}
