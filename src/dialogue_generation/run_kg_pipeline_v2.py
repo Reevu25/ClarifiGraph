@@ -687,22 +687,21 @@ def _reattach_prior_turns(original_node: Any, cleaned_node: Any) -> None:
             _reattach_prior_turns(orig_child, clean_child)
 
 
-def _branch_source_from_dialogue(
-    dialogue: List[Dict[str, str]],
-    prior_turns_count: int = 0,
-) -> Optional[str]:
-    """Identify the clarification-option source for a Step-2b dialogue branch.
+def _shared_prior_turns(
+    prior_turns_by_relation: Dict[str, Dict[str, List[Dict[str, str]]]],
+    relation: Optional[str],
+) -> List[Dict[str, str]]:
+    """Return a relation's shared prior-turn block (``[]`` if it has none).
 
-    The ambiguous-turn segment starts at index ``2 * prior_turns_count``.
-    Within that segment: turn[0]=initial Q, turn[1]=clarify Q, turn[2]=user reply
-    (= the chosen option / branch source), turn[3]=final answer. For
-    non-branching (2-turn) dialogues there is no branch source.
+    Step 2a gives every branch of a relation the SAME prior turns, so the block
+    is taken from any branch rather than looked up per branch. (It used to be
+    looked up by the dialogue's user-reply text, but that text is LLM-written —
+    "It was Larry Dunne" — and almost never equals the branch key "Larry Dunne",
+    so the lookup missed: the contextual-ambiguity judge was skipped and the
+    Step-2 records got no prior turns, while Steps 3-4 still re-attached them.)
     """
-    offset = 2 * max(0, int(prior_turns_count or 0))
-    branch_idx = offset + 2
-    if len(dialogue) > branch_idx and dialogue[branch_idx].get("speaker") == "user":
-        return str(dialogue[branch_idx].get("text", "")).strip()
-    return None
+    branch_map = prior_turns_by_relation.get(relation, {}) if relation else {}
+    return list(next((t for t in branch_map.values() if t), []))
 
 
 _PUNCT_TABLE = str.maketrans({c: " " for c in r"""!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~"""})
@@ -988,11 +987,7 @@ def run_step2b(
             if rel in keep_prior_by_relation:
                 continue
             turns = record_d.get("dialogue") or []
-            branch_source = _branch_source_from_dialogue(turns)
-            prior_turns = (
-                prior_turns_by_relation.get(rel, {}).get(branch_source, [])
-                if branch_source is not None else []
-            )
+            prior_turns = _shared_prior_turns(prior_turns_by_relation, rel)
             if not prior_turns:
                 keep_prior_by_relation[rel] = True
                 continue
@@ -1016,12 +1011,9 @@ def run_step2b(
         for record_d in dialogues:
             rel = record_d.get("target_relation")
             turns = record_d.get("dialogue") or []
-            branch_source = _branch_source_from_dialogue(turns)
             prior_turns: List[Dict[str, str]] = []
-            if branch_source is not None and keep_prior_by_relation.get(rel, True):
-                prior_turns = (
-                    prior_turns_by_relation.get(rel, {}).get(branch_source, [])
-                )
+            if keep_prior_by_relation.get(rel, True):
+                prior_turns = _shared_prior_turns(prior_turns_by_relation, rel)
             record_d["prior_turns_k"] = prior_turns_k
             record_d["prior_turns_count"] = len(prior_turns) // 2  # K′ in edges
             if prior_turns:
@@ -1033,15 +1025,15 @@ def run_step2b(
         # postprocessed/collapsed datasets re-source this single block per branch
         # downstream. The tree is keyed as: tree[story_id][rel].
         story_relations = ordered_tree.get(story_id, {}) if isinstance(ordered_tree, dict) else {}
-        for rel_name, branch_map in prior_turns_by_relation.items():
+        for rel_name in prior_turns_by_relation:
             if not keep_prior_by_relation.get(rel_name, True):
                 continue  # judge said prior turns resolve the ambiguity — don't show them
             rel_node = story_relations.get(rel_name)
             if not isinstance(rel_node, dict):
                 continue
-            shared = next((t for t in branch_map.values() if t), None)
+            shared = _shared_prior_turns(prior_turns_by_relation, rel_name)
             if shared:
-                rel_node["prior_turns"] = list(shared)
+                rel_node["prior_turns"] = shared
 
         # Dedup by ambiguous-turn-onward content within each (story, relation).
         #
