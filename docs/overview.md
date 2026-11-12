@@ -103,5 +103,7 @@ before every story** — use one that holds nothing else. Every option and each 
 | 3 | LLM rewrites the turns to sound natural, keeping the tree structure | `postprocessed_*` |
 | 4 | LLM removes ambiguities that are false positives given the story | `collapsed_*` — **the final dataset** |
 
-LLM backends are tried in order Gemini → GROQ → OpenRouter, with keys from `.env`. Every option
-(backends and models, K, skipping steps, …) and each step in detail: `dialogue_generation.md`.
+The LLM backend is chosen from the keys found in `.env`: Gemini (falling back to GROQ on a failed
+request) if either key is set, otherwise OpenRouter; `--openrouter-provider` forces OpenRouter.
+Every option (backends and models, K, skipping steps, …) and each step in detail:
+`dialogue_generation.md`.
