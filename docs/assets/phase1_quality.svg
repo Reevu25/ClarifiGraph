@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="466" viewBox="0 0 860 466" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Human ratings of generated dialogues</title>
+<desc id="d">Horizontal grouped bars, one pair per criterion. Faithfulness and no-hallucination are at 98-100% for both annotators. The weakest criterion is 'clarification leaks no answer' at 66% and 72%; 'clarifying was the right action' is 78% for both.</desc>
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.ink2{fill:#52514e}.muted{fill:#7a7975}
+.grid{stroke:#e6e5e1}.axis{stroke:#b9b8b2}.ref{stroke:#7a7975}
+.s1{fill:#2a78d6}.s2{fill:#eb6834}.s3{fill:#1baf7a}
+.s1l{stroke:#2a78d6}.s2l{stroke:#eb6834}.s3l{stroke:#1baf7a}
+.ring{stroke:#fcfcfb}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19}.ink{fill:#f0efec}.ink2{fill:#c3c2b7}.muted{fill:#9a998f}
+.grid{stroke:#2f2f2c}.axis{stroke:#4a4a45}.ref{stroke:#9a998f}
+.s1{fill:#3987e5}.s2{fill:#d95926}.s3{fill:#199e70}
+.s1l{stroke:#3987e5}.s2l{stroke:#d95926}.s3l{stroke:#199e70}
+.ring{stroke:#1a1a19}}
+</style>
+<rect class="bg" x="0" y="0" width="860" height="466" rx="12"/>
+<text class="ink" x="24.0" y="34.0" font-size="17" text-anchor="start" font-weight="600" >How two human annotators rated 50 generated dialogues</text>
+<text class="ink2" x="24.0" y="56.0" font-size="12" text-anchor="start" font-weight="400" >Share of dialogues that passed each rubric criterion (rubric v2).</text>
+<rect class="s2" x="24.0" y="71.0" width="12" height="12" rx="3"/>
+<text class="ink2" x="42.0" y="81.0" font-size="12" text-anchor="start" font-weight="400" >Annotator R</text>
+<rect class="s1" x="136.6" y="71.0" width="12" height="12" rx="3"/>
+<text class="ink2" x="154.6" y="81.0" font-size="12" text-anchor="start" font-weight="400" >Annotator S</text>
+<line class="axis" x1="270.0" x2="270.0" y1="94" y2="420" stroke-width="1"/>
+<text class="muted" x="270.0" y="438.0" font-size="11" text-anchor="middle" font-weight="400" >0%</text>
+<line class="grid" x1="407.5" x2="407.5" y1="94" y2="420" stroke-width="1"/>
+<text class="muted" x="407.5" y="438.0" font-size="11" text-anchor="middle" font-weight="400" >25%</text>
+<line class="grid" x1="545.0" x2="545.0" y1="94" y2="420" stroke-width="1"/>
+<text class="muted" x="545.0" y="438.0" font-size="11" text-anchor="middle" font-weight="400" >50%</text>
+<line class="grid" x1="682.5" x2="682.5" y1="94" y2="420" stroke-width="1"/>
+<text class="muted" x="682.5" y="438.0" font-size="11" text-anchor="middle" font-weight="400" >75%</text>
+<line class="grid" x1="820.0" x2="820.0" y1="94" y2="420" stroke-width="1"/>
+<text class="muted" x="820.0" y="438.0" font-size="11" text-anchor="middle" font-weight="400" >100%</text>
+<text class="ink2" x="24.0" y="118.0" font-size="12" text-anchor="start" font-weight="400" >Final answers faithful to story</text>
+<path class="s2" d="M270.0,100.0 H805.0 Q809.0,100.0 809.0,104.0 V109.0 Q809.0,113.0 805.0,113.0 H270.0 Z"/>
+<path class="s1" d="M270.0,115.0 H816.0 Q820.0,115.0 820.0,119.0 V124.0 Q820.0,128.0 816.0,128.0 H270.0 Z"/>
+<text class="ink2" x="24.0" y="158.0" font-size="12" text-anchor="start" font-weight="400" >No hallucination anywhere</text>
+<path class="s2" d="M270.0,140.0 H805.0 Q809.0,140.0 809.0,144.0 V149.0 Q809.0,153.0 805.0,153.0 H270.0 Z"/>
+<path class="s1" d="M270.0,155.0 H816.0 Q820.0,155.0 820.0,159.0 V164.0 Q820.0,168.0 816.0,168.0 H270.0 Z"/>
+<text class="ink2" x="24.0" y="198.0" font-size="12" text-anchor="start" font-weight="400" >Final answer matches the choice</text>
+<path class="s2" d="M270.0,180.0 H772.0 Q776.0,180.0 776.0,184.0 V189.0 Q776.0,193.0 772.0,193.0 H270.0 Z"/>
+<path class="s1" d="M270.0,195.0 H816.0 Q820.0,195.0 820.0,199.0 V204.0 Q820.0,208.0 816.0,208.0 H270.0 Z"/>
+<text class="ink2" x="24.0" y="238.0" font-size="12" text-anchor="start" font-weight="400" >Clarification options distinct</text>
+<path class="s2" d="M270.0,220.0 H761.0 Q765.0,220.0 765.0,224.0 V229.0 Q765.0,233.0 761.0,233.0 H270.0 Z"/>
+<path class="s1" d="M270.0,235.0 H794.0 Q798.0,235.0 798.0,239.0 V244.0 Q798.0,248.0 794.0,248.0 H270.0 Z"/>
+<text class="ink2" x="24.0" y="278.0" font-size="12" text-anchor="start" font-weight="400" >Branch answers genuinely differ</text>
+<path class="s2" d="M270.0,260.0 H750.0 Q754.0,260.0 754.0,264.0 V269.0 Q754.0,273.0 750.0,273.0 H270.0 Z"/>
+<path class="s1" d="M270.0,275.0 H794.0 Q798.0,275.0 798.0,279.0 V284.0 Q798.0,288.0 794.0,288.0 H270.0 Z"/>
+<text class="ink2" x="24.0" y="318.0" font-size="12" text-anchor="start" font-weight="400" >Each final answer complete</text>
+<path class="s2" d="M270.0,300.0 H728.0 Q732.0,300.0 732.0,304.0 V309.0 Q732.0,313.0 728.0,313.0 H270.0 Z"/>
+<path class="s1" d="M270.0,315.0 H772.0 Q776.0,315.0 776.0,319.0 V324.0 Q776.0,328.0 772.0,328.0 H270.0 Z"/>
+<text class="ink2" x="24.0" y="358.0" font-size="12" text-anchor="start" font-weight="400" >Clarifying was the right action</text>
+<path class="s2" d="M270.0,340.0 H695.0 Q699.0,340.0 699.0,344.0 V349.0 Q699.0,353.0 695.0,353.0 H270.0 Z"/>
+<path class="s1" d="M270.0,355.0 H695.0 Q699.0,355.0 699.0,359.0 V364.0 Q699.0,368.0 695.0,368.0 H270.0 Z"/>
+<text class="ink2" x="24.0" y="398.0" font-size="12" text-anchor="start" font-weight="400" >Clarification leaks no answer</text>
+<path class="s2" d="M270.0,380.0 H629.0 Q633.0,380.0 633.0,384.0 V389.0 Q633.0,393.0 629.0,393.0 H270.0 Z"/>
+<path class="s1" d="M270.0,395.0 H662.0 Q666.0,395.0 666.0,399.0 V404.0 Q666.0,408.0 662.0,408.0 H270.0 Z"/>
+</svg>

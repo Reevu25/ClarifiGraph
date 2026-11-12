@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Ambiguity detection: synthetic vs real training data</title>
+<desc id="d">Two panels of PR-AUC versus number of training stories (82 to 312). Question-only input: synthetic is above real at every size, peaking at 0.082 against a 0.048 constant-guess floor. Full-dialogue input: real is above synthetic at most sizes, and both sit near a 0.058 turn-count probe.</desc>
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.ink2{fill:#52514e}.muted{fill:#7a7975}
+.grid{stroke:#e6e5e1}.axis{stroke:#b9b8b2}.ref{stroke:#7a7975}
+.s1{fill:#2a78d6}.s2{fill:#eb6834}.s3{fill:#1baf7a}
+.s1l{stroke:#2a78d6}.s2l{stroke:#eb6834}.s3l{stroke:#1baf7a}
+.ring{stroke:#fcfcfb}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19}.ink{fill:#f0efec}.ink2{fill:#c3c2b7}.muted{fill:#9a998f}
+.grid{stroke:#2f2f2c}.axis{stroke:#4a4a45}.ref{stroke:#9a998f}
+.s1{fill:#3987e5}.s2{fill:#d95926}.s3{fill:#199e70}
+.s1l{stroke:#3987e5}.s2l{stroke:#d95926}.s3l{stroke:#199e70}
+.ring{stroke:#1a1a19}}
+</style>
+<rect class="bg" x="0" y="0" width="860" height="420" rx="12"/>
+<text class="ink" x="24.0" y="34.0" font-size="17" text-anchor="start" font-weight="600" >Ambiguity detection on the real Abg-CoQA test set</text>
+<text class="ink2" x="24.0" y="56.0" font-size="12" text-anchor="start" font-weight="400" >ModernBERT trained on our synthetic dialogues vs on real Abg-CoQA dialogues from the same stories. Mean ± 1 std over 5 seeds.</text>
+<rect class="s1" x="24.0" y="73.0" width="12" height="12" rx="3"/>
+<text class="ink2" x="42.0" y="83.0" font-size="12" text-anchor="start" font-weight="400" >Synthetic (ours)</text>
+<rect class="s2" x="169.6" y="73.0" width="12" height="12" rx="3"/>
+<text class="ink2" x="187.6" y="83.0" font-size="12" text-anchor="start" font-weight="400" >Real Abg-CoQA</text>
+<line class="ref" x1="295.4" x2="319.4" y1="78" y2="78" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="ink2" x="325.4" y="83.0" font-size="12" text-anchor="start" font-weight="400" >constant guess (= share of ambiguous turns)</text>
+<line class="ref" x1="618.3" x2="642.3" y1="78" y2="78" stroke-width="1.5" stroke-dasharray="2 3"/>
+<text class="ink2" x="648.3" y="83.0" font-size="12" text-anchor="start" font-weight="400" >turn-count-only baseline</text>
+<text class="ink" x="74.0" y="110.0" font-size="13" text-anchor="start" font-weight="600" >Question only  ·  Exp 19</text>
+<line class="grid" x1="74.0" x2="374.0" y1="350.0" y2="350.0" stroke-width="1"/>
+<text class="muted" x="66.0" y="354.0" font-size="11" text-anchor="end" font-weight="400" >0.03</text>
+<line class="grid" x1="74.0" x2="374.0" y1="274.7" y2="274.7" stroke-width="1"/>
+<text class="muted" x="66.0" y="278.7" font-size="11" text-anchor="end" font-weight="400" >0.05</text>
+<line class="grid" x1="74.0" x2="374.0" y1="199.3" y2="199.3" stroke-width="1"/>
+<text class="muted" x="66.0" y="203.3" font-size="11" text-anchor="end" font-weight="400" >0.07</text>
+<line class="grid" x1="74.0" x2="374.0" y1="124.0" y2="124.0" stroke-width="1"/>
+<text class="muted" x="66.0" y="128.0" font-size="11" text-anchor="end" font-weight="400" >0.09</text>
+<text class="muted" x="118.4" y="368.0" font-size="11" text-anchor="middle" font-weight="400" >100</text>
+<text class="muted" x="229.6" y="368.0" font-size="11" text-anchor="middle" font-weight="400" >200</text>
+<text class="muted" x="340.7" y="368.0" font-size="11" text-anchor="middle" font-weight="400" >300</text>
+<text class="ink2" x="224.0" y="388.0" font-size="12" text-anchor="middle" font-weight="400" >training stories</text>
+<text class="ink2" x="18.0" y="237.0" font-size="12" text-anchor="middle" font-weight="400" transform="rotate(-90 18 237.0)">PR-AUC</text>
+<line class="ref" x1="74.0" x2="374.0" y1="282.2" y2="282.2" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polygon class="s2" fill-opacity="0.14" points="98.4,267.1 147.3,259.6 192.9,229.5 239.6,248.3 285.1,274.7 320.7,210.6 354.0,221.9 354.0,282.2 320.7,293.5 285.1,297.3 239.6,323.6 192.9,282.2 147.3,312.3 98.4,312.3"/>
+<polyline class="s2l" fill="none" stroke-width="2" stroke-linejoin="round" points="98.4,289.7 147.3,286.0 192.9,255.8 239.6,286.0 285.1,286.0 320.7,252.1 354.0,252.1"/>
+<circle class="s2 ring" cx="98.4" cy="289.7" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="147.3" cy="286.0" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="192.9" cy="255.8" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="239.6" cy="286.0" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="285.1" cy="286.0" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="320.7" cy="252.1" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="354.0" cy="252.1" r="4" stroke-width="2"/>
+<text class="ink2" x="362.0" y="256.1" font-size="11" text-anchor="start" font-weight="400" >Real</text>
+<polygon class="s1" fill-opacity="0.14" points="98.4,244.5 147.3,225.7 192.9,210.6 239.6,131.5 285.1,180.5 320.7,157.9 354.0,135.3 354.0,173.0 320.7,293.5 285.1,270.9 239.6,274.7 192.9,270.9 147.3,293.5 98.4,274.7"/>
+<polyline class="s1l" fill="none" stroke-width="2" stroke-linejoin="round" points="98.4,259.6 147.3,259.6 192.9,240.8 239.6,203.1 285.1,225.7 320.7,225.7 354.0,154.1"/>
+<circle class="s1 ring" cx="98.4" cy="259.6" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="147.3" cy="259.6" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="192.9" cy="240.8" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="239.6" cy="203.1" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="285.1" cy="225.7" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="320.7" cy="225.7" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="354.0" cy="154.1" r="4" stroke-width="2"/>
+<text class="ink2" x="362.0" y="158.1" font-size="11" text-anchor="start" font-weight="400" >Synthetic</text>
+<text class="ink" x="490.0" y="110.0" font-size="13" text-anchor="start" font-weight="600" >Full dialogue  ·  Exp 20</text>
+<line class="grid" x1="490.0" x2="790.0" y1="350.0" y2="350.0" stroke-width="1"/>
+<text class="muted" x="482.0" y="354.0" font-size="11" text-anchor="end" font-weight="400" >0.03</text>
+<line class="grid" x1="490.0" x2="790.0" y1="274.7" y2="274.7" stroke-width="1"/>
+<text class="muted" x="482.0" y="278.7" font-size="11" text-anchor="end" font-weight="400" >0.05</text>
+<line class="grid" x1="490.0" x2="790.0" y1="199.3" y2="199.3" stroke-width="1"/>
+<text class="muted" x="482.0" y="203.3" font-size="11" text-anchor="end" font-weight="400" >0.07</text>
+<line class="grid" x1="490.0" x2="790.0" y1="124.0" y2="124.0" stroke-width="1"/>
+<text class="muted" x="482.0" y="128.0" font-size="11" text-anchor="end" font-weight="400" >0.09</text>
+<text class="muted" x="534.4" y="368.0" font-size="11" text-anchor="middle" font-weight="400" >100</text>
+<text class="muted" x="645.6" y="368.0" font-size="11" text-anchor="middle" font-weight="400" >200</text>
+<text class="muted" x="756.7" y="368.0" font-size="11" text-anchor="middle" font-weight="400" >300</text>
+<text class="ink2" x="640.0" y="388.0" font-size="12" text-anchor="middle" font-weight="400" >training stories</text>
+<line class="ref" x1="490.0" x2="790.0" y1="316.1" y2="316.1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line class="ref" x1="490.0" x2="790.0" y1="244.5" y2="244.5" stroke-width="1.5" stroke-dasharray="2 3"/>
+<polygon class="s2" fill-opacity="0.14" points="514.4,225.7 563.3,233.2 608.9,237.0 655.6,244.5 701.1,237.0 736.7,214.4 770.0,210.6 770.0,263.4 736.7,259.6 701.1,259.6 655.6,259.6 608.9,267.1 563.3,278.4 514.4,278.4"/>
+<polyline class="s2l" fill="none" stroke-width="2" stroke-linejoin="round" points="514.4,252.1 563.3,255.8 608.9,252.1 655.6,252.1 701.1,248.3 736.7,237.0 770.0,237.0"/>
+<circle class="s2 ring" cx="514.4" cy="252.1" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="563.3" cy="255.8" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="608.9" cy="252.1" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="655.6" cy="252.1" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="701.1" cy="248.3" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="736.7" cy="237.0" r="4" stroke-width="2"/>
+<circle class="s2 ring" cx="770.0" cy="237.0" r="4" stroke-width="2"/>
+<text class="ink2" x="778.0" y="241.0" font-size="11" text-anchor="start" font-weight="400" >Real</text>
+<polygon class="s1" fill-opacity="0.14" points="514.4,229.5 563.3,248.3 608.9,267.1 655.6,229.5 701.1,244.5 736.7,282.2 770.0,248.3 770.0,338.7 736.7,334.9 701.1,304.8 655.6,289.7 608.9,334.9 563.3,278.4 514.4,267.1"/>
+<polyline class="s1l" fill="none" stroke-width="2" stroke-linejoin="round" points="514.4,248.3 563.3,263.4 608.9,301.0 655.6,259.6 701.1,274.7 736.7,308.6 770.0,293.5"/>
+<circle class="s1 ring" cx="514.4" cy="248.3" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="563.3" cy="263.4" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="608.9" cy="301.0" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="655.6" cy="259.6" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="701.1" cy="274.7" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="736.7" cy="308.6" r="4" stroke-width="2"/>
+<circle class="s1 ring" cx="770.0" cy="293.5" r="4" stroke-width="2"/>
+<text class="ink2" x="778.0" y="297.5" font-size="11" text-anchor="start" font-weight="400" >Synthetic</text>
+</svg>
