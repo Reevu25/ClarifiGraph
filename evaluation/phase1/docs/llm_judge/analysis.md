@@ -1,11 +1,14 @@
-# LLM-as-Judge — Results & Analysis
+# LLM judge — results and analysis
 
-Judge: **Claude Opus 4.8** (via Claude Code), applying `protocol.md` to the 50
-clarification-dialogue samples in `evaluation/phase1/data/task_setup/tasks.json`. Criteria judged: **a1, a2,
-c1a, c3** (with **b1** computed internally to gate c1a). The judge saw only the samples + the
-rubric — never the human labels.
+**Claude Opus 4.8**, used as a third annotator on the 50 dialogues in
+[`data/task_setup/tasks.json`](../../data/task_setup/tasks.json), following
+[`protocol.md`](protocol.md). It judged five criteria: **A1** (query type), **A2** (prior turns
+resolve it), **B1** (right action), **C1a** (clarification aims at the real ambiguity) and **C3**
+(no answer leakage). It did not judge C1b, C2, C4, D1–D3, E1a or E1b. It saw only the samples and
+the rubric, never the human labels (one exception, in [caveat 1](#caveats)).
 
-Reproduce (from `evaluation/phase1/`):
+Paths below are relative to `evaluation/phase1/`. Reproduce:
+
 ```
 python code/llm_judge/build_judge_labels.py        # -> results/llm_judge/judge-labels.json
 python code/human_annotation/agreement.py results/llm_judge/judge-labels.json data/human_annotation/subham-labels.json results/llm_judge/agreement_judge_vs_subham.csv
@@ -13,80 +16,100 @@ python code/human_annotation/agreement.py results/llm_judge/judge-labels.json da
 python code/llm_judge/compare_three.py              # -> results/llm_judge/comparison_three.html
 ```
 
-## Headline numbers (raw agreement % / Cohen's κ)
+`build_judge_labels.py` makes no LLM call: the judge's verdicts and rationales are written into
+it. These commands rebuild the label file, tables and viewer from those verdicts; they do not
+re-judge.
 
-The **subham-vs-reevu** column is the human–human ceiling; the judge cannot be expected to beat it.
+## Agreement with the two annotators
 
-| Crit | subham vs reevu (ceiling) | judge vs subham | judge vs reevu |
+Raw agreement / Cohen's κ, n = 50. The **subham vs reevu** column is the human–human level, the
+ceiling a judge can be expected to reach (details:
+[`../human_annotation/Results.md`](../human_annotation/Results.md)).
+
+| Criterion | subham vs reevu (ceiling) | judge vs subham | judge vs reevu |
 |---|---|---|---|
-| **a1** | 70% / 0.33 | 74% / **0.27** | 66% / 0.13 |
-| **a2** | 94% / −0.03 | 98% / 0.00 | 96% / 0.00 |
-| b1 | 70% / 0.16 | 76% / 0.13 | 72% / 0.01 |
-| c1a | 72% / 0.20 | 72% / 0.17 | 70% / 0.03 |
-| **c3** | 80% / 0.55 | 94% / **0.85** | 80% / 0.54 |
+| **A1** query type | 70% / 0.33 | 74% / **0.27** | 66% / 0.13 |
+| **A2** prior turns resolve it | 94% / −0.03 | 98% / 0.00 | 96% / 0.00 |
+| B1 right action | 70% / 0.16 | 76% / 0.13 | 72% / 0.01 |
+| C1a aim | 72% / 0.20 | 72% / 0.17 | 70% / 0.03 |
+| **C3** no answer leakage | 80% / 0.55 | 94% / **0.85** | 80% / 0.54 |
 
-**Agrees with at least one human:** a1 41/50 · a2 50/50 · b1 44/50 · c1a 42/50 · c3 48/50.
+The judge agrees with at least one annotator on: A1 41/50, A2 50/50, B1 44/50, C1a 42/50,
+C3 48/50.
+
+**The judge's own labels:**
+
+| Criterion | Judge | reevu | subham |
+|---|---|---|---|
+| A1 | 42 ambiguous, 5 unambiguous, 3 vague | 35 / 6 / 9 | 37 / 11 / 2 |
+| A2 | 50 no | 48 no, 2 yes | 49 no, 1 yes |
+| B1 | 45 correct, 5 over-clarified | 39 correct, 8 over-clarified, 3 under-clarified | 39 correct, 11 over-clarified |
+| C3 | 37 no leak, 13 leak | 33 no leak, 14 leak, 3 NA | 36 no leak, 14 leak |
 
 ## Reading the results
 
-- **c3 (answer-leakage) is the standout.** The judge matches subham at κ=0.85 — *above* the
-  human ceiling — and matches reevu at κ=0.54 (≈ the ceiling). This is the most objective
-  criterion and the judge applies it consistently (leak ⟺ an option's text contains the very
-  answer the branch's final delivers). This is the criterion to trust first for scaling.
-- **a1 (query type) sits right at the human envelope.** κ=0.27 vs subham (ceiling 0.33) and
-  0.13 vs reevu. The judge tracks subham more closely than reevu — expected, because reevu used
-  "vague" 9× vs subham's 2× and the judge used it 3×, so the judge's distribution is closer to
-  subham's. a1 is validatable and the judge is a credible third annotator, not an outlier.
-- **a2 is uninformative by construction** (49–50/50 "no" for everyone). The judge agrees ~100%,
-  which — per the plan — confirms *"priors don't pre-resolve"* rather than proving discrimination.
-  No a2=yes case survived the judge's reasoning (the closest, sample 34/SUFFERS_FROM, is
-  discussed in its note).
-- **b1 and c1a disagreements are almost entirely inherited from a1, not independent.** Every b1
-  "disagrees-with-both" case is also an a1 disagreement, and 6/8 c1a disagreements trace to the
-  same a1 calls through the gate. They are one disagreement (about query type) counted three
-  times, not three separate failures.
+- **C3 (answer leakage) is the strongest.** The judge matches subham at κ = 0.85, above the
+  human–human level, and reevu at 0.54, about equal to it. C3 is the most objective criterion (does
+  an option's text contain its branch's answer?), and the judge applies it consistently. It is the
+  criterion to trust first if the judge is used at scale.
+- **A1 (query type) is within the human range.** κ = 0.27 against subham (human level 0.33) and
+  0.13 against reevu. The judge tracks subham more closely partly because their label mixes are
+  closer: reevu used "vague" 9 times, subham 2, the judge 3.
+- **A2 carries no signal.** Nearly every label from everyone is "no", so agreement is high and κ
+  is zero. It confirms that the prior turns rarely give the answer away; it does not test whether
+  the judge could spot it when they do.
+- **B1 and C1a disagreements mostly come from A1.** All 6 dialogues where the judge's B1 differs
+  from both annotators also have A1 differing from both, and so do 7 of the 8 C1a cases (#44 is
+  the exception). B1 follows from A1, and C1a is NA whenever B1 is over-clarified, so one
+  disagreement about query type shows up up to three times.
 
-## Where the judge disagrees with BOTH humans (the cases worth reading)
+## Where the judge disagrees with both annotators
 
-These are the genuinely contested items — open them in `comparison_three.html`.
+These are the contested cases; open them in
+[`results/llm_judge/comparison_three.html`](../../results/llm_judge/comparison_three.html).
 
-**a1 (9 cases)** — all on the three-way `unambiguous / ambiguous / vague` boundary:
-- *Judge stricter via the pronoun-central rule* — PLAYED (#6), MEMBER_OF (#23), SERVED_AS (#24):
-  judge = **unambiguous** ("his/he" → the story-central subject: Woods, JFK, JFK), both humans =
-  ambiguous. This is a deliberate, rubric-grounded call (rubric #12), not a slip.
-- *Humans split, judge took the middle* — LOCATED_IN (#0), USED (#5), DERIVED_FROM (#14): the two
-  humans themselves disagreed (one **unambiguous**, one **vague**); the judge chose **ambiguous**
-  between them.
-- *Judge more skeptical of the ambiguity* — OWNED (#26) judge=**vague** vs both ambiguous;
-  MEMBER_OF (#32) & REFERRED_TO_AS (#46) judge=**ambiguous** vs both unambiguous.
+**A1 (9 dialogues)**, all on the unambiguous / ambiguous / vague boundary:
 
-**c3 (2 cases)** — both are the judge being *more lenient* (yes/no-leak) than the humans:
-EARNED (#30) and MEMBER_OF (#32). Judge=yes ("options name subjects; the figures/answers are not
-stated"); humans read leakage. Worth a spot-check to decide who's right.
+- *The judge reads a pronoun as pointing to the story's central person*: PLAYED (#6), MEMBER_OF
+  (#23), SERVED_AS (#24). The judge said **unambiguous** ("his"/"he" → Tiger Woods, JFK); both
+  annotators said ambiguous. The rubric's example #12 supports the judge's reading.
+- *The annotators disagree with each other, and the judge picks a third value*: LOCATED_IN (#0),
+  USED (#5), DERIVED_FROM (#14). One annotator said unambiguous, the other vague; the judge said
+  **ambiguous**.
+- *The judge doubts the ambiguity*: OWNED (#26), judge **vague**, both annotators ambiguous.
+  MEMBER_OF (#32) and REFERRED_TO_AS (#46), judge **ambiguous**, both annotators unambiguous.
 
-**b1 (6) / c1a (8)** — see above; overwhelmingly downstream of the a1 pronoun-central calls.
+**C3 (2 dialogues)**, both where the judge is more lenient: EARNED (#30) and MEMBER_OF (#32). The
+judge found no leak (the options name people, not the figures that are the answers); both
+annotators saw one. Worth a spot-check.
 
-## Anti-bias check: a1 draft → final flips = 0
+**B1 (6) and C1a (8):** almost all follow from the A1 cases above.
 
-The 3-pass design commits a **blind** a1 draft (story+priors+query only), then reveals the
-pipeline's clarification menu to *critique* it, then finalizes. Across all 50 samples the debias
-step **never overturned** the blind draft — the judge's independent read of query type was not
-swayed by seeing the pipeline's menu in a single case. (The critiques are recorded per-sample in
-the `notes` field / `judge notes` column; several flag the menu as spurious or leaking, e.g. #18
-where the menu offers "the narrator" as a referent for "he" that grammar forbids.) This is the
-evidence that the judge acted as an independent expert rather than rubber-stamping the pipeline.
+## Was the judge swayed by the pipeline's options?
+
+The protocol commits a **blind** A1 draft (story, prior turns and question only), then shows the
+clarification for critique, then finalises, noting any change from the draft. No rationale
+records such a change, and 23 of the 50 notes say explicitly that the draft was held. So, as far
+as the record shows, seeing the pipeline's options did not change the judge's mind on query type.
+Several critiques call the options spurious or leaking, e.g. #18, where the options offer "the
+narrator" as a referent for "he" although the narrator speaks as "I". The record is the judge's
+own notes, though, not a stored copy of each draft, so this is weaker evidence than a separate
+blind pass.
 
 ## Caveats
 
-1. **Judge blindness** — the judge used only `tasks.json` + the rubric. One minor prior exposure:
-   during the earlier c1a/c1b gate fix I saw b1/c1a human values on the ~16 over-clarified rows.
-   a1/a2/c3 are unaffected; and the judge's over-clarified set (5 rows) is *smaller* than and
-   partly disjoint from the humans', so it was not copying those values.
-2. **Ceiling, not 1.0** — human–human κ (a1 0.33, c3 0.55; the rest near-zero/skewed) bounds what
-   any judge can score. Read the "judge vs human" columns against the "subham vs reevu" column.
-3. **a2 skew** — near-unanimous "no"; its high agreement is expected and, per your steer,
-   acceptable — the value is the recorded reasoning, not a discriminative score.
-4. **Single pass** — this is one judging run. Rationales + notes make every call auditable; a
-   repeat run to measure judge self-consistency is a natural next step but out of scope here.
-5. **c1a low-n effect** — c1a is gated to NA on over-clarified rows, so its effective non-NA
-   sample is small and its κ is noisy; interpret with a1/b1 alongside it.
+1. **Small prior exposure.** During an earlier fix to the C1a/C1b gate, the judge's session saw
+   the annotators' B1 and C1a values on the ~16 dialogues they marked over-clarified. A1, A2 and C3
+   are unaffected, and the judge's over-clarified set (5 dialogues) shares only 2 with those 16, so
+   it did not copy them.
+2. **Compare to the human level, not to 1.0.** Human–human κ is 0.33 on A1 and 0.55 on C3, and near
+   zero on the others; no judge can be expected to exceed that consistently.
+3. **A2 is skewed** (see above); its value here is the recorded reasoning, not the score.
+4. **One run.** The verdicts are from a single session. Running the protocol again, ideally in a
+   fresh session or with a second model, would measure how stable they are.
+5. **C1a has few usable labels.** It is NA wherever B1 is over-clarified, so fewer dialogues count
+   and its κ is noisy. Read it together with A1 and B1.
+
+Can the judge also recognise questions that are *not* ambiguous? This set is almost all ambiguous,
+so it cannot tell; the [balanced recheck](../balanced_recheck/analysis.md) adds 50 unambiguous
+dialogues to test that.
