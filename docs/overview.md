@@ -37,7 +37,9 @@ stories file ─► Stage 1: kg_extraction ─► outputs/kg/coqa_abg_kg.json �
 ## How to run
 
 `src/run_pipeline.py` runs Stage 1 then Stage 2 in one call. Neither stage's own script is changed
-by it, and any stage flag it doesn't expose can be passed through as a quoted string.
+by it, and any stage flag it doesn't expose can be passed through as a quoted string. The flags of
+each stage, with their defaults, are listed in that stage's doc: `kg_extraction.md` (Stage 1) and
+`dialogue_generation.md` (Stage 2).
 
 ```bash
 # both stages, defaults
