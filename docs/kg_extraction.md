@@ -72,6 +72,40 @@ entities have — here `NAMED_AFTER` (Ann Arbor, kaw-goosh-kaw-nick, with differ
 turns it into a clarification dialogue. So the graph must name each entity once (Step 2) and use
 one name per relation meaning (Step 3).
 
+### What a graph looks like
+
+The graph of story `3zgvpd4g6thvng5j0gvlf0a9z1zzt3` (one of the three in
+`data/example_stories.json`: Rudy Saldia, a postman in Philadelphia, and his cat MJ), drawn with
+`--visualize` — 25 entities, 37 relations. Arrows point from subject to object and carry the
+relation name.
+
+![Knowledge graph of story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3: Rudy Saldia and MJ are the two hubs](kg_example.png)
+
+Two things Stage 2 will see in it:
+- **A real ambiguity:** `HAS_AGE` belongs to both *Rudy Saldia* (25 years old) and *MJ* (6 months
+  old). "How old is …?" can't be answered without asking which one.
+- **A missed merge:** *Rudi* and *Rudy Saldia* are the same person, but Step 2 did not merge them.
+  So they seem to share `WORKS_AS` and `OWNS` — but with the same answers (Postman, MJ), which is
+  why Stage 2 drops relations whose branches all end in one answer.
+
+## Flow
+
+```mermaid
+flowchart TD
+    IN["Story text<br/>(one row of the stories file)"] --> CLR["Empty the Neo4j database"]
+    CLR --> S0["<b>Step 0 · Coreference resolution</b><br/>LLM rewrites pronouns to the entities they name<br/><i>skip: --no-coref</i>"]
+    S0 --> S1["<b>Step 1 · Triple extraction</b><br/>LLM extracts (subject, relation, object) triples"]
+    S1 --> DB[("Neo4j graph<br/>entities = nodes, relations = edges")]
+    DB --> S2["<b>Step 2 · Entity resolution</b><br/>similar names → LLM merges duplicate entities<br/><i>skip: --no-entity-resolution</i>"]
+    S2 --> S3["<b>Step 3 · Relation canonicalization</b><br/>similar relation names → LLM merges synonyms<br/><i>skip: --no-relation-canon</i>"]
+    S3 --> S4["<b>Step 4 · Export</b><br/>read all edges back as an adjacency list"]
+    S4 --> OUT["coqa_abg_kg.json in --output-dir<br/>saved after every story"]
+    OUT --> ST2(["Stage 2 · dialogue generation (--graph)"])
+```
+
+Steps 2 and 3 work on the graph stored in Neo4j: they change its nodes and edges in place, and
+Step 4 reads the result back.
+
 ## The steps
 
 Each story goes through these in order (`oie_pipeline/pipeline.py`). One LLM, via OpenRouter, is
@@ -119,7 +153,8 @@ The default model is `qwen/qwen3.7-max`.
   then misses that ambiguity.
 - **Errors carry forward.** A wrong coreference rewrite puts facts on the wrong entity; a wrong
   merge in Step 2 joins two different entities (hiding a real ambiguity) or a missed merge leaves
-  one entity under two names (creating a false one). Stage 2's Step 4 removes some false
+  one entity under two names (creating a false one — see *Rudi* / *Rudy Saldia* in the example
+  graph above). Stage 2's Step 4 removes some false
   ambiguities, but nothing later restores a missed one.
 - **One story at a time.** The database is emptied per story, so no knowledge is shared across
   stories.
