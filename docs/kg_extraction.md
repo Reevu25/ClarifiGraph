@@ -68,28 +68,42 @@ no triple could be extracted gets an empty graph `{}`. A story that failed is st
 `{"error": "<message>"}` and is retried on the next run.
 
 **Why the shape matters for Stage 2:** Stage 2 looks for a relation that several *different*
-entities have — here `NAMED_AFTER` (Ann Arbor, kaw-goosh-kaw-nick, with different answers) — and
+entities have — here `NAMED_AFTER` (*Ann Arbor* and *kaw-goosh-kaw-nick*, with different answers) — and
 turns it into a clarification dialogue. So the graph must name each entity once (Step 2) and use
 one name per relation meaning (Step 3).
 
 ### What a graph looks like
 
-The full graph of the same Ann Arbor story — 26 entities, 28 relations — drawn by Stage 1's
-visualiser (`--visualize`). Arrows point from subject to object and carry the relation name. For
-this picture the nodes were placed by hand and labels shown in full; `--visualize` itself lays the
-graph out automatically, and in its HTML you can drag nodes and freeze the layout.
+The full graph of the same Ann Arbor story — 26 entities, 28 relations — drawn with Stage 1's
+visualiser (`--visualize`). Arrows point from subject to object and carry the relation name. Node
+colour shows the kind of entity; the thick dark edges are the `NAMED_AFTER` relation Stage 2 turns
+into a dialogue. For this picture the nodes were placed by hand, labels shown in full and the
+colours chosen for print; `--visualize` itself lays the graph out automatically on a dark
+background, and in its HTML you can drag nodes and freeze the layout.
 
 ![Knowledge graph of the Ann Arbor story: Ann Arbor in the middle, the founders on the right, the Ojibwa name on the left](kg_example.png)
 
 What Stage 2 will see in it:
-- **A real ambiguity:** `NAMED_AFTER` leaves two different entities — *Ann Arbor* (named after the
-  founders' wives and the Bur Oak trees) and *kaw-goosh-kaw-nick* (named after the sound of Allen's
-  sawmill). "What is the town named after?" can't be answered without asking which name is meant.
-  This becomes the dialogue shown in `overview.md`.
+- **A real ambiguity:** `NAMED_AFTER` starts at two nodes — *Ann Arbor* (named after the founders'
+  wives and the Bur Oak trees) and *kaw-goosh-kaw-nick* (named after the sound of Allen's sawmill).
+  In the story these are two names of the **same** town, the second given by the Ojibwa, so "What
+  is the town named after?" depends on which name is meant. This becomes the dialogue in
+  `overview.md`.
 - **Shared, but not ambiguous:** *John Allen* and *Elisha Walker Rumsey* share `WORKED_AS`,
   `MARRIED_TO`, `PURCHASED`, `PURCHASED_FROM` and `FOUNDED` — but with the same answer for both
   (Land speculator, Ann, …). Stage 2 drops relations whose branches all end in one answer, so these
   produce no dialogue.
+
+**Checked against the story:** every one of the 28 triples is stated or directly implied by the
+story text, but three things are off:
+- **Two people became one node.** Allen and Rumsey married two different women, both named Ann.
+  Nodes are identified by their name, so both `MARRIED_TO` edges point at a single *Ann*.
+- **A missing link.** Nothing connects *kaw-goosh-kaw-nick* to *Ann Arbor*, although the story says
+  it is the Ojibwa name for the same settlement — the graph shows it as a separate place.
+- **One group, two nodes.** *Founders' wives* and *Ann* are the same women, kept apart.
+
+Dates and amounts not attached to an entity are also dropped: the founding year (1824), the
+university's move (1837), the 1960s–70s, and the price per acre ($1.25).
 
 ## Flow
 

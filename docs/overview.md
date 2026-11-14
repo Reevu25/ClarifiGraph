@@ -139,8 +139,9 @@ John Allen           ──WORKED_AS──►         Land speculator
 Elisha Walker Rumsey ──WORKED_AS──►         Land speculator
 ```
 
-**Stage 2** — `NAMED_AFTER` belongs to two different entities with different answers, so "What is
-the town named after?" cannot be answered without asking which town. Other shared relations here
+**Stage 2** — `NAMED_AFTER` starts at two nodes with different answers: *Ann Arbor* and the Ojibwa
+name for the same town, *kaw-goosh-kaw-nick*. So "What is the town named after?" cannot be
+answered without asking which name is meant. Other shared relations here
 (`WORKED_AS`, `FOUNDED`, `MARRIED_TO`, …) give both founders the *same* answer, so they are not
 real ambiguities and produce no dialogue. The final dialogue, as one conversation per branch:
 
