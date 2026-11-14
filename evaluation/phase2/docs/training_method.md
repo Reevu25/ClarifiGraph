@@ -1,160 +1,140 @@
-# ClarifiGraph — Ambiguity Detection: Training Methodology
+# Training method (Exp 16–20)
 
-> **TODO:** this describes the Exp 1–15 notebook (`kaggle/ambiguity_modernbert_train.ipynb`, not in
-> this repo — see the `Evaluation` branch). Check it against the Exp 16–20 notebooks in
-> `code/notebooks/` and note what differs.
+How the two notebooks train and evaluate the classifier, and how to run them on Kaggle. Read from
+the notebooks themselves: `../code/notebooks/qonly/train_qonly.ipynb` (question only, Exp 16/17/19)
+and `../code/notebooks/fullctx/train_fullctx.ipynb` (full context, Exp 18/20). Apart from the input
+field and the position-only probe, the two are identical.
 
-What actually drives the model during training, which checkpoint gets kept, how the decision
-threshold is picked, and what gets reported at the end — pulled directly from the Kaggle
-notebook (`kaggle/ambiguity_modernbert_train.ipynb`), not from memory. Three genuinely
-**separate** optimization points exist in the pipeline; conflating them is the easiest way to
-misread a result table, so this doc keeps them apart explicitly.
+## One notebook run = one experiment
 
-## Summary — which metric optimizes what
+One run trains **70 models** (7 scales × 5 seeds × 2 sources), one after another, and writes one
+results file. Loop order is seed first, then scale, then source — so at each seed the real and
+synthetic models share the same validation stories and sit side by side.
 
-| Stage | Optimizes | Metric used | Computed on |
+For every (seed, scale, source):
+
+1. Take the story pool P for that scale (`data_construction.md`).
+2. Hold out 10% of P's stories for validation, chosen by the seed — the same stories for both
+   sources.
+3. Training rows: one sampled dialogue per remaining story, from that source's pool.
+   Validation rows: that source's validation pool, restricted to the held-out stories.
+4. Check the invariants, stopping the run if any fails: train positives = train stories; no story
+   in both train and validation; validation not empty; no training input with two labels; the
+   training set is majority-negative.
+5. Train a fresh model, keep the best checkpoint, tune the threshold, score the test set (below).
+
+## The model
+
+| | Setting |
+|---|---|
+| Model | `answerdotai/ModernBERT-base`, two-class head, `sdpa` attention |
+| Special tokens | `[CTX]` (story), `[USR]` (user turn), `[ASST]` (assistant turn), added to the tokenizer |
+| Max length | Chosen per run: the smallest power of two ≥ the 99th percentile of input lengths (full context: 1024, nothing truncated) |
+| Truncation | From the left, so the judged question at the end is never cut |
+| Input field | `target_only_text` (question only) or `input_text` (full context) |
+
+## Training
+
+| | Setting |
+|---|---|
+| Loss | Cross-entropy with class weights `n / (2 × class count)`, so the minority class counts as much as the majority |
+| Optimiser | Learning rate 5e-5, 10% warmup steps, weight decay 0.01 |
+| Batch | 8 per device × 2 gradient-accumulation steps = 16 per update (one GPU) |
+| Epochs | At most 5, evaluated on validation after each one |
+| Early stopping | Stop after 2 epochs without validation improvement |
+| Checkpoint kept | The epoch with the best **validation PR-AUC** |
+| Precision | fp16 on GPU |
+
+The checkpoint is chosen by PR-AUC because it judges ranking without any threshold: F1 at a fixed
+0.5 cutoff would mix "ranks well" with "happens to be calibrated at 0.5".
+
+## Evaluation
+
+Three separate choices, made in this order and never mixed:
+
+1. **Training** minimises the weighted loss on training rows.
+2. **Checkpoint**: the epoch with the best validation PR-AUC.
+3. **Threshold**: on validation, the cutoff that maximises positive-class F1. It is then frozen and
+   applied to the test set. No test statistic — labels or base rate — is ever used to pick it.
+
+Test metrics are PR-AUC (threshold-free), and positive-class precision, recall, F1 and macro-F1 at
+the tuned threshold (also stored at 0.5). Definitions: `task_and_metrics.md`.
+
+**Baselines.** The majority-class baseline is computed once per test set (always predict 0). The
+full-context notebook also fits the **position-only probe** per run: logistic regression on the
+`[USR]` and `[ASST]` counts, fitted on that run's training rows, threshold tuned on its validation
+rows — the same treatment as the model.
+
+## What a run writes
+
+| File | Contents |
+|---|---|
+| `result_exp_<N>.json` | Settings, test-set counts, the majority baseline, and per configuration: mean, std and per-seed values of all 5 metrics, the tuned thresholds and (full context) the probe |
+| `result_exp_<N>.md` | The same as a readable table |
+| `result_exp_<N>_probs.json` | Every test example's predicted probability, for all 70 models — for later analysis only (paired tests, bootstrap intervals, re-scoring a subset of the test) |
+| `result_exp_<N>_timing.csv` | Seconds per model |
+| `length_histogram.png` | Token lengths and the chosen max length |
+
+These files are not included in this repo. Every number from them is in `experiment_ledger.md`,
+per-seed values in each experiment's toggle.
+
+## Switching between experiments
+
+Each notebook currently runs its **all-stories** experiment (Exp 19 / Exp 20). To run the pool-A
+experiment (Exp 17 / Exp 18) instead, change two lines in the data cell:
+
+| Notebook | Line | Exp 19 / 20 (as committed) | Exp 17 / 18 |
 |---|---|---|---|
-| Gradient descent | Model weights | Class-weighted cross-entropy loss | train |
-| Checkpoint choice | Which epoch's weights to keep | **PR-AUC** | val |
-| Early stopping | When to stop training | PR-AUC (same signal, patience = 2) | val |
-| Threshold tuning | The 0/1 cutoff on probabilities | Positive-class **F1** | val |
-| Final reporting | *(nothing — read-only)* | PR-AUC, precision/recall/F1/macro-F1 @ both thresholds | test |
+| question only | test file | `load_jsonl("qonly_test_all")` | `load_jsonl("qonly_test")` |
+| question only | expected test size | `EXPECT_TEST = {"examples": 2095, "positives": 100}` | `{"examples": 522, "positives": 75}` |
+| full context | test file | `load_jsonl("fullctx_test_all")` | `load_jsonl("fullctx_test")` |
+| full context | expected test size | `EXPECT_TEST = {"examples": 2674, "positives": 105}` | `{"examples": 645, "positives": 78}` |
 
-Nothing about precision, recall, macro-F1, or accuracy ever influences training or checkpoint
-selection — they're purely reported at the end, computed on the held-out test set using the
-threshold tuned on val (never on test, so no test-set leakage into that choice).
+The output file names (`result_exp_<N>`) and the summary's experiment label are also hard-coded in
+the last cells; change them to match. Exp 16 cannot be re-run from this code (`data_construction.md`).
 
----
+## Running on Kaggle
 
-## 1. Loss — what drives every gradient step
+The notebooks run on Kaggle's free GPUs. Each notebook folder holds the notebook and its
+`kernel-metadata.json` (kernel id, T4 GPU, internet on, input dataset).
 
-**Class-weighted cross-entropy**, not plain CE:
+**One-time setup.**
+1. `pip install kaggle`, then on kaggle.com → *Settings* → *API* → **Create New Token**. Put the
+   downloaded `kaggle.json` in `%USERPROFILE%\.kaggle\` (or set `KAGGLE_USERNAME` / `KAGGLE_KEY`).
+2. Phone-verify the Kaggle account — needed for GPU and internet in notebooks; without it the run
+   cannot download ModernBERT.
+3. Kaggle CLI 2.x accepts the username/key for reading but needs `KAGGLE_API_TOKEN` (your key) for
+   creating datasets and pushing kernels: set `$env:KAGGLE_API_TOKEN = "<your key>"`.
 
-```python
-def class_weights_for(rows):
-    labels = np.array([r["label"] for r in rows])
-    counts = np.bincount(labels, minlength=2)
-    weights = len(labels) / (2.0 * counts)          # inverse-frequency per class
-    return torch.tensor(weights, dtype=torch.float32)
+**Upload the data** (built into `outputs/phase2/`, see `../README.md`):
 
-class WeightedTrainer(Trainer):
-    def compute_loss(self, model, inputs, return_outputs=False, **kwargs):
-        labels = inputs.pop("labels")
-        outputs = model(**inputs)
-        loss = torch.nn.functional.cross_entropy(
-            outputs.logits.float(), labels, weight=self.class_weights.to(outputs.logits.device))
-        return (loss, outputs) if return_outputs else loss
+```powershell
+kaggle datasets init -p outputs/phase2/data_qonly          # writes dataset-metadata.json; set its title and id
+kaggle datasets create -p outputs/phase2/data_qonly        # first time
+kaggle datasets version -p outputs/phase2/data_qonly -m "rebuild"   # later updates
 ```
 
-Ambiguous (the positive label) is the minority class in every split (base rate ≈ 0.38–0.40
-across the current test/train sets), so plain CE would let the model coast toward always
-predicting "not ambiguous." Inverse-frequency weighting (`weight = N / (2 × class_count)`)
-scales each class's loss contribution up in proportion to how rare it is, so a positive-class
-error costs the model more than a negative-class error of the same confidence. This is the
-**only** thing that shapes the weights during backprop — nothing else in this document touches
-training itself; everything below happens either between epochs (checkpoint choice) or entirely
-after training finishes (threshold tuning, reporting).
+Then set `dataset_sources` in the notebook's `kernel-metadata.json` to your dataset id (as committed
+it points at `gabbar365/clarifigraph-qonly-all-matched-data` / `…-fullctx-all-matched-data`).
 
-Model + tokenization details that don't affect optimization directly but set the frame:
-- `answerdotai/ModernBERT-base`, `attn_implementation="sdpa"` (FlashAttention-2 unsupported on
-  Kaggle's T4/P100), `resize_token_embeddings` after adding the `[CTX]`/`[USR]`/`[ASST]` special
-  tokens.
-- `max_length` set via a token-length audit (99th-percentile of the training corpus) — see the
-  notebook's length-audit cell, not part of the loss/selection story.
-- `learning_rate=5e-5`, `weight_decay=0.01`, effective batch size `8 × 2 (grad accum) ×
-  num_gpus`, `EPOCHS=5` cap, `fp16=True`.
+**Run and fetch:**
 
-## 2. Checkpoint selection — which epoch's weights survive
-
-```python
-TrainingArguments(
-    eval_strategy="epoch", save_strategy="epoch", save_total_limit=1,
-    load_best_model_at_end=True, metric_for_best_model="pr_auc", greater_is_better=True,
-    ...
-)
-callbacks=[EarlyStoppingCallback(early_stopping_patience=2)]
+```powershell
+kaggle kernels push -p evaluation/phase2/code/notebooks/qonly
+kaggle kernels status gabbar365/clarifigraph-ambiguity-qonly-matched      # until "complete"
+kaggle kernels output gabbar365/clarifigraph-ambiguity-qonly-matched -p outputs/phase2/results/
 ```
 
-After every epoch the trainer evaluates on the **validation set** and computes **PR-AUC**
-(average precision — threshold-free, via `average_precision_score`). Only the checkpoint with
-the single highest val PR-AUC across all epochs is kept (`save_total_limit=1` deletes the
-rest as training proceeds); training stops early if val PR-AUC hasn't improved for 2
-consecutive epochs.
+Use the kernel id from your own `kernel-metadata.json`. `kaggle kernels push` re-runs the whole
+notebook from the start. One run took 2.4–3.4 h (Exp 17: 2.37 h, 18: 2.66 h, 19: 3.10 h,
+20: 3.40 h) against Kaggle's ~9 h limit and ~30 GPU-hours per week.
 
-**Why PR-AUC and not F1@0.5 or macro-F1** (the design rationale, from the notebook's own
-comment):
-- **F1@0.5** conflates ranking quality with calibration at one arbitrary cutoff — two
-  checkpoints with identical underlying ranking ability can post very different F1@0.5 scores
-  depending on where their probabilities happen to sit relative to 0.5.
-- **macro-F1** weights the easy negative class equally with the positive class, diluting the
-  exact signal (positive-class detection quality) the task cares about.
-- **PR-AUC** sidesteps both: it scores the model's ranking of ambiguous-vs-not directly,
-  independent of any threshold, and matches the paper's headline metric — so checkpoint
-  selection and the number ultimately reported are the same quantity, not two different lenses.
-
-## 3. Threshold tuning — a separate optimization, after training
-
-```python
-def tune_threshold(y_val, p_val):
-    prec, rec, thr = precision_recall_curve(y_val, p_val)
-    f1s = 2 * prec[:-1] * rec[:-1] / np.clip(prec[:-1] + rec[:-1], 1e-12, None)
-    return float(thr[int(np.argmax(f1s))])
-```
-
-Once the best checkpoint is fixed (step 2 is done and frozen), a **second, independent**
-tuning pass picks the classification threshold — i.e. the probability cutoff above which a
-turn is called "ambiguous" — that maximizes **positive-class F1 on the validation set**, via a
-brute-force argmax over every threshold on the val precision-recall curve. That *same* tuned
-threshold is then applied to the test set (never re-tuned on test).
-
-This is why every result table in `experiment_ledger.md` / `scaling_curve.md` reports two regimes:
-- **`@0.5`** — the naive default threshold, kept only as a reference point.
-- **`@tuned`** — the val-optimized threshold; this is what the reported precision, recall, F1,
-  and macro-F1 numbers in the paper-comparison tables actually use.
-
-## 4. What gets computed at each split, and why test is never touched early
-
-```python
-def metrics_at(y_true, probs, threshold=0.5):
-    preds = (probs >= threshold).astype(int)
-    p, r, f1, _ = precision_recall_fscore_support(y_true, preds, average="binary", pos_label=1)
-    return {"precision_pos": p, "recall_pos": r, "f1_pos": f1,
-            "macro_f1": f1_score(y_true, preds, average="macro"),
-            "accuracy": (preds == y_true).mean(),
-            "pr_auc": average_precision_score(y_true, probs), ...}
-```
-
-| Split | Used for | Never used for |
-|---|---|---|
-| **train** | Gradient updates (loss) | Any metric reporting |
-| **val** | Checkpoint selection (PR-AUC), early stopping, threshold tuning (F1) | Final reported numbers |
-| **test** | Final reported numbers only, at both `@0.5` and `@tuned` | Any selection or tuning decision |
-
-This ordering (checkpoint chosen on val → threshold chosen on val → *then* both applied to
-test) is what keeps the test numbers honest — every decision that could overfit to a specific
-threshold or epoch is made on val, and test only ever sees the final, already-frozen model +
-threshold.
-
-## 5. Baselines (context for reading PR-AUC, not part of the optimization loop)
-
-Two reference points, computed once per test set, reported alongside every trained model but
-never optimized:
-- **Majority-class baseline** — always predicts the more common label. Its PR-AUC equals the
-  positive rate of the split by construction (a constant predictor's average precision is just
-  the base rate).
-- **Position-only leakage probe** — a logistic regression trained on **turn counts only**
-  (`[ASST]`/`[USR]` marker counts in `input_text`, deliberately excluding token length, which is
-  legitimate story signal, not a construction artifact). This is the *positional-shortcut
-  ceiling*: if a trained ModernBERT can't clear this, it's learning to count turns, not to
-  detect ambiguity. See `experiment_ledger.md` for why prior-turn jitter + a depth-capped hard-negative
-  reply were added specifically to break this shortcut during **data construction** (a separate
-  concern from anything in this doc — see `data_walkthrough.md`).
-
-## 6. Per-seed reporting (as of Experiment 11)
-
-Every metric in the table above — not just PR-AUC — is now recorded both as **mean ± std over 5
-seeds** and as the **full per-seed list**, via a `metric_block()` helper in the results-writing
-cell. Seeds vary weight initialization and data ordering only; they do not change the loss,
-checkpoint-selection metric, or threshold-tuning objective described above — each seed
-independently runs the exact same three-stage procedure (train → select best-PR-AUC checkpoint →
-tune F1-optimal threshold on val → report on test).
+**Kaggle environment gotchas** — each one cost a failed run; don't undo them:
+- **T4, not P100.** `kernel-metadata.json` sets `"machine_shape": "NvidiaTeslaT4"`. Kaggle's default
+  P100 is not supported by its own preinstalled torch build (`CUDA error: no kernel image is
+  available for execution on the device`).
+- **One GPU only.** The notebook sets `CUDA_VISIBLE_DEVICES=0` before importing torch. The T4
+  machine has two GPUs, and the trainer's automatic multi-GPU wrapper crashes ModernBERT.
+- **Don't upgrade torch.** The first cell only upgrades `transformers` if it is older than 4.48, and
+  never touches torch: a fresh torch wheel lacks kernels for Kaggle's GPUs. A check stops the run
+  early with a clear message if torch can't use the GPU.

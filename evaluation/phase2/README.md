@@ -9,8 +9,8 @@ dialogues and, separately, on real Abg-CoQA dialogues, and test both on real Abg
 We ran 20 experiments. **All 20** are written up, with every result table, in
 `docs/experiment_ledger.md`. **Only the code for Exp 16–20 is here**: the matched real-vs-synthetic
 design (one dialogue per story, both sides matched), which is the result we present. Exp 1–15
-have no code, data or notebook in this folder. Their code and data are in git history (the
-`Evaluation` branch) and their data and notebooks on Kaggle.
+have no code, data or notebook in this repo; their documents are in `exp1-15/`, and their data
+and notebooks are on Kaggle.
 
 No data is committed (it contains CoQA story text). The builders write it to `outputs/phase2/`
 (gitignored); the training data used for each run is on Kaggle.
@@ -19,7 +19,16 @@ No data is committed (it contains CoQA story text). The builders write it to `ou
 |---|---|
 | `README.md` | This file. |
 | `code/` | `build_data/` — the 6 scripts that build Exp 16–20's data, and the test-story marks they read; `notebooks/` — the 2 Kaggle training notebooks. |
-| `docs/` | The experiment ledger, the Exp 16–20 design spec, the scaling table, the training method. |
+| `docs/` | How the evaluation works and what it found (reading order below), the full experiment ledger, and the design records. |
+| `exp1-15/` | Documents from Exp 1–15, for anyone who wants the history. They describe code and a test set that are not in this repo. |
+
+## Reading order
+
+1. `docs/task_and_metrics.md` — what is measured and how to read the numbers.
+2. `docs/data_construction.md` — how the data is built, with a worked example.
+3. `docs/training_method.md` — how the model is trained, and how to run it on Kaggle.
+4. `docs/results.md` — what the experiments found.
+5. `docs/experiment_ledger.md` — every experiment in full, in order.
 
 ## Exp 16–20
 

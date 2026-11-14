@@ -46,6 +46,32 @@ python src/kg_extraction/run.py --input data/example_stories.json --output-dir o
 - Resumes: the output file is rewritten after every story, and a re-run with the same
   `--output-dir` skips story ids already in it.
 
+## Output
+
+`<output-dir>/coqa_abg_kg.json`: one entry per story id, holding that story's graph as an
+adjacency list — each source entity maps to its `[target, relation]` pairs. Part of a real entry
+(the Ann Arbor story used in `overview.md`):
+
+```json
+"3mrnmeiqw56412sizp4x2hhph8pldd": {
+  "Ann Arbor":            [["Founders' wives", "NAMED_AFTER"], ["Bur Oak trees", "NAMED_AFTER"], …],
+  "kaw-goosh-kaw-nick":   [["Sound of Allen's sawmill", "NAMED_AFTER"]],
+  "Ojibwa":               [["kaw-goosh-kaw-nick", "NAMED_SETTLEMENT"]],
+  "John Allen":           [["Land speculator", "WORKED_AS"], ["Ann Arbor", "FOUNDED"], …],
+  "Elisha Walker Rumsey": [["Land speculator", "WORKED_AS"], ["Ann Arbor", "FOUNDED"], …],
+  …
+}
+```
+
+Entity names are the node ids; relation names are upper-case with underscores. A story from which
+no triple could be extracted gets an empty graph `{}`. A story that failed is stored as
+`{"error": "<message>"}` and is retried on the next run.
+
+**Why the shape matters for Stage 2:** Stage 2 looks for a relation that several *different*
+entities have — here `NAMED_AFTER` (Ann Arbor, kaw-goosh-kaw-nick, with different answers) — and
+turns it into a clarification dialogue. So the graph must name each entity once (Step 2) and use
+one name per relation meaning (Step 3).
+
 ## The steps
 
 Each story goes through these in order (`oie_pipeline/pipeline.py`). One LLM, via OpenRouter, is
@@ -71,3 +97,40 @@ shared by every step.
 Steps 2 and 3 matter for Stage 2: Stage 2 finds ambiguity as *one relation name shared by several
 different entities*. Unmerged duplicate entities would look like false ambiguities; unmerged
 synonym relations would hide real ones.
+
+Each step has a safe fallback, so one bad LLM reply doesn't lose the story:
+- Step 0: if the rewritten story is under half or over 2.5× the original length, the original text
+  is used.
+- Steps 2 and 3: a batch whose LLM reply can't be parsed is skipped; if the whole step fails, the
+  story continues without it.
+
+## Model choice
+
+The default model is `qwen/qwen3.7-max`.
+
+> **TODO:** explain why. Outline: graphs were built with several LLMs and compared on the
+> downstream task — how many good-quality facts each graph kept for dialogue generation. Add the
+> models compared, the measure used and the results.
+
+## Known limits
+
+- **Relation names are open-ended.** Triple extraction is not limited to a fixed list of
+  relations, so the same meaning can still end up under two names if Step 3 misses it — and Stage 2
+  then misses that ambiguity.
+- **Errors carry forward.** A wrong coreference rewrite puts facts on the wrong entity; a wrong
+  merge in Step 2 joins two different entities (hiding a real ambiguity) or a missed merge leaves
+  one entity under two names (creating a false one). Stage 2's Step 4 removes some false
+  ambiguities, but nothing later restores a missed one.
+- **One story at a time.** The database is emptied per story, so no knowledge is shared across
+  stories.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| `Missing required environment variable(s): …` | A key is missing from `.env` — set the named ones (see `.env.example`). |
+| `❌ Connection failed: …` and the run stops | Neo4j can't be reached: check `NEO4J_URI` and credentials, and that the database is running (free Aura instances pause when idle). |
+| Many `❌ Error on <story_id>` lines | Often LLM rate limits or timeouts — the message says which. Re-run the same command — failed stories are retried — and add `--sleep 5` to space out requests. |
+| `ID file '…' not found — falling back to random sampling` | The `--ids-file` path is wrong; the run did **not** use your list. Stop it and fix the path. |
+| Output written to an unexpected folder | Without `--output-dir`, output goes to `Abg-CoQA-<model>` in the current folder. The runner always passes `outputs/kg`. |
+| `pyvis not installed` | Needed only for `--visualize`: `pip install pyvis`. |

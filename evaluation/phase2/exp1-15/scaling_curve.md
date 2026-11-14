@@ -1,5 +1,9 @@
 # ClarifiGraph — Ambiguity Detection: Scaling Curve (cumulative)
 
+> **Exp 8–15 record.** Every row here was measured on the Exp 8–15 test set (203 examples), so these
+> numbers do not compare with Exp 16–20. The narrative for each experiment is in
+> `../docs/experiment_ledger.md`.
+
 The **plottable** companion to `experiment_ledger.md`. One row per `(scale, source, input)` —
 stack a new block here every time a new scale checkpoint finishes (100, then 150, then 200, …)
 instead of hunting across experiment sections for the numbers. `experiment_ledger.md` stays the

@@ -1,8 +1,13 @@
 # Matched real-vs-synthetic evaluation — setup spec
 
+> **Design record.** This is the spec and decision log written while building Exp 16 and revised
+> for Exp 17, kept as written. For the current method in plain form read `data_construction.md`;
+> for results, `results.md` and `experiment_ledger.md`. Raw result files it names are not included
+> in this repo.
+
 **Status:** **run and logged** (Exp 16). Kaggle kernel `clarifigraph-ambiguity-qonly-matched` v1,
-70/70 runs, 2.43h, zero errors, every invariant assert passed. Results in
-`results_exp/result_exp_16.{json,md}`; write-up in `experiment_ledger.md` Exp 16.
+70/70 runs, 2.43h, zero errors, every invariant assert passed. Results and
+write-up in `experiment_ledger.md` Exp 16.
 
 **Outcome, and the design flaw it exposed.** The run executed exactly as specified, but four of the
 five metrics are uninformative: train/val are 39-45% positive by construction (one positive per
@@ -22,8 +27,8 @@ the threshold - see the revision below. The threshold is still tuned on val only
 Exp 16 design; the revision states what changed.
 
 **Exp 17 is run and logged.** Kernel `clarifigraph-ambiguity-qonly-matched` v2, 70/70 runs, 2.37h,
-zero errors, every invariant passed. Results in `results_exp/result_exp_17.*` (including
-`result_exp_17_probs.json`); write-up in `experiment_ledger.md` Exp 17. The val fix worked - real's pinned
+zero errors, every invariant passed. Results and write-up in `experiment_ledger.md` Exp 17
+(per-example test probabilities were saved for the first time). The val fix worked - real's pinned
 over-firing is gone - and synthetic separates from scale 250 onward (1.44-1.48x the PR-AUC floor vs
 real's 1.04-1.13x, paired p<0.05 at two scales). But re-scoring on Exp 16's identical 356-example
 subset shows the separation comes from the **test** change, not the val change (mean delta -0.006).
@@ -515,7 +520,7 @@ last-occurrence-wins rule, and 5 of 548 candidates costs nothing.
 
 Both sides end up with at most one row per `(story, question text)`, so
 `dedupe_target_only()` is switched **off** - there is nothing left for it to collapse. That also
-retires `QONLY_DEDUP_LABEL_COLLAPSE.md` for this experiment.
+retires `QONLY_DEDUP_LABEL_COLLAPSE.md` (not included in this repo) for this experiment.
 
 ## Who does what
 
@@ -663,8 +668,8 @@ val-tuned threshold absorb it; it belongs in the write-up.
 
 | Path | Contents |
 |---|---|
-| `results_exp/result_exp_16.{json,md}` + `_timing.csv` | Raw Kaggle results, fetched after the run. |
-| `experiment_ledger.md` | Write-up. **Not** a new `scaling_curve.md` master-table row - different test set, so these numbers do not compare to Exp 8-15. |
+| `result_exp_16.{json,md}` + `_timing.csv` | Raw Kaggle results, fetched after the run (not included in this repo). |
+| `experiment_ledger.md` | Write-up. **Not** a new `../exp1-15/scaling_curve.md` master-table row - different test set, so these numbers do not compare to Exp 8-15. |
 
 ## Decisions - all settled
 

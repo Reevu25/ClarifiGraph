@@ -4,6 +4,13 @@ Every experiment we ran, in **chronological order**. For each: what we were test
 a table, what we inferred, and what to try next. Multi-seed detail (per-seed values) follows each
 main table. Read top-to-bottom to follow the whole story.
 
+**Three generations.** Exp 1–7 work out the training recipe at a fixed 79 stories; Exp 8–15 scale
+the data from 100 to 400 stories on a fixed 203-example test; Exp 16–20 are the matched
+real-vs-synthetic design — the current setup, whose code is in `../code/`. Exp 16–20 are explained
+for a reader in `task_and_metrics.md`, `data_construction.md`, `training_method.md` and
+`results.md`; Exp 1–15 documents are in `../exp1-15/`. Raw result files are not included in this
+repo: every number is in this ledger, per-seed values in each experiment's toggle.
+
 **Task.** Per-turn binary classification — is a user turn *ambiguous* (needs clarification) or not —
 with **ModernBERT-base**, class-weighted CE, `sdpa`, fp16, best checkpoint by **val PR-AUC**.
 **Headline metric = PR-AUC** (threshold-free, positive-class-focused). We also report a val-tuned
@@ -538,7 +545,7 @@ it's a couple of high-recall seeds dominating the mean or a genuine shift.
 **Goal.** Direct test of Exp 12's open question: does synthetic question-only PR-AUC keep climbing
 at 350/400, confirming the first genuine scaling trend after 5 checkpoints of noise? 284 working
 stories at 350, 314 at 400 (23 stories left unrecovered after 2 retry passes — see
-`scaling_curve.md`'s pipeline-progress ledger for why retrying was stopped there).
+`../exp1-15/scaling_curve.md`'s pipeline-progress ledger for why retrying was stopped there).
 
 **Setup.** Same 203-example new test · base rate 0.38 · 5 seeds · checkpoint by val PR-AUC.
 
@@ -656,8 +663,7 @@ question-only view only.
 | Real — 350 | 0.527 ± 0.033 | 0.493 ± 0.008 | 0.916 ± 0.048 | 0.641 ± 0.013 | 0.388 ± 0.040 |
 | Real — 400 | 0.530 ± 0.020 | 0.495 ± 0.004 | **0.983 ± 0.029** | **0.658 ± 0.005** | 0.349 ± 0.033 |
 
-Baselines: majority 0.384 · position-probe 0.470. Raw values in `results_exp/result_exp_14.json`;
-per-training wall-clock in `results_exp/result_exp_14_timing.csv`.
+Baselines: majority 0.384 · position-probe 0.470. Per-seed values in the toggle below.
 
 <details><summary>Per-seed values, all 10 seeds (all 5 metrics, 14 configs)</summary>
 
@@ -847,7 +853,7 @@ already have trustworthy 5-seed numbers in Exp 10–13, reused directly below.
 | 400 | **synMATCHED** | 0.413 | 0.391 | 0.846 | 0.533 | **0.396** |
 | 400 | real | 0.498 | 0.491 | **0.965** | 0.650 | 0.346 |
 
-Full per-scale full-context table and all per-seed values: `results_exp/result_exp_15.{json,md}`.
+The full per-scale full-context table and the per-seed values were recorded in the run's result file (not included in this repo).
 
 **Paired significance tests** (seed values 42–46 shared across all three sources — paired where
 Exp 10–13 recorded per-seed values for the metric, Welch/unpaired where they didn't, i.e. scales
@@ -880,7 +886,7 @@ Exp 10–13 recorded per-seed values for the metric, Welch/unpaired where they d
   volume story: more examples produce a better ranker, and real's smaller pool is a real
   disadvantage there. Calibration/balance (macro-F1, recall) is not a volume story: it survives
   exact volume-matching, so it must trace to something about the two sources' *content* — plausibly
-  connected to `QONLY_DEDUP_LABEL_COLLAPSE.md`'s finding that ~23% of real's question-only training
+  connected to `QONLY_DEDUP_LABEL_COLLAPSE.md` (not included in this repo)'s finding that ~23% of real's question-only training
   labels are forced positive by a text-collision artifact, at every scale, which would produce
   exactly this pattern (a volume-independent, per-example-percentage bias toward "ambiguous") without
   needing any additional theory.
@@ -894,7 +900,7 @@ pipeline scales to more examples than manually-annotated real data, and that sca
 its PR-AUC edge" is a *stronger*, more honest claim than "synthetic content ranks better than real
 content" — and it's a genuinely good one (it's the entire point of a scalable synthesis pipeline).
 The balance-gap survival, combined with the dedup-collapse finding, makes fixing
-`QONLY_DEDUP_LABEL_COLLAPSE.md` a more urgent next step than it looked before this experiment — it's
+`QONLY_DEDUP_LABEL_COLLAPSE.md` (not included in this repo) a more urgent next step than it looked before this experiment — it's
 now a plausible causal candidate for the ledger's most robust finding, not just a data-quality
 footnote.
 
@@ -1180,7 +1186,7 @@ agreement with the annotator-of-convenience. Expected PR-AUC cost at this rate i
 ## Experiment 18 — FULL CONTEXT (kernel `fullctx-matched` v1)
 *(New builders `build_fullctx_test.py` / `build_fullctx_pools.py`, new notebook
 `notebooks/fullctx/`. 14 configs × 5 seeds = 70 trainings, 2.66h, zero errors, every
-invariant assert passed. Spec: `matched_setup.md` + `FULLCTX_CHALLENGES.md`.)*
+invariant assert passed. Spec: `matched_setup.md` + `fullctx_challenges.md`.)*
 
 **Goal.** Exp 17 with full context instead of question-only. Each example now carries the turns
 preceding the one being judged:
@@ -1328,7 +1334,7 @@ probe as one fixed ceiling per source, not a per-scale measurement — but not b
 fitted once.
 
 **What more.** Full context is not viable on this data without addressing the depth confound, which
-is the one thing `FULLCTX_CHALLENGES.md` parked by decision. Three options, none free: reinstate a
+is the one thing `fullctx_challenges.md` parked by decision. Three options, none free: reinstate a
 jitter-equivalent (built fresh, since `convert_data.py` is banned); rebalance depth by construction
 so turn count carries no signal; or accept question-only as the working input mode and record
 full context as a closed negative. Given Exp 6, Exp 7 and now Exp 18 all reach the same verdict by
@@ -1648,7 +1654,7 @@ often ambiguous) remains the leading explanation but has not been directly teste
    example count does not close the gap — volume-matched synthetic still beats real's
    macro-F1 at all 7 scales and stays below real's recall at all 7 — so this is now the
    ledger's most robust finding on *two* independent axes (multi-experiment replication AND
-   volume-controlled). See Exp 15 and `QONLY_DEDUP_LABEL_COLLAPSE.md` for a plausible
+   volume-controlled). See Exp 15 and `QONLY_DEDUP_LABEL_COLLAPSE.md` (not included in this repo) for a plausible
    (not yet confirmed) causal link via real's dedup-driven label noise.
    **Confirmed a third way by Exp 16, on a different test set and a different construction**:
    with a rebuilt 356-example test (base rate 0.211, not 0.38) and one-dialogue-per-story matching,
@@ -1700,7 +1706,7 @@ often ambiguous) remains the leading explanation but has not been directly teste
   just its base rate — is leakage. The Exp 8-15 runs are unaffected, their train and test base
   rates are both ≈0.38.
 - **Save per-example test probabilities.** **Done in Exp 17** —
-  `results_exp/result_exp_17_probs.json`, 70 runs x 522 examples. It paid for itself immediately:
+  `result_exp_17_probs.json`, 70 runs x 522 examples. It paid for itself immediately:
   it is what established that Exp 17's syn-vs-real separation comes from the test change rather
   than the val change, by re-scoring on Exp 16's exact test subset with no retraining. The
   bootstrap-CI and paired-significance threads are now unblocked at zero compute.
@@ -1732,17 +1738,16 @@ the positive class is a dead end; the open question is purely how tight a confid
 existing 78 positives support.
 
 ## Provenance
-Raw fetched `results.json`/`results.md` per experiment live in `results_exp/result_exp_<N>.{json,md}`
-(one consolidated folder — was scattered across `results/`, `results_scaling/`,
-`results_scaling_metrics/`, `results_scaling_metrics_5seed/` before being merged). Exp 6 has no
+Every run wrote raw result files (`result_exp_<N>.{json,md}`, and from Exp 14 on `_timing.csv`,
+from Exp 17 on `_probs.json`). They are not included in this repo; every number from them is in
+this ledger, with per-seed values in each experiment's toggle. Exp 6 has no
 surviving raw file (its `results/` output was overwritten by Exp 7's run before being saved) — its
 numbers here are sourced from the run log only.
 
 - Early runs (Exp 1–5): commits `7062b73` → `f174982` → `7bef50c` → `519a6ce` → `f9de869`.
 - This-session runs (Exp 6–9): Kaggle kernels `…-modernbert` v11 (3×2, Exp 6, no surviving raw
   file), v12 (V3, Exp 7 → `result_exp_7.*`), the `…-scaling-new-test` kernel (Exp 8 →
-  `result_exp_8.*`), and v14 (Exp 9 → `result_exp_9.*`). Full narrative in
-  `worklog-temp/session-03.md` + `research-03.md`.
+  `result_exp_8.*`), and v14 (Exp 9 → `result_exp_9.*`).
 - Exp 10: Kaggle kernel `…-modernbert` v15 (5-seed re-run of Exp 9's identical 8-config grid,
   `SEEDS=[42,43,44,45,46]`) → `result_exp_10.*`.
 - Exp 11: Kaggle kernel `…-modernbert` v16 (new single-scale notebook design, `TRAIN_SCALE="200"`,
@@ -1767,7 +1772,7 @@ numbers here are sourced from the run log only.
   2.43h) → `result_exp_16.{json,md}` + `result_exp_16_timing.csv` +
   `result_exp_16_length_histogram.png`. Note: this experiment does **not** share Exp 8–15's
   203-example test set, so its numbers are not comparable to theirs and it is deliberately absent
-  from `scaling_curve.md`'s master stacked table.
+  from `../exp1-15/scaling_curve.md`'s master stacked table.
 - Exp 17: Kaggle kernel `clarifigraph-ambiguity-qonly-matched` **v2** (same spec file, "Revision for
   Exp 17"; builders re-run to add `clr_ans` to the test and to emit `real_val_pool.jsonl` /
   `syn_val_pool.jsonl`; Kaggle dataset `gabbar365/clarifigraph-qonly-matched-data` v2; **rebuilt
@@ -1777,7 +1782,7 @@ numbers here are sourced from the run log only.
   `result_exp_17_length_histogram.png`. Its 522-example test is a **superset** of Exp 16's 356 —
   Exp 16 numbers are recoverable from the saved probabilities, but the two experiments' headline
   PR-AUC values are **not** directly comparable (floor 0.211 vs 0.144). Also absent from
-  `scaling_curve.md` for the same reason as Exp 16.
+  `../exp1-15/scaling_curve.md` for the same reason as Exp 16.
 - Exp 18: Kaggle kernel `clarifigraph-ambiguity-fullctx-matched` v1 (builders
   `build_fullctx_test.py` + `build_fullctx_pools.py` → Kaggle dataset
   `gabbar365/clarifigraph-fullctx-matched-data`; notebook
@@ -1786,7 +1791,7 @@ numbers here are sourced from the run log only.
   70 trainings, 2.66h) → `result_exp_18.{json,md}` + `result_exp_18_timing.csv` +
   `result_exp_18_probs.json` + `result_exp_18_length_histogram.png`. Training rows are the same
   occurrences as Exp 17, so the two are directly attributable to serialization — but their
-  **absolute PR-AUC is not comparable** (floors 0.144 vs 0.121). Absent from `scaling_curve.md`
+  **absolute PR-AUC is not comparable** (floors 0.144 vs 0.121). Absent from `../exp1-15/scaling_curve.md`
   for the same reason as Exp 16/17.
 - Exp 19: Kaggle kernel `clarifigraph-ambiguity-qonly-matched` **v3** (same notebook as Exp 17;
   new builder `build_qonly_test_all.py`, Exp 17's `build_qonly_test.py` untouched → Kaggle dataset
@@ -1795,7 +1800,7 @@ numbers here are sourced from the run log only.
   all 500 `coqa_abg_test.json` stories** (vs Exp 17's 82-story pool A), 7 scales × {real, syn} ×
   5 seeds = 70 trainings, 3.10h) → `result_exp_19.{json,md}` + `result_exp_19_timing.csv` +
   `result_exp_19_probs.json` + `result_exp_19_length_histogram.png`. **Absolute PR-AUC is not
-  comparable to Exp 17** (floor 0.048 vs 0.144). Absent from `scaling_curve.md` for the same
+  comparable to Exp 17** (floor 0.048 vs 0.144). Absent from `../exp1-15/scaling_curve.md` for the same
   reason as Exp 16-18.
 - Exp 20: Kaggle kernel `clarifigraph-ambiguity-fullctx-matched` **v2** (same notebook as Exp 18;
   new builder `build_fullctx_test_all.py`, Exp 18's `build_fullctx_test.py` untouched → Kaggle
@@ -1805,4 +1810,4 @@ numbers here are sourced from the run log only.
   `result_exp_20.{json,md}` + `result_exp_20_timing.csv` + `result_exp_20_probs.json` +
   `result_exp_20_length_histogram.png`. Training rows identical to Exp 19 (only serialization
   differs), so directly attributable; **absolute PR-AUC not comparable to Exp 18**
-  (floor 0.039 vs 0.121). Absent from `scaling_curve.md` for the same reason as Exp 16-19.
+  (floor 0.039 vs 0.121). Absent from `../exp1-15/scaling_curve.md` for the same reason as Exp 16-19.

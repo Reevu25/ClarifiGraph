@@ -3,10 +3,21 @@
 How to run the pipeline and what each stage does, at a high level. Every option of each stage,
 and how its steps work: `kg_extraction.md` and `dialogue_generation.md` in this folder.
 
+## What you need
+
+| Item | Needed by | Where to set it up |
+|---|---|---|
+| Python packages | both stages | `pip install -r requirements.txt` |
+| A Neo4j database that holds nothing else — Stage 1 empties it before every story | Stage 1 | `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` in `.env` |
+| An OpenRouter key | Stage 1 (and Stage 2's last fallback) | `OPENROUTER_API_KEY` in `.env` |
+| A Gemini and/or GROQ key | Stage 2 | `GEMINI_API_KEY`, `GROQ_API_KEY` in `.env` |
+| `coqa-train-v1.0.json` | Stage 2 (story text) | download into `data/external/` (`data/external/README.md`) |
+| A stories file | Stage 1 | build it from `coqa_abg_train.json`, or start with `data/example_stories.json` (below, "Input") |
+
+Copy `.env.example` to `.env` at the repo root to start.
+
 ## Notes — read before running
 
-- **Setup first** (root `README.md`): requirements installed, `.env` filled in at the repo root,
-  datasets in `data/external/`.
 - **Both stages resume.** Re-running the same command skips work already done: Stage 1 skips story
   ids already in its output file; each Stage 2 step checks what is already on disk. Safe to re-run
   after an interruption.
@@ -105,3 +116,70 @@ before every story** — use one that holds nothing else. Every option and each 
 
 LLM backends are tried in order Gemini → GROQ → OpenRouter, with keys from `.env`. Every option
 (backends and models, K, skipping steps, …) and each step in detail: `dialogue_generation.md`.
+
+## Example: one story through the pipeline
+
+Real output from our run, for story `3mrnmeiqw56412sizp4x2hhph8pldd`.
+
+**Input** — one row of the stories file (text shortened):
+
+```json
+{"story_id": "3mrnmeiqw56412sizp4x2hhph8pldd",
+ "story": "Ann Arbor was founded in 1824, named for wives of the village's founders and the stands of Bur Oak trees. … Allen and Rumsey decided to name it for their wives, both named Ann, … The local Ojibwa named the settlement kaw-goosh-kaw-nick, after the sound of Allen's sawmill."}
+```
+
+**Stage 1** — part of the story's knowledge graph (9 source entities, 28 edges in all):
+
+```
+Ann Arbor            ──NAMED_AFTER──►       Founders' wives
+Ann Arbor            ──NAMED_AFTER──►       Bur Oak trees
+kaw-goosh-kaw-nick   ──NAMED_AFTER──►       Sound of Allen's sawmill
+Ojibwa               ──NAMED_SETTLEMENT──►  kaw-goosh-kaw-nick
+John Allen           ──WORKED_AS──►         Land speculator
+Elisha Walker Rumsey ──WORKED_AS──►         Land speculator
+```
+
+**Stage 2** — `NAMED_AFTER` belongs to two different entities with different answers, so "What is
+the town named after?" cannot be answered without asking which town. Other shared relations here
+(`WORKED_AS`, `FOUNDED`, `MARRIED_TO`, …) give both founders the *same* answer, so they are not
+real ambiguities and produce no dialogue. The final dialogue, as one conversation per branch:
+
+```
+user:       How much did the 640 acres of land sell for?            ┐ prior turns (Step 2a),
+assistant:  The 640 acres of land were purchased for $800.          │ the same for both branches
+user:       What is the name of Elisha Walker Rumsey's wife?        │
+assistant:  His wife was named Ann.                                 ┘
+user:       What is the town named after?                            ← the ambiguous question
+assistant:  Which name are you curious about – "Ann Arbor" or the Ojibwa name "kaw-goosh-kaw-nick"?
+
+  branch 1   user:      I was asking about Ann Arbor.
+             assistant: Ann Arbor was named for the founders' wives, both named Ann, and the Bur Oak trees in the area.
+  branch 2   user:      The Ojibwa name, kaw-goosh-kaw-nick.
+             assistant: The native name kaw-goosh-kaw-nick came from the sound of John Allen's sawmill.
+```
+
+## The final dataset
+
+`outputs/collapsed_datasets/collapsed_dataset_<story_id>.json` — a list of records, one per
+ambiguous relation of the story:
+
+| Field | What it holds |
+|---|---|
+| `story_id` | The story. |
+| `target_relation` | The graph relation that is ambiguous, e.g. `NAMED_AFTER`. |
+| `ambiguous` | `true` for every record kept in the final dataset. |
+| `ambiguous_user_question` | The user's opening question, ambiguous between the branches. |
+| `clarification_question` | The assistant's question asking which one is meant. |
+| `branches` | One entry per option, below. |
+
+Each branch:
+
+| Field | What it holds |
+|---|---|
+| `reply` | The user's answer to the clarification question. |
+| `ambiguous` | `false` if this reply settles it. `true` if the reply is still ambiguous and the dialogue asks again (multi-hop): the branch then holds its own `clarification_question` and nested `branches` instead of a `final_answer`. |
+| `final_answer` | The assistant's answer for this option. |
+| `prior_turns` | The turns before the opening question, as `[{"speaker": "user" / "assistant", "text": …}]` — identical across a record's branches. |
+
+The same dialogues as trees, and as ASCII drawings, are in `outputs/collapsed_ambiguity_trees/` and
+`outputs/collapsed_tree_visualizations/`.
