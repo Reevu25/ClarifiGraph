@@ -74,19 +74,22 @@ one name per relation meaning (Step 3).
 
 ### What a graph looks like
 
-The graph of story `3zgvpd4g6thvng5j0gvlf0a9z1zzt3` (one of the three in
-`data/example_stories.json`: Rudy Saldia, a postman in Philadelphia, and his cat MJ), drawn with
-`--visualize` — 25 entities, 37 relations. Arrows point from subject to object and carry the
-relation name.
+The full graph of the same Ann Arbor story — 26 entities, 28 relations — drawn by Stage 1's
+visualiser (`--visualize`). Arrows point from subject to object and carry the relation name. For
+this picture the nodes were placed by hand and labels shown in full; `--visualize` itself lays the
+graph out automatically, and in its HTML you can drag nodes and freeze the layout.
 
-![Knowledge graph of story 3zgvpd4g6thvng5j0gvlf0a9z1zzt3: Rudy Saldia and MJ are the two hubs](kg_example.png)
+![Knowledge graph of the Ann Arbor story: Ann Arbor in the middle, the founders on the right, the Ojibwa name on the left](kg_example.png)
 
-Two things Stage 2 will see in it:
-- **A real ambiguity:** `HAS_AGE` belongs to both *Rudy Saldia* (25 years old) and *MJ* (6 months
-  old). "How old is …?" can't be answered without asking which one.
-- **A missed merge:** *Rudi* and *Rudy Saldia* are the same person, but Step 2 did not merge them.
-  So they seem to share `WORKS_AS` and `OWNS` — but with the same answers (Postman, MJ), which is
-  why Stage 2 drops relations whose branches all end in one answer.
+What Stage 2 will see in it:
+- **A real ambiguity:** `NAMED_AFTER` leaves two different entities — *Ann Arbor* (named after the
+  founders' wives and the Bur Oak trees) and *kaw-goosh-kaw-nick* (named after the sound of Allen's
+  sawmill). "What is the town named after?" can't be answered without asking which name is meant.
+  This becomes the dialogue shown in `overview.md`.
+- **Shared, but not ambiguous:** *John Allen* and *Elisha Walker Rumsey* share `WORKED_AS`,
+  `MARRIED_TO`, `PURCHASED`, `PURCHASED_FROM` and `FOUNDED` — but with the same answer for both
+  (Land speculator, Ann, …). Stage 2 drops relations whose branches all end in one answer, so these
+  produce no dialogue.
 
 ## Flow
 
@@ -153,8 +156,8 @@ The default model is `qwen/qwen3.7-max`.
   then misses that ambiguity.
 - **Errors carry forward.** A wrong coreference rewrite puts facts on the wrong entity; a wrong
   merge in Step 2 joins two different entities (hiding a real ambiguity) or a missed merge leaves
-  one entity under two names (creating a false one — see *Rudi* / *Rudy Saldia* in the example
-  graph above). Stage 2's Step 4 removes some false
+  one entity under two names (creating a false one — in story `3zgvpd4g6thvng5j0gvlf0a9z1zzt3`,
+  "Rudi" and "Rudy Saldia" are the same person but stayed two entities). Stage 2's Step 4 removes some false
   ambiguities, but nothing later restores a missed one.
 - **One story at a time.** The database is emptied per story, so no knowledge is shared across
   stories.
