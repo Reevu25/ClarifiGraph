@@ -163,6 +163,12 @@ assistant:  Which name are you curious about – "Ann Arbor" or the Ojibwa name 
 
 ## The final dataset
 
+The dataset generated with this pipeline is available on Hugging Face:
+
+> **TODO:** add the Hugging Face dataset link, and what it contains (number of stories and
+> dialogues, the model used, the license).
+
+A run of the pipeline writes the same format to
 `outputs/collapsed_datasets/collapsed_dataset_<story_id>.json` — a list of records, one per
 ambiguous relation of the story:
 
