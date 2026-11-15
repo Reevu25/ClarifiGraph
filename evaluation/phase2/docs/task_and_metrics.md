@@ -55,15 +55,16 @@ about *what is in* the dialogues, not how many there are.
 
 How many ambiguous dialogues each source has for the same stories:
 
-| Stories attempted | Stories used | Abg-CoQA dialogues | Synthetic dialogues | Synthetic ÷ Abg-CoQA |
+| Stories attempted | Stories used | Abg-CoQA ambiguous dialogues | Synthetic dialogues | Synthetic ÷ Abg-CoQA |
 |---|---|---|---|---|
 | 100 | 82 | 90 | 229 | 2.5× |
 | 200 | 167 | 189 | 451 | 2.4× |
 | 300 | 250 | 290 | 681 | 2.3× |
 | 400 | 312 | 367 | 846 | 2.3× |
 
-Abg-CoQA usually has one ambiguous entry per story; the pipeline writes one dialogue for every
-ambiguous relation it finds in the story's graph. Training still uses one dialogue per story from
+Every synthetic dialogue is ambiguous: the pipeline only writes dialogues for ambiguous relations,
+one for each it finds in the story's graph. Abg-CoQA also has non-ambiguous entries; only its
+ambiguous ones are counted here, and it usually has one per story. Training still uses one dialogue per story from
 each source, so both sides train on the same number of dialogues.
 
 ## The grid
