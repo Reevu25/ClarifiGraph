@@ -1,7 +1,8 @@
 # Task and metrics
 
-What Phase 2 measures and how to read its numbers. How the data is built: `data_construction.md`.
-How the model is trained: `training_method.md`.
+What Phase 2 measures: the task, the inputs, the training sources, the metrics and the test sets.
+How the data is built: `data_construction.md`. How the model is trained: `training_method.md`.
+How to read the results: `results.md`.
 
 ## The question
 
@@ -31,12 +32,13 @@ The same turn can be shown to the model in two ways:
 | **Question only** | `[CTX] story` + `[USR] the judged question` | 16, 17, 19 |
 | **Full context** | `[CTX] story` + every earlier turn (`[USR] q` / `[ASST] a`) + `[USR] the judged question`, always last | 18, 20 |
 
-"Full context" is short: Abg-CoQA keeps only 1–2 earlier question-answer pairs per entry, not the
-whole conversation. Our synthetic dialogues follow the same construction: Stage 2 places up to two
-question-answer pairs before the ambiguous question (`--prior-turns`, default 2; see the
-pipeline doc `docs/dialogue_generation.md` at the repo root), and fewer when no suitable earlier pair exists. In the training
-pools, real dialogues have 1 earlier question (281 dialogues) or 2 (86); synthetic dialogues have
-2 (674 of 846), none (169) or 1 (3).
+"Full context" does not mean the whole conversation. Abg-CoQA keeps only the 1–2
+question-answer pairs just before the judged question, and the earlier turns of the conversation
+are not included. Our synthetic dialogues are built the same way: Stage 2 places up to two
+question-answer pairs before the ambiguous question (`--prior-turns`, default 2; see the pipeline
+doc `docs/dialogue_generation.md` at the repo root), and fewer when no suitable pair exists. In the
+training pools, real dialogues have 1 earlier question (281 dialogues) or 2 (86); synthetic
+dialogues have 2 (674 of 846), none (169) or 1 (3).
 
 ## Two training sources, matched
 
@@ -49,24 +51,20 @@ The two are **matched**: for every story, each source contributes exactly one di
 so both models learn from the same stories and the same number of dialogues. The comparison is
 about *what is in* the dialogues, not how many there are.
 
-## Training volume per story
+## Dialogues available per scale
 
-How much each source offers for one story, over the 312 stories used (counts from the training
-pools, question-only rows):
+How many ambiguous dialogues each source has for the same stories:
 
-| | Real (Abg-CoQA) | Synthetic (ours) |
-|---|---|---|
-| Candidate dialogues per story | 1.18 on average — 263 stories have just one | 2.71 on average — up to 13 |
-| Training rows per dialogue | 2.23 (1–2 earlier questions + the ambiguous one) | 2.60 (mostly 2 earlier questions + the ambiguous one) |
-| Training rows per story, all candidates | 2.63 | 7.04 |
-| **Training rows per story, one dialogue (what is used)** | **2.23** | **2.56** |
+| Stories attempted | Stories used | Abg-CoQA dialogues | Synthetic dialogues | Synthetic ÷ Abg-CoQA |
+|---|---|---|---|---|
+| 100 | 82 | 90 | 229 | 2.5× |
+| 200 | 167 | 189 | 451 | 2.4× |
+| 300 | 250 | 290 | 681 | 2.3× |
+| 400 | 312 | 367 | 846 | 2.3× |
 
-Synthetic data offers about 2.7× as many rows per story, because the pipeline produces one dialogue
-for every ambiguous relation it finds, while Abg-CoQA usually has one ambiguous entry per story.
-Matching on one dialogue per story uses only part of that and narrows the gap to about 15%: at
-scale 400, ~693 real against ~794 synthetic training rows per seed. Exp 8–15 did not match this
-way and trained synthetic models on about 3.3× more examples than real ones
-(`experiment_ledger.md`, "Cross-experiment synthesis").
+Abg-CoQA usually has one ambiguous entry per story; the pipeline writes one dialogue for every
+ambiguous relation it finds in the story's graph. Training still uses one dialogue per story from
+each source, so both sides train on the same number of dialogues.
 
 ## The grid
 
@@ -93,20 +91,25 @@ All metrics are computed on the test set, for the positive (ambiguous) class unl
 | Baseline | What it is | Used in |
 |---|---|---|
 | **Majority class** | Always predict 0 (the training sets are 38–45% positive, so 0 is always the majority). PR-AUC = the floor, positive-class F1 = 0, macro-F1 high. | All experiments |
-| **Position-only probe** | Logistic regression on nothing but the number of `[USR]` and `[ASST]` markers in the input — it sees how deep in the dialogue a turn is, not what it says. Fitted on each run's own training data, threshold tuned on its validation data, same as the model. | Full context only (Exp 18, 20). In question-only every input has exactly one `[USR]` and no `[ASST]`, so the probe has nothing to use. |
+| **Position-only probe** | Logistic regression on nothing but the number of `[USR]` and `[ASST]` markers in the input: it sees how deep in the dialogue a turn is, not what it says. | Full context only (Exp 18, 20) |
 
-**If a full-context model does not beat the position probe, it has learned to count turns, not to
-detect ambiguity.**
+**Why the position probe exists.** In the synthetic training data the ambiguous question almost
+always comes at the same depth — right after two question-answer pairs — and every earlier turn is
+not ambiguous. A full-context model can therefore score well by counting turns instead of reading
+the question. The probe measures how far turn-counting alone gets; a model that does not beat it
+has learned depth, not ambiguity. It is fitted on each run's own training data, with its threshold
+tuned on that run's validation data, like the model. In question-only mode every input has exactly
+one `[USR]` and no `[ASST]`, so the probe has nothing to use and is not run.
 
 ## The test sets
 
-| Exp | Mode | Test stories | Examples | Positive | Floor |
-|---|---|---|---|---|---|
-| 16 | question only | pool A (82) | 356 | 75 | 0.211 |
-| 17 | question only | pool A (82) | 522 | 75 | 0.144 |
-| 18 | full context | pool A (82) | 645 | 78 | 0.121 |
-| 19 | question only | all 500 (495 with rows) | 2095 | 100 | 0.048 |
-| 20 | full context | all 500 (495 with rows) | 2674 | 105 | 0.039 |
+| Exp | Mode | Test stories | Examples | Positive |
+|---|---|---|---|---|
+| 16 | question only | pool A (82) | 356 | 75 |
+| 17 | question only | pool A (82) | 522 | 75 |
+| 18 | full context | pool A (82) | 645 | 78 |
+| 19 | question only | all 500 (495 with rows) | 2095 | 100 |
+| 20 | full context | all 500 (495 with rows) | 2674 | 105 |
 
 Pool A is the 82 test stories that contain an ambiguous turn and whose ambiguity is not about
 time; "all" is every story in the Abg-CoQA test file.
@@ -119,15 +122,3 @@ Why the pool-A test changes size while the stories stay the same:
   in the input those rows differ and stay separate (13 merged), and positives rise from 75 to 78.
 
 The full construction, with every count: `data_construction.md`, "Test data".
-
-## Reading the numbers
-
-- **Every number is a mean ± standard deviation over 5 seeds.** If two configurations' ± ranges
-  overlap, the difference may be training noise (GPU non-determinism, which dialogue was sampled).
-- **Synthetic vs real is tested per scale** with a paired t-test over the 5 shared seeds; scales
-  with p < 0.05 are marked ✱ in `results.md` and the ledger.
-- **Absolute PR-AUC does not compare across test sets.** Each test has its own floor (0.211 down
-  to 0.039). Compare a model with its own test's floor, and synthetic with real on the same test.
-- **Seed spread differs by source.** Real has 1.18 candidate dialogues per story on average, so
-  most stories always contribute the same one and the seed mostly changes the model's
-  initialisation. Synthetic has 2.71, so the seed also changes the training data.

@@ -24,7 +24,7 @@ No data is committed (it contains CoQA story text). The builders write it to `ou
 
 ## Reading order
 
-1. `docs/task_and_metrics.md` — what is measured and how to read the numbers.
+1. `docs/task_and_metrics.md` — what is measured: task, inputs, training sources, metrics, test sets.
 2. `docs/data_construction.md` — how the data is built, with a worked example.
 3. `docs/training_method.md` — how the model is trained, and how to run it on Kaggle.
 4. `docs/results.md` — what the experiments found.

@@ -5,6 +5,21 @@ Every number here is a mean over 5 seeds, taken from `experiment_ledger.md`; tha
 standard deviations, all five metrics, every per-seed value (in each experiment's toggle) and the
 reasoning at the time.
 
+## How to read the numbers
+
+- **Each number is a mean over 5 seeds.** The ledger gives the ± standard deviation; if two
+  configurations' ± ranges overlap, the difference may be training noise (GPU non-determinism,
+  which dialogue was sampled).
+- **Synthetic vs real is tested per scale** with a paired t-test over the 5 shared seeds; scales
+  with p < 0.05 are marked ✱.
+- **Compare PR-AUC with its test's floor**, the test set's positive rate (the "Floor" row of each table).
+  Each test has its own floor, so absolute PR-AUC does not compare across test sets — compare a
+  model with its own test's floor, and synthetic with real on the same test.
+- **Seed spread differs by source.** Most stories have only one Abg-CoQA dialogue, so for real
+  data the seed mostly changes the model's initialisation; synthetic stories have several
+  dialogues (`task_and_metrics.md`, "Dialogues available per scale"), so the seed also changes the
+  training data.
+
 ## In short
 
 1. **Question only: synthetic beats real.** Trained on our dialogues, the model ranks real
