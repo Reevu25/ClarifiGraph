@@ -236,11 +236,11 @@ python convert_data.py                      # (re)build data/
 ### Monitor & fetch results
 The live slug follows the notebook **title**, so it is
 `clarifigraph-ambiguity-**detection**-modernbert` (URL:
-https://www.kaggle.com/code/gabbar365/clarifigraph-ambiguity-detection-modernbert):
+https://www.kaggle.com/code/<your-username>/clarifigraph-ambiguity-detection-modernbert):
 ```powershell
 $env:KAGGLE_API_TOKEN = $env:KAGGLE_KEY   # if running the CLI directly
-kaggle kernels status gabbar365/clarifigraph-ambiguity-detection-modernbert   # poll until "complete"
-kaggle kernels output gabbar365/clarifigraph-ambiguity-detection-modernbert -p results
+kaggle kernels status <your-username>/clarifigraph-ambiguity-detection-modernbert   # poll until "complete"
+kaggle kernels output <your-username>/clarifigraph-ambiguity-detection-modernbert -p results
 ```
 
 Outputs: `results.json` (all metrics), `results.md` (headline table), `length_histogram.png`,

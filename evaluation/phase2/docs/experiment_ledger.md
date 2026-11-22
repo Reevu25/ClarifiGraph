@@ -1766,7 +1766,7 @@ numbers here are sourced from the run log only.
   trainings, seed-major, 2.51h) → `result_exp_15.{json,md}` + `result_exp_15_timing.csv`.
 - Exp 16: Kaggle kernel `clarifigraph-ambiguity-qonly-matched` v1 (spec `matched_setup.md`;
   builders `build_qonly_test.py` + `build_qonly_pools.py` → Kaggle dataset
-  `gabbar365/clarifigraph-qonly-matched-data`; notebook
+  `clarifigraph-qonly-matched-data`; notebook
   `notebooks/qonly/train_qonly.ipynb`; **rebuilt 356-example test**,
   one dialogue per story per seed, 7 scales × {real, syn} × 5 seeds = 70 trainings, seed-major,
   2.43h) → `result_exp_16.{json,md}` + `result_exp_16_timing.csv` +
@@ -1775,7 +1775,7 @@ numbers here are sourced from the run log only.
   from `../exp1-15/scaling_curve.md`'s master stacked table.
 - Exp 17: Kaggle kernel `clarifigraph-ambiguity-qonly-matched` **v2** (same spec file, "Revision for
   Exp 17"; builders re-run to add `clr_ans` to the test and to emit `real_val_pool.jsonl` /
-  `syn_val_pool.jsonl`; Kaggle dataset `gabbar365/clarifigraph-qonly-matched-data` v2; **rebuilt
+  `syn_val_pool.jsonl`; Kaggle dataset `clarifigraph-qonly-matched-data` v2; **rebuilt
   522-example test**, val from the test recipe, 7 scales × {real, syn} × 5 seeds = 70 trainings,
   2.37h) → `result_exp_17.{json,md}` + `result_exp_17_timing.csv` +
   `result_exp_17_probs.json` (per-example test probabilities, 70 runs × 522 examples) +
@@ -1785,7 +1785,7 @@ numbers here are sourced from the run log only.
   `../exp1-15/scaling_curve.md` for the same reason as Exp 16.
 - Exp 18: Kaggle kernel `clarifigraph-ambiguity-fullctx-matched` v1 (builders
   `build_fullctx_test.py` + `build_fullctx_pools.py` → Kaggle dataset
-  `gabbar365/clarifigraph-fullctx-matched-data`; notebook
+  `clarifigraph-fullctx-matched-data`; notebook
   `notebooks/fullctx/train_fullctx.ipynb`; **full-context
   serialization**, 645-example test, position probe reinstated, 7 scales × {real, syn} × 5 seeds =
   70 trainings, 2.66h) → `result_exp_18.{json,md}` + `result_exp_18_timing.csv` +
@@ -1795,7 +1795,7 @@ numbers here are sourced from the run log only.
   for the same reason as Exp 16/17.
 - Exp 19: Kaggle kernel `clarifigraph-ambiguity-qonly-matched` **v3** (same notebook as Exp 17;
   new builder `build_qonly_test_all.py`, Exp 17's `build_qonly_test.py` untouched → Kaggle dataset
-  `gabbar365/clarifigraph-qonly-all-matched-data`, a full copy of the Exp 17 pools/val files plus
+  `clarifigraph-qonly-all-matched-data`, a full copy of the Exp 17 pools/val files plus
   the new all-stories test; training/val pools reused unchanged; **2,095-example test built from
   all 500 `coqa_abg_test.json` stories** (vs Exp 17's 82-story pool A), 7 scales × {real, syn} ×
   5 seeds = 70 trainings, 3.10h) → `result_exp_19.{json,md}` + `result_exp_19_timing.csv` +
@@ -1804,7 +1804,7 @@ numbers here are sourced from the run log only.
   reason as Exp 16-18.
 - Exp 20: Kaggle kernel `clarifigraph-ambiguity-fullctx-matched` **v2** (same notebook as Exp 18;
   new builder `build_fullctx_test_all.py`, Exp 18's `build_fullctx_test.py` untouched → Kaggle
-  dataset `gabbar365/clarifigraph-fullctx-all-matched-data`, same copy-plus-new-test pattern as
+  dataset `clarifigraph-fullctx-all-matched-data`, same copy-plus-new-test pattern as
   Exp 19; **2,674-example all-stories test**, full-context serialization, position probe
   reinstated, 7 scales × {real, syn} × 5 seeds = 70 trainings, 3.40h) →
   `result_exp_20.{json,md}` + `result_exp_20_timing.csv` + `result_exp_20_probs.json` +
