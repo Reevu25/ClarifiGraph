@@ -182,7 +182,8 @@ seeded hash. So:
 - a sampled training set never holds the same input with two labels — asserted.
 
 Synthetic dialogues are a little longer, so the sources are matched on dialogues, not rows: at
-scale 400, real gives ~693 rows per seed and synthetic ~794 (+14.6%).
+scale 400 (281 training stories), real gives 622–629 rows per seed and synthetic 709–731 (about
+15% more).
 
 ## Validation data
 

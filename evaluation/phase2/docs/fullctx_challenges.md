@@ -8,8 +8,7 @@
 > full-context models do not beat turn counting (`results.md`, Exp 18 and 20). The current method in
 > plain form: `data_construction.md`.
 
-**Status (at the time):** analysis only. No code, no plan, no decisions taken. This exists so the design
-choices are made deliberately rather than discovered mid-build.
+**Status (at the time):** analysis only, written before any code or decisions.
 
 Goal: extend the Exp 16/17 matched real-vs-synthetic setup to **full context** — the input becomes
 story + every prior turn + the user turn being judged, instead of story + that turn alone. Separate
@@ -21,7 +20,7 @@ Every number below was measured on the live data.
 
 ## First, the good news: two problems disappear
 
-**1. Max collapsing is not needed, and you were right that it shouldn't be applied.** In
+**1. Max collapsing is not needed.** In
 question-only, one story's entries are history-length slices of one dialogue, so the same question
 text recurs with contradictory labels — 136 duplicate rows and 30 label conflicts in the test set.
 With full context, the history is *in the input*, so `|8|1` (1 prior turn) and `|8|2` (2 prior

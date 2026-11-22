@@ -14,7 +14,7 @@ Design records of the current setup (background for `data_construction.md`):
 
 | File | What it is |
 |---|---|
-| `matched_setup.md` | Design spec of the matched setup (Exp 16, revised for Exp 17): every decision, the measurements behind it, and the checks run. |
+| `matched_setup.md` | Design decisions of the matched setup (Exp 16, revised for Exp 17) and the measurements behind them. |
 | `fullctx_challenges.md` | Analysis written before Exp 18: what breaks when the input becomes the full dialogue, and the decisions that forced. |
 | `README.md` | This file. |
 

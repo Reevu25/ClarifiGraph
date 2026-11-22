@@ -30,7 +30,7 @@ The same turn can be shown to the model in two ways:
 | Mode | The model reads | Experiments |
 |---|---|---|
 | **Question only** | `[CTX] story` + `[USR] the judged question` | 16, 17, 19 |
-| **Full context** | `[CTX] story` + every earlier turn (`[USR] q` / `[ASST] a`) + `[USR] the judged question`, always last | 18, 20 |
+| **Full context** | `[CTX] story` + the earlier question-answer pairs, up to 2 (`[USR] q` / `[ASST] a`) + `[USR] the judged question`, always last | 18, 20 |
 
 "Full context" does not mean the whole conversation. Abg-CoQA keeps only the 1–2
 question-answer pairs just before the judged question, and the earlier turns of the conversation

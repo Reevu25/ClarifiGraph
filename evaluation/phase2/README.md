@@ -40,8 +40,9 @@ No data is committed (it contains CoQA story text). The builders write it to `ou
 | 19 | question only | 2095, all 500 test stories | `build_qonly_pools.py` + `build_qonly_test_all.py` | `clarifigraph-qonly-all-matched-data` | `clarifigraph-ambiguity-qonly-matched` v3 |
 | 20 | full dialogue | 2674, all 500 test stories | `build_fullctx_pools.py` + `build_fullctx_test_all.py` | `clarifigraph-fullctx-all-matched-data` | `clarifigraph-ambiguity-fullctx-matched` v2 |
 
-All Kaggle items are under the `gabbar365` account. The notebooks' `kernel-metadata.json` point
-at the Exp 19 / 20 datasets.
+The notebooks' `kernel-metadata.json` point at the Exp 19 / 20 dataset names, under the
+placeholder `<your-username>`: replace it with your Kaggle username before pushing
+(`docs/training_method.md`, "Running on Kaggle").
 
 **Exp 16 is not rebuilt by this code.** It was committed together with Exp 17, so the builders
 are in their Exp 17 form. Exp 16 had the same training rows but a smaller test set (356 — without
@@ -69,7 +70,8 @@ One line per step — `input ──[ what runs ]──► output`. All outputs l
 Needs:
 
 - `data/external/coqa_abg_train.json` and `coqa_abg_test.json` (see `data/external/README.md`)
-- the pipeline's `outputs/collapsed_datasets/` and `outputs/stories/` (pool builders only)
+- the pipeline's `outputs/collapsed_datasets/` and `outputs/stories/` (pool builders only;
+  download the `outputs/` folder from Hugging Face, see `docs/overview.md`)
 - `data/dataset-prep/non-temporal_curation/kept_ids.txt` (pool builders) and
   `code/build_data/test_ids.txt` (pool-A test builders)
 

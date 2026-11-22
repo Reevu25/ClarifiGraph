@@ -7,17 +7,57 @@ field and the position-only probe, the two are identical.
 
 ## One notebook run = one experiment
 
-One run trains **70 models** (7 scales × 5 seeds × 2 sources), one after another, and writes one
-results file. Loop order is seed first, then scale, then source — so at each seed the real and
+One run trains **70 models**, one after another, and writes one results file:
+
+- **7 scales**: 100, 150, 200, 250, 300, 350, 400 stories attempted (the first N ids of
+  `kept_ids.txt`; 82–312 stories used, `data_construction.md`, "The story pool");
+- **5 seeds**: 42, 43, 44, 45, 46;
+- **2 sources**: real (Abg-CoQA) and syn (our synthetic dialogues).
+ Loop order is seed first, then scale, then source — so at each seed the real and
 synthetic models share the same validation stories and sit side by side.
+
+```mermaid
+flowchart TD
+    IN["Inputs (one Kaggle dataset):<br/>training pools, validation pools,<br/>master_ids.txt, one test set"]
+    LEN["Pick max length<br/>from token lengths"]
+    SEED["For each seed<br/>42 … 46"]
+    SCALE["For each scale<br/>100 … 400"]
+    P["Story pool P for this scale"]
+    SPLIT["Hold out 10% of P for validation<br/>(same stories for both sources)"]
+    SRC["For each source<br/>real, syn"]
+    TR["Training rows:<br/>one sampled dialogue per<br/>remaining story"]
+    VA["Validation rows:<br/>validation pool,<br/>held-out stories only"]
+    CHK{"Invariants hold?"}
+    STOP["Stop the run"]
+    TRAIN["Train a fresh ModernBERT<br/>(weighted loss, up to 5 epochs)"]
+    CKPT["Keep the epoch with the<br/>best validation PR-AUC"]
+    THR["Tune the threshold on validation,<br/>then freeze it"]
+    TEST["Score the test set<br/>(full context: also the position probe)"]
+    OUT["After all 70 models:<br/>mean, std, per-seed values → result files"]
+
+    IN --> LEN --> SEED --> SCALE --> P --> SPLIT --> SRC
+    SRC --> TR
+    SRC --> VA
+    TR --> CHK
+    VA --> CHK
+    CHK -->|no| STOP
+    CHK -->|yes| TRAIN --> CKPT --> THR --> TEST
+    TEST -.->|next source| SRC
+    TEST -.->|next scale| SCALE
+    TEST -.->|next seed| SEED
+    TEST -->|all done| OUT
+```
 
 For every (seed, scale, source):
 
 1. Take the story pool P for that scale (`data_construction.md`).
 2. Hold out 10% of P's stories for validation, chosen by the seed — the same stories for both
    sources.
-3. Training rows: one sampled dialogue per remaining story, from that source's pool.
-   Validation rows: that source's validation pool, restricted to the held-out stories.
+3. Training rows: one sampled dialogue per remaining story, from that source's pool, cut at the
+   ambiguous question (earlier questions → 0, ambiguous question → 1; replies are not used).
+   Validation rows: that source's validation pool, restricted to the held-out stories. These are
+   built with the test's recipe, not cut from the training dialogues (`data_construction.md`,
+   "Validation data").
 4. Check the invariants, stopping the run if any fails: train positives = train stories; no story
    in both train and validation; validation not empty; no training input with two labels; the
    training set is majority-negative.
@@ -29,7 +69,7 @@ For every (seed, scale, source):
 |---|---|
 | Model | `answerdotai/ModernBERT-base`, two-class head, `sdpa` attention |
 | Special tokens | `[CTX]` (story), `[USR]` (user turn), `[ASST]` (assistant turn), added to the tokenizer |
-| Max length | Chosen per run: the smallest power of two ≥ the 99th percentile of input lengths (full context: 1024, nothing truncated) |
+| Max length | Chosen per run: the smallest power of two ≥ the 99th percentile of the token lengths of the test rows and all training-pool rows (full context: 1024, nothing truncated) |
 | Truncation | From the left, so the judged question at the end is never cut |
 | Input field | `target_only_text` (question only) or `input_text` (full context) |
 
@@ -37,13 +77,32 @@ For every (seed, scale, source):
 
 | | Setting |
 |---|---|
-| Loss | Cross-entropy with class weights `n / (2 × class count)`, so the minority class counts as much as the majority |
+| Loss | Cross-entropy with class weights `n / (2 × class count)` (explained below) |
 | Optimiser | Learning rate 5e-5, 10% warmup steps, weight decay 0.01 |
 | Batch | 8 per device × 2 gradient-accumulation steps = 16 per update (one GPU) |
 | Epochs | At most 5, evaluated on validation after each one |
 | Early stopping | Stop after 2 epochs without validation improvement |
 | Checkpoint kept | The epoch with the best **validation PR-AUC** |
 | Precision | fp16 on GPU |
+
+**Class weights.** Training sets have more 0s than 1s (38–45% positive). Without weights, the
+loss is dominated by the 0s and the model is pushed towards always answering "not ambiguous". Each
+class `c` gets the weight
+
+```
+weight_c = n / (2 × n_c)        n = training rows, n_c = rows of class c, 2 = number of classes
+```
+
+Each row's loss is multiplied by its class's weight. Example: real at scale 400, seed 42, trains on 624
+rows from 281 stories, so 281 positives and 343 negatives:
+
+| Class | Rows | Weight | Total weight (rows × weight) |
+|---|---|---|---|
+| 1 | 281 | 624 / (2 × 281) = 1.11 | 312 |
+| 0 | 343 | 624 / (2 × 343) = 0.91 | 312 |
+
+Each class's total weight is always `n / 2`, so both classes count equally in the loss, whatever
+their sizes. The weights are recomputed for every training set.
 
 The checkpoint is chosen by PR-AUC because it judges ranking without any threshold: F1 at a fixed
 0.5 cutoff would mix "ranks well" with "happens to be calibrated at 0.5".
@@ -91,7 +150,8 @@ experiment (Exp 17 / Exp 18) instead, change two lines in the data cell:
 | full context | expected test size | `EXPECT_TEST = {"examples": 2674, "positives": 105}` | `{"examples": 645, "positives": 78}` |
 
 The output file names (`result_exp_<N>`) and the summary's experiment label are also hard-coded in
-the last cells; change them to match. Exp 16 cannot be re-run from this code (`data_construction.md`).
+the last cells; change them to match. Exp 16 cannot be re-run from this code: its validation was cut from the training dialogues and its
+test was smaller (`data_construction.md`, "Validation data").
 
 ## Running on Kaggle
 
@@ -106,7 +166,11 @@ The notebooks run on Kaggle's free GPUs. Each notebook folder holds the notebook
 3. Kaggle CLI 2.x accepts the username/key for reading but needs `KAGGLE_API_TOKEN` (your key) for
    creating datasets and pushing kernels: set `$env:KAGGLE_API_TOKEN = "<your key>"`.
 
-**Upload the data** (built into `outputs/phase2/`, see `../README.md`):
+**Build the data.** Download the `outputs/` folder from Hugging Face into the repo root (link:
+`docs/overview.md`, "The final dataset"), then run the builders (`../README.md`, "Rebuilding the
+data"). They write `outputs/phase2/data_qonly/` and `outputs/phase2/data_fullctx/`.
+
+**Upload the data** as your own Kaggle dataset:
 
 ```powershell
 kaggle datasets init -p outputs/phase2/data_qonly          # writes dataset-metadata.json; set its title and id
@@ -114,19 +178,20 @@ kaggle datasets create -p outputs/phase2/data_qonly        # first time
 kaggle datasets version -p outputs/phase2/data_qonly -m "rebuild"   # later updates
 ```
 
-Then set `dataset_sources` in the notebook's `kernel-metadata.json` to your dataset id (as committed
-it points at `gabbar365/clarifigraph-qonly-all-matched-data` / `…-fullctx-all-matched-data`).
+**Point the notebook at your account.** In each notebook folder's `kernel-metadata.json`, the
+kernel id (`id`) and the input dataset (`dataset_sources`) read `<your-username>/…`. Replace
+`<your-username>` with your Kaggle username, and the dataset name with the one you created above.
+Kaggle accepts a push only to your own account.
 
 **Run and fetch:**
 
 ```powershell
 kaggle kernels push -p evaluation/phase2/code/notebooks/qonly
-kaggle kernels status gabbar365/clarifigraph-ambiguity-qonly-matched      # until "complete"
-kaggle kernels output gabbar365/clarifigraph-ambiguity-qonly-matched -p outputs/phase2/results/
+kaggle kernels status <your-username>/<kernel-slug>      # until "complete"
+kaggle kernels output <your-username>/<kernel-slug> -p outputs/phase2/results/
 ```
 
-Use the kernel id from your own `kernel-metadata.json`. `kaggle kernels push` re-runs the whole
-notebook from the start. One run took 2.4–3.4 h (Exp 17: 2.37 h, 18: 2.66 h, 19: 3.10 h,
+`kaggle kernels push` re-runs the whole notebook from the start. One run took 2.4–3.4 h (Exp 17: 2.37 h, 18: 2.66 h, 19: 3.10 h,
 20: 3.40 h) against Kaggle's ~9 h limit and ~30 GPU-hours per week.
 
 **Kaggle environment gotchas** — each one cost a failed run; don't undo them:
