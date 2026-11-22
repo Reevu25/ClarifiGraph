@@ -15,8 +15,9 @@ are relative to `evaluation/phase1/`.
 
 ## Headline
 2-class accuracy **95%**; **unambiguous recall 100%** (50/50, including all 11 adversarial
-context-resolved/hard cases); A2 & B1 vs gold **100%**. The 5 off-diagonal cases are the
-ambiguous half's known pronoun-central over-clarifications — not unambiguity misses.
+context-resolved/hard cases); A2 & B1 vs gold **100%**. All 5 off-diagonal cases are
+gold-ambiguous questions the judge read as unambiguous (mostly a pronoun with one story-central
+referent); the humans agree with 2 of those calls. See `analysis.md`.
 
 ## Files
 | File | What |

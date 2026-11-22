@@ -25,6 +25,7 @@ venv.bak/
 do_not_commit/
 outputs/
 outputs_unabg/
+.claude-memory/
 
 # --- CoQA-derived story text: downloaded or regenerated locally, never committed ---
 data/external/*

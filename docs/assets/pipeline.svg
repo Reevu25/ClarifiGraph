@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="318" viewBox="0 0 900 318" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">ClarifiGraph pipeline</title>
+<desc id="d">Stage 1 turns a story into a knowledge graph: resolve pronouns, extract triples, merge duplicate entities, merge synonym relations. Stage 2 turns the graph into clarification dialogues in five steps: find ambiguity from graph structure with no LLM, write neutral prior turns, write the dialogue, make it natural, and check every ambiguity against the story to drop false ones. The graph decides what is ambiguous; the LLM only writes the words.</desc>
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.ink2{fill:#52514e}.muted{fill:#7a7975}
+.box{fill:#f2f1ee;stroke:#d6d5cf}.hl{fill:#e6f0fc;stroke:#2a78d6}.hlt{fill:#1c5cab}
+.arrow{stroke:#9a998f;fill:none}.head{fill:#9a998f}.dot{fill:#2a78d6}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19}.ink{fill:#f0efec}.ink2{fill:#c3c2b7}.muted{fill:#9a998f}
+.box{fill:#252523;stroke:#3d3d39}.hl{fill:#16263b;stroke:#3987e5}.hlt{fill:#86b6ef}
+.arrow{stroke:#6e6d66}.head{fill:#6e6d66}.dot{fill:#3987e5}}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="900" height="318" rx="12"/>
+
+<text class="muted" x="24" y="34" font-size="11" font-weight="600" letter-spacing="1">STAGE 1 · STORY → KNOWLEDGE GRAPH</text>
+<rect class="box" x="24" y="48" width="150" height="62" rx="10" stroke-width="1.5"/>
+<text class="ink" x="99" y="74" font-size="13" font-weight="600" text-anchor="middle">Story</text>
+<text class="muted" x="99" y="93" font-size="11" text-anchor="middle">a CoQA passage</text>
+<line class="arrow" x1="176" y1="79" x2="206" y2="79" stroke-width="2" marker-end="url(#a)"/>
+<rect class="box" x="210" y="48" width="470" height="62" rx="10" stroke-width="1.5"/>
+<text class="ink" x="445" y="74" font-size="13" font-weight="600" text-anchor="middle">KG extraction: an LLM builds the graph in Neo4j</text>
+<text class="muted" x="445" y="93" font-size="11" text-anchor="middle">resolve pronouns → extract triples → merge duplicate entities → merge synonym relations</text>
+<line class="arrow" x1="682" y1="79" x2="712" y2="79" stroke-width="2" marker-end="url(#a)"/>
+<rect class="box" x="716" y="48" width="160" height="62" rx="10" stroke-width="1.5"/>
+<text class="ink" x="796" y="74" font-size="13" font-weight="600" text-anchor="middle">Knowledge graph</text>
+<text class="muted" x="796" y="93" font-size="11" text-anchor="middle">(subject, relation, object)</text>
+
+<text class="muted" x="24" y="148" font-size="11" font-weight="600" letter-spacing="1">STAGE 2 · KNOWLEDGE GRAPH → CLARIFICATION DIALOGUES</text>
+<path class="arrow" d="M796,112 V162 H90 V178" stroke-width="2" marker-end="url(#a)"/>
+<rect class="hl" x="24" y="182" width="132" height="66" rx="10" stroke-width="2"/>
+<text class="ink" x="90" y="208" font-size="12.5" font-weight="600" text-anchor="middle">1 · Find ambiguity</text>
+<text class="hlt" x="90" y="227" font-size="11" font-weight="600" text-anchor="middle">graph only, no LLM</text>
+<line class="arrow" x1="157" y1="215" x2="166" y2="215" stroke-width="2" marker-end="url(#a)"/>
+<rect class="box" x="168" y="182" width="132" height="66" rx="10" stroke-width="1.5"/>
+<text class="ink" x="234" y="208" font-size="12.5" font-weight="600" text-anchor="middle">2a · Prior turns</text>
+<text class="muted" x="234" y="227" font-size="11" text-anchor="middle">K neutral Q/A turns</text>
+<line class="arrow" x1="301" y1="215" x2="310" y2="215" stroke-width="2" marker-end="url(#a)"/>
+<rect class="box" x="312" y="182" width="132" height="66" rx="10" stroke-width="1.5"/>
+<text class="ink" x="378" y="208" font-size="12.5" font-weight="600" text-anchor="middle">2b · Write dialogue</text>
+<text class="muted" x="378" y="227" font-size="11" text-anchor="middle">ask, clarify, answer</text>
+<line class="arrow" x1="445" y1="215" x2="454" y2="215" stroke-width="2" marker-end="url(#a)"/>
+<rect class="box" x="456" y="182" width="132" height="66" rx="10" stroke-width="1.5"/>
+<text class="ink" x="522" y="208" font-size="12.5" font-weight="600" text-anchor="middle">3 · Make natural</text>
+<text class="muted" x="522" y="227" font-size="11" text-anchor="middle">rewrite, keep the tree</text>
+<line class="arrow" x1="589" y1="215" x2="598" y2="215" stroke-width="2" marker-end="url(#a)"/>
+<rect class="box" x="600" y="182" width="132" height="66" rx="10" stroke-width="1.5"/>
+<text class="ink" x="666" y="208" font-size="12.5" font-weight="600" text-anchor="middle">4 · Check vs story</text>
+<text class="muted" x="666" y="227" font-size="11" text-anchor="middle">drop false ambiguity</text>
+<line class="arrow" x1="733" y1="215" x2="742" y2="215" stroke-width="2" marker-end="url(#a)"/>
+<rect class="box" x="744" y="182" width="132" height="66" rx="10" stroke-width="1.5"/>
+<text class="ink" x="810" y="208" font-size="12.5" font-weight="600" text-anchor="middle">Dialogues</text>
+<text class="muted" x="810" y="227" font-size="11" text-anchor="middle">Abg-CoQA-shaped</text>
+
+<rect class="hl" x="24" y="276" width="14" height="14" rx="3" stroke-width="2"/>
+<text class="ink2" x="46" y="288" font-size="12">The graph decides <tspan font-weight="600">what</tspan> is ambiguous and which answers compete</text>
+<rect class="box" x="470" y="276" width="14" height="14" rx="3" stroke-width="1.5"/>
+<text class="ink2" x="492" y="288" font-size="12">The LLM only writes the words, checked at every step</text>
+</svg>

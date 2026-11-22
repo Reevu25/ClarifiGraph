@@ -5,8 +5,16 @@ computed internally to gate c1a). The judge reasons **only** from `tasks.json` +
 it never consults the human label files, and it does **not** adopt the pipeline's own
 clarification menu just because it exists. It behaves like an independent expert.
 
-Criterion definitions are taken verbatim from `rubric.docx`; the enums are from
-`label_config.xml`:
+**How it was run.** The judge applied this protocol interactively, in one Claude Code session,
+to the 50 samples in [`data/task_setup/tasks.json`](../../data/task_setup/tasks.json). Its verdicts and
+rationales were then written into [`code/llm_judge/build_judge_labels.py`](../../code/llm_judge/build_judge_labels.py),
+which turns them into `judge-labels.json`; no script calls an LLM. **To re-run the judge**, give a
+model this file, the rubric and `tasks.json`, have it produce the output schema below, and replace
+the verdicts in `build_judge_labels.py`. The [balanced recheck](../balanced_recheck/analysis.md)
+used the same protocol on 50 more, unambiguous dialogues.
+
+The criterion definitions below are summarised from `rubric.docx` (the full definitions, with
+examples, are there); the allowed values are those of `label_config.xml`:
 
 | Crit | Values | Question |
 |---|---|---|

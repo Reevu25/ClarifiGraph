@@ -84,7 +84,8 @@ criteria sections.
 5. Click **Submit** to move to the next task.
 
 **E. Export when finished.** Project menu → **Export → JSON** (full JSON, so it keeps both the
-values and the Notes). Save that file and send it back for analysis.
+values and the Notes). Save it as `data/human_annotation/<your-name>-labels.json`, the format the
+agreement scripts read (see §7).
 
 ---
 
@@ -103,35 +104,74 @@ python evaluation/phase1/code/task_setup/build_tasks.py \
 which story IDs (by order in the id-file); `--max-tasks` caps the total. It writes
 `evaluation/phase1/data/task_setup/tasks.json` (change with `--out`).
 
+It needs a pipeline run first: it reads `outputs/stories/` and `outputs/collapsed_datasets/`,
+which are not in the repo. Rebuilding from a newer run gives different dialogues from the
+committed `tasks.json`, so the existing labels would no longer match.
+
 ---
 
 ## 6. Quick reference — criteria and the key gates
 
-Judged on **story + priors + query** (ignore the clarification here):
-- **A1** type — `unambiguous / ambiguous / vague`  (ambiguous = readings you can LIST; vague = can't list)
-- **A2** priors already resolve it? — `yes / no`  (no priors = `no`)
+The meanings below are the same short notes as in the labelling interface (`label_config.xml`).
+Full definitions, with worked examples, are in `rubric.docx`.
 
-The decision:
-- **B1** right action — `correct / over-clarified / under-clarified`
+**A — Setup.** Judge on **story + priors + query** only; ignore the clarification here.
 
-Clarification quality (only if a clarification is present):
-- **C1a** aim — `yes / no / NA`  ·  **C1b** coverage — `yes / no / NA`
-- **C2** options distinct? — `yes / no / NA`
-- **C3** no answer-leakage? — `yes / no / NA`
-- **C4** multi-hop coherence — `yes / no / NA`
+| Code | Question | Values |
+|---|---|---|
+| **A1** | Type of the initial query | `unambiguous` = one reading · `ambiguous` = several readings you can **list** (pick from a menu) · `vague` = underspecified, can't list the readings |
+| **A2** | Do the prior turns already resolve it? | `yes` = the priors pin the referent, so it is answerable without clarifying · `no` = they don't (**no priors also = `no`**). Never NA. |
 
-The branches:
-- **D1** final matches the choice? — `all-match / some-mismatch / NA`
-- **D2** branch answers genuinely differ? — `yes / no / NA`  (no = fake ambiguity)
-- **D3** each final complete? — `adequate / inadequate / NA`
+**B — Decision.**
 
-Grounding:
-- **E1a** finals faithful to story? — `yes / no / NA`
-- **E1b** hallucination anywhere (incl. wrong-time facts)? — `none / present`
+| Code | Question | Values |
+|---|---|---|
+| **B1** | Right action: clarify or answer? | `correct` · `over-clarified` = answerable, but clarified anyway · `under-clarified` = ambiguous or vague, but answered directly. Incomplete options are **not** under-clarified (that is C1b). |
+
+**C — Clarification quality.** Only when a clarification is present (otherwise NA).
+
+| Code | Question | Values |
+|---|---|---|
+| **C1a** | Aim: does it target the genuine ambiguity? | `yes` = points at the real source of confusion · `no` = resolves a different or invented ambiguity, or forces a vague question into a fake choice. NA also when B1 = over-clarified. |
+| **C1b** | Coverage: do the options cover the genuine readings? | `yes` = none missing, none spurious · `no` = a real reading is missing, or a spurious option is added. NA also when B1 = over-clarified. |
+| **C2** | Distinctness: can each option give a genuinely different answer? | `yes` · `no` = options collapse: synonyms, process vs person, one entity under two descriptions, announcement vs happening. |
+| **C3** | No answer leakage? | `yes` = no option spells out a branch's final answer · `no` = an option states the answer outright. |
+| **C4** | Multi-hop coherence | Only for 2+ clarifications in a chain; NA for a single clarification (the usual case). |
+
+**D — Resolution.** The branches.
+
+| Code | Question | Values |
+|---|---|---|
+| **D1** | Does each final answer the chosen reading? | `all-match` · `some-mismatch` = at least one branch answers a different reading (broadened option, wrong person, announcement vs happening). |
+| **D2** | Distinct outcomes (fake-ambiguity check)? | `yes` = the branch finals are substantively different, so the choice mattered · `no` = they say essentially the same thing. |
+| **D3** | Is each final complete? | `adequate` = a complete, correct answer to its reading · `inadequate` = thin, evasive, or answers the wrong unit. |
+
+**E — Grounding.**
+
+| Code | Question | Values |
+|---|---|---|
+| **E1a** | Are the finals faithful to the story? | `yes` = every final is supported by the story · `no` = a final states something the story doesn't back up. |
+| **E1b** | Hallucination anywhere, including wrong-time facts? | `none` = every claim traces to the story · `present` = some turn asserts an unsupported fact: an invented entity, or a real fact placed at the wrong time. Never NA. |
 
 **Gates to remember:**
 - **B1 = over-clarified → set C1a and C1b to NA** (the red note under Section C reminds you).
+  C2 and C3 are still judged.
 - **C4 = NA** unless there are two or more clarifications in a chain (almost always NA).
 - **A1, A2, E1b** are never NA.
+- **NA means structurally absent**, not "unsure". Every dialogue in `tasks.json` has a
+  clarification, so C2 and C3 are never NA there, and B1 is never `under-clarified`.
 
 When in doubt, the cheat-sheet table in `rubric.docx` is the fastest answer.
+
+---
+
+## 7. After labelling
+
+From `evaluation/phase1/`, compare two annotators' exports (default: reevu vs subham):
+
+```
+python code/human_annotation/agreement.py [labels_A.json labels_B.json out.csv]   # raw agreement + Cohen's κ per criterion
+python code/human_annotation/compare_two.py                                       # side-by-side HTML viewer
+```
+
+The current results and what they mean: [`../human_annotation/Results.md`](../human_annotation/Results.md).

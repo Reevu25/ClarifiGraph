@@ -27,7 +27,7 @@ Stage 2: knowledge graph → clarification dialogues. Options, notes and how eac
 | Module | What it does |
 |---|---|
 | `gemini_client.py`, `groq_client.py`, `openrouter_client.py` | LLM clients (key rotation, rate-limit retry). Tried in that order. |
-| `env_utils_v2.py` | Finds API keys and model names from flags, environment and `.env`. `env_utils.py` is the older version without OpenRouter. |
+| `env_utils_v2.py` | Finds API keys and model names from flags, environment and `.env`. |
 | `data_loader.py` | Loads CoQA and maps story ids. |
 | `json_utils.py` | JSON load / save / pull JSON out of an LLM reply. |
 | `tree_visualization.py` | Draws trees as the ASCII files in `outputs/*tree_visualizations/`. |

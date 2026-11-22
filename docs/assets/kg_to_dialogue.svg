@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">From graph paths to a multi-hop clarification dialogue</title>
+<desc id="d">Left: a knowledge graph drawn as a network. Marsh wrote the Crime Report and leads the task force, which includes Doyle; Doyle wrote the Field Notes and supervises Hale, who wrote the Arrest Memo; Reyes wrote the Witness Statement. Four numbered, coloured lines run from the question to each answer, side by side where paths share edges; forks are marked at the question and at Doyle. Right: the dialogue these paths become. The user asks who wrote what; the assistant asks Marsh, Doyle's side, or Reyes; choosing Doyle's side leads to a second clarification, Doyle himself or Hale. Each numbered path ends in its own answer.</desc>
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.ink2{fill:#52514e}.muted{fill:#7a7975}
+.person{fill:#fcfcfb;stroke:#0b0b0b}.way{fill:#fcfcfb;stroke:#7a7975}.qn{fill:#0b0b0b}.qt{fill:#fcfcfb}
+.card{fill:#fcfcfb}.lab{fill:#fcfcfb}.con{stroke:#b9b8b2}.sep{stroke:#e6e5e1}.num{fill:#0b0b0b}
+.t1{stroke:#2a78d6}.t2{stroke:#eb6834}.t3{stroke:#1baf7a}.t4{stroke:#eda100}
+.f1{fill:#2a78d6}.f2{fill:#eb6834}.f3{fill:#1baf7a}.f4{fill:#eda100}
+.fork{fill:#fcfcfb;stroke:#0b0b0b}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19}.ink{fill:#f0efec}.ink2{fill:#c3c2b7}.muted{fill:#9a998f}
+.person{fill:#1a1a19;stroke:#f0efec}.way{fill:#1a1a19;stroke:#9a998f}.qn{fill:#f0efec}.qt{fill:#1a1a19}
+.card{fill:#1a1a19}.lab{fill:#1a1a19}.con{stroke:#55554f}.sep{stroke:#2f2f2c}.num{fill:#0b0b0b}
+.t1{stroke:#3987e5}.t2{stroke:#d95926}.t3{stroke:#199e70}.t4{stroke:#c98500}
+.f1{fill:#3987e5}.f2{fill:#d95926}.f3{fill:#199e70}.f4{fill:#c98500}
+.fork{fill:#1a1a19;stroke:#f0efec}}
+</style>
+<rect class="bg" width="980" height="560" rx="12"/>
+<line class="t1" x1="55.8" y1="285.8" x2="173.8" y2="167.8" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+<line class="t2" x1="60.0" y1="290.0" x2="178.0" y2="172.0" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+<line class="t3" x1="64.2" y1="294.2" x2="182.2" y2="176.2" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+<line class="t4" x1="60.0" y1="290.0" x2="178.0" y2="408.0" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+<line class="t1" x1="178.0" y1="172.0" x2="372.0" y2="102.0" stroke-width="4" stroke-linecap="round"/>
+<line class="t2" x1="179.6" y1="169.5" x2="301.6" y2="249.5" stroke-width="4" stroke-linecap="round"/>
+<line class="t3" x1="176.4" y1="174.5" x2="298.4" y2="254.5" stroke-width="4" stroke-linecap="round"/>
+<line class="t2" x1="301.3" y1="249.3" x2="421.3" y2="309.3" stroke-width="4" stroke-linecap="round"/>
+<line class="t3" x1="298.7" y1="254.7" x2="418.7" y2="314.7" stroke-width="4" stroke-linecap="round"/>
+<line class="t2" x1="420.0" y1="312.0" x2="515.0" y2="232.0" stroke-width="4" stroke-linecap="round"/>
+<line class="t3" x1="420.0" y1="312.0" x2="322.0" y2="432.0" stroke-width="4" stroke-linecap="round"/>
+<line class="t3" x1="322.0" y1="432.0" x2="508.0" y2="432.0" stroke-width="4" stroke-linecap="round"/>
+<line class="t4" x1="178.0" y1="408.0" x2="338.0" y2="486.0" stroke-width="4" stroke-linecap="round"/>
+<rect class="lab" x="249.6" y="116.8" width="42.0" height="16" rx="8"/>
+<text class="muted" x="270.6" y="128.3" font-size="9.5" text-anchor="middle" font-weight="700" letter-spacing="0.4">WROTE</text>
+<rect class="lab" x="209.2" y="217.4" width="42.0" height="16" rx="8"/>
+<text class="muted" x="230.2" y="228.9" font-size="9.5" text-anchor="middle" font-weight="700" letter-spacing="0.4">LEADS</text>
+<rect class="lab" x="336.6" y="259.7" width="61.2" height="16" rx="8"/>
+<text class="muted" x="367.2" y="271.2" font-size="9.5" text-anchor="middle" font-weight="700" letter-spacing="0.4">INCLUDES</text>
+<rect class="lab" x="438.1" y="254.1" width="42.0" height="16" rx="8"/>
+<text class="muted" x="459.1" y="265.6" font-size="9.5" text-anchor="middle" font-weight="700" letter-spacing="0.4">WROTE</text>
+<rect class="lab" x="323.9" y="355.8" width="74.0" height="16" rx="8"/>
+<text class="muted" x="360.9" y="367.3" font-size="9.5" text-anchor="middle" font-weight="700" letter-spacing="0.4">SUPERVISES</text>
+<rect class="lab" x="394.0" y="411.0" width="42.0" height="16" rx="8"/>
+<text class="muted" x="415.0" y="422.5" font-size="9.5" text-anchor="middle" font-weight="700" letter-spacing="0.4">WROTE</text>
+<rect class="lab" x="242.7" y="427.3" width="42.0" height="16" rx="8"/>
+<text class="muted" x="263.7" y="438.8" font-size="9.5" text-anchor="middle" font-weight="700" letter-spacing="0.4">WROTE</text>
+<circle class="qn" cx="60" cy="290" r="21"/>
+<text class="qt" x="60.0" y="295.0" font-size="14" text-anchor="middle" font-weight="700" >Q</text>
+<circle class="person" cx="178" cy="172" r="29" stroke-width="2"/>
+<text class="ink" x="178.0" y="176.5" font-size="12.5" text-anchor="middle" font-weight="700" >Marsh</text>
+<circle class="person" cx="178" cy="408" r="29" stroke-width="2"/>
+<text class="ink" x="178.0" y="412.5" font-size="12.5" text-anchor="middle" font-weight="700" >Reyes</text>
+<circle class="way" cx="300" cy="252" r="26" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text class="ink2" x="300.0" y="250.0" font-size="11" text-anchor="middle" font-weight="400" >task</text>
+<text class="ink2" x="300.0" y="263.0" font-size="11" text-anchor="middle" font-weight="400" >force</text>
+<circle class="person" cx="420" cy="312" r="29" stroke-width="2"/>
+<text class="ink" x="420.0" y="316.5" font-size="12.5" text-anchor="middle" font-weight="700" >Doyle</text>
+<circle class="person" cx="322" cy="432" r="29" stroke-width="2"/>
+<text class="ink" x="322.0" y="436.5" font-size="12.5" text-anchor="middle" font-weight="700" >Hale</text>
+<rect class="card t1" x="308.6" y="84.0" width="126.8" height="36" rx="8" stroke-width="2"/>
+<circle class="f1" cx="308.6" cy="102.0" r="10"/>
+<text class="num" x="308.6" y="106.0" font-size="11" text-anchor="middle" font-weight="700" >1</text>
+<text class="ink" x="378.0" y="106.5" font-size="12" text-anchor="middle" font-weight="600" >Crime Report</text>
+<rect class="card t2" x="455.1" y="214.0" width="119.9" height="36" rx="8" stroke-width="2"/>
+<circle class="f2" cx="455.1" cy="232.0" r="10"/>
+<text class="num" x="455.1" y="236.0" font-size="11" text-anchor="middle" font-weight="700" >2</text>
+<text class="ink" x="521.0" y="236.5" font-size="12" text-anchor="middle" font-weight="600" >Field Notes</text>
+<rect class="card t3" x="448.1" y="414.0" width="119.9" height="36" rx="8" stroke-width="2"/>
+<circle class="f3" cx="448.1" cy="432.0" r="10"/>
+<text class="num" x="448.1" y="436.0" font-size="11" text-anchor="middle" font-weight="700" >3</text>
+<text class="ink" x="514.0" y="436.5" font-size="12" text-anchor="middle" font-weight="600" >Arrest Memo</text>
+<rect class="card t4" x="257.4" y="468.0" width="161.3" height="36" rx="8" stroke-width="2"/>
+<circle class="f4" cx="257.4" cy="486.0" r="10"/>
+<text class="num" x="257.4" y="490.0" font-size="11" text-anchor="middle" font-weight="700" >4</text>
+<text class="ink" x="344.0" y="490.5" font-size="12" text-anchor="middle" font-weight="600" >Witness Statement</text>
+<rect class="fork" x="86.0" y="282.0" width="16" height="16" rx="3" transform="rotate(45 94.0 290.0)" stroke-width="2"/>
+<text class="ink" x="94.0" y="294.0" font-size="11" text-anchor="middle" font-weight="700" >?</text>
+<rect class="fork" x="456.0" y="320.0" width="16" height="16" rx="3" transform="rotate(45 464.0 328.0)" stroke-width="2"/>
+<text class="ink" x="464.0" y="332.0" font-size="11" text-anchor="middle" font-weight="700" >?</text>
+<text class="muted" x="24.0" y="34.0" font-size="11" text-anchor="start" font-weight="600" letter-spacing="1">1 · THE KNOWLEDGE GRAPH</text>
+<text class="ink2" x="24.0" y="54.0" font-size="12" text-anchor="start" font-weight="400" >Who WROTE something? Four people, four paths from the question to an answer.</text>
+<circle class="qn" cx="32" cy="520" r="8"/>
+<text class="ink2" x="46.0" y="524.0" font-size="11" text-anchor="start" font-weight="400" >the user's question</text>
+<circle class="person" cx="182" cy="520" r="8" stroke-width="1.5"/>
+<text class="ink2" x="196.0" y="524.0" font-size="11" text-anchor="start" font-weight="400" >entity</text>
+<circle class="way" cx="262" cy="520" r="8" stroke-width="1.5" stroke-dasharray="2 2"/>
+<text class="ink2" x="276.0" y="524.0" font-size="11" text-anchor="start" font-weight="400" >waypoint</text>
+<rect class="card t1" x="346" y="512" width="22" height="16" rx="4" stroke-width="2"/>
+<text class="ink2" x="376.0" y="524.0" font-size="11" text-anchor="start" font-weight="400" >answer</text>
+<rect class="fork" x="444.0" y="512.0" width="16" height="16" rx="3" transform="rotate(45 452.0 520.0)" stroke-width="2"/>
+<text class="ink" x="452.0" y="524.0" font-size="11" text-anchor="middle" font-weight="700" >?</text>
+<text class="ink2" x="466.0" y="524.0" font-size="11" text-anchor="start" font-weight="400" >the assistant asks</text>
+<line class="t1" x1="24" y1="532" x2="24" y2="548" stroke-width="4" stroke-linecap="round"/>
+<line class="t2" x1="31" y1="532" x2="31" y2="548" stroke-width="4" stroke-linecap="round"/>
+<line class="t3" x1="38" y1="532" x2="38" y2="548" stroke-width="4" stroke-linecap="round"/>
+<line class="t4" x1="45" y1="532" x2="45" y2="548" stroke-width="4" stroke-linecap="round"/>
+<text class="ink2" x="58.0" y="546.0" font-size="11" text-anchor="start" font-weight="400" >one line per path; lines run side by side where paths share edges</text>
+<line class="sep" x1="598" x2="598" y1="28" y2="532" stroke-width="1"/>
+<text class="muted" x="620.0" y="34.0" font-size="11" text-anchor="start" font-weight="600" letter-spacing="1">2 · THE DIALOGUE IT BECOMES</text>
+<text class="ink2" x="620.0" y="54.0" font-size="12" text-anchor="start" font-weight="400" >One clarification per fork, one dialogue per path</text>
+<text class="muted" x="620.0" y="100.0" font-size="10.5" text-anchor="start" font-weight="600" >USER</text>
+<text class="ink" x="694.0" y="100.0" font-size="12.5" text-anchor="start" font-weight="600" >Who wrote what in this corruption case?</text>
+<rect class="fork" x="618.0" y="124.0" width="16" height="16" rx="3" transform="rotate(45 626.0 132.0)" stroke-width="2"/>
+<text class="ink" x="626.0" y="136.0" font-size="11" text-anchor="middle" font-weight="700" >?</text>
+<text class="muted" x="642.0" y="136.0" font-size="10.5" text-anchor="start" font-weight="600" >ASSISTANT</text>
+<text class="ink" x="714.0" y="136.0" font-size="12.5" text-anchor="start" font-weight="400" >Marsh, Doyle's side, or Reyes?</text>
+<line class="con" x1="646.0" x2="658.0" y1="174.0" y2="174.0" stroke-width="1.5"/>
+<circle class="f1" cx="670.0" cy="174.0" r="10"/>
+<text class="num" x="670.0" y="178.0" font-size="11" text-anchor="middle" font-weight="700" >1</text>
+<text class="ink" x="686.0" y="178.0" font-size="12.5" text-anchor="start" font-weight="600" >"Marsh."</text>
+<text class="ink2" x="686.0" y="197.0" font-size="12" text-anchor="start" font-weight="400" >→ Marsh wrote the Crime Report.</text>
+<line class="con" x1="646.0" x2="658.0" y1="226.0" y2="226.0" stroke-width="1.5"/>
+<text class="ink" x="664.0" y="230.0" font-size="12.5" text-anchor="start" font-weight="600" >"Doyle's side of the task force."</text>
+<rect class="fork" x="664.0" y="250.0" width="16" height="16" rx="3" transform="rotate(45 672.0 258.0)" stroke-width="2"/>
+<text class="ink" x="672.0" y="262.0" font-size="11" text-anchor="middle" font-weight="700" >?</text>
+<text class="ink" x="688.0" y="262.0" font-size="12.5" text-anchor="start" font-weight="400" >Doyle himself, or Hale?</text>
+<text class="ink2" x="838.0" y="262.0" font-size="11" text-anchor="start" font-weight="600" >← asks again</text>
+<line class="con" x1="680.0" x2="692.0" y1="292.0" y2="292.0" stroke-width="1.5"/>
+<circle class="f2" cx="704.0" cy="292.0" r="10"/>
+<text class="num" x="704.0" y="296.0" font-size="11" text-anchor="middle" font-weight="700" >2</text>
+<text class="ink" x="720.0" y="296.0" font-size="12.5" text-anchor="start" font-weight="600" >"Doyle."</text>
+<text class="ink2" x="720.0" y="315.0" font-size="12" text-anchor="start" font-weight="400" >→ Doyle wrote the Field Notes.</text>
+<line class="con" x1="680.0" x2="692.0" y1="344.0" y2="344.0" stroke-width="1.5"/>
+<circle class="f3" cx="704.0" cy="344.0" r="10"/>
+<text class="num" x="704.0" y="348.0" font-size="11" text-anchor="middle" font-weight="700" >3</text>
+<text class="ink" x="720.0" y="348.0" font-size="12.5" text-anchor="start" font-weight="600" >"Hale."</text>
+<text class="ink2" x="720.0" y="367.0" font-size="12" text-anchor="start" font-weight="400" >→ Hale wrote the Arrest Memo.</text>
+<line class="con" x1="646.0" x2="658.0" y1="396.0" y2="396.0" stroke-width="1.5"/>
+<circle class="f4" cx="670.0" cy="396.0" r="10"/>
+<text class="num" x="670.0" y="400.0" font-size="11" text-anchor="middle" font-weight="700" >4</text>
+<text class="ink" x="686.0" y="400.0" font-size="12.5" text-anchor="start" font-weight="600" >"Reyes."</text>
+<text class="ink2" x="686.0" y="419.0" font-size="12" text-anchor="start" font-weight="400" >→ Reyes wrote the Witness Statement.</text>
+<line class="con" x1="646.0" x2="646.0" y1="154.0" y2="396.0" stroke-width="1.5"/>
+<line class="con" x1="680.0" x2="680.0" y1="276.0" y2="344.0" stroke-width="1.5"/>
+<text class="ink2" x="620.0" y="464.0" font-size="12" text-anchor="start" font-weight="400" >Paths 2 and 3 share Marsh → task force → Doyle,</text>
+<text class="ink2" x="620.0" y="482.0" font-size="12" text-anchor="start" font-weight="400" >so the assistant has to ask twice: that is</text>
+<text class="ink2" x="620.0" y="500.0" font-size="12" text-anchor="start" font-weight="600" >multi-hop clarification.</text>
+<text class="muted" x="620.0" y="524.0" font-size="11" text-anchor="start" font-weight="400" >Real graph of a test story built for multi-hop.</text>
+<text class="muted" x="620.0" y="540.0" font-size="11" text-anchor="start" font-weight="400" >Turns shortened; names-only clarifications.</text>
+</svg>

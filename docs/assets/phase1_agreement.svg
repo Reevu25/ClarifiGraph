@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">LLM judge vs human agreement</title>
+<desc id="d">Grouped bars of Cohen's kappa for five rubric criteria. Answer leakage (C3) has the highest agreement: 0.55 between humans and 0.85 between the judge and one annotator. Query type (A1) is 0.33 between humans. A2 is near zero for everyone because almost every label is the same value.</desc>
+<style>
+.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.ink2{fill:#52514e}.muted{fill:#7a7975}
+.grid{stroke:#e6e5e1}.axis{stroke:#b9b8b2}.ref{stroke:#7a7975}
+.s1{fill:#2a78d6}.s2{fill:#eb6834}.s3{fill:#1baf7a}
+.s1l{stroke:#2a78d6}.s2l{stroke:#eb6834}.s3l{stroke:#1baf7a}
+.ring{stroke:#fcfcfb}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19}.ink{fill:#f0efec}.ink2{fill:#c3c2b7}.muted{fill:#9a998f}
+.grid{stroke:#2f2f2c}.axis{stroke:#4a4a45}.ref{stroke:#9a998f}
+.s1{fill:#3987e5}.s2{fill:#d95926}.s3{fill:#199e70}
+.s1l{stroke:#3987e5}.s2l{stroke:#d95926}.s3l{stroke:#199e70}
+.ring{stroke:#1a1a19}}
+</style>
+<rect class="bg" x="0" y="0" width="860" height="360" rx="12"/>
+<text class="ink" x="24.0" y="34.0" font-size="17" text-anchor="start" font-weight="600" >How well the LLM judge agrees with human annotators</text>
+<text class="ink2" x="24.0" y="56.0" font-size="12" text-anchor="start" font-weight="400" >Cohen's κ on 50 generated dialogues. The human-vs-human bar is the ceiling a judge can be expected to reach.</text>
+<rect class="s2" x="24.0" y="71.0" width="12" height="12" rx="3"/>
+<text class="ink2" x="42.0" y="81.0" font-size="12" text-anchor="start" font-weight="400" >Human vs human</text>
+<rect class="s1" x="156.4" y="71.0" width="12" height="12" rx="3"/>
+<text class="ink2" x="174.4" y="81.0" font-size="12" text-anchor="start" font-weight="400" >Judge vs annotator S</text>
+<rect class="s3" x="328.4" y="71.0" width="12" height="12" rx="3"/>
+<text class="ink2" x="346.4" y="81.0" font-size="12" text-anchor="start" font-weight="400" >Judge vs annotator R</text>
+<line class="grid" x1="70" x2="840" y1="300.0" y2="300.0" stroke-width="1"/>
+<text class="muted" x="62.0" y="304.0" font-size="11" text-anchor="end" font-weight="400" >-0.2</text>
+<line class="axis" x1="70" x2="840" y1="266.0" y2="266.0" stroke-width="1"/>
+<text class="muted" x="62.0" y="270.0" font-size="11" text-anchor="end" font-weight="400" >0.0</text>
+<line class="grid" x1="70" x2="840" y1="232.0" y2="232.0" stroke-width="1"/>
+<text class="muted" x="62.0" y="236.0" font-size="11" text-anchor="end" font-weight="400" >0.2</text>
+<line class="grid" x1="70" x2="840" y1="198.0" y2="198.0" stroke-width="1"/>
+<text class="muted" x="62.0" y="202.0" font-size="11" text-anchor="end" font-weight="400" >0.4</text>
+<line class="grid" x1="70" x2="840" y1="164.0" y2="164.0" stroke-width="1"/>
+<text class="muted" x="62.0" y="168.0" font-size="11" text-anchor="end" font-weight="400" >0.6</text>
+<line class="grid" x1="70" x2="840" y1="130.0" y2="130.0" stroke-width="1"/>
+<text class="muted" x="62.0" y="134.0" font-size="11" text-anchor="end" font-weight="400" >0.8</text>
+<line class="grid" x1="70" x2="840" y1="96.0" y2="96.0" stroke-width="1"/>
+<text class="muted" x="62.0" y="100.0" font-size="11" text-anchor="end" font-weight="400" >1.0</text>
+<text class="ink2" x="18.0" y="198.0" font-size="12" text-anchor="middle" font-weight="400" transform="rotate(-90 18 198.0)">Cohen's κ</text>
+<path class="s2" d="M100.0,266.0 V213.9 Q100.0,209.9 104.0,209.9 H126.0 Q130.0,209.9 130.0,213.9 V266.0 Z"/>
+<path class="s1" d="M132.0,266.0 V224.1 Q132.0,220.1 136.0,220.1 H158.0 Q162.0,220.1 162.0,224.1 V266.0 Z"/>
+<path class="s3" d="M164.0,266.0 V247.9 Q164.0,243.9 168.0,243.9 H190.0 Q194.0,243.9 194.0,247.9 V266.0 Z"/>
+<text class="ink2" x="147.0" y="320.0" font-size="12" text-anchor="middle" font-weight="400" >A1 query type</text>
+<path class="s2" d="M254.0,266.0 V267.1 Q254.0,271.1 258.0,271.1 H280.0 Q284.0,271.1 284.0,267.1 V266.0 Z"/>
+<path class="s1" d="M286.0,266.0 V266.0 Q286.0,266.0 286.0,266.0 H316.0 Q316.0,266.0 316.0,266.0 V266.0 Z"/>
+<path class="s3" d="M318.0,266.0 V266.0 Q318.0,266.0 318.0,266.0 H348.0 Q348.0,266.0 348.0,266.0 V266.0 Z"/>
+<text class="ink2" x="301.0" y="320.0" font-size="12" text-anchor="middle" font-weight="400" >A2 priors resolve</text>
+<path class="s2" d="M408.0,266.0 V242.8 Q408.0,238.8 412.0,238.8 H434.0 Q438.0,238.8 438.0,242.8 V266.0 Z"/>
+<path class="s1" d="M440.0,266.0 V247.9 Q440.0,243.9 444.0,243.9 H466.0 Q470.0,243.9 470.0,247.9 V266.0 Z"/>
+<path class="s3" d="M472.0,266.0 V266.0 Q472.0,264.3 473.7,264.3 H500.3 Q502.0,264.3 502.0,266.0 V266.0 Z"/>
+<text class="ink2" x="455.0" y="320.0" font-size="12" text-anchor="middle" font-weight="400" >B1 right action</text>
+<path class="s2" d="M562.0,266.0 V236.0 Q562.0,232.0 566.0,232.0 H588.0 Q592.0,232.0 592.0,236.0 V266.0 Z"/>
+<path class="s1" d="M594.0,266.0 V241.1 Q594.0,237.1 598.0,237.1 H620.0 Q624.0,237.1 624.0,241.1 V266.0 Z"/>
+<path class="s3" d="M626.0,266.0 V264.9 Q626.0,260.9 630.0,260.9 H652.0 Q656.0,260.9 656.0,264.9 V266.0 Z"/>
+<text class="ink2" x="609.0" y="320.0" font-size="12" text-anchor="middle" font-weight="400" >C1a clarification aim</text>
+<path class="s2" d="M716.0,266.0 V176.5 Q716.0,172.5 720.0,172.5 H742.0 Q746.0,172.5 746.0,176.5 V266.0 Z"/>
+<path class="s1" d="M748.0,266.0 V125.5 Q748.0,121.5 752.0,121.5 H774.0 Q778.0,121.5 778.0,125.5 V266.0 Z"/>
+<path class="s3" d="M780.0,266.0 V178.2 Q780.0,174.2 784.0,174.2 H806.0 Q810.0,174.2 810.0,178.2 V266.0 Z"/>
+<text class="ink2" x="763.0" y="320.0" font-size="12" text-anchor="middle" font-weight="400" >C3 no answer leak</text>
+</svg>

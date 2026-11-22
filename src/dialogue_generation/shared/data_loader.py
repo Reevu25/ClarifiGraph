@@ -66,8 +66,25 @@ def filter_graphs_by_story_ids(
     return {story_id: graphs[story_id] for story_id in requested_ids}
 
 
+# The CoQA train file is ~50 MB and every pipeline step needs a story's text, so it
+# is parsed once per process and kept here, keyed by resolved path. Only the fields
+# callers read are kept (questions/answers are dropped), so the cache stays small.
+_COQA_KEPT_FIELDS = ("id", "source", "filename", "name", "story")
+_COQA_CACHE: Dict[str, List[StoryRecord]] = {}
+
+
 def load_coqa_entries(coqa_path: Path = DEFAULT_COQA_PATH) -> List[StoryRecord]:
-    data = load_json(coqa_path)
+    """Return CoQA entries as ``{id, source, filename, name, story}`` dicts, in file order.
+
+    Cached per process: the file is read only on the first call for a given path.
+    Treat the returned list and its dicts as read-only — they are shared.
+    """
+    cache_key = str(Path(coqa_path).resolve())
+    cached = _COQA_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+
+    data = load_json(Path(coqa_path))
     if not isinstance(data, dict) or "data" not in data:
         raise ValueError("CoQA file must contain a top-level 'data' array.")
 
@@ -75,7 +92,12 @@ def load_coqa_entries(coqa_path: Path = DEFAULT_COQA_PATH) -> List[StoryRecord]:
     if not isinstance(entries, list):
         raise ValueError("CoQA 'data' field must be a list.")
 
-    return entries
+    trimmed = [
+        {k: e[k] for k in _COQA_KEPT_FIELDS if k in e} if isinstance(e, dict) else e
+        for e in entries
+    ]
+    _COQA_CACHE[cache_key] = trimmed
+    return trimmed
 
 
 def story_id_to_index(story_id: str, one_based: bool = False) -> int:
