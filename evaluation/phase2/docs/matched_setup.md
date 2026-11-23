@@ -17,8 +17,6 @@ Exp 16–20 were built from scratch. The earlier builders all depended on `conve
 prior-turn jitter and hard-negative replies are full-context devices that were not to be carried
 into this line of work.
 
-> **TODO:** record why `convert_data.py` (and with it the jitter recipe of Exp 8–15) was set aside.
-
 ## Decisions
 
 | # | Decision | Choice and reason |

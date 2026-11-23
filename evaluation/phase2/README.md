@@ -54,7 +54,7 @@ its Kaggle dataset.
 One line per step — `input ──[ what runs ]──► output`. All outputs land in `outputs/phase2/`.
 
 ```
-1. coqa_abg_test.json                           ──[ hand marking of the 107 test stories with an ambiguous turn ]──►  code/build_data/test_ids.txt   (82 ": no" = pool A)
+1. coqa_abg_test.json                           ──[ LLM marking of the 107 test stories with an ambiguous turn ]───►  code/build_data/test_ids.txt   (82 ": no" = pool A)
 2. coqa_abg_test.json + test_ids.txt            ──[ build_qonly_test.py / build_fullctx_test.py ]─────────────────►  pool A test sets: 522 / 645 turns   (Exp 17 / 18)
 3. coqa_abg_test.json                           ──[ build_qonly_test_all.py / build_fullctx_test_all.py ]─────────►  all-stories test sets: 2095 / 2674 turns   (Exp 19 / 20)
 4. coqa_abg_train.json + kept_ids.txt
@@ -62,8 +62,7 @@ One line per step — `input ──[ what runs ]──► output`. All outputs l
 5. pools + one test set                         ──[ Kaggle notebook in code/notebooks/ ]──────────────────────────►  trained ModernBERTs + results   (written up in docs/experiment_ledger.md)
 ```
 
-> **TODO:** record who marked `test_ids.txt` and how (step 1). No record of it was found in the
-> repo or on the `Evaluation` branch.
+`test_ids.txt` (step 1) was marked by Claude Opus 5.5 and then checked by the author.
 
 ## Rebuilding the data
 

@@ -146,11 +146,24 @@ Each step has a safe fallback, so one bad LLM reply doesn't lose the story:
 
 ## Model choice
 
-The default model is `qwen/qwen3.7-max`.
+The default model is `qwen/qwen3.7-max`. We chose it by building the knowledge graphs of the same
+10 Abg-CoQA training stories with five LLMs. Stage 2 was then run on each graph with the same
+model (DeepSeek V4 Flash), so only the Stage 1 model changed. The author labelled every final
+dialogue as ambiguous (positive) or not ambiguous (negative):
 
-> **TODO:** explain why. Outline: graphs were built with several LLMs and compared on the
-> downstream task — how many good-quality facts each graph kept for dialogue generation. Add the
-> models compared, the measure used and the results.
+| Stage 1 model | Positive | Negative | Share positive |
+|---|---|---|---|
+| Qwen 3.7 Max | 28 | 0 | 100% |
+| Claude Opus 4.7 | 18 | 2 | 90% |
+| Kimi K2.6 | 16 | 5 | 76% |
+| Owl Alpha | 18 | 6 | 75% |
+| DeepSeek V4 Pro | 9 | 7 | 56% |
+
+Owl Alpha was a stealth model: offered on OpenRouter before release, with its maker not
+disclosed.
+
+Qwen 3.7 Max gave the most positive dialogues and no negative ones. This is a small check: 10
+stories, labelled by one person.
 
 ## Known limits
 

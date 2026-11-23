@@ -10,11 +10,12 @@ and how its steps work: `kg_extraction.md` and `dialogue_generation.md` in this 
 | Python packages | both stages | `pip install -r requirements.txt` |
 | A Neo4j database that holds nothing else — Stage 1 empties it before every story | Stage 1 | `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` in `.env` |
 | An OpenRouter key | Stage 1 (and Stage 2 when no Gemini or GROQ key is set) | `OPENROUTER_API_KEY` in `.env` |
-| A Gemini and/or GROQ key | Stage 2 | `GEMINI_API_KEY`, `GROQ_API_KEY` in `.env` |
+| A Gemini and/or GROQ key | Stage 2 (optional: without them Stage 2 uses OpenRouter) | `GEMINI_API_KEY`, `GROQ_API_KEY` in `.env` |
 | `coqa-train-v1.0.json` | Stage 2 (story text) | download into `data/external/` (`data/external/README.md`) |
 | A stories file | Stage 1 | build it from `coqa_abg_train.json`, or start with `data/example_stories.json` (below, "Input") |
 
-Copy `.env.example` to `.env` at the repo root to start.
+Copy `.env.example` to `.env` at the repo root to start. Delete the lines for keys you don't
+have: a placeholder value counts as a key.
 
 ## Notes — read before running
 
@@ -118,6 +119,8 @@ before every story** — use one that holds nothing else. Every option and each 
 
 The LLM backend is chosen from the keys found in `.env`: Gemini (falling back to GROQ on a failed
 request) if either key is set, otherwise OpenRouter; `--openrouter-provider` forces OpenRouter.
+With `--openrouter-api-key` or `--model openrouter/…`, GROQ is never used: Gemini if a Gemini key
+is found, otherwise OpenRouter.
 Every option (backends and models, K, skipping steps, …) and each step in detail:
 `dialogue_generation.md`.
 
