@@ -8,10 +8,10 @@ Workflow (append-in-place; we maintain ONE growing file per annotator, and repea
      (Stops you stacking a new batch on an un-annotated one, and stops accidental double-runs.)
   2. Exclude every id already present in the two files (any count).
   3. From the remaining stories (kept in source order), shuffle with SEED and take 2*N_PER.
-  4. Split: first N_PER -> Subham, next N_PER -> Reevu.
+  4. Split: first N_PER -> S, next N_PER -> R.
   5. APPEND the plain story_ids (one per line, no marker yet) BELOW the existing lines in the SAME
-     files -- Subham -> subham_marks.txt, Reevu -> reevu_marks.txt
-     (the *correct* reevu file: more 'yes' than story_ids_batch_reevu_annotated.txt).
+     files -- S -> S_marks.txt, R -> R_marks.txt
+     (the *correct* R file: more 'yes' than story_ids_batch_R_annotated.txt).
 
 The annotator then appends ' : yes' (temporal ambiguity) / ' : no' (not) to each new line; only
 NON-temporal (' : no') stories are later combined and fed to the KG pipeline.
@@ -28,8 +28,8 @@ SEED = 42
 N_PER = 100                       # per annotator -> 2*N_PER selected this batch
 
 ROOT = Path(__file__).resolve().parent
-SUBHAM = ROOT / "subham_marks.txt"
-REEVU = ROOT / "reevu_marks.txt"          # the correct reevu file (more 'yes')
+S_FILE = ROOT / "S_marks.txt"
+R_FILE = ROOT / "R_marks.txt"          # the correct R file (more 'yes')
 SOURCE = ROOT.parent / "dataset-builder" / "coqa_abg_ambiguous_stories.json"
 
 
@@ -65,7 +65,7 @@ def append_ids(path, ids):
 
 def main():
     src = load_source_ids()
-    sub_lines, rv_lines = read_lines(SUBHAM), read_lines(REEVU)
+    sub_lines, rv_lines = read_lines(S_FILE), read_lines(R_FILE)
 
     unmarked = [ln for ln in sub_lines + rv_lines if not is_marked(ln)]
     if unmarked:
@@ -82,19 +82,19 @@ def main():
     random.seed(SEED)
     random.shuffle(order)
     picked = order[:2 * N_PER]
-    subham_next, reevu_next = picked[:N_PER], picked[N_PER:2 * N_PER]
+    s_next, r_next = picked[:N_PER], picked[N_PER:2 * N_PER]
 
     assert len(set(picked)) == 2 * N_PER, "duplicate ids picked"
     assert not (set(picked) & excluded), "picked ids overlap already-annotated"
 
-    append_ids(SUBHAM, subham_next)
-    append_ids(REEVU, reevu_next)
+    append_ids(S_FILE, s_next)
+    append_ids(R_FILE, r_next)
 
     print(f"source={len(src)}  already-annotated={len(excluded)}  remaining pool={len(remaining)}")
-    print(f"seed={SEED}: appended {N_PER} -> {SUBHAM.name} (now {len(sub_lines)+N_PER} lines) and "
-          f"{N_PER} -> {REEVU.name} (now {len(rv_lines)+N_PER} lines)")
-    print("subham next first 3:", subham_next[:3])
-    print("reevu  next first 3:", reevu_next[:3])
+    print(f"seed={SEED}: appended {N_PER} -> {S_FILE.name} (now {len(sub_lines)+N_PER} lines) and "
+          f"{N_PER} -> {R_FILE.name} (now {len(rv_lines)+N_PER} lines)")
+    print("S next first 3:", s_next[:3])
+    print("R  next first 3:", r_next[:3])
 
 
 if __name__ == "__main__":

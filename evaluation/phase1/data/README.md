@@ -9,6 +9,6 @@ Inputs to Phase 1.
 | `task_setup/label_config.xml` | The Label Studio labelling interface. |
 | `task_setup/rubric.docx` | The rubric: every criterion, its values, worked examples. |
 | `task_setup/rubric_examples.docx` | The rubric's worked examples in full. |
-| `human_annotation/reevu-labels.json` | Reevu's labels, Label Studio export. |
-| `human_annotation/subham-labels.json` | Subham's labels, Label Studio export. |
+| `human_annotation/R-labels.json` | R's labels, Label Studio export. |
+| `human_annotation/S-labels.json` | S's labels, Label Studio export. |
 | `balanced_recheck/tasks_balanced.json` | The 100-sample balanced set, with gold labels kept outside what the judge sees. |

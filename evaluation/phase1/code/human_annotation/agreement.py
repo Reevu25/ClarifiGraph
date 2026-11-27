@@ -32,9 +32,9 @@ def kappa(pairs):
     return po,(po-pe)/(1-pe)
 
 def main():
-    fa=sys.argv[1] if len(sys.argv)>1 else os.path.join(PHASE,'data','human_annotation','reevu-labels.json')
-    fb=sys.argv[2] if len(sys.argv)>2 else os.path.join(PHASE,'data','human_annotation','subham-labels.json')
-    out=sys.argv[3] if len(sys.argv)>3 else os.path.join(PHASE,'results','human_annotation','agreement_reevu_vs_subham.csv')
+    fa=sys.argv[1] if len(sys.argv)>1 else os.path.join(PHASE,'data','human_annotation','R-labels.json')
+    fb=sys.argv[2] if len(sys.argv)>2 else os.path.join(PHASE,'data','human_annotation','S-labels.json')
+    out=sys.argv[3] if len(sys.argv)>3 else os.path.join(PHASE,'results','human_annotation','agreement_R_vs_S.csv')
     A=flatten(fa); B=flatten(fb)
     common=[s for s in A if s in B]
     print(f"common samples: {len(common)}\n")

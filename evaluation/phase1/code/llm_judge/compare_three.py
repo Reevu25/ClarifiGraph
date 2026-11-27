@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Three-way side-by-side viewer: subham | reevu | LLM-judge, joined on sample_id.
+"""Three-way side-by-side viewer: S | R | LLM-judge, joined on sample_id.
 Shows the judged criteria (a1, a2, b1, c1a, c3), highlights any cell that differs
 from the others, and renders the judge's per-criterion rationale + notes. Dialogue
 (story/priors/query/clarification/branches) is sourced from tasks.json.
 
 Usage:
-  python compare_three.py [judge.json subham.json reevu.json tasks.json out.html]
+  python compare_three.py [judge.json S.json R.json tasks.json out.html]
 Defaults (relative to this file): results/llm_judge/judge-labels.json,
-data/human_annotation/{subham,reevu}-labels.json, data/task_setup/tasks.json
+data/human_annotation/{S,R}-labels.json, data/task_setup/tasks.json
 -> results/llm_judge/comparison_three.html
 """
 import json, sys, os, html
@@ -57,8 +57,8 @@ def kappa(pairs):
 
 def main():
     fj = sys.argv[1] if len(sys.argv) > 1 else os.path.join(PHASE, "results", "llm_judge", "judge-labels.json")
-    fs = sys.argv[2] if len(sys.argv) > 2 else os.path.join(PHASE, "data", "human_annotation", "subham-labels.json")
-    fr = sys.argv[3] if len(sys.argv) > 3 else os.path.join(PHASE, "data", "human_annotation", "reevu-labels.json")
+    fs = sys.argv[2] if len(sys.argv) > 2 else os.path.join(PHASE, "data", "human_annotation", "S-labels.json")
+    fr = sys.argv[3] if len(sys.argv) > 3 else os.path.join(PHASE, "data", "human_annotation", "R-labels.json")
     ft = sys.argv[4] if len(sys.argv) > 4 else os.path.join(PHASE, "data", "task_setup", "tasks.json")
     out = sys.argv[5] if len(sys.argv) > 5 else os.path.join(PHASE, "results", "llm_judge", "comparison_three.html")
 
@@ -78,9 +78,9 @@ def main():
             row[c] = (f"{po*100:.0f}%" if po is not None else "—",
                       f"{k:.2f}" if isinstance(k, float) else "—")
         return row
-    pairs_named = [("subham vs reevu", pstat(S, R)),
-                   ("judge vs subham", pstat(J, S)),
-                   ("judge vs reevu", pstat(J, R))]
+    pairs_named = [("S vs R", pstat(S, R)),
+                   ("judge vs S", pstat(J, S)),
+                   ("judge vs R", pstat(J, R))]
     head = "".join(f"<th>{c}</th>" for c in CRIT)
     stat_rows = ""
     for name, row in pairs_named:
@@ -124,7 +124,7 @@ def main():
               <span class='sid'>{esc(sid)}</span>
               <span class='badge'>{card_dis} diff</span></div>
               <div class='q'>{esc(data.get('query',''))}</div>
-              <table><thead><tr><th>criterion</th><th>subham</th><th>reevu</th>
+              <table><thead><tr><th>criterion</th><th>S</th><th>R</th>
                 <th>judge</th><th>judge rationale</th></tr></thead>
               <tbody>{''.join(crit_rows)}</tbody></table>
               <div class='notes'><b>judge notes:</b> {note}</div>{dlg}</div>""")
@@ -150,7 +150,7 @@ tr.dis td.c{{background:#fbdcdc}} td.diff{{background:#fde8e8;font-weight:700}}
 details{{margin-top:8px}} summary{{cursor:pointer;color:#2E5AAC;font-size:13px}}
 .dlg{{white-space:pre-wrap;font-size:13px;background:#fafbfd;border:1px solid #eee;border-radius:6px;padding:8px;margin-top:6px}}
 </style>
-<h1>Three-way comparison &mdash; subham vs reevu vs LLM judge (Claude Opus 4.8)</h1>
+<h1>Three-way comparison &mdash; S vs R vs LLM judge (Claude Opus 4.8)</h1>
 <div class='sum'>Common samples: <b>{len(common)}</b> &nbsp;|&nbsp; criteria: {', '.join(CRIT)}
  &nbsp;|&nbsp; total three-way disagreements: <b>{total_dis}</b>
 <h2>Pairwise agreement (raw % + Cohen's κ)</h2>
@@ -158,7 +158,7 @@ details{{margin-top:8px}} summary{{cursor:pointer;color:#2E5AAC;font-size:13px}}
 <div class='legend'>A cell is shaded red when that annotator differs from the other two on that criterion.
 The <b>judge rationale</b> column and <b>judge notes</b> are the LLM judge's own reasoning
 (blind draft &rarr; critique &rarr; debiased final per protocol.md). Human&ndash;human κ is the
-ceiling: read judge alignment relative to the subham-vs-reevu row, not to 1.0.</div>
+ceiling: read judge alignment relative to the S-vs-R row, not to 1.0.</div>
 <label><input type=checkbox onclick="document.body.classList.toggle('hideagree',this.checked)">
  show only samples with disagreements</label></div>
 <style>body.hideagree .card[data-dis='0']{{display:none}}</style>

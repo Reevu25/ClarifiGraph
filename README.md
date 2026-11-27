@@ -1,5 +1,3 @@
-<!-- TODO before release: replace every "TODO" below (authors, paper link, dataset link, BibTeX). -->
-
 <div align="center">
 
 <picture>
@@ -11,8 +9,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](requirements.txt)
-<!-- TODO: point this at the Hugging Face dataset page once it is published -->
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-dataset-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-dataset-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/datasets/Gabbar365/ClarifiGraph)
 [![Docs](https://img.shields.io/badge/docs-pipeline%20overview-informational.svg)](docs/overview.md)
 
 </div>
@@ -390,7 +387,7 @@ A paper is in preparation. Until then, please cite the repository:
 ```bibtex
 @misc{clarifigraph2026,
   title        = {ClarifiGraph: Scalable Synthesis of Multi-Turn Clarification Dialogues from Story Knowledge Graphs},
-  author       = {TODO},
+  author       = {Subham Anand and Reevu Maity},
   year         = {2026},
   howpublished = {\url{https://github.com/Reevu25/ClarifiGraph}}
 }

@@ -167,7 +167,7 @@ When in doubt, the cheat-sheet table in `rubric.docx` is the fastest answer.
 
 ## 7. After labelling
 
-From `evaluation/phase1/`, compare two annotators' exports (default: reevu vs subham):
+From `evaluation/phase1/`, compare two annotators' exports (default: R vs S):
 
 ```
 python code/human_annotation/agreement.py [labels_A.json labels_B.json out.csv]   # raw agreement + Cohen's κ per criterion

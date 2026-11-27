@@ -11,9 +11,9 @@ One line per step — `input ──[ what runs ]──► output`:
 
 ```
 1. external/coqa_abg_train.json        ──[ dataset-builder/build_ambiguous_stories.py ]──►  dataset-builder/coqa_abg_ambiguous_stories.json   (628 unique stories)
-2. coqa_abg_ambiguous_stories.json     ──[ non-temporal_curation/select_next_batch.py ]──►  100 new, unmarked ids appended to each of reevu_marks.txt, subham_marks.txt
-3. reevu_marks.txt, subham_marks.txt   ──[ each annotator, by hand ]──────────────────────►  every new id marked  ": yes" (temporal ambiguity)  or  ": no"
-4. reevu_marks.txt, subham_marks.txt   ──[ non-temporal_curation/combine_batch.py ]──────►  this batch's ": no" ids: kept_ids_batch<N>.txt, also appended to kept_ids.txt (474 ids)
+2. coqa_abg_ambiguous_stories.json     ──[ non-temporal_curation/select_next_batch.py ]──►  100 new, unmarked ids appended to each of R_marks.txt, S_marks.txt
+3. R_marks.txt, S_marks.txt   ──[ each annotator, by hand ]──────────────────────►  every new id marked  ": yes" (temporal ambiguity)  or  ": no"
+4. R_marks.txt, S_marks.txt   ──[ non-temporal_curation/combine_batch.py ]──────►  this batch's ": no" ids: kept_ids_batch<N>.txt, also appended to kept_ids.txt (474 ids)
 5. kept_ids.txt                        ──[ src/run_pipeline.py --stage1-args "--ids-file …" ]──►  the stories the pipeline runs on
 ```
 

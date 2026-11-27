@@ -168,10 +168,24 @@ assistant:  Which name are you curious about – "Ann Arbor" or the Ojibwa name 
 
 ## The final dataset
 
-The dataset generated with this pipeline is available on Hugging Face:
+The dataset generated with this pipeline is on Hugging Face:
+[huggingface.co/datasets/Gabbar365/ClarifiGraph](https://huggingface.co/datasets/Gabbar365/ClarifiGraph).
 
-> **TODO:** add the Hugging Face dataset link, and what it contains (number of stories and
-> dialogues, the model used, the license).
+- **Stories:** the first 400 ids of `data/dataset-prep/non-temporal_curation/kept_ids.txt`.
+- **Models:** Stage 1 `qwen/qwen3.7-max`; Stage 2 DeepSeek V4 Pro (through OpenRouter, routed to
+  the DeepSeek provider), with `--prior-turns 2`.
+- **Contents:** the graphs of all 400 stories (`kg/coqa_abg_kg.json`) and every Stage 2 output
+  folder. The final dataset (`collapsed_datasets/`) has 849 records over 314 stories, with 2,062
+  branches.
+- **License:** each story and the files made from it follow the license of the story's CoQA
+  source. See the dataset's `LICENSE.md`.
+
+Its folders have the same names as a pipeline run's `outputs/` folders. To use it in place of your
+own run (the Phase 2 data builders need this), download it into `outputs/` at the repo root:
+
+```bash
+hf download Gabbar365/ClarifiGraph --repo-type dataset --local-dir outputs
+```
 
 A run of the pipeline writes the same format to
 `outputs/collapsed_datasets/collapsed_dataset_<story_id>.json` — a list of records, one per

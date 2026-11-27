@@ -5,7 +5,7 @@ Every number is read from files already in the repo, never typed in by hand:
 
   phase2_detection.svg  <- evaluation/phase2/docs/experiment_ledger.md  (Exp 19 and Exp 20 tables)
   phase1_agreement.svg  <- evaluation/phase1/results/*/agreement_*.csv
-  phase1_quality.svg    <- evaluation/phase1/data/human_annotation/{reevu,subham}-labels.json
+  phase1_quality.svg    <- evaluation/phase1/data/human_annotation/{R,S}-labels.json
 
 Run from anywhere:   python docs/assets/make_figures.py
 
@@ -214,9 +214,9 @@ def phase1_agreement_chart():
     crit = [("a1", "A1 query type"), ("a2", "A2 priors resolve"), ("b1", "B1 right action"),
             ("c1a", "C1a clarification aim"), ("c3", "C3 no answer leak")]
     series = [
-        ("Human vs human", "s2", read_kappa(P1 / "results/human_annotation/agreement_reevu_vs_subham.csv")),
-        ("Judge vs annotator S", "s1", read_kappa(P1 / "results/llm_judge/agreement_judge_vs_subham.csv")),
-        ("Judge vs annotator R", "s3", read_kappa(P1 / "results/llm_judge/agreement_judge_vs_reevu.csv")),
+        ("Human vs human", "s2", read_kappa(P1 / "results/human_annotation/agreement_R_vs_S.csv")),
+        ("Judge vs annotator S", "s1", read_kappa(P1 / "results/llm_judge/agreement_judge_vs_S.csv")),
+        ("Judge vs annotator R", "s3", read_kappa(P1 / "results/llm_judge/agreement_judge_vs_R.csv")),
     ]
     W, H = 860, 360
     left, right, top, bottom = 70, 840, 96, 300
@@ -277,8 +277,8 @@ def phase1_quality_chart():
             ("d3", "adequate", "Each final answer complete"),
             ("b1", "correct", "Clarifying was the right action"),
             ("c3", "yes", "Clarification leaks no answer")]
-    ann = [("Annotator R", "s2", label_counts(P1 / "data/human_annotation/reevu-labels.json")),
-           ("Annotator S", "s1", label_counts(P1 / "data/human_annotation/subham-labels.json"))]
+    ann = [("Annotator R", "s2", label_counts(P1 / "data/human_annotation/R-labels.json")),
+           ("Annotator S", "s1", label_counts(P1 / "data/human_annotation/S-labels.json"))]
     W, H = 860, 96 + len(rows) * 40 + 50
     lx, x0, x1, top = 24, 270, 820, 100
 

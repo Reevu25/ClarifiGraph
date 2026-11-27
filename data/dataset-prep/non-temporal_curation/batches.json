@@ -1,11 +1,11 @@
 {
   "annotator_order": [
-    "reevu",
-    "subham"
+    "R",
+    "S"
   ],
   "annotator_files": {
-    "reevu": "reevu_marks.txt",
-    "subham": "subham_marks.txt"
+    "R": "R_marks.txt",
+    "S": "S_marks.txt"
   },
   "main_merged": "kept_ids.txt",
   "per_annotator_sizes": [
@@ -18,5 +18,5 @@
     2,
     3
   ],
-  "note": "per_annotator_sizes[i] = new rows added per annotator in batch (i+1). combined_into_main = batches whose non-temporal stories are already appended to main_merged. Batch 1 (75/annotator) and batch 2 (100/annotator) are combined into main. Batch 3 (100/annotator) was temporality-judged by Claude on both blocks (the two-human-annotator split was replaced from batch 3 onward); the human pass verified only the yes marks and flipped 12 of 44 back to no. annotator_order is reevu-then-subham to match batch-1 existing main file (cosmetic only)."
+  "note": "per_annotator_sizes[i] = new rows added per annotator in batch (i+1). combined_into_main = batches whose non-temporal stories are already appended to main_merged. Batch 1 (75/annotator) and batch 2 (100/annotator) are combined into main. Batch 3 (100/annotator) was temporality-judged by Claude on both blocks (the two-human-annotator split was replaced from batch 3 onward); the human pass verified only the yes marks and flipped 12 of 44 back to no. annotator_order is R-then-S to match batch-1 existing main file (cosmetic only)."
 }

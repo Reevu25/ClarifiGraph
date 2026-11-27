@@ -39,7 +39,7 @@ def story_id(line):
 def main():
     cfg = json.loads(BATCHES.read_text(encoding="utf-8"))
     sizes = cfg["per_annotator_sizes"]                 # index i -> batch i+1
-    order = cfg["annotator_order"]                     # e.g. ["reevu", "subham"]
+    order = cfg["annotator_order"]                     # e.g. ["R", "S"]
     files = {who: ROOT / fn for who, fn in cfg["annotator_files"].items()}
     main_file = ROOT / cfg["main_merged"]
     done = set(cfg.get("combined_into_main", []))

@@ -11,8 +11,8 @@ Paths below are relative to `evaluation/phase1/`. Reproduce:
 
 ```
 python code/llm_judge/build_judge_labels.py        # -> results/llm_judge/judge-labels.json
-python code/human_annotation/agreement.py results/llm_judge/judge-labels.json data/human_annotation/subham-labels.json results/llm_judge/agreement_judge_vs_subham.csv
-python code/human_annotation/agreement.py results/llm_judge/judge-labels.json data/human_annotation/reevu-labels.json results/llm_judge/agreement_judge_vs_reevu.csv
+python code/human_annotation/agreement.py results/llm_judge/judge-labels.json data/human_annotation/S-labels.json results/llm_judge/agreement_judge_vs_S.csv
+python code/human_annotation/agreement.py results/llm_judge/judge-labels.json data/human_annotation/R-labels.json results/llm_judge/agreement_judge_vs_R.csv
 python code/llm_judge/compare_three.py              # -> results/llm_judge/comparison_three.html
 ```
 
@@ -22,11 +22,11 @@ re-judge.
 
 ## Agreement with the two annotators
 
-Raw agreement / Cohen's κ, n = 50. The **subham vs reevu** column is the human–human level, the
+Raw agreement / Cohen's κ, n = 50. The **S vs R** column is the human–human level, the
 ceiling a judge can be expected to reach (details:
 [`../human_annotation/Results.md`](../human_annotation/Results.md)).
 
-| Criterion | subham vs reevu (ceiling) | judge vs subham | judge vs reevu |
+| Criterion | S vs R (ceiling) | judge vs S | judge vs R |
 |---|---|---|---|
 | **A1** query type | 70% / 0.33 | 74% / **0.27** | 66% / 0.13 |
 | **A2** prior turns resolve it | 94% / −0.03 | 98% / 0.00 | 96% / 0.00 |
@@ -39,7 +39,7 @@ C3 48/50.
 
 **The judge's own labels:**
 
-| Criterion | Judge | reevu | subham |
+| Criterion | Judge | R | S |
 |---|---|---|---|
 | A1 | 42 ambiguous, 5 unambiguous, 3 vague | 35 / 6 / 9 | 37 / 11 / 2 |
 | A2 | 50 no | 48 no, 2 yes | 49 no, 1 yes |
@@ -48,13 +48,13 @@ C3 48/50.
 
 ## Reading the results
 
-- **C3 (answer leakage) is the strongest.** The judge matches subham at κ = 0.85, above the
-  human–human level, and reevu at 0.54, about equal to it. C3 is the most objective criterion (does
+- **C3 (answer leakage) is the strongest.** The judge matches S at κ = 0.85, above the
+  human–human level, and R at 0.54, about equal to it. C3 is the most objective criterion (does
   an option's text contain its branch's answer?), and the judge applies it consistently. It is the
   criterion to trust first if the judge is used at scale.
-- **A1 (query type) is within the human range.** κ = 0.27 against subham (human level 0.33) and
-  0.13 against reevu. The judge tracks subham more closely partly because their label mixes are
-  closer: reevu used "vague" 9 times, subham 2, the judge 3.
+- **A1 (query type) is within the human range.** κ = 0.27 against S (human level 0.33) and
+  0.13 against R. The judge tracks S more closely partly because their label mixes are
+  closer: R used "vague" 9 times, S 2, the judge 3.
 - **A2 carries no signal.** Nearly every label from everyone is "no", so agreement is high and κ
   is zero. It confirms that the prior turns rarely give the answer away; it does not test whether
   the judge could spot it when they do.

@@ -11,10 +11,10 @@ ambiguity — drop) or `<story_id> : no` (keep). How the files feed each other:
 | `kept_ids.txt` | **The main list**: all 474 kept (`: no`) ids from batches 1–3, in order, plain ids. Pass it to the pipeline as `--ids-file`. |
 | `kept_ids_batch2.txt` | Only batch 2's kept ids (175) — to run the pipeline on the new stories only. |
 | `kept_ids_batch3.txt` | Only batch 3's kept ids (168). |
-| `reevu_marks.txt` | Reevu's marks: 275 ids (32 yes, 243 no). |
-| `subham_marks.txt` | Subham's marks: 275 ids (44 yes, 231 no). |
+| `R_marks.txt` | R's marks: 275 ids (32 yes, 243 no). |
+| `S_marks.txt` | S's marks: 275 ids (44 yes, 231 no). |
 | `select_next_batch.py` | Picks the next batch: 100 story ids per annotator not yet seen, from `../dataset-builder/coqa_abg_ambiguous_stories.json` (seed 42), appended unmarked to the two marks files. Refuses to run while any existing line is unmarked. |
-| `combine_batch.py` | After marking: takes one batch's `: no` ids from both annotators (reevu, then subham), writes them to `kept_ids_batch<N>.txt` and appends them to `kept_ids.txt`. Refuses to combine a batch twice. |
+| `combine_batch.py` | After marking: takes one batch's `: no` ids from both annotators (R, then S), writes them to `kept_ids_batch<N>.txt` and appends them to `kept_ids.txt`. Refuses to combine a batch twice. |
 | `batches.json` | Batch bookkeeping: new rows per annotator per batch (75, 100, 100), which batches are combined (1–3), file names. |
 | `batch2_notes.md` | Notes written while preparing batch 2 (file names in it are the ones used then). |
 

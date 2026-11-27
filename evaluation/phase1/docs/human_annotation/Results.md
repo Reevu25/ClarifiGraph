@@ -9,19 +9,19 @@ how to regenerate them is in [`README.md`](README.md). Paths below are relative 
 
 - **50 dialogues** from the pipeline's final dataset, covering **23 stories** and **43 relations**
   ([`data/task_setup/tasks.json`](../../data/task_setup/tasks.json)). 41 of the 50 have prior turns.
-- **Two annotators**, reevu (R) and subham (S), each labelled all 50 independently in Label Studio,
+- **Two annotators**, R and S, each labelled all 50 independently in Label Studio,
   on the 13-criterion rubric v2. Criteria and their values:
   [labeller guide §6](../task_setup/README.md#6-quick-reference--criteria-and-the-key-gates);
   full definitions: [`rubric.docx`](../../data/task_setup/rubric.docx).
-- The raw exports are [`data/human_annotation/reevu-labels.json`](../../data/human_annotation/reevu-labels.json)
-  and [`subham-labels.json`](../../data/human_annotation/subham-labels.json). S wrote a free-text
+- The raw exports are [`data/human_annotation/R-labels.json`](../../data/human_annotation/R-labels.json)
+  and [`S-labels.json`](../../data/human_annotation/S-labels.json). S wrote a free-text
   note on 18 dialogues; R wrote none.
 
 ## The result files
 
 | File | What it holds |
 |---|---|
-| [`agreement_reevu_vs_subham.csv`](../../results/human_annotation/agreement_reevu_vs_subham.csv) | One row per criterion: `n` (dialogues both labelled), `raw_agreement` (share where both picked the same value), `cohens_kappa` (agreement corrected for chance; NA counts as a value), `note`. |
+| [`agreement_R_vs_S.csv`](../../results/human_annotation/agreement_R_vs_S.csv) | One row per criterion: `n` (dialogues both labelled), `raw_agreement` (share where both picked the same value), `cohens_kappa` (agreement corrected for chance; NA counts as a value), `note`. |
 | [`comparison_two.html`](../../results/human_annotation/comparison_two.html) | Open in a browser. A summary table, then one card per dialogue showing the query and both annotators' values side by side, with disagreements highlighted. |
 
 ## How good the dialogues are, per the annotators
@@ -57,7 +57,7 @@ over-clarified: that is nearly all of C1a's non-passing share and about half of 
 
 ## How far the annotators agree
 
-From `agreement_reevu_vs_subham.csv` (n = 50 for every criterion):
+From `agreement_R_vs_S.csv` (n = 50 for every criterion):
 
 | Criterion | Raw agreement | Cohen's κ |
 |---|---|---|
