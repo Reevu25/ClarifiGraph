@@ -14,8 +14,8 @@ and how its steps work: `kg_extraction.md` and `dialogue_generation.md` in this 
 | `coqa-train-v1.0.json` | Stage 2 (story text) | download into `data/external/` (`data/external/README.md`) |
 | A stories file | Stage 1 | build it from `coqa_abg_train.json`, or start with `data/example_stories.json` (below, "Input") |
 
-Copy `.env.example` to `.env` at the repo root to start. Delete the lines for keys you don't
-have: a placeholder value counts as a key.
+Copy `.env.example` to `.env` at the repo root to start. The Gemini and GROQ lines are commented
+out: uncomment only the keys you have, since a placeholder value counts as a key.
 
 ## Notes — read before running
 
@@ -27,6 +27,13 @@ have: a placeholder value counts as a key.
   `--stage2-args` unless you mean to override that.
 - **Stage 2 runs as a module from `src/`** (`python -m dialogue_generation.run_kg_pipeline_v2`),
   because it uses relative imports. The runner does this; it only matters if you run Stage 2 by hand.
+- **Running the two stages separately: point Stage 2 at Stage 1's file.** On its own, Stage 1
+  writes to `Abg-CoQA-<model>/` in the current folder, but Stage 2 reads
+  `outputs/kg/coqa_abg_kg.json` by default. So either run Stage 1 from the repo root with
+  `--output-dir outputs/kg`, or pass Stage 2 `--graph` with the path to Stage 1's
+  `coqa_abg_kg.json`. Stage 2 runs from `src/`, so a relative `--graph` is read from `src/`
+  (e.g. `--graph ../outputs/kg/coqa_abg_kg.json`); an absolute path avoids this. Stage 2 always
+  writes its own output to `outputs/` at the repo root.
 - **All output goes to `outputs/`** at the repo root (gitignored). The final dialogues are in
   `outputs/collapsed_datasets/`.
 
@@ -60,8 +67,9 @@ python src/run_pipeline.py --stage1-args "--ids-file data/dataset-prep/non-tempo
 python src/run_pipeline.py --skip-stage1        # graph already extracted
 python src/run_pipeline.py --skip-stage2        # extraction only
 
-# limit Stage 2 to some stories
-python src/run_pipeline.py --story-ids id1,id2
+# limit Stage 2 to some stories (Stage 1 still runs on the whole input; add
+# --skip-stage1 if the graph already exists, or limit Stage 1 with --ids-file)
+python src/run_pipeline.py --skip-stage1 --story-ids id1,id2
 
 # print both commands without running them
 python src/run_pipeline.py --dry-run --stage1-args "--limit 5"
@@ -82,8 +90,10 @@ Runner options:
 
 ## Input
 
-A stories file: `.json`, `.jsonl` or `.csv`. Each row needs an id (`id`, `story_id` or `_id`) and
-the story text (`story`, `text`, `passage` or `context`). See `data/example_stories.json`.
+A stories file: `.json`, `.jsonl` or `.csv`. Each row needs the story text (`story`, `text`,
+`passage` or `context`) and its CoQA story id (`id`, `story_id` or `_id`). A row without an id gets
+its row number instead, and Stage 2 then can't find that story in CoQA. See
+`data/example_stories.json`.
 
 - Default input: `data/dataset-prep/dataset-builder/coqa_abg_ambiguous_stories.json` — the 628
   Abg-CoQA training stories that contain an ambiguous turn. Build it with
@@ -111,7 +121,7 @@ before every story** — use one that holds nothing else. Every option and each 
 | Step | What it does | Output under `outputs/` |
 |---|---|---|
 | 0 | Takes story text from CoQA (`data/external/coqa-train-v1.0.json`) | `stories/` |
-| 1 | No LLM. Finds relations that several different entities share in the graph — each is a candidate ambiguity — and builds a disambiguation tree for it | `algo_ambiguity_tree/` |
+| 1 | No LLM. Finds relations that several different entities share in the graph — each is a candidate ambiguity — and builds a clarification tree for it | `algo_ambiguity_tree/` |
 | 2a | Writes K unambiguous turns that come before the ambiguous one (default K = 2) | stored with Step 2 |
 | 2b | LLM writes the clarification dialogue for each tree branch | `conversational_ambiguity_trees/`, `conversational_datasets/`, `tree_visualizations/` |
 | 3 | LLM rewrites the turns to sound natural, keeping the tree structure | `postprocessed_*` |

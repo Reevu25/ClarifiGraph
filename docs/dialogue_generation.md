@@ -82,7 +82,8 @@ model list.
 2. Otherwise, all of these, in this order, duplicates removed:
    `<NAME>_API_KEYS` (a list, which may be a multi-line `{ … }` block in `.env`), then
    `<NAME>_API_KEY_1`, `<NAME>_API_KEY_2`, …
-3. Only if step 2 found nothing: `<NAME>_API_KEY`.
+3. Only if step 2 found nothing: `<NAME>_API_KEY`. Exception: for OpenRouter, an
+   `OPENROUTER_API_KEY` line in a `.env` file is read in step 2, together with the lists.
 
 `.env` files are read from `--dotenv-path` if given; otherwise from the current folder, then the
 repo root, then `src/dialogue_generation/`. A value already set in the environment is not

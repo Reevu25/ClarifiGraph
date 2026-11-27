@@ -1,9 +1,10 @@
 # data/dataset-prep/
 
 How the stories we ran the pipeline on were made and chosen. First, one file of every Abg-CoQA
-training story that has an ambiguous turn. Then humans drop the stories whose ambiguity is about
-time ("before or after event E"): a static knowledge graph can't model that, so the pipeline
-can't produce those clarifications.
+training story that has an ambiguous turn. Then the stories whose ambiguity is about time
+("before or after event E") are dropped: a static knowledge graph can't model that, so the
+pipeline can't produce those clarifications. The two annotators marked batches 1–2 by hand;
+batch 3 was marked by an LLM and checked by an annotator (`non-temporal_curation/README.md`).
 
 ## What produces what
 
@@ -17,8 +18,9 @@ One line per step — `input ──[ what runs ]──► output`:
 5. kept_ids.txt                        ──[ src/run_pipeline.py --stage1-args "--ids-file …" ]──►  the stories the pipeline runs on
 ```
 
-Steps 2–4 repeat once per batch (3 batches so far). The Abg-CoQA **test** stories were marked the
-same way for evaluation; that file and its flow are in `evaluation/phase2/code/build_data/`.
+Steps 2–4 repeat once per batch (3 batches so far). The Abg-CoQA **test** stories were marked for
+evaluation by an LLM (Claude Opus 5.5) and checked by the authors; that file (`test_ids.txt`) and
+its flow are in `evaluation/phase2/code/build_data/`.
 
 | File / folder | What it is |
 |---|---|

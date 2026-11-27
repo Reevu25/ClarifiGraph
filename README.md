@@ -18,7 +18,7 @@
 
 A good assistant knows when **not** to answer. Ask *"What job did one of the co-creators have?"*
 about a story with three co-creators, and the right reply is a question: *"Which one: Fred
-Barton, Hubert Schlafly or Irving Kahn?"* Training and testing that behaviour needs dialogues
+Barton, Hubert Joseph Schlafly or Irving Kahn?"* Training and testing that behaviour needs dialogues
 that contain such clarifications, and the human-annotated ones are scarce.
 
 **ClarifiGraph generates them automatically.** It turns each story into a **knowledge graph**
@@ -93,7 +93,7 @@ it has to ask more than once.*
 [`docs/kg_extraction.md`](docs/kg_extraction.md)). One LLM, via OpenRouter, rewrites pronouns to
 the entities they refer to, extracts (subject, relation, object) triples into Neo4j, and merges
 duplicate entities ("Cathy" / "Cathy Smith") and synonym relations (`WORKS_AS` / `EMPLOYED_AS`).
-The merging matters because Step 1 finds ambiguity by exact relation names:
+The merging matters because Stage 2's Step 1 finds ambiguity by exact relation names:
 
 - **An unmerged synonym hides a real ambiguity.** With Cathy `WORKS_AS` teacher and Mary
   `EMPLOYED_AS` nurse, each relation has a single entity, so "What does she do for a living?" is
@@ -170,7 +170,9 @@ Assistant:  Which co-worker are you asking about: Fred Barton, Hubert Joseph Sch
 
 Every run writes, per story, a tree (the structure), a flat dataset (one record per relation, the
 training format) and an ASCII drawing of the tree. The final dataset is in
-`outputs/collapsed_datasets/`.
+`outputs/collapsed_datasets/` ([format](docs/overview.md#the-final-dataset)). The dataset we
+generated from 400 curated stories (Stage 1 with Qwen 3.7 Max, Stage 2 with DeepSeek V4 Pro) is on
+[Hugging Face](https://huggingface.co/datasets/Gabbar365/ClarifiGraph).
 
 ## Evaluation and results
 
@@ -218,8 +220,8 @@ Criterion codes (A1, A2, B1, C1a, C3) and their allowed values are defined in th
 full definitions with worked examples are in
 [`rubric.docx`](evaluation/phase1/data/task_setup/rubric.docx).
 
-The judge's agreement sits at or near the human–human level on every criterion, and above it for
-answer leakage, the most objective one. Human–human agreement is itself modest on the
+The judge's agreement with S is close to the human–human level on every criterion, and above it
+for answer leakage, the most objective one. With R it is lower on B1 and C1a. Human–human agreement is itself modest on the
 judgement-heavy criteria (A1, B1, C1a), so these criteria are hard to label consistently, for
 people as well as for the judge. A2 is near zero for everyone only because almost every label is
 "no". On a separate balanced set of 50 ambiguous and 50 unambiguous dialogues, the judge
@@ -248,9 +250,10 @@ dialogue as input). Details: [`evaluation/phase2`](evaluation/phase2) and the fu
 | 312 | **0.082 ± 0.005** | 0.056 ± 0.008 | 0.045 ± 0.012 | 0.060 ± 0.007 |
 | *constant guess* | *0.048* | *0.048* | *0.039* | *0.039* |
 
-PR-AUC, mean ± std over 5 seeds (Exp 19 and Exp 20 in the ledger).
+PR-AUC, mean ± std over 5 seeds (Exp 19 and Exp 20 in the ledger). *Training stories* are the
+stories used out of the first 100, 150, … 400 curated ones; the ledger calls these scales 100–400.
 
-**Reading it, honestly:**
+**Reading it:**
 
 - **Question only** (the model sees the story and the question): synthetic training beats real
   training at **all 7 sizes**, significantly at 312 stories (paired test across seeds,
@@ -266,7 +269,7 @@ PR-AUC, mean ± std over 5 seeds (Exp 19 and Exp 20 in the ledger).
   training *examples* (Exp 15, an earlier test set), real data ranks better; part of the synthetic
   advantage comes from each synthetic dialogue yielding more examples.
 
-The claim we make: **matched story for story, generated data is at least competitive with
+In short: **matched story for story, generated data is at least competitive with
 human-annotated data for training an ambiguity detector, and it costs no annotation.** Making the
 full-dialogue setting work is open; varying *K* per dialogue is the first thing to try.
 
@@ -331,8 +334,8 @@ cp .env.example .env        # then fill it in, see below
   `NEO4J_PASSWORD`; a free [Neo4j Aura](https://neo4j.com/cloud/aura/) instance works).
   ⚠️ Stage 1 **empties the database before every story**, so use one that holds nothing else.
 - **Stage 2** uses Gemini (falling back to GROQ) if either key is set, and OpenRouter otherwise.
-  Keep only the keys you have and delete the other placeholder lines, because a placeholder
-  counts as a key. Details: [choosing the LLM](docs/dialogue_generation.md#choosing-the-llm).
+  Their lines in `.env.example` are commented out: uncomment only the keys you have, because a
+  placeholder counts as a key. Details: [choosing the LLM](docs/dialogue_generation.md#choosing-the-llm).
 
 **Datasets.** Download CoQA and Abg-CoQA into `data/external/` (links and file names in
 [`data/external/README.md`](data/external/README.md)). Stage 2 reads story text from
@@ -345,17 +348,20 @@ python data/dataset-prep/dataset-builder/build_ambiguous_stories.py
 
 ## Running the pipeline
 
-Start with the three example stories:
+Run every command from the repo root. Stage 1's default model (`qwen/qwen3.7-max`) is a paid
+OpenRouter model, and Stage 1 needs the Neo4j database from Setup. Start with the three example
+stories:
 
 ```bash
 python src/run_pipeline.py --input data/example_stories.json
 ```
 
-Then the full run, or only the 474 curated stories:
+Then the 474 curated stories (the ones we use), or all 628, including those whose ambiguity is
+about time:
 
 ```bash
-python src/run_pipeline.py
 python src/run_pipeline.py --stage1-args "--ids-file data/dataset-prep/non-temporal_curation/kept_ids.txt"
+python src/run_pipeline.py
 ```
 
 Other common options:
@@ -368,7 +374,9 @@ python src/run_pipeline.py --dry-run                            # print both com
 
 Both stages **resume**: re-running skips stories already done, so an interrupted run can simply
 be started again. Each story makes a few dozen LLM calls, so try a few stories before a full run.
-Every option of both stages is listed in [`docs/overview.md`](docs/overview.md).
+The runner's options are in [`docs/overview.md`](docs/overview.md); every option of each stage is
+in [`docs/kg_extraction.md`](docs/kg_extraction.md) and
+[`docs/dialogue_generation.md`](docs/dialogue_generation.md).
 
 ## Reproducing the evaluation
 

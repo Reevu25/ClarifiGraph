@@ -28,7 +28,20 @@ No data is committed (it contains CoQA story text). The builders write it to `ou
 2. `docs/data_construction.md` — how the data is built, with a worked example.
 3. `docs/training_method.md` — how the model is trained, and how to run it on Kaggle.
 4. `docs/results.md` — what the experiments found.
-5. `docs/experiment_ledger.md` — every experiment in full, in order.
+5. `docs/experiment_ledger.md` — every experiment in full, in order. It is our lab notebook,
+   written as we went; you don't need it to follow the results.
+
+Terms used across these docs (defined in full in `docs/task_and_metrics.md`):
+
+| Term | Meaning |
+|---|---|
+| Pool A | The 82 Abg-CoQA test stories that have an ambiguous turn not about time. |
+| Floor | The test set's share of ambiguous turns: the PR-AUC a constant guess gets. |
+| Position probe | A baseline that sees only how deep in the dialogue a turn is (it counts turns). A model that doesn't beat it may just be counting turns. |
+| `clr_ans` | The user's reply to a clarification question; labelled not ambiguous. |
+| Max collapse | Test rows with the same story and question merged into one, labelled ambiguous if any copy was. |
+| `DUP_SKIP` | 5 real training entries whose question repeats an earlier turn of their own dialogue; left out. |
+| Scale | The first 100, 150, … 400 curated stories; 82–312 of them are used (`docs/data_construction.md`). |
 
 ## Exp 16–20
 
@@ -62,7 +75,7 @@ One line per step — `input ──[ what runs ]──► output`. All outputs l
 5. pools + one test set                         ──[ Kaggle notebook in code/notebooks/ ]──────────────────────────►  trained ModernBERTs + results   (written up in docs/experiment_ledger.md)
 ```
 
-`test_ids.txt` (step 1) was marked by Claude Opus 5.5 and then checked by the author.
+`test_ids.txt` (step 1) was marked by Claude Opus 5.5 and then checked by the authors.
 
 ## Rebuilding the data
 

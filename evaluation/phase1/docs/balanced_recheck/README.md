@@ -15,7 +15,7 @@ are relative to `evaluation/phase1/`.
 
 ## Headline
 2-class accuracy **95%**; **unambiguous recall 100%** (50/50, including all 11 adversarial
-context-resolved/hard cases); A2 & B1 vs gold **100%**. All 5 off-diagonal cases are
+context-resolved/hard cases); A2 & B1 vs gold **100%**. All 5 off-diagonal cases of the 2-class matrix are
 gold-ambiguous questions the judge read as unambiguous (mostly a pronoun with one story-central
 referent); the humans agree with 2 of those calls. See `analysis.md`.
 
@@ -39,7 +39,7 @@ python code/balanced_recheck/build_balanced_tasks.py
 python code/balanced_recheck/score_balanced.py
 ```
 (The unambiguous half needs `outputs_unabg/unamb_datasets/` at the repo root — generated on the
-`Un-abg-dialogueGen` branch.)
+`Un-abg-dialogueGen` branch, which is not in this repo; the built `data/balanced_recheck/tasks_balanced.json` is committed.)
 
 ## Method note
 Same judge, same 3-pass protocol, same input shape as the original LLM-as-Judge. Two intended

@@ -30,15 +30,20 @@ Pairs:
 Return ONLY a JSON array, one object per pair, in the same order:
 [{{"pair_id": 1, "same_entity": true, "canonical": "BEST_NAME", "reason": "one sentence"}}, ...]"""
 
-    def __init__(self, llm, similarity_threshold=0.72):
+    def __init__(self, llm, similarity_threshold=0.72, encoder=None,
+                 embedding_model="all-MiniLM-L6-v2"):
         self.llm = llm
         self.threshold = similarity_threshold
-        self._encoder = None
+        # Sentence-transformers model that embeds the names for the similarity check.
+        # The pipeline passes its already-loaded model (EMBEDDING_MODEL in .env), so it is
+        # loaded once; on its own, this class loads `embedding_model` on first use.
+        self._encoder = encoder
+        self.embedding_model = embedding_model
 
     def _get_encoder(self):
         if self._encoder is None:
             from sentence_transformers import SentenceTransformer
-            self._encoder = SentenceTransformer("all-MiniLM-L6-v2")
+            self._encoder = SentenceTransformer(self.embedding_model)
         return self._encoder
 
     async def resolve(self, driver, story_context=""):

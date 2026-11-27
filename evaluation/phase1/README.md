@@ -3,9 +3,10 @@
 Rating the generated dialogues. 50 dialogues were labelled on a rubric (criteria A1–E1b: is the
 question ambiguous, was the clarification good, are the answers right) by two humans (R,
 S) and by an LLM judge (Claude Opus 4.8). A second, balanced set of 100 checks whether the
-judge can also recognise dialogues that are *not* ambiguous.
+judge can also recognise dialogues that are *not* ambiguous. The rubric is
+`data/task_setup/rubric.docx`; the docs call it "rubric v2", its second version.
 
-The work has four topics, in this order. Each topic has the same name in all four folders:
+The work has four topics, in this order. Each topic has the same name in every folder where it has files:
 
 | Topic | What it is |
 |---|---|

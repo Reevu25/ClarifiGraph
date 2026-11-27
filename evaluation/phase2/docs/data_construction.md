@@ -50,7 +50,7 @@ depends on a seed happens inside the notebook, so changing seeds never needs new
 | File | What it holds | Role |
 |---|---|---|
 | `data/external/coqa_abg_train.json` | 6,468 Abg-CoQA entries. One entry = one target question with 1–2 earlier question-answer pairs, marked `ambiguous` or `non_ambiguous`. Entry id = `<story>\|<target turn>\|<number of earlier pairs>`. | Real training dialogues |
-| `outputs/collapsed_datasets/` | Our pipeline's final output: 851 records over 315 stories. One record = one ambiguous relation: the earlier question-answer pairs, the ambiguous question, the clarification question, and one branch per option (reply, final answer). | Synthetic training dialogues |
+| `outputs/collapsed_datasets/` | Our pipeline's final output, as published on Hugging Face: 849 records over 314 stories. One record = one ambiguous relation: the earlier question-answer pairs, the ambiguous question, the clarification question, and one branch per option (reply, final answer). | Synthetic training dialogues |
 | `outputs/stories/` | Story texts written by the pipeline. | Story text for synthetic rows |
 | `data/external/coqa_abg_test.json` | 1,055 Abg-CoQA test entries over 500 stories, no overlap with the training stories. | Test dialogues |
 | `data/dataset-prep/non-temporal_curation/kept_ids.txt` | 474 curated training-story ids, ambiguity not about time, in order. | Story pool and scale axis |

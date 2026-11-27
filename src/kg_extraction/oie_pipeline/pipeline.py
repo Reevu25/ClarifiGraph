@@ -64,20 +64,23 @@ class CoQAHybridPipeline:
             chunk_overlap=100,
         )
 
+        # Embeddings (local S-BERT, EMBEDDING_MODEL): loaded once, shared by Steps 2 and 3
+        # to find merge candidates by name similarity.
+        self.embedder = LocalEmbeddings(embedding_model)
+
         # Step 2: Entity resolver
         self.entity_resolver = EntityResolverV3(
             llm=self.llm,
             similarity_threshold=entity_sim_threshold,
+            encoder=self.embedder.model,
         )
 
         # Step 3: Relation canonicalizer
         self.relation_canonicalizer = RelationCanonicalizerV3(
             llm=self.llm,
             similarity_threshold=relation_sim_threshold,
+            encoder=self.embedder.model,
         )
-
-        # Embeddings (local S-BERT)
-        self.embedder = LocalEmbeddings(embedding_model)
 
     def clear_database(self):
         with self.driver.session() as session:

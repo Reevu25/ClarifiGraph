@@ -10,9 +10,9 @@ entity name BEFORE chunking and triple extraction:
 
 
 class CoreferenceResolver:
-    # NOTE: the notebook's prompt carries a single space on each blank separator line
-    # (a Jupyter artifact). We reproduce that EXACTLY via .replace() so the prompt is
-    # byte-identical to New_OIE.ipynb — done programmatically (not as literal trailing
+    # NOTE: the prompt carries a single space on each blank separator line (kept from
+    # the original notebook version, so it is byte-identical to the prompt our published
+    # data was made with). We reproduce that EXACTLY via .replace() — done programmatically (not as literal trailing
     # spaces) so a "trim trailing whitespace on save" formatter can't silently revert it.
     COREF_PROMPT = ("""Rewrite the following text so that every pronoun and ambiguous reference is replaced with the actual entity name it refers to.
 

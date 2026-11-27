@@ -102,8 +102,8 @@ blind pass.
    the annotators' B1 and C1a values on the ~16 dialogues they marked over-clarified. A1, A2 and C3
    are unaffected, and the judge's over-clarified set (5 dialogues) shares only 2 with those 16, so
    it did not copy them.
-2. **Compare to the human level, not to 1.0.** Human–human κ is 0.33 on A1 and 0.55 on C3, and near
-   zero on the others; no judge can be expected to exceed that consistently.
+2. **Compare to the human level, not to 1.0.** Human–human κ is 0.33 on A1 and 0.55 on C3, 0.16–0.20
+   on B1 and C1a, and near zero on A2; no judge can be expected to exceed that consistently.
 3. **A2 is skewed** (see above); its value here is the recorded reasoning, not the score.
 4. **One run.** The verdicts are from a single session. Running the protocol again, ideally in a
    fresh session or with a second model, would measure how stable they are.

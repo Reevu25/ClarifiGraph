@@ -11,7 +11,7 @@ graphs to `<output-dir>/coqa_abg_kg.json`. Code: `src/kg_extraction/`. How it fi
 
 | Flag | Default | What it does |
 |---|---|---|
-| `--input` | *(required)* | Stories file, `.json` / `.jsonl` / `.csv`. Each row needs an id (`id`, `story_id` or `_id`) and story text (`story`, `text`, `passage` or `context`). |
+| `--input` | *(required)* | Stories file, `.json` / `.jsonl` / `.csv`. Each row needs story text (`story`, `text`, `passage` or `context`) and its CoQA story id (`id`, `story_id` or `_id`). A row without an id gets its row number, which Stage 2 can't find in CoQA. |
 | `--output-dir` | `Abg-CoQA-<model>` in the current folder | Where `coqa_abg_kg.json` (and `--visualize` HTML) is written. The runner passes `outputs/kg`. |
 | `--model` | `qwen/qwen3.7-max` (or `MODEL` in `.env`) | OpenRouter model id used by every step. |
 | `--free` | off | Use the model's free tier (adds `:free`). |
@@ -74,13 +74,13 @@ one name per relation meaning (Step 3).
 
 ### What a graph looks like
 
-The full graph of the Ann Arbor story: 26 entities and 28 relations. Arrows point from subject to
+The full graph of the Ann Arbor story: 26 entities and 28 edges (triples). Arrows point from subject to
 object and carry the relation name. Node colour shows the kind of entity, and the thick dark edges
 are the `NAMED_AFTER` relation that Stage 2 turns into a dialogue. (The HTML written by
 `--visualize` uses an automatic layout and a dark theme; nodes can be dragged and the layout
 frozen.)
 
-![Knowledge graph of the Ann Arbor story: Ann Arbor in the middle, the founders on the right, the Ojibwa name on the left](kg_example.png)
+![Knowledge graph of the Ann Arbor story: Ann Arbor in the middle, the founders on the right, the Ojibwa name on the left](assets/kg_example.png)
 
 *Ann Arbor* is named after the founders' wives and the Bur Oak trees; *kaw-goosh-kaw-nick*, the
 Ojibwa name for the same town, after the sound of Allen's sawmill. A question like "What is the

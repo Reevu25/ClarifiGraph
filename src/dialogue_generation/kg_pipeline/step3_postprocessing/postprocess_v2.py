@@ -1,7 +1,7 @@
 """
 Step 3: Post-processing to improve naturalness of generated dialogues — v2.
 
-v2 changes: adds OpenRouter as a third LLM backend (Gemini → GROQ → OpenRouter).
+v2 changes: adds OpenRouter as a third LLM backend (used when no Gemini or GROQ key is set).
 
 Uses Gemini Pro (or fallback) to rewrite mechanical LLM-generated text into
 natural, human-like conversations while preserving tree structure exactly.
@@ -64,7 +64,7 @@ def build_llm_client(
     openrouter_models: Optional[List[str]],
     verbose: bool = True,
 ) -> Any:
-    """Build Gemini → GROQ → OpenRouter client."""
+    """Build the LLM client: Gemini (falling back to GROQ), otherwise OpenRouter."""
     has_gemini = bool((gemini_api_key or "").strip())
     has_groq = bool(groq_api_keys)
 

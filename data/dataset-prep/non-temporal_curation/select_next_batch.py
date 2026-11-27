@@ -1,6 +1,6 @@
 """Select the next scaling batch of ambiguous stories for manual temporality annotation.
 
-Source pool: coqa_abg_ambiguous_stories.json  — 628 KG-filtered ambiguous stories
+Source pool: coqa_abg_ambiguous_stories.json  — the 628 Abg-CoQA training stories with an ambiguous turn
 (list of {story_id, story}; built by ../dataset-builder/build_ambiguous_stories.py).
 
 Workflow (append-in-place; we maintain ONE growing file per annotator, and repeat this each batch):
@@ -10,8 +10,7 @@ Workflow (append-in-place; we maintain ONE growing file per annotator, and repea
   3. From the remaining stories (kept in source order), shuffle with SEED and take 2*N_PER.
   4. Split: first N_PER -> S, next N_PER -> R.
   5. APPEND the plain story_ids (one per line, no marker yet) BELOW the existing lines in the SAME
-     files -- S -> S_marks.txt, R -> R_marks.txt
-     (the *correct* R file: more 'yes' than story_ids_batch_R_annotated.txt).
+     files -- S -> S_marks.txt, R -> R_marks.txt.
 
 The annotator then appends ' : yes' (temporal ambiguity) / ' : no' (not) to each new line; only
 NON-temporal (' : no') stories are later combined and fed to the KG pipeline.
@@ -21,7 +20,6 @@ Fully reproducible from SEED. Run once per batch:  python select_next_batch.py
 
 import json
 import random
-import subprocess
 from pathlib import Path
 
 SEED = 42
@@ -29,17 +27,15 @@ N_PER = 100                       # per annotator -> 2*N_PER selected this batch
 
 ROOT = Path(__file__).resolve().parent
 S_FILE = ROOT / "S_marks.txt"
-R_FILE = ROOT / "R_marks.txt"          # the correct R file (more 'yes')
+R_FILE = ROOT / "R_marks.txt"
 SOURCE = ROOT.parent / "dataset-builder" / "coqa_abg_ambiguous_stories.json"
 
 
 def load_source_ids():
-    # the built file in dataset-builder/, else the copy committed at the root of the KG_Gen branch
-    if SOURCE.exists():
-        return [d["story_id"] for d in json.loads(SOURCE.read_bytes().decode("utf-8"))]
-    raw = subprocess.run(["git", "show", "KG_Gen:coqa_abg_ambiguous_stories.json"],
-                         capture_output=True, cwd=ROOT).stdout
-    return [d["story_id"] for d in json.loads(raw.decode("utf-8"))]
+    if not SOURCE.exists():
+        raise SystemExit(f"{SOURCE} not found: build it with "
+                         "data/dataset-prep/dataset-builder/build_ambiguous_stories.py")
+    return [d["story_id"] for d in json.loads(SOURCE.read_bytes().decode("utf-8"))]
 
 
 def read_lines(path):

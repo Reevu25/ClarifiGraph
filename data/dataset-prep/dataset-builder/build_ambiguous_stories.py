@@ -1,7 +1,7 @@
 """
 Build a pipeline-ready stories file from the raw Abg-CoQA training data.
 
-Reproduces the filtering the notebook does inline before running the pipeline:
+Steps:
   1. Load coqa_abg_train.json (a {"version", "data": [...]} dict).
   2. Keep only rows where ambiguity == "ambiguous".
   3. Deduplicate to one row per story by the id prefix (text before the first '|').

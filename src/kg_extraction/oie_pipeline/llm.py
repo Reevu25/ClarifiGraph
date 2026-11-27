@@ -1,7 +1,7 @@
 """
 OpenRouter LLM adapter (implements neo4j_graphrag's LLMInterface).
 
-Lifted from the notebook's "OpenRouter Adapter" cell. Provides both sync `invoke`
+Provides both sync `invoke`
 and async `ainvoke`, plus a `_clean` helper that strips ```json fences from output.
 """
 

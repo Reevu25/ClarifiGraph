@@ -1,4 +1,4 @@
-# Clarification-Dialogue Labeling — Labeler Guide (README)
+# Clarification-Dialogue Labelling — Labeller Guide
 
 You will read short dialogues and mark each one against a set of criteria (A–E) describing
 whether a question was ambiguous, whether the assistant clarified well, and whether the
@@ -22,14 +22,14 @@ Paths are relative to `evaluation/phase1/` unless they start at the repo root.
 
 ---
 
-## 2. How to read the rubric (do this before labeling)
+## 2. How to read the rubric (do this before labelling)
 
 Open **`rubric.docx`** and read in this order:
 
 1. **"How to read the examples"** and **"How this rubric is organized"** — these explain the
    five categories and how grouped criteria (like C1a/C1b) work. ~5 minutes.
 2. **"NA & dependency cheat-sheet"** — one table showing, for every criterion, when to answer
-   it and when to mark **NA**. Keep this page open while labeling.
+   it and when to mark **NA**. Keep this page open while labelling.
 3. **Each criterion A1 → E1b** — definition, the value options, the NA rule, and examples.
 
 **Using the examples.** Every example in the rubric starts with a locator line like
@@ -64,7 +64,7 @@ Open **http://localhost:8080**. On first run, create a local account — any ema
 ## 4. Set up and label
 
 **A. Create the project.** Click **Create Project**, name it (e.g. `ambiguity-v2`), continue
-to the labeling setup (don't import yet).
+to the labelling setup (don't import yet).
 
 **B. Paste the interface.** In **Labeling Setup → Custom template** (code view), clear the box,
 paste the entire contents of **`label_config.xml`**, and **Save**. The preview on the right

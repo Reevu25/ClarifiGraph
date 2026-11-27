@@ -4,8 +4,13 @@ Steps done **before** running the KG pipeline to produce the next chunk of synth
 data. We maintain **one growing ID file per annotator** and append each new batch below the
 previous one.
 
+> Written while preparing batch 2, before it was marked; kept as a record. What happened after:
+> both batches were combined in the order R then S (`batches.json`), batch 2 into
+> `kept_ids_batch2.txt` and `kept_ids.txt` (the `story_ids_batch_combined_no_2.txt` named below
+> was never made), and the older `story_ids_batch_R_annotated.txt` copy is not in the repo.
+
 ## Source pool
-- **628 unique ambiguous stories** extracted by the KG filtering step →
+- **628 unique ambiguous stories** (Abg-CoQA training stories with an ambiguous turn) →
   `coqa_abg_ambiguous_stories.json` (a list of `{story_id, story}`; originally on the **KG_Gen**
   branch, now also materialized locally so the selection script can read it).
 - Only **non-temporal** ambiguity stories are usable: the KG-based synthesis targets referential /
@@ -21,7 +26,7 @@ previous one.
 Each line is `<story_id> : yes` (temporal ambiguity present) / `<story_id> : no` (not present).
 
 ## Batch 1 — already processed (150 stories = 75 + 75)
-The first 75 lines of each file. Their **non-temporal (` : no`)** stories, in order S → R,
+The first 75 lines of each file. Their **non-temporal (` : no`)** stories, in order R → S,
 were combined into `kept_ids.txt` (131 of the 150) → fed to the KG pipeline →
 `outputs/collapsed_datasets/` → all training/test data so far.
 - ⚠️ Batch-1 was originally drawn with **`random.sample`, seed 42** (confirmed: it's the global
@@ -42,7 +47,7 @@ were combined into `kept_ids.txt` (131 of the 150) → fed to the KG pipeline �
 ## Manual step (to do next)
 1. For each of the 100 new ids per file, read its story (in `coqa_abg_ambiguous_stories.json`) and
    append the temporality mark: ` : yes` if the ambiguity is **temporal**, ` : no` if not.
-2. Combine the **non-temporal (` : no`)** new stories only, in order **S then R**, into the
+2. Combine the **non-temporal (` : no`)** new stories only, in order **R then S**, into the
    next combined list (e.g. `story_ids_batch_combined_no_2.txt`).
 3. Run the KG pipeline on that combined non-temporal list → new `collapsed_datasets` → convert to
    training data (as in batch 1) to scale the model's training set.

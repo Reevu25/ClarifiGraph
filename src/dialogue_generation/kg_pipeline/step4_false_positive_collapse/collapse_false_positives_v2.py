@@ -1,7 +1,7 @@
 """
 Step 4: False-positive ambiguity detection and collapse — v2.
 
-v2 changes: adds OpenRouter as a third LLM backend (Gemini → GROQ → OpenRouter).
+v2 changes: adds OpenRouter as a third LLM backend (used when no Gemini or GROQ key is set).
 
 Usage (as a module, run from src/):
   python -m dialogue_generation.kg_pipeline.step4_false_positive_collapse.collapse_false_positives_v2 --story-id 5238
@@ -59,7 +59,7 @@ def build_llm_client(
     openrouter_models: Optional[List[str]],
     verbose: bool = True,
 ) -> Any:
-    """Build Gemini → GROQ → OpenRouter client."""
+    """Build the LLM client: Gemini (falling back to GROQ), otherwise OpenRouter."""
     has_gemini = bool((gemini_api_key or "").strip())
     has_groq = bool(groq_api_keys)
 

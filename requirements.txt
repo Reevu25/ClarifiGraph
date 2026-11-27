@@ -1,6 +1,4 @@
-# Direct dependencies for both pipeline stages. Renamed/unified from kg_extraction's old
-# requirements-oie.txt; dialogue_generation had no requirements file of its own (its real
-# deps -- openai, google-generativeai -- were derived from its actual imports, see MERGE_PLAN.md).
+# Direct dependencies for both pipeline stages.
 
 # kg_extraction (run.py / oie_pipeline)
 openai>=1.0

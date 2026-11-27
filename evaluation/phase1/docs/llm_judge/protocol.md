@@ -1,7 +1,7 @@
 # LLM-as-Judge Protocol — Clarification-Dialogue Rubric v2
 
-Judge: **Claude Opus 4.8**, acting through Claude Code. Scope: **a1, a2, c1a, c3** (+ **b1**
-computed internally to gate c1a). The judge reasons **only** from `tasks.json` + this rubric —
+Judge: **Claude Opus 4.8**, acting through Claude Code. Scope: **A1, A2, C1a, C3**, plus **B1**
+(it decides whether C1a applies, and is scored like the others). The judge reasons **only** from `tasks.json` + this rubric —
 it never consults the human label files, and it does **not** adopt the pipeline's own
 clarification menu just because it exists. It behaves like an independent expert.
 

@@ -1,9 +1,9 @@
 # LLM-as-Judge
 
 **Claude Opus 4.8** acting as a third annotator on the clarification-dialogue rubric, scored
-against the two human annotators (S, R). Scope: criteria **a1** (query type), **a2**
-(priors-resolve), **c1a** (clarification aim), **c3** (answer-leakage); **b1** is computed
-internally to gate c1a. The judge saw only the samples + the rubric — never the human labels.
+against the two human annotators (S, R). Scope: criteria **A1** (query type), **A2**
+(prior turns resolve it), **C1a** (clarification aim), **C3** (answer leakage), plus **B1**
+(right action), which decides whether C1a applies and is scored like the others. The judge saw only the samples + the rubric — never the human labels.
 
 This folder holds this README, `protocol.md` and `analysis.md`. The code and outputs
 sit in `code/llm_judge/` and `results/llm_judge/`. Paths below are relative to `evaluation/phase1/`.

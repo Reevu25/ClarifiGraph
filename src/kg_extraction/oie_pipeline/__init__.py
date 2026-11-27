@@ -1,7 +1,7 @@
 """
 oie_pipeline — modular Open Information Extraction -> Knowledge Graph pipeline.
 
-Ported from New_OIE.ipynb. Each pipeline step lives in its own module:
+Each pipeline step lives in its own module:
 
     0. coreference.CoreferenceResolver        — pronoun -> entity rewriting
     1. triple_extraction.DirectOIEExtractor    — (subject, predicate, object) triples

@@ -10,12 +10,13 @@ Supported files (auto-detected by extension):
     .json   — a JSON array of such objects, OR a {"data": [...]} / {id: story} mapping
     .csv    — columns including a `story` column (and optionally `id`)
 
-`id` is optional — if absent, the row index is used.
+`id` is optional here — if absent, the row index is used. But Stage 2 looks stories up in
+CoQA by id, so for the full pipeline give each row its CoQA story id.
 
 ADAPTING A DIFFERENT SCHEMA
 ---------------------------
-If your dataset names its columns differently (e.g. text in `passage`/`context`,
-id in `story_id`), edit the ONE block marked `# >>> EDIT HERE` in `_normalize_row()`.
+The text may also be in `text`, `passage` or `context`, and the id in `story_id` or `_id`.
+If your dataset uses other names, edit STORY_FIELDS / ID_FIELDS, marked `# >>> EDIT HERE` below.
 That is the single place that maps your column names to {id, story}.
 """
 

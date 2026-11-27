@@ -10,7 +10,7 @@ Required:
     NEO4J_USERNAME       — usually "neo4j"
     NEO4J_PASSWORD       — your Neo4j password
 
-Optional (have sensible defaults, all overridable from the CLI):
+Optional (have sensible defaults; set them in .env. Only MODEL and FREE also have CLI flags):
     MODEL                — OpenRouter model id (default: qwen/qwen3.7-max)
     FREE                 — "1"/"true" to use the model's free tier (default: false)
     ENTITY_SIM_THRESHOLD       — S-BERT cosine threshold for entity merge (default: 0.55)

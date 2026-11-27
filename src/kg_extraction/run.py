@@ -58,7 +58,7 @@ def parse_args():
     p.add_argument(
         "--input",
         required=True,
-        help="Path to stories file (.jsonl / .json / .csv). Each row needs a 'story' field.",
+        help="Path to stories file (.jsonl / .json / .csv). Each row needs story text (story, text, passage or context) and should have an id (id, story_id or _id).",
     )
     p.add_argument(
         "--output-dir",

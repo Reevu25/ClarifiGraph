@@ -1,8 +1,8 @@
 """
 Multi-turn clarification-dialogue generation from ambiguity trees (Step 2).
 
-Backend-agnostic: the LLM client chains Gemini → GROQ → OpenRouter
-(priority order), so this module is not tied to any single provider.
+Backend-agnostic: the LLM client is Gemini (falling back to GROQ) if either key
+is set, otherwise OpenRouter, so this module is not tied to any single provider.
 
 Uses 4 prompt templates (initial question, clarification question,
 user reply, final answer) and DFS traversal of the ambiguity tree to
@@ -58,7 +58,7 @@ def build_llm_client(
     openrouter_models: Optional[List[str]] = None,
     verbose: bool = True,
 ) -> Any:
-    """Build a multi-backend LLM client: Gemini → GROQ → OpenRouter.
+    """Build the LLM client: Gemini (falling back to GROQ), otherwise OpenRouter.
 
     Returns a GeminiGroqFallbackClient if Gemini/GROQ are available, otherwise
     falls back to a pure OpenRouterLLMClient wrapped in a thin shim so callers

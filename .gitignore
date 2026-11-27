@@ -1,4 +1,4 @@
-# Unified from KG_Gen, abg_dialogueGen, and Evaluation's root .gitignore files during the merge.
+# Ignore rules for the whole repo.
 
 # --- Secrets: never commit API tokens / credentials ---
 .env
@@ -139,8 +139,7 @@ activemq-data/
 .idea/
 *.sublime-project
 *.sublime-workspace
-# .idea/ (PyCharm) and .vscode/ above are intentionally NOT commented out, unlike the
-# upstream gitignore.io template -- abg_dialogueGen's copy had them active.
+# .idea/ (PyCharm) and .vscode/ above are active on purpose.
 tempCodeRunnerFile.py
 
 # --- Type checkers ---

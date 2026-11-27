@@ -52,10 +52,10 @@ def clean_and_dedup_triples(triples):
 
 
 class DirectOIEExtractor:
-    # NOTE: the notebook's prompt carries a single space on each blank separator line
-    # (a Jupyter artifact), EXCEPT the one blank line before "EXAMPLES:" which is truly
-    # empty. We reproduce that EXACTLY via .replace() so the prompt is byte-identical to
-    # New_OIE.ipynb — done programmatically (not as literal trailing spaces) so a
+    # NOTE: the prompt carries a single space on each blank separator line (kept from
+    # the original notebook version), EXCEPT the one blank line before "EXAMPLES:" which is
+    # truly empty. We reproduce that EXACTLY via .replace() so the prompt is byte-identical
+    # to the one our published data was made with — done programmatically (not as literal trailing spaces) so a
     # "trim trailing whitespace on save" formatter can't silently revert it.
     EXTRACTION_PROMPT = ("""You are an expert at extracting knowledge from text as structured triples.
 

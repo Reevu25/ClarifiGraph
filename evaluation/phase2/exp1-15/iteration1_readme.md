@@ -85,7 +85,7 @@ the required prior→ambiguous order (`relation_emissions` in `convert_data.py`)
 Result: every depth bucket contains both classes and no turn-count cleanly separates them.
 The notebook's **position-only probe** measures the residual (see below).
 
-## Label source (plan §4.2 placeholder — resolved)
+## Label source
 
 Labels are **pipeline-derived**, not human-annotated:
 

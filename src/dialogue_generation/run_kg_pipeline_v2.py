@@ -1,14 +1,10 @@
 """
 KG pipeline orchestrator — v2 (adds OpenRouter LLM backend).
 
-Steps 1–4 are identical in logic to run_kg_pipeline.py.
-The only change is the LLM client priority chain:
-
-    Gemini → GROQ → OpenRouter
-
-OpenRouter is tried last, so existing Gemini / GROQ configs keep working
-with zero changes.  Set only OPENROUTER_API_KEY / OPENROUTER_MODEL in .env
-to use OpenRouter exclusively.
+LLM backend, chosen once at start-up from the keys found: Gemini (falling back
+to GROQ on a failed request) if either key is set; otherwise OpenRouter.
+OpenRouter is never a fallback. To use OpenRouter only, pass
+--openrouter-provider, or set no Gemini or GROQ key.
 
 Usage (as a module, run from src/; src/run_pipeline.py does this for you):
   python -m dialogue_generation.run_kg_pipeline_v2
@@ -109,10 +105,11 @@ def _build_client(
     openrouter_explicit: bool = False,
     openrouter_providers: Optional[List[str]] = None,
 ) -> Any:
-    """Gemini → GROQ → OpenRouter priority chain.
+    """Build the LLM client: Gemini (falling back to GROQ) if either key is set,
+    otherwise OpenRouter. OpenRouter is never a fallback.
 
     If ``openrouter_explicit`` is True (i.e. --openrouter-api-key was passed on the
-    CLI), OpenRouter is tried first and GROQ is skipped entirely.  This prevents
+    CLI), GROQ is skipped entirely: Gemini if a Gemini key works, otherwise OpenRouter.  This prevents
     placeholder GROQ keys in .env from being tried before the intended backend.
 
     If ``openrouter_providers`` is non-empty (i.e. --openrouter-provider was passed),
@@ -177,7 +174,7 @@ def _build_client(
             "OpenRouter was requested (--openrouter-api-key) but no valid keys/models found."
         )
 
-    # Default priority: Gemini → GROQ → OpenRouter
+    # Default: Gemini (falling back to GROQ) if either is set; otherwise OpenRouter
     has_groq = bool(groq_api_keys)
 
     gemini_model = None
@@ -230,7 +227,6 @@ class _OpenRouterShim:
 
 
 # ── Skip-check helpers ────────────────────────────────────────────────────────
-# (identical to run_kg_pipeline.py — copied verbatim so v2 is self-contained)
 
 def _is_valid_json(path: Path) -> bool:
     if not path.exists() or path.stat().st_size == 0:
@@ -1215,7 +1211,7 @@ def run_step4(
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Run the full KG ambiguity clarification pipeline v2 (Steps 1-4). "
-                    "Supports Gemini → GROQ → OpenRouter LLM backend priority chain."
+                    "LLM backend: Gemini (falling back to GROQ) if either key is set, otherwise OpenRouter."
     )
     parser.add_argument("--graph", type=str, default=str(DEFAULT_GRAPH_PATH))
     parser.add_argument("--story-ids", type=str, default=None, help="Comma-separated story IDs (default: all)")

@@ -69,7 +69,8 @@ def main():
     )
     args = parser.parse_args()
 
-    output_dir = Path(args.output_dir)
+    # Absolute, because Stage 2 runs from src/ and would read a relative path from there.
+    output_dir = Path(args.output_dir).resolve()
     graph_path = output_dir / "coqa_abg_kg.json"
 
     if not args.skip_stage1:
