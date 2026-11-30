@@ -58,7 +58,7 @@ LLM_ONLY_LOGS_DIR = OUTPUTS_DIR / "llm_only_logs"
 DEFAULT_GEMINI_FLASH_MODEL = "gemini-3-flash-preview"
 DEFAULT_GEMINI_PRO_MODEL = "gemini-3.1-pro-preview"
 DEFAULT_GROQ_MODELS = ["openai/gpt-oss-120b"]
-DEFAULT_OPENROUTER_MODELS = ["nvidia/nemotron-3-super-120b-a12b:free"]
+DEFAULT_OPENROUTER_MODELS = ["deepseek/deepseek-v4-pro"]
 
 # ── .env search locations ────────────────────────────────────────────────────
 # .env lives at the repo root, shared with kg_extraction -- see .env.example there.

@@ -52,9 +52,9 @@ few stories before a full run.
 | `--model-flash` | `gemini-3-flash-preview` | Gemini model for Step 2 (2a and 2b). Gemini only. |
 | `--model-pro` | `gemini-3.1-pro-preview` | Gemini model for Steps 3 and 4. Gemini only. |
 | `--groq-api-key` | from the environment / `.env` | GROQ key. |
-| `--groq-model` | `openai/gpt-oss-120b` | GROQ model, tried first. Models in `.env` are tried after it. |
+| `--groq-model` | `openai/gpt-oss-120b` | GROQ model, tried first, then any models set in `.env`. The default is used only if neither sets one. |
 | `--openrouter-api-key` | from the environment / `.env` | OpenRouter key. Passing it on the command line means GROQ is never used. |
-| `--openrouter-model` | `nvidia/nemotron-3-super-120b-a12b:free` | OpenRouter model, tried first. Models in `.env` are tried after it. |
+| `--openrouter-model` | `deepseek/deepseek-v4-pro` | OpenRouter model, tried first, then any models set in `.env`. The default is used only if neither sets one. |
 | `--model` | none | Shorthand: `openrouter/<model-id>` sets `--openrouter-model` and, like `--openrouter-api-key`, means GROQ is never used. |
 | `--openrouter-provider` | none | Use OpenRouter only, routed only to this upstream provider (e.g. `deepseek`; comma-separated for several). Gemini and GROQ are never used. |
 
@@ -88,6 +88,8 @@ model list.
 `.env` files are read from `--dotenv-path` if given; otherwise from the current folder, then the
 repo root, then `src/dialogue_generation/`. A value already set in the environment is not
 overwritten. With several keys, a rate-limited or failing key is skipped and the next one tried.
+OpenRouter waits out a rate limit of up to 120 s on the same key and model; if a longer wait is
+asked for, it moves on to the next key or model, and the step fails if none is left.
 
 ## The steps
 
@@ -284,4 +286,5 @@ The checks look at structure, not content, and each step is checked on its own:
   all lead straight to answers, so the first question of a tree with a surviving second
   clarification is not checked.
 - **Failed Stage 1 stories.** A story that failed in Stage 1 is stored in the graph file as an
-  error; Step 1 fails for it and its later steps are skipped. Re-run Stage 1, which retries it.
+  error. Stage 2 logs `Stage 1 failed for story <id>`, skips it, and lists it under `Failed` in
+  the final summary. Re-run Stage 1, which retries it, then Stage 2.

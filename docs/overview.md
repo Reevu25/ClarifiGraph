@@ -21,7 +21,9 @@ out: uncomment only the keys you have, since a placeholder value counts as a key
 
 - **Both stages resume.** Re-running the same command skips work already done: Stage 1 skips story
   ids already in its output file; each Stage 2 step checks what is already on disk. Safe to re-run
-  after an interruption.
+  after an interruption. Exception: changing `--prior-turns` on an existing `outputs/` re-runs
+  Step 2 but not Steps 3–4, which keep the old K. Delete the Step 2–4 output folders first
+  ([details](dialogue_generation.md#re-running-and-resuming)).
 - **`--output-dir` is how the graph is handed over.** Stage 1 writes `<output-dir>/coqa_abg_kg.json`
   and the runner passes that file to Stage 2 as `--graph`. Don't set `--graph` yourself in
   `--stage2-args` unless you mean to override that.

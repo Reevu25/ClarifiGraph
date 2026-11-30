@@ -285,7 +285,6 @@ def resolve_groq_model_candidates(
     if explicit_model:
         model_candidates.append(explicit_model)
 
-    model_candidates.extend([m.strip() for m in default_models if m and m.strip()])
     model_candidates.extend(parse_api_key_list(os.getenv("GROQ_MODELS", "")))
 
     indexed_model_names = sorted(
@@ -303,6 +302,10 @@ def resolve_groq_model_candidates(
     single_model = os.getenv("GROQ_MODEL", "").strip()
     if single_model:
         model_candidates.append(single_model)
+
+    # The default is used only when neither the flag nor the environment / .env names a model.
+    if not model_candidates:
+        model_candidates = [m.strip() for m in default_models if m and m.strip()]
 
     unique_models = list(dict.fromkeys(model_candidates))
     if unique_models:
@@ -390,7 +393,6 @@ def resolve_openrouter_model_candidates(
     if explicit_model:
         model_candidates.append(explicit_model)
 
-    model_candidates.extend([m.strip() for m in default_models if m and m.strip()])
     model_candidates.extend(parse_api_key_list(os.getenv("OPENROUTER_MODELS", "")))
 
     indexed_model_names = sorted(
@@ -416,6 +418,10 @@ def resolve_openrouter_model_candidates(
         m[len("openrouter/"):] if m.startswith("openrouter/") else m
         for m in model_candidates
     ]
+
+    # The default is used only when neither the flag nor the environment / .env names a model.
+    if not model_candidates:
+        model_candidates = [m.strip() for m in default_models if m and m.strip()]
 
     unique_models = list(dict.fromkeys(model_candidates))
     if unique_models:

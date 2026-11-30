@@ -1250,7 +1250,7 @@ def main() -> None:
         default=None,
         help=(
             "Shorthand model selector. Prefix with 'openrouter/' to route to OpenRouter "
-            "(e.g. --model openrouter/nvidia/nemotron-3-super-120b-a12b:free). "
+            "(e.g. --model openrouter/deepseek/deepseek-v4-pro). "
             "Overrides --openrouter-model when both are given."
         ),
     )
@@ -1410,6 +1410,16 @@ def main() -> None:
         log("-" * 70)
 
         story_result: Dict[str, Any] = {"story_id": story_id, "steps": {}, "success": True}
+
+        # Stage 1 stores a story it failed on as {"error": "..."} instead of a graph.
+        story_graph = graph_data.get(story_id)
+        if isinstance(story_graph, dict) and set(story_graph) == {"error"}:
+            log(f"\n  [ERROR] Stage 1 failed for story {story_id}: {story_graph['error']}")
+            log("    Skipping it. Re-run Stage 1 (it retries failed stories), then Stage 2.")
+            story_result["steps"]["stage1"] = "failed"
+            story_result["success"] = False
+            summary[story_id] = story_result
+            continue
 
         # ── Step 0: Story extraction ──────────────────────────────────────────
         if _story_outputs_done(story_id):

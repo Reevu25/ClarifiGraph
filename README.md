@@ -324,6 +324,8 @@ Requires Python 3.10+.
 ```bash
 git clone https://github.com/Reevu25/ClarifiGraph.git
 cd ClarifiGraph
+python -m venv .venv
+source .venv/bin/activate   # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 cp .env.example .env        # then fill it in, see below
 ```
@@ -335,29 +337,35 @@ cp .env.example .env        # then fill it in, see below
   ⚠️ Stage 1 **empties the database before every story**, so use one that holds nothing else.
 - **Stage 2** uses Gemini (falling back to GROQ) if either key is set, and OpenRouter otherwise.
   Their lines in `.env.example` are commented out: uncomment only the keys you have, because a
-  placeholder counts as a key. Details: [choosing the LLM](docs/dialogue_generation.md#choosing-the-llm).
+  placeholder counts as a key. On OpenRouter, Stage 2's default model is `deepseek/deepseek-v4-pro`
+  (paid); choose another with `--stage2-args "--model openrouter/<model-id>"`. Details:
+  [choosing the LLM](docs/dialogue_generation.md#choosing-the-llm).
 
-**Datasets.** Download CoQA and Abg-CoQA into `data/external/` (links and file names in
+**Datasets.** Download CoQA and Abg-CoQA into `data/external/` (sources in
 [`data/external/README.md`](data/external/README.md)). Stage 2 reads story text from
 `coqa-train-v1.0.json`, so it is needed even for the example run. Then build the default input of
-628 stories:
+628 stories. On Windows PowerShell, type `curl.exe` instead of `curl`.
 
 ```bash
+curl -L -o data/external/coqa-train-v1.0.json https://downloads.cs.stanford.edu/nlp/data/coqa/coqa-train-v1.0.json
+curl -L -o data/external/coqa_abg_train.json https://raw.githubusercontent.com/MeiqiGuo/AKBC2021-Abg-CoQA/main/abg-coqa/coqa_abg_train.json
+curl -L -o data/external/coqa_abg_test.json https://raw.githubusercontent.com/MeiqiGuo/AKBC2021-Abg-CoQA/main/abg-coqa/coqa_abg_test.json
 python data/dataset-prep/dataset-builder/build_ambiguous_stories.py
 ```
 
 ## Running the pipeline
 
 Run every command from the repo root. Stage 1's default model (`qwen/qwen3.7-max`) is a paid
-OpenRouter model, and Stage 1 needs the Neo4j database from Setup. Start with the three example
-stories:
+OpenRouter model, and Stage 1 needs the Neo4j database from Setup. Start with one example story,
+then all three:
 
 ```bash
+python src/run_pipeline.py --input data/example_stories.json --stage1-args "--limit 1"
 python src/run_pipeline.py --input data/example_stories.json
 ```
 
 Then the 474 curated stories (the ones we use), or all 628, including those whose ambiguity is
-about time:
+about time. These are long, paid runs:
 
 ```bash
 python src/run_pipeline.py --stage1-args "--ids-file data/dataset-prep/non-temporal_curation/kept_ids.txt"
@@ -367,13 +375,19 @@ python src/run_pipeline.py
 Other common options:
 
 ```bash
-python src/run_pipeline.py --stage2-args "--prior-turns 0"      # ambiguous question first, no prior turns
+python src/run_pipeline.py --stage2-args "--prior-turns 0"      # ambiguous question first, no prior turns (*)
 python src/run_pipeline.py --skip-stage1 --story-ids id1,id2    # reuse an extracted graph
 python src/run_pipeline.py --dry-run                            # print both commands, run neither
 ```
 
+(*) On an `outputs/` folder made with another `--prior-turns` value, delete the Step 2–4 output
+folders first, or Steps 3–4 keep the old dialogues
+([details](docs/dialogue_generation.md#re-running-and-resuming)).
+
 Both stages **resume**: re-running skips stories already done, so an interrupted run can simply
-be started again. Each story makes a few dozen LLM calls, so try a few stories before a full run.
+be started again. Each story makes a few dozen LLM calls, so try a few stories before a full run
+(`--stage1-args "--limit N"`). A story that fails in Stage 1 is listed at the end of Stage 1;
+Stage 2 skips it with `Stage 1 failed for story <id>`, and re-running retries it.
 The runner's options are in [`docs/overview.md`](docs/overview.md); every option of each stage is
 in [`docs/kg_extraction.md`](docs/kg_extraction.md) and
 [`docs/dialogue_generation.md`](docs/dialogue_generation.md).

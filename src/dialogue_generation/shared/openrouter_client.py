@@ -15,7 +15,7 @@ from typing import Any, Dict, List, Optional
 
 RATE_LIMIT_WAIT_SECONDS = 62.0
 RATE_LIMIT_RETRIES_PER_KEY = 3
-MAX_RATE_LIMIT_WAIT_SECONDS = 60
+MAX_RATE_LIMIT_WAIT_SECONDS = 120
 
 # Free-tier endpoints occasionally return malformed/truncated JSON or hit
 # transient network errors. Retry a few times before failing over to the next

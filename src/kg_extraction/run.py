@@ -151,6 +151,7 @@ async def main():
         sys.exit(1)
 
     print("\n🚀 Starting batch processing...")
+    failed = []
     for item in tqdm(stories, desc="Processing Stories"):
         story_id = item["id"]
         if story_id in results:
@@ -169,6 +170,7 @@ async def main():
         except Exception as e:
             tqdm.write(f"❌ Error on {story_id}: {e}")
             results[story_id] = {"error": str(e)}
+            failed.append(story_id)
 
         # Save after every story (success or failure)
         save_incremental(output_path, results)
@@ -176,6 +178,9 @@ async def main():
         if args.sleep > 0:
             time.sleep(args.sleep)
 
+    if failed:
+        print(f"\n⚠️ {len(failed)} story(ies) failed in this run: {failed}")
+        print("   Saved as errors. Re-running the same command retries them; Stage 2 skips them.")
     print(f"\n✅ Done. Saved to {output_path}")
     pipeline.close()
 
