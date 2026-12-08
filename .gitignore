@@ -31,6 +31,7 @@ outputs_unabg/
 data/external/*
 !data/external/README.md
 !data/external/example_*
+!data/external/LICENSE-Abg-CoQA
 data/dataset-prep/dataset-builder/coqa_abg_ambiguous_stories.json
 
 # --- Byte-compiled / optimized / DLL files ---

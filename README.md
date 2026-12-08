@@ -423,8 +423,9 @@ it when you add or move one.
 ## License
 
 The code is released under the [MIT License](LICENSE). CoQA and Abg-CoQA are not redistributed
-here: they keep their own licenses, which also apply to any dialogues you generate from their
-stories.
+here, except a 2-entry excerpt in `data/external/example_coqa_abg_train.json`, with its
+license next to it. They keep their own licenses, which also apply to any dialogues you
+generate from their stories.
 
 ## Acknowledgements
 
