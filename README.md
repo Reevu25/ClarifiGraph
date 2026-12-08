@@ -422,10 +422,13 @@ it when you add or move one.
 
 ## License
 
-The code is released under the [MIT License](LICENSE). CoQA and Abg-CoQA are not redistributed
-here, except a 2-entry excerpt in `data/external/example_coqa_abg_train.json`, with its
-license next to it. They keep their own licenses, which also apply to any dialogues you
-generate from their stories.
+The code is released under the [MIT License](LICENSE). We don't redistribute the CoQA or
+Abg-CoQA files: download them into `data/external/`. Some committed files do contain the text of
+a few CoQA stories: the Phase 1 evaluation files (31 stories), the example inputs, and a 2-entry
+Abg-CoQA excerpt with its license next to it. Each story keeps the license of its CoQA source:
+CC BY-SA 4.0 (Wikipedia, Gutenberg), Apache 2.0 (CNN), RACE's terms (non-commercial research
+only), or the MSR-LA (MCTest). The same licenses apply to any dialogues you generate from CoQA
+stories.
 
 ## Acknowledgements
 
