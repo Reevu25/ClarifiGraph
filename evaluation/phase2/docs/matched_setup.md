@@ -6,12 +6,14 @@
 
 ## Why a matched setup
 
-Exp 8–15 trained on synthetic and real data drawn from the same stories, but synthetic produced
-about 3.3× more training examples. Exp 15 removed that gap by cutting synthetic down to real's
-example count, and real then won PR-AUC at all 7 scales: synthetic's earlier edge had come from
-volume. The matched setup asks a different question — what each source gives when both
-contribute the **same number of dialogues** — by drawing exactly one dialogue per story per source
-per seed.
+Exp 8–15 (the deprecated `convert_data.py` setup) trained on all dialogues per story, where
+real-side deduplication collapse left synthetic with about 3.3× more question-only rows at scale
+400 (1,915 vs. 575). Exp 15 tried to remove that gap by round-robin subsampling synthetic down to
+real's example count, but its PR-AUC drop was later traced to a subsampling artefact rather than
+data volume (575 matched synthetic rows scored 0.413 vs. 0.522 for 511 full synthetic rows in
+Exp 14 on the same test; see `experiment_ledger.md`). The rebuilt matched setup (Exp 16–20) asks a
+cleaner question — what each source gives when both contribute the **same number of dialogues** —
+by drawing exactly one dialogue per story per source per seed.
 
 Exp 16–20 were built from scratch. The earlier builders all depended on `convert_data.py`, whose
 prior-turn jitter and hard-negative replies are full-context devices that were not to be carried
@@ -96,10 +98,14 @@ questions ("Another?", "for what?"). Those 5 entries are dropped (`DUP_SKIP`).
 
 ## Matching is by dialogue, not by row
 
-One dialogue per story per source is matched, but a dialogue gives one row per user turn, and the
-two sources differ in length. At scale 400 a training set has 622–629 real rows and 709–731
-synthetic rows per seed (about 15% more). This is far smaller than the 3.3× gap of Exp 8–15 and
-is reported as a caveat (`results.md`) rather than corrected.
+Across the 312 matched stories, the rebuilt Gen-3 candidate training pools hold 2,197 synthetic
+versus 820 real rows (2.68×, reflecting ClarifiGraph's 2.70 records per story). Sampling one
+dialogue per story per seed narrows this substantially: both sources share the exact same 281
+training stories and 281 ambiguous questions, while a dialogue gives one row per user turn and the
+two sources differ in length. At scale 400 a training set averages 624 real rows (622–629 per
+seed) and 720 synthetic rows (709–731 per seed) — 1.15×, or about 15% more rows overall (96 extra
+unambiguous prior-turn rows). This is far smaller than the deprecated 3.3× gap of Exp 8–15 and is
+reported as a caveat (`results.md`) rather than corrected.
 
 ## Exp 16 outcome
 

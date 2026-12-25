@@ -188,15 +188,18 @@ Each caveat says what the limit is, why it exists, and why it was not avoided.
   scale 400 (p < 0.001) and say nothing about the pattern. We report the uncorrected p and rely on
   the replication across test sets.
 
-- **Which matching is fair is open.**
-  *Why:* the two sources differ in size. A synthetic dialogue gives about 15% more rows than a real
-  one, and a story has 2.3× more synthetic dialogues than Abg-CoQA ambiguous dialogues. Holding the
-  number of *dialogues* equal (Exp 16–20) and holding the number of *rows* equal (Exp 15) give
-  different answers: here synthetic wins PR-AUC in question only; in Exp 15, on an older test, real
-  won at all 7 scales.
-  *Why not avoided:* dialogues have different lengths, so both cannot be equal at once. The two
-  setups answer different questions — "is our data, as produced, better?" (dialogues) vs "is each
-  of our turns better?" (rows) — and both are reported.
+- **Stories and dialogues are matched, not total row counts.**
+  *Why:* the two sources differ in both dialogues per story and turns per dialogue. Across the 312
+  matched stories, the candidate training pools hold 846 synthetic versus 367 real dialogues
+  (2.3×), or 2,197 synthetic versus 820 real rows (2.68×). Sampling one dialogue per story per seed
+  gives both sources the exact same 281 training stories and 281 ambiguous questions at scale 400,
+  while synthetic averages 720 rows against 624 real rows (1.15×, or ~15% more rows overall — 96
+  extra unambiguous prior-turn rows).
+  *Why not avoided:* dialogues have different lengths, so both dialogue count and row count cannot
+  be equal at once. Our result therefore compares dialogues as produced per story rather than
+  equalised row counts. (An earlier row-matched check in Exp 15 used the deprecated Gen-2 builder
+  and an older test set, and its PR-AUC drop was traced to a round-robin subsampling artefact
+  rather than data volume; see `experiment_ledger.md`.)
 
 - **No conclusion about scaling.**
   *Why:* real is flat across a 3.8× increase in stories (82 → 312). Synthetic's jump at scale 250

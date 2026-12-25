@@ -50,7 +50,7 @@ ambiguous: it fits more than one person or thing in the passage. Benchmarks like
 assume every question has one answer. [Abg-CoQA](https://github.com/MeiqiGuo/AKBC2021-Abg-CoQA)
 adds the missing case: given a story and the conversation so far, decide whether the next
 question is ambiguous and, if it is, ask a clarifying question. It is carefully hand-annotated,
-and therefore small (a few thousand dialogues).
+and therefore small (994 ambiguous questions out of 8,615 across 3,968 passages).
 
 **Why not just ask an LLM to write more?** Because nothing makes the ambiguity real. An LLM asked
 to invent an ambiguous question tends to write one that is merely *vague*, lists options that do
@@ -140,9 +140,9 @@ another answer through a different relation, the user gets a second "which one?"
 in between becomes a clarification turn of its own. In the figure above, Doyle wrote the Field
 Notes and also supervises Hale, who wrote the Arrest Memo, so choosing "Doyle's side" leads to a
 second clarification. That figure is the pipeline's tree for a story written to test multi-hop,
-and the nested clarification survives every step, including Step 4. Whether a graph yields a nested fork depends on its
-shape, not on the story's length: it needs a chain of relations, and repeating the same relation
-(A wrote B wrote C) does not nest.
+and the nested clarification survives every step, including Step 4. Whether a graph yields a nested
+fork depends on its shape, not on the story's length: it needs a chain of relations, and repeating
+the same relation (A wrote B wrote C) does not nest.
 
 **Cyclic graphs.** Story graphs often contain cycles, where a naive walk keeps re-asking about
 the same answers through unrelated relations. Two guards stop that: a path never revisits a node,
@@ -170,9 +170,12 @@ Assistant:  Which co-worker are you asking about: Fred Barton, Hubert Joseph Sch
 
 Every run writes, per story, a tree (the structure), a flat dataset (one record per relation, the
 training format) and an ASCII drawing of the tree. The final dataset is in
-`outputs/collapsed_datasets/` ([format](docs/overview.md#the-final-dataset)). The dataset we
-generated from 400 curated stories (Stage 1 with Qwen 3.7 Max, Stage 2 with DeepSeek V4 Pro) is on
-[Hugging Face](https://huggingface.co/datasets/Gabbar365/ClarifiGraph).
+`outputs/collapsed_datasets/` ([format](docs/overview.md#the-final-dataset)). Applied to 400
+curated CoQA stories (Stage 1 with Qwen 3.7 Max, Stage 2 with DeepSeek V4 Pro), the pipeline
+yields **849 clarification records** (spanning **461 distinct relations**, **2,062 top-level reply
+branches**, and **2,071 complete dialogues**) across **314 stories**, released on
+[Hugging Face](https://huggingface.co/datasets/Gabbar365/ClarifiGraph) alongside every
+intermediate artefact.
 
 ## Evaluation and results
 
@@ -181,11 +184,11 @@ they useful** (Phase 2, training an ambiguity detector).
 
 ### Phase 1: quality, rated by humans and an LLM judge
 
-Two annotators labelled 50 generated dialogues on a 13-criterion rubric covering whether the
-question is ambiguous, whether the clarification is good, and whether the answers are right.
-An LLM judge (Claude Opus 4.8, with a three-pass blind-then-critique protocol) labelled the
-subjective criteria independently, without seeing the human labels.
-Details: [`evaluation/phase1`](evaluation/phase1).
+Two annotators (the authors) independently labelled 50 generated dialogues (from 23 stories and
+43 relations) on a 13-criterion rubric covering whether the question is ambiguous, whether the
+clarification is good, and whether the answers are right. An LLM judge (Claude Opus 4.8, with a
+three-pass blind-then-critique protocol) labelled five criteria as a third annotator (see protocol
+details and caveats in [`evaluation/phase1`](evaluation/phase1)).
 
 <a href="docs/assets/phase1_quality.svg"><img alt="Share of 50 dialogues passing each criterion, per annotator. Faithfulness and no hallucination are 98 to 100 percent; clarification leaks no answer is 66 and 72 percent." src="docs/assets/phase1_quality.svg" width="100%"></a>
 
@@ -200,10 +203,13 @@ Details: [`evaluation/phase1`](evaluation/phase1).
 | Clarifying was the right action | 78% | 78% |
 | Clarification gives no answer away | 66% | 72% |
 
-**Reading it.** The answers are grounded: both annotators found essentially no hallucination. The
-weak spots are upstream: about one dialogue in five asks for clarification when one reading was
-clearly intended, and 28–34% phrase the clarification in a way that hints at an answer. The current clarification prompt targets the second: it must list option names and
-nothing else.
+**Reading it.** The answers are grounded: both annotators rate 98–100% of dialogues faithful to
+the story with no hallucinated facts, and 90–96% as offering distinct options. The weak spots are
+upstream: 16–22% of dialogues over-clarify when the question can be answered as asked, and both
+annotators flagged **28%** (14 of 50) as leaking or hinting at an answer in the clarification
+(Annotator R's 66% pass rate reflects 14 failures plus 3 `NA` dialogues). Even though the
+clarification prompt asks for option names only, the LLM occasionally adds descriptors during
+Step 2b or the Step 3 rewrite.
 
 <a href="docs/assets/phase1_agreement.svg"><img alt="Cohen's kappa per criterion for human vs human, judge vs annotator S and judge vs annotator R. Answer leakage has the highest agreement, 0.55 between humans and 0.85 between the judge and annotator S." src="docs/assets/phase1_agreement.svg" width="100%"></a>
 
@@ -221,20 +227,22 @@ full definitions with worked examples are in
 [`rubric.docx`](evaluation/phase1/data/task_setup/rubric.docx).
 
 The judge's agreement with S is close to the human–human level on every criterion, and above it
-for answer leakage, the most objective one. With R it is lower on B1 and C1a. Human–human agreement is itself modest on the
-judgement-heavy criteria (A1, B1, C1a), so these criteria are hard to label consistently, for
-people as well as for the judge. A2 is near zero for everyone only because almost every label is
-"no". On a separate balanced set of 50 ambiguous and 50 unambiguous dialogues, the judge
-recognised all 50 unambiguous ones ([details](evaluation/phase1/docs/balanced_recheck/analysis.md)).
+for answer leakage, the most objective one. With R it is lower on B1 and C1a. Human–human
+agreement is itself modest on the judgement-heavy criteria (A1, B1, C1a), echoing Abg-CoQA's own
+inter-annotator agreement (κ = 0.26). A2 is near zero for everyone only because almost every label
+is "no" (94% raw agreement). On a separate balanced set of 50 ambiguous and 50 unambiguous
+dialogues, the judge reached 95% two-class accuracy and recognised all 50 unambiguous ones,
+including all 11 resolved only by prior turns
+([details](evaluation/phase1/docs/balanced_recheck/analysis.md)).
 
 ### Phase 2: usefulness for training an ambiguity detector
 
 We train a ModernBERT classifier to flag ambiguous user turns, once on our synthetic dialogues
 and once on real Abg-CoQA dialogues, and test both on **real** Abg-CoQA. The comparison is
 **matched**: at each training size both sources use the same stories, one dialogue per story,
-with the same model and recipe, over 5 seeds. The test set is every user turn in all 500
-Abg-CoQA test stories: 2,095 turns, of which 4.8% are ambiguous (2,674 turns with the full
-dialogue as input). Details: [`evaluation/phase2`](evaluation/phase2) and the full
+with the same model and recipe, over 5 seeds. The test set below is every user turn in all 500
+Abg-CoQA test stories: 2,095 turns, of which 4.8% are ambiguous (2,674 turns, 3.9% ambiguous,
+with the full dialogue as input). Details: [`evaluation/phase2`](evaluation/phase2) and the full
 [experiment ledger](evaluation/phase2/docs/experiment_ledger.md) (20 experiments).
 
 <a href="docs/assets/phase2_detection.svg"><img alt="PR-AUC versus training stories for two input modes. Question only: synthetic is above real at all seven sizes, reaching 0.082 against a 0.048 constant guess. Full dialogue: real is above synthetic at most sizes, and both stay near a 0.058 turn-count-only baseline." src="docs/assets/phase2_detection.svg" width="100%"></a>
@@ -257,17 +265,23 @@ stories used out of the first 100, 150, … 400 curated ones; the ledger calls t
 
 - **Question only** (the model sees the story and the question): synthetic training beats real
   training at **all 7 sizes**, significantly at 312 stories (paired test across seeds,
-  *p* < 0.001). Real training stays at or below a constant guess at 4 of the 7 sizes.
+  *p* < 0.001). Real training stays at or below a constant guess at 4 of the 7 sizes. The same
+  pattern replicates on the non-temporal Pool A test set (synthetic ahead at 6 of 7 sizes;
+  0.213 vs. 0.160 at 312 stories, *p* = 0.042).
 - **Full dialogue** (the model also sees the earlier turns): real is ahead at 6 of the 7 sizes,
   significantly at 3. Neither source clearly beats a baseline that only counts turns. A likely
   cause is on our side: with *K* = 2, the ambiguous question always comes at the same depth in
-  our dialogues, which a model can latch onto.
-- **The absolute numbers are low for both sources.** The best detector reaches 1.7× the PR-AUC of a
-  constant guess: real ambiguity detection on Abg-CoQA is hard, and this is a modest signal, not
-  a solved task.
-- **What holding equal means matters.** When we instead give both sources the same number of
-  training *examples* (Exp 15, an earlier test set), real data ranks better; part of the synthetic
-  advantage comes from each synthetic dialogue yielding more examples.
+  our dialogues (turn 3 in 676 of 849 records), whereas Abg-CoQA's ambiguity rate drops at turn 3.
+- **The absolute numbers are low for both sources.** The best detector reaches 1.72× the PR-AUC
+  of a constant guess: real ambiguity detection on Abg-CoQA is hard, and this is a modest signal,
+  not a solved task.
+- **What holding equal means matters.** Stories and ambiguous targets are matched, not total row
+  counts: across the 312 matched stories, the full candidate training pools hold 2,197 synthetic
+  versus 820 real rows (2.68×, reflecting ClarifiGraph's 2.70 records per story). Sampling one
+  dialogue per story for the 312-story training split gives both sources the exact same 281
+  training stories and 281 ambiguous questions, while synthetic has ~15% more training rows
+  overall (720 vs. 624; all 96 extra rows are unambiguous prior-turn rows). The result therefore
+  compares dialogues as produced per story rather than equalised example counts.
 
 In short: **matched story for story, generated data is at least competitive with
 human-annotated data for training an ambiguity detector, and it costs no annotation.** Making the
@@ -294,7 +308,8 @@ time are the ones we use ([how](data/dataset-prep)).
 Other limitations:
 
 - **Multi-hop clarification is rare in practice.** It needs chains of relations in the graph; in
-  CoQA graphs nearly every ambiguity is a single "which one?".
+  CoQA graphs nearly every ambiguity is a single "which one?" (7 multi-hop branches across 6 of
+  the 849 records).
 - **Location chains are flattened on purpose.** Step 4 merges a building and the district it sits
   in as one answer, so spatial multi-hop clarifications do not survive; chains about people,
   roles or authorship do.
@@ -404,12 +419,13 @@ in [`docs/kg_extraction.md`](docs/kg_extraction.md) and
 
 ## Citation
 
-A paper is in preparation. Until then, please cite the repository:
+If you use ClarifiGraph or its dataset in your work, please cite the paper (arXiv preprint
+forthcoming) and repository:
 
 ```bibtex
-@misc{clarifigraph2026,
-  title        = {ClarifiGraph: Scalable Synthesis of Multi-Turn Clarification Dialogues from Story Knowledge Graphs},
-  author       = {Subham Anand and Reevu Maity},
+@misc{maity2026clarifigraph,
+  title        = {ClarifiGraph: Generating Clarification Dialogues from the Structure of Story Knowledge Graphs},
+  author       = {Reevu Maity and Subham Anand},
   year         = {2026},
   howpublished = {\url{https://github.com/Reevu25/ClarifiGraph}}
 }

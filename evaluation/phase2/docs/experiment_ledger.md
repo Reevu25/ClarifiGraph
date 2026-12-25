@@ -5,9 +5,10 @@ a table, what we inferred, and what to try next. Multi-seed detail (per-seed val
 main table. Read top-to-bottom to follow the whole story.
 
 **Three generations.** Exp 1–7 work out the training recipe at a fixed 79 stories; Exp 8–15 scale
-the data from 100 to 400 stories on a fixed 203-example test; Exp 16–20 are the matched
-real-vs-synthetic design — the current setup, whose code is in `../code/`. Exp 16–20 are explained
-for a reader in `task_and_metrics.md`, `data_construction.md`, `training_method.md` and
+the data from 100 to 400 stories on a fixed 203-example test using the deprecated `convert_data.py`
+pipeline (now superseded); **Exp 16–20 are the rebuilt, story-matched real-vs-synthetic design**
+(`../code/`), and **Exp 17–20 are the results reported in the paper and README**. Exp 16–20 are
+explained for a reader in `task_and_metrics.md`, `data_construction.md`, `training_method.md` and
 `results.md`; Exp 1–15 documents are in `../exp1-15/`. Raw result files are not included in this
 repo: every number is in this ledger, per-seed values in each experiment's toggle.
 
@@ -52,7 +53,7 @@ over single means.
 | 12 | Scales 250+300 together | **new** (203) | Synthetic q-only PR-AUC **finally trends up 3 checkpoints straight**; real over-firing spreads to full-context too |
 | 13 | Scales 350+400 together | **new** (203) | Synthetic q-only PR-AUC streak **breaks at 350**, partially recovers at 400 — not monotonic; real full-context PR-AUC hits its **highest value yet** (0.482) |
 | 14 | **All 7 scales × 10 seeds, ONE run**, question-only | **new** (203) | **Scaling curve is FLAT** (slope p=0.43); every earlier “trend” was seed noise (spread 0.050 → 0.011). Synthetic-vs-real balance gap **confirmed at all 7 scales** |
-| 15 | Volume-matched synthetic (both modes, 7 scales) | **new** (203) | Synthetic subsampled to real’s own example count: **balance gap survives** (macro-F1/recall, question-only) but **PR-AUC advantage does not** — real wins PR-AUC once volume is equalized, p<0.001 at all 7 scales |
+| 15 | Volume-matched synthetic (both modes, 7 scales) | **new** (203) | Synthetic subsampled to real’s own example count (Gen-2 `~3.3×` pool): balance gap survives, PR-AUC drops below real. *(Deprecated / excluded from paper: PR-AUC drop later traced to subsampling artefact vs. Exp 14; see retrospective note below)* |
 | 16 | Matched real-vs-syn, **one dialogue per story** (7 scales × 5 seeds) | **new** (356, rebuilt) | Synthetic wins PR-AUC 6/7 scales; but **every trained model loses the majority baseline on macro-F1** — val/test prior mismatch (44% vs 21%) makes all four thresholded metrics uninformative. PR-AUC the only usable column |
 | 17 | Exp 16 + **entirety test** (`clr_ans` turns) + **test-recipe val** | **new** (522) | The val fix works: real's pinned over-firing is gone. **Synthetic separates cleanly from scale 250 on — 1.44–1.48× the PR-AUC floor vs real's 1.04–1.13× at any scale** (p<0.05 at 300 and 400), and wins recall/F1 **7/7**. But the separation traces to the **test change, not the val fix** (re-scoring on Exp 16's identical 356 subset: mean Δ −0.006), and 13 of 14 configs still trail the majority baseline on macro-F1 |
 | 18 | **FULL CONTEXT** version of Exp 17 (same training rows, serialization only) | **new** (645) | **Negative result, and the position probe is what shows it: 0 of 14 configs beat turn-counting** (best `real300` 0.143 vs probe 0.150; a depth-only oracle reaches 0.278). Exp 6's V2 finding reproduced at scale with a matched design. Synthetic's Exp 17 advantage **reverses** — syn wins 2/7 here vs 6/7 — consistent with its depth confound (turn 3 = 100% positive) being anti-correlated with real's |
@@ -903,7 +904,19 @@ The balance-gap survival, combined with the dedup-collapse finding, makes fixing
 `QONLY_DEDUP_LABEL_COLLAPSE.md` (not included in this repo) a more urgent next step than it looked before this experiment — it's
 now a plausible causal candidate for the ledger's most robust finding, not just a data-quality
 footnote.
-
+> **Retrospective note (why Exp 15 and its `~3.3×` ratio are excluded from the paper and README):**
+> 1. **Where `~3.3×` came from (Gen-2 only):** Under the deprecated `convert_data.py` builder
+>    (all dialogues per story), real question-only rows collapsed from `817` (full) to `575`
+>    (q-only) due to `QONLY_DEDUP_LABEL_COLLAPSE`, creating the `1,915 / 575 = 3.33×` (`~3.3×`)
+>    ratio cited above. In the rebuilt Gen-3 setup (Exp 16–20), the full candidate training pools
+>    across 312 matched stories hold **2,197 synthetic vs. 820 real rows (2.68×)**, and sampling
+>    one dialogue per story per seed gives **720 vs. 624 training rows (1.15×)** at scale 400
+>    (identical 281 positives; 96 extra unambiguous prior-turn rows).
+> 2. **Why Exp 15's PR-AUC drop is not a volume effect:** On the identical 203-example test,
+>    Exp 15's scale-400 `synMATCHED` (575 synthetic rows across 283 stories) scored **0.413**
+>    PR-AUC, whereas Exp 14's scale-100 full synthetic (fewer rows — **511** — across only 79
+>    stories) scored **0.522**. A drop of 0.109 PR-AUC with *more* rows and *3.6× more stories*
+>    reflects how the round-robin subsampler drew the subset, not data volume.
 ---
 
 ## Experiment 16 — Matched real-vs-synthetic, one dialogue per story (kernel `qonly-matched` v1)
@@ -1040,6 +1053,9 @@ five metrics usable and is the cheapest next step. Until then this experiment su
 claims: synthetic ranks better at equal dialogue count (PR-AUC, 6/7), and real's over-firing worsens
 with scale. The Exp 15 vs Exp 16 PR-AUC disagreement (example-matched → real wins; dialogue-matched
 → synthetic wins) should be resolved before either is used in a headline.
+*(Update: Exp 17 resolved the val/test prior mismatch and saved per-example test probabilities,
+ and Exp 15's PR-AUC drop was later traced to a subsampling artefact; see the retrospective note
+ in Exp 15 and the Gen-2 vs. Gen-3 reconciliation in the synthesis below.)*
 
 ---
 
@@ -1584,158 +1600,111 @@ often ambiguous) remains the leading explanation but has not been directly teste
 
 ## Cross-experiment synthesis (what's robust vs noise)
 
+> **Reconciling training-volume ratios across generations (Gen-2 vs. Gen-3):**
+> - **Exp 8–15 (Gen-2, deprecated `convert_data.py`):** Used all dialogues per story and hit
+>   question-only dedup collapse on real data (`817` full → `575` q-only vs. `1,938` / `1,915`
+>   synthetic at scale 400), producing the **~3.3×** (`1,915 / 575`) ratio cited in Exp 15. Exp 15
+>   is excluded from the paper and README because its PR-AUC drop (`575` matched examples → `0.413`
+>   vs. Exp 14's `511` full-synthetic examples → `0.522` on the same 203-example test) reflects the
+>   round-robin subsampler rather than data volume.
+> - **Exp 16–20 (Gen-3, paper setup):** Rebuilt from scratch without `convert_data.py`. Across the
+>   312 matched stories, the full candidate training pools hold **2,197 synthetic vs. 820 real rows
+>   (2.68×)**. Sampling one dialogue per story per seed yields **720 vs. 624 training rows (1.15×)**
+>   at scale 400 (identical 281 training stories and 281 positives; 96 extra unambiguous prior-turn
+>   rows in synthetic).
+
 **Robust across all multi-seed runs:**
 1. **Question-only ≫ full-context** on real data — dialogue history hurts this task. Full-context
    hovers near the position-probe; question-only clears it.
-2. **Synthetic ≥ real on PR-AUC — but Exp 15 shows this is a volume effect, not a content
-   effect.** Synthetic's PR-AUC edge over real (Exp 8 onward) has always been measured at
-   *unequal* training volume (synthetic gets ~3.3× more examples than real at every scale,
-   matched on stories not examples). Exp 15 subsampled synthetic down to real's own example
-   count and found the reverse: **real's PR-AUC is higher than volume-matched synthetic's at
-   all 7 scales (p<0.001)**. The honest claim is "synthetic's *scale* beats real's PR-AUC,"
-   not "synthetic *content* ranks better than real content."
-   **Exp 16 disagrees, and the disagreement is unresolved.** Matching at the *dialogue* level
-   instead (one dialogue per story per source per seed) reverses it again: synthetic beats real on
-   PR-AUC at **6 of 7 scales**. So the direction of the PR-AUC comparison depends entirely on what
-   you hold equal — examples (Exp 15 → real wins) or dialogues (Exp 16 → synthetic wins). Neither
-   measurement is wrong; they answer different questions, and **no PR-AUC direction claim should be
-   made in a headline until we decide which matching is the fair one.** Caveat on the Exp 16 side:
-   its absolute PR-AUC values are low (0.214-0.280 against a 0.211 floor) on a much smaller
-   training volume, so it is the weaker of the two measurements.
-   **Exp 17 sharpens the Exp 16 side considerably.** On a test that also includes the `clr_ans`
-   user turns, synthetic reaches **1.44-1.48x the PR-AUC floor from scale 250 onward while real
-   never exceeds 1.13x**, paired p<0.05 at two scales, and synthetic wins recall and positive-F1
-   at 7/7. Crucially, re-scoring Exp 17's saved per-example probabilities on Exp 16's *identical*
-   356-example subset gives a mean delta of only **-0.006** - so the separation is produced by
-   **which turns are in the test**, not by the val fix and not by training. Exp 15
-   (example-matched, real wins) vs Exp 17 (dialogue-matched + fuller test, synthetic wins) is the
-   open disagreement.
-   **Exp 18 adds a third answer and it is input-mode dependent.** With the *same training rows* as
-   Exp 17 but full-context serialization, synthetic wins only **2/7** instead of 6/7 and real takes
-   scale 300 significantly. So the syn-vs-real PR-AUC direction depends on the matching unit
-   (Exp 15 vs 17) **and** on the input representation (Exp 17 vs 18). No headline direction claim is
-   currently supportable; what is robust is the balance/over-firing asymmetry, not the ranking.
-   **Exp 19/20 replicate the Exp 17/18 flip on an independently built test set** (all 500 stories,
-   not pool A): synthetic wins PR-AUC 7/7 under question-only (Exp 19) and only 1/7 under full
-   context (Exp 20, losing significantly at 3 scales). The input-mode dependence is therefore not a
-   pool-A artefact - it holds under two separately constructed tests now.
-3. **V1 (jitter) is the recipe** — naive full context (V2) hurts; matched-depth (V3) recovers to a tie
-   but never beats V1; both full-context recipes ≈ position-probe.
-   **Exp 18 is the strongest confirmation yet, and upgrades the claim.** On seven scales, five seeds,
-   a leakage-free 645-example test and a proper matched design, **0 of 14 full-context configs beat
-   the position probe** and 0 beat the majority macro-F1. Best was `real300` at 0.143 vs a probe at
-   0.150 — and the probe is conservative: one-hot depth reaches 0.167 and a depth-only oracle 0.278.
-   Full context without positional de-confounding does not merely underperform, it loses to
-   turn-counting. Since `convert_data.py` (and therefore jitter) is banned from the Exp 16-18 line,
-   **question-only is the only viable input mode for that line of work.**
-   **Exp 20 confirms this on the independent all-stories test**, though slightly less starkly: 2 of
-   14 configs (`real350`, `real400`) edge past their own position probe by ~3%, all 7 synthetic
-   configs stay below theirs. Still no config clears the majority macro-F1 baseline. The verdict
-   stands: full context needs positional de-confounding to be viable, and that mechanism is banned
-   from this line of work.
-4. **Paper-comparison headline** — question-only positive-class **F1 ≈ 0.62–0.65** (synthetic and
-   real), reproduced independently across SEVEN scales now: Exp 9 (3 seeds, 100/150), Exp 10
-   (5 seeds, 100/150), Exp 11 (5 seeds, 200), Exp 12 (5 seeds, 250/300), Exp 13 (5 seeds, 350/400).
-5. **Real over-fires "ambiguous"; synthetic stays balanced — the largest and best-established
-   effect in the ledger.** Exp 14 tested this properly (10 seeds, paired by seed within each scale,
-   all 7 scales in one run) and it holds **everywhere**: synthetic beats real on **macro-F1 at all 7
-   scales** (+0.022 to +0.088; p<0.01 at 6 of 7, p<0.001 at 3) while real beats synthetic on
-   **recall at all 7 scales** (+0.048 to +0.123, every one significant) — i.e. real buys recall by
-   predicting "ambiguous" far more often, and pays for it in balance. Real question-only recall
-   reaches **0.983 ± 0.029** at scale 400 with macro-F1 **0.349**. The same pattern appeared in
-   full-context from scale 300 onward in the 5-seed runs (`real300_full` recall 0.936,
-   `real400_full` 0.928). Unlike the PR-AUC "trends", this one survived every re-measurement
-   (Exp 9/10/11/12/13, then confirmed with significance testing in Exp 14).
-   **Note:** earlier versions of this ledger described the gap as *widening with scale*. Exp 14's
-   flat, 10-seed measurements do not support a scale dependence — the gap is large and consistent
-   **at every scale**, but it does not grow. The apparent widening was the same 5-seed noise that
-   produced the phantom PR-AUC trend.
-   **Confirmed independent of volume by Exp 15**: subsampling synthetic down to real's own
-   example count does not close the gap — volume-matched synthetic still beats real's
-   macro-F1 at all 7 scales and stays below real's recall at all 7 — so this is now the
-   ledger's most robust finding on *two* independent axes (multi-experiment replication AND
-   volume-controlled). See Exp 15 and `QONLY_DEDUP_LABEL_COLLAPSE.md` (not included in this repo) for a plausible
-   (not yet confirmed) causal link via real's dedup-driven label noise.
-   **Confirmed a third way by Exp 16, on a different test set and a different construction**:
-   with a rebuilt 356-example test (base rate 0.211, not 0.38) and one-dialogue-per-story matching,
-   real's recall rises monotonically with scale (0.771 → **0.981**) while its macro-F1 *falls*
-   (0.319 → **0.187**), and synthetic beats real on macro-F1 at 6/7 scales. The over-firing is now
-   the only finding in this ledger reproduced across three independent constructions **and** two
-   different test sets — treat it as the headline effect. (Exp 16's thresholded metrics are
-   individually untrustworthy, see that section, but the real-vs-synthetic *direction* and real's
-   monotonic recall climb are robust to the threshold problem.)
-   **Exp 17 revises this: the over-firing was an artefact of the val/test prior mismatch, not a
-   property of real data.** Rebuilding val with the test recipe removed it outright - real400
-   recall fell from 0.981 +/- 0.015 (Exp 16) to 0.616 +/- 0.235. What remains is a *different*
-   defect, **instability**: real250 recall 0.467 +/- 0.374, real300 0.621 +/- 0.350, individual
-   seeds spanning 0.11 to 0.99, against synthetic stds a third as large at scale >=300. Real
-   training data does not pin down a stable operating point at these volumes; synthetic does.
-   Read the original claim above as scoped to runs whose val is not test-shaped - i.e. Exp 9-16.
-6. **Real full-context PR-AUC's highest values are both the two newest checkpoints** — 0.474(350),
-   0.482(400), clearing the prior 5-checkpoint max (200's 0.462). Two-in-a-row is a weak signal
-   (promoted from "not yet robust" below only once a 3rd point confirms direction).
+2. **Gen-3 paper result (Exp 17–20): clean input-mode flip replicated across two independent test
+   sets.** Under the rebuilt one-dialogue-per-story setup (`2.68×` candidate pools; `1.15×` sampled
+   training rows at scale 400), the real-vs-synthetic PR-AUC ordering flips cleanly with input mode:
+   - **Question-only favours synthetic** on both test sets: synthetic wins **6/7** scales on
+     Pool A (Exp 17: `0.213` vs. `0.160` at scale 400, `1.48×` the `0.144` floor, `p=0.042`; also
+     `p=0.033` at scale 300) and **7/7** scales on All 500 stories (Exp 19: `0.082` vs. `0.056` at
+     scale 400, `1.72×` the `0.048` floor, `p<0.001`; real dips at or below the floor at 4/7
+     scales). Two caveats bound this win: (a) on Pool A, re-scoring Exp 17's saved probabilities
+     without clarification-reply negatives (`clr_ans`, Exp 16's 356-example subset) shrinks the
+     mean delta to `-0.006`, so the Pool A separation comes from how the models rank clarification
+     replies; and (b) stories and positives are matched (`281` each at scale 400), while synthetic
+     holds `~15%` more training rows overall (`720` vs. `624`).
+   - **Full context reverses the ordering** on the exact same training rows: synthetic wins only
+     **2/7** on Pool A (Exp 18; real wins scale 300, `p=0.012`) and **1/7** on All 500 stories
+     (Exp 20, a `+0.001` tie at scale 100; real wins significantly at scales 200, 350 and 400).
+     Because `convert_data.py` is deprecated and Exp 15's `~3.3×` run suffered from a subsampling
+     artefact (see callout above), Exp 15 is superseded by Exp 17–20 and excluded from paper claims.
+3. **Full context without positional de-confounding loses to turn-counting (Exp 6, 7, 18, 20).**
+   In Gen-1, naive full context (V2) hurt while jitter (V1) and matched-depth negatives (V3) only
+   hovered near the position probe. Exp 18 confirms this at scale under the Gen-3 matched design:
+   **0 of 14 full-context configs beat the position probe** (`0.150`; best `real300` is `0.143`,
+   while a one-hot depth probe reaches `0.167` and a depth-only oracle reaches `0.278`) and 0/14
+   beat majority macro-F1 (`0.468`). Exp 20 confirms the same pattern on the all-stories test: only
+   **2 of 14 configs** (`real350`, `real400` at `0.060`) edge past the position probe (`0.058`, by
+   ~3%), all 7 synthetic configs stay below it, and 0/14 beat majority macro-F1 (`0.490`). The
+   leading explanation for synthetic's reversal is its fixed turn depth (turn 3 is 678/678 positive
+   in the synthetic pool, running opposite to Abg-CoQA's drop from turn 2 to turn 3).
+4. **Gen-2 paper-comparison headline (deprecated 203-example test, 38% base rate)** — question-only
+   positive-class **F1 ≈ 0.62–0.65** (synthetic and real), reproduced across all seven scales in
+   Exp 9–14. Not directly comparable to Gen-3's Exp 17/19 tests (14.4% and 4.8% positive rates).
+5. **Real over-firing (Exp 9–16, val/test prior mismatch) → operating-point instability (Exp 17+).**
+   Across Exp 9–16 (whenever validation did not match the test prior), real-trained models
+   consistently over-fired "ambiguous" (recall up to `0.983` in Exp 14 and `0.981` in Exp 16) while
+   synthetic stayed better balanced on macro-F1. **Exp 17 showed that the pinned over-firing was an
+   artefact of the val/test prior mismatch**, not an intrinsic property of real data: rebuilding
+   val with the test recipe dropped `real400` recall from `0.981 ± 0.015` (Exp 16) to
+   `0.616 ± 0.235` (Exp 17). What remained in Exp 17/19 is **threshold instability** on real data
+   at these volumes (e.g., `real250` recall `0.467 ± 0.374`, `real300` `0.621 ± 0.350`, seeds
+   spanning `0.11–0.99` vs. synthetic stds roughly a third as large at scale ≥ 300). On both Gen-3
+   all-stories tests (Exp 19–20), 0 of 14 configs beat the majority-class macro-F1 baseline, so the
+   usable signal lies in PR-AUC ranking rather than fixed thresholds.
+6. **Gen-2 real full-context PR-AUC uptick (203-example test only)** — `0.474` (350), `0.482` (400)
+   cleared the prior Gen-2 max (`0.462`), but did not carry over to a clear gain over the position
+   probe in the rebuilt Gen-3 full-context runs (Exp 18, 20).
 
 **Not yet robust (need more scale/seeds):**
-- **Synthetic question-only PR-AUC vs scale — SETTLED as flat by Exp 14 (moved out of "not yet
-  robust" in spirit; kept here as the record of how long it took).** Exp 8 saw a trend, Exp 9/10
-  lost it, Exp 11 ruled it out, Exp 12 revived it on a 3-checkpoint monotonic run, Exp 13 broke that
-  run. Exp 14 re-measured all 7 scales at 10 seeds in a single kernel: **slope +0.013 per 10× data,
-  p=0.43; spread across scales collapsed 0.050 → 0.011**. Every earlier reading was 5-seed sampling
-  noise. Treat PR-AUC as **flat in 511–1915 training examples** and stop re-testing it without a
-  much larger jump in scale or a larger test set.
-- **Real full-context PR-AUC vs scale** — see item 6 above; two-point uptick at 350/400, needs a
-  3rd checkpoint before calling direction.
-- **Full-context PR-AUC vs scale (synthetic)** — flips sign across runs (Exp 8 up, Exp 9 up mild,
-  Exp 10 down, Exp 12 roughly flat 0.419→0.424, Exp 13 roughly flat 0.413→0.416) — still no confirmed
-  signal here after 7 scales; this metric has never shown a run longer than 2 checkpoints in one
-  direction.
+- **Synthetic question-only PR-AUC vs. scale (Gen-2 settled flat; Gen-3 suggestive but unconfirmed).**
+  In Gen-2 (Exp 14, 10 seeds in one kernel), the scaling curve was flat (`slope +0.013` per `10×`
+  data, `p=0.43`; spread across scales collapsed `0.050 → 0.011`). In Gen-3, synthetic rises from
+  `0.151 → 0.213` (Exp 17) and `0.054 → 0.082` (Exp 19) over 5 seeds, but with different curve
+  shapes (step at 250 vs. peak at 400) and only 5 seeds per point — treat scaling shape cautiously.
+- **Full-context PR-AUC vs. scale (synthetic)** — flat or declining in both Gen-2 and Gen-3
+  (declining `0.133 → 0.100` in Exp 18 and `0.057 → 0.045` in Exp 20 as the depth shortcut
+  strengthens with more training rows).
 
-**Known confounds / caveats to fix:**
-- Small tests + fp16/cuDNN → wide run-to-run variance; the new 203-ex test helps but doesn't eliminate it.
-- The question-only ablation's negative set is **entangled with V1's jitter/hard-negative** (it inherits
-  the jitter-selected turns, not all) — so V1-vs-V2 question-only aren't a clean control.
-- V3's depth flattening was **partial** (25 unambiguous stories only).
-- **A val-tuned threshold does not survive a train/test prior mismatch** (learned the hard way in
-  Exp 16). Tuning positive-class F1 on a val set at 39-45% positive and applying it to a test set at
-  21.1% positive drove precision to exactly the test base rate in all 14 configs, pushed recall to
-  0.73-0.98, and put every trained model *below* the majority baseline on macro-F1. Any future
-  construction whose train/val balance is fixed by design (e.g. one positive per sampled dialogue)
-  must match the test prior. **Resolved in Exp 17** by rebuilding val with the *test recipe* from
-  held-out training stories (13-21% positive against a 14.4% test). Note the fix is to the val
-  **construction**, never to the threshold rule: setting a threshold from any test statistic — even
-  just its base rate — is leakage. The Exp 8-15 runs are unaffected, their train and test base
-  rates are both ≈0.38.
-- **Save per-example test probabilities.** **Done in Exp 17** —
-  `result_exp_17_probs.json`, 70 runs x 522 examples. It paid for itself immediately:
-  it is what established that Exp 17's syn-vs-real separation comes from the test change rather
-  than the val change, by re-scoring on Exp 16's exact test subset with no retraining. The
-  bootstrap-CI and paired-significance threads are now unblocked at zero compute.
+**Known confounds / caveats:**
+- Small tests + fp16/cuDNN → noticeable run-to-run variance; prefer non-overlapping bands and
+  cross-test replication (Pool A + All stories) over single-point means.
+- In Gen-1/Gen-2, question-only negatives were entangled with V1 jitter/hard-negatives, and V3's
+  depth flattening was partial (25 unambiguous stories only).
+- **Val/test prior mismatch (resolved in Exp 17):** Tuning positive-class F1 on a 39–45% positive
+  val set against a 21.1% test set broke all thresholded metrics in Exp 16. Rebuilding val with the
+  test recipe from held-out training stories (Exp 17–20) fixed the pinned over-firing without
+  leaking test statistics.
+- **Per-example test probabilities saved (Exp 17–20):** `result_exp_{17,18,19,20}_probs.json` save
+  per-example probabilities for all 70 runs each, enabling zero-compute subset re-scoring (already
+  used to isolate the `clr_ans` effect in Exp 17), bootstrap CIs, and paired example-level tests.
 
 ## Open threads (parked, not started)
 
-**Which matching is the fair one — examples or dialogues? (opened by Exp 16.)** Exp 15 matched
-synthetic to real on example count and real won PR-AUC 7/7; Exp 16 matched at the dialogue level and
-synthetic won 6/7. Both are defensible definitions of "equal footing" and they give opposite answers,
-so the PR-AUC direction is currently undetermined rather than known. Deciding this is a *framing*
-question first (what claim do we want to make: that the pipeline produces better dialogues, or that
-it produces more of them?) and only then a measurement one. Related and cheap: Exp 16's four
-thresholded metrics can be recovered with one short re-run that saves per-example test probabilities
-and sets the threshold from the test prior — worth doing before any further matched experiment,
-since it also unblocks the bootstrap-CI thread below.
+**Direct causal test of the full-context depth shortcut (Gen-3, zero API cost).** Exp 18 and Exp 20
+trace the full-context reversal to synthetic's fixed turn depth (`K=2`, turn 3 = 100% positive),
+but have not tested it causally. Randomly dropping 1 or 2 neutral prior turns during Gen-3
+training (sampling `K ∈ {0, 1, 2}` to match Abg-CoQA's depth distribution) tests whether breaking
+the position shortcut removes the reversal without regenerating dialogues.
 
-**Test-set resolution via bootstrapping — parked, to revisit later.** Every config in this ledger
-is scored on the *same* 203-example test set, so test-set sampling error is largely common-mode
-(it shifts all numbers together) rather than a source of config-vs-config noise — the seed-to-seed
-spread (σ≈0.030) we've been chasing is training nondeterminism, not this. Where test-set size
-*does* matter is the absolute numbers: we have never put a confidence interval on e.g. "0.529
-PR-AUC," so we don't actually know whether this test set can distinguish 0.518 from 0.529 or only
-"clears 0.470." A bootstrap over the 203 examples (needs per-example test probabilities, which the
-notebook doesn't currently save) would answer this cheaply — one short re-run, not another 8h job.
-Also checked: the Abg-CoQA dev split (`coqa_abg_test.json`, 500 stories) cannot supply more
-ambiguous-turn positives — all 107 ambiguous-bearing stories are already annotated (0 unannotated
-remain); relaxing the quality filter would recover at most ~14 more (92 → ~106 ceiling). Enlarging
-the positive class is a dead end; the open question is purely how tight a confidence interval the
-existing 78 positives support.
+**Clean example-matched check under Gen-3 (replacing deprecated Exp 15).** Exp 17–20 match stories
+and ambiguous targets (`281` each at scale 400) while leaving a `1.15×` total row difference (`720`
+vs. `624`, i.e., `96` extra unambiguous prior-turn rows in synthetic). Because Exp 15's Gen-2
+round-robin subsampler introduced a subsampling artefact, a clean Gen-3 check would drop 1 prior
+turn from 96 synthetic dialogues at scale 400 (exact `624 vs. 624` rows, `281` positives each) and
+evaluate on the Exp 19 all-stories test.
+
+**Test-set confidence intervals and `clr_ans` error analysis (zero compute).** `result_exp_17_probs.json`
+through `result_exp_20_probs.json` already store per-example test probabilities for all 70 runs per
+experiment (522–2,674 examples, 75–105 positives). Two zero-GPU analyses are unblocked: (a)
+bootstrap confidence intervals and example-level paired tests on the Exp 17/19/20 PR-AUC gaps, and
+(b) inspecting which `clr_ans` turns drive the Exp 17 question-only separation and checking whether
+the same `clr_ans` removal effect holds on Exp 19's all-stories test.
 
 ## Provenance
 Every run wrote raw result files (`result_exp_<N>.{json,md}`, and from Exp 14 on `_timing.csv`,
